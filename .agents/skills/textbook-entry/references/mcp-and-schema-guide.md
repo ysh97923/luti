@@ -1,0 +1,109 @@
+# MCP, Catalog, Authoring & Schema Reference (Zero-Context Guide)
+
+Everything discovered and verified against live Weixue MCP servers in this workspace is documented here so future agents never repeat trial-and-error calls.
+
+---
+
+## 1. Active MCP Servers & Python Client
+
+`scripts/mcp_client.py` reads `C:\Users\ysh97\.gemini\config\mcp_config.json` (or `WEIXUE_MCP_CONFIG`) and exposes `call_tool(server_name, tool_name, arguments)`:
+
+| Server Name | Purpose |
+| :--- | :--- |
+| `weixue-question-catalog-线上` | Read/create subjects, chapter versions, chapter trees (`chapter_import_tree`), business tag trees (`tag_tree`, `tag_node_save`) |
+| `weixue-question-authoring-线上` | Upload image binaries to OSS (`question_asset_upload_image`), inspect/edit single items (`question_edit_get`, `question_get`) |
+| `weixue-question-bank-线上` | Batch import (`question_import_submit`, `question_import_status`), native HTTP bridge (`question_bank_api_list`, `question_bank_api_request`) |
+| `weixue-question-query-线上` | Read-only search (`question_search`, `question_get`) |
+
+---
+
+## 2. Verified Online Catalog IDs (`必修数学`)
+
+Confirmed from live `weixue-question-catalog-线上`:
+- **Subject**: `subject_id = 9`, `name = "必修数学"` (displayed as `DSE > 必修数学`)
+- **Business Tag Tree** (`tag_tree(subject_id=9)`):
+  - `category_id = 17` (`DSE业务标签`)
+  - `group_id = 60` (`必修数学`)
+  - `tag_parent_id = 2138` (`题目序号`), containing `第1题`..`第62题` (`mark = "01".."62"`). If a future book has a section with >62 questions, `--ensure-catalog` in `sync_to_online.py` automatically creates `第63题..第N题`.
+- **Chapter Versions (`chapter_version_list(subject_id=9)`)**:
+  - `id = 261`: `教图 创新数学【教材 英文版】 1A` (76 leaf section nodes, `1529` online exercises)
+- **Question Types**:
+  - `"short_answer"` -> `type_id = 12`
+  - `"single_choice"` -> `type_id = 7`
+  - `"multiple_choice"` -> `type_id = 8`
+
+---
+
+## 3. Strict Authoring & Update API Contracts (Hard-Won Lessons)
+
+### A. Image Uploads (`question_asset_upload_image`)
+- Max base64 length in schema: `5,592,408` chars (`mimeType`: `image/png`, `image/jpeg`, `image/webp`, `image/gif`).
+- Returns `{"operationId": "...", "state": "succeeded", "data": {"url": "https://weixue-public.oss-cn-shenzhen.aliyuncs.com/resource_center/temp/....png", "objectKey": "..."}}`.
+- **CRITICAL**: If a concurrent burst or transient error leaves `res["data"] == None` for an `idempotencyKey`, retrying with the **same** `idempotencyKey` can return the cached `None` response! Always validate `res["data"]["url"]` and vary the attempt suffix (`_r1`, `_r2`) on retry (already implemented in `scripts/sync_to_online.py`).
+- Once submitted via `update-exercise` or `question_import_submit`, the backend automatically ingests `temp/...png` into `production/resource/exercise/...png` with `status: "success"`. Clear `"asset": None` and remove `_local_file` before submission.
+
+### B. Updating Existing Exercises (`POST admin/resource/exercise/update-exercise`)
+Via `question_bank_api_request` (requires `"idempotencyKey"` on all `write=True` POSTs!):
+- **Supported**:
+  - Updating `content`, `title`, `item_list` stems/answers/analysis, image `src` URLs
+  - Growing OR shrinking `item_list` subquestion count (`1 -> 2`, `2 -> 1`, `6 -> 8`, etc.)
+  - Growing OR shrinking `options` count on `single_choice`/`multiple_choice` (keep existing `option.id` positionally; omit `id` for newly added options)
+  - Moving `tag[0].chapter_id`, `tag[0].tag_node_ids`, and `business_title_map` (including moving between chapters!)
+- **NOT Supported (`code = 100025: "更新题目不允许切换组织结构"`)**:
+  - You **cannot** change `exercise.type` / `type_id` on an existing `exercise.id` (e.g., `single_choice` <-> `multiple_choice` <-> `short_answer`).
+  - Handle rebuild type shifts by **same-type slot matching**: keep existing online IDs strictly matched to local items of the **same `type`** (repurposing spare same-type old IDs cleanly to uncreated same-type slots, and batch-importing the new type items). `scripts/sync_to_online.py` handles this automatically.
+- Notice `delete-exercise` is **not** exposed via `question_bank_api_list`; therefore never leave orphaned duplicates in a section—repurpose same-type excess IDs cleanly or keep counts matched.
+
+### C. Batch Creation (`question_import_submit`)
+- `exercise.tag[0]` must carry:
+  ```json
+  {
+    "subject_id": 9,
+    "chapter_id": [6777],
+    "knowledge_point_id": [],
+    "tag_node_ids": [2139]
+  }
+  ```
+- `exercise.business_title_map[0]` must carry `{"subject_id": 9, "title": "01"}` (two-digit zero-padded string matching `seq`).
+- Submit at most `50` items per batch and poll `question_import_status` until `status not in (None, "pending", "processing")`.
+
+---
+
+## 4. Strict `@weixue/weixue-editor` Portable Text Format
+
+`scripts/weixue_builder.py` produces valid Portable Text automatically from Markdown + `$...$` (inline LaTeX) + `$$...$$` (block LaTeX) + `*...*` (italic) + `\$` (literal `$`):
+- **Text blocks**: `_type: "block"`, `style: "normal"`, `markDefs: []`, `children`:
+  - Plain text -> `{"_type": "span", "_key": "...", "text": "...", "marks": []}`
+  - Inline math -> `{"_type": "latexFormula", "_key": "...", "latex": "...", "displayMode": "inline", "subject": "math", "title": "", "source": "markdown", "styles": {}}`
+- **Image blocks**:
+  ```json
+  {
+    "_key": "<ikey>-blk",
+    "_type": "block",
+    "style": "normal",
+    "children": [
+      {
+        "_type": "image",
+        "_key": "<ikey>",
+        "src": "/workspaces/<book>/<ch>/figures/<file>.png",
+        "asset": null,
+        "status": "success",
+        "caption": "<file>.png",
+        "styles": {
+          "display": "block",
+          "alignment": "center",
+          "verticalAlign": "baseline",
+          "width": "auto",
+          "height": "auto"
+        },
+        "display": "block",
+        "alignment": "center",
+        "width": "auto",
+        "height": "auto"
+      }
+    ],
+    "markDefs": []
+  }
+  ```
+- **Multi-part `short_answer`**: Put shared background text/figure in top-level `content`, and split `(a)`, `(b)`, ... cleanly into `exercise.item_list[idx]`, pairing each subquestion `text` with its matching `answer` and non-empty `plain_text` / `search_text`.
+- **Choice questions (`single_choice` / `multiple_choice`)**: Keep top-level `content: []`, put stem + optional diagram in `item_list[0].text`, and populate each option with `text`, `text_json`, `text_is_rich: true`, `search_text`, and `is_right: true/false`.

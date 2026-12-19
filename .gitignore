@@ -1,0 +1,52 @@
+# 依赖与构建产物
+node_modules/
+**/node_modules/
+review-app/dist/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# 原始输入文档及其随书附件（禁止提交原件）
+docs/
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.rtf
+*.odt
+*.mp3
+*.mp4
+*.wav
+*.ogg
+*.avi
+*.mov
+*.wmv
+
+# 解析中间图、分析图片、工作区生成物与归档
+workspaces/
+_archive/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+*.svg
+*.ico
+*.tif
+*.tiff
+*.zip
+*.rar
+*.7z
+*.dat
+1A_Fullbook_*.json
+
+# 系统与日志临时文件
+.DS_Store
+Thumbs.db
+*.log

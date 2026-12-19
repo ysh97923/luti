@@ -1,0 +1,862 @@
+<template>
+  <!-- Edit view: /question-manage/data-source/source-manage style -->
+  <QuestionEditor
+    v-if="editingItem"
+    :item="editingItem"
+    @back="editingItem = null"
+    @save="handleSaveEdit"
+  />
+
+  <!-- 3-Column Linked Review Workbench: Left [文档原页/答案页] | Center [录入列表+操作] | Right [章节树] -->
+  <div v-else class="topic-list">
+    <!-- Top FilterHeader -->
+    <div class="filter-header">
+      <div class="fh-top">
+        <div class="fh-title">
+          <strong>题库录题核对台</strong>
+          <el-select v-model="currentDatasetId" size="small" style="width: 300px" @change="switchDataset">
+            <el-option v-for="d in datasets" :key="d.id" :label="d.label" :value="d.id" />
+          </el-select>
+          <span class="fh-tip">提示：点击题干联动原题页，点击绿色「参考答案」联动答案页</span>
+        </div>
+        <div class="fh-actions">
+          <el-button @click="toggleDocPane">{{ showDocPane ? '收起左栏文档' : '展开左栏文档' }}</el-button>
+          <el-button @click="batchApprovePage">本页全部通过</el-button>
+          <el-button type="primary" @click="exportMcpJson">导出 MCP JSON</el-button>
+          <el-button type="danger" plain @click="resetLocal">重置本地修改</el-button>
+        </div>
+      </div>
+
+      <!-- Clickable stats bar -->
+      <div class="stats-row">
+        <div class="stat-pill" :class="{ active: fRisk === 'all' && fStatus === 'all' }" @click="quickFilter('all', 'all')">
+          全部 <strong>{{ items.length }}</strong>
+        </div>
+        <div class="stat-pill ok" :class="{ active: fStatus === 'approved' }" @click="quickFilter('all', 'approved')">
+          已通过 <strong>{{ stats.approved }}</strong>
+        </div>
+        <div class="stat-pill warn" :class="{ active: fRisk === 'flagged' }" @click="quickFilter('flagged', 'all')">
+          待确认/异常 <strong>{{ stats.flagged }}</strong>
+        </div>
+        <div class="stat-pill" :class="{ active: fRisk === 'fig' }" @click="quickFilter('fig', 'all')">
+          含图题 <strong>{{ stats.fig }}</strong>
+        </div>
+        <div class="stat-pill err" :class="{ active: fRisk === 'dup' }" @click="quickFilter('dup', 'all')">
+          查重命中 <strong>{{ stats.dup }}</strong>
+        </div>
+        <div class="stat-pill" :class="{ active: fStatus === 'needs_edit' }" @click="quickFilter('all', 'needs_edit')">
+          需修改 <strong>{{ stats.needsEdit }}</strong>
+        </div>
+        <div class="stat-pill" :class="{ active: fStatus === 'skipped' }" @click="quickFilter('all', 'skipped')">
+          已跳过 <strong>{{ stats.skipped }}</strong>
+        </div>
+      </div>
+
+      <!-- Filter controls -->
+      <div class="filter-bar">
+        <el-select v-model="fType" style="width: 130px" placeholder="题型">
+          <el-option label="全部题型" value="all" />
+          <el-option label="简答题" value="short_answer" />
+          <el-option label="单选题" value="single_choice" />
+          <el-option label="多选题" value="multiple_choice" />
+        </el-select>
+        <el-select v-model="fRisk" style="width: 140px" placeholder="风险筛选">
+          <el-option label="全部风险" value="all" />
+          <el-option label="仅待确认/异常" value="flagged" />
+          <el-option label="仅含图题" value="fig" />
+          <el-option label="仅查重命中" value="dup" />
+        </el-select>
+        <el-select v-model="fStatus" style="width: 130px" placeholder="审核状态">
+          <el-option label="全部状态" value="all" />
+          <el-option label="待审核" value="pending" />
+          <el-option label="已通过" value="approved" />
+          <el-option label="需修改" value="needs_edit" />
+          <el-option label="已跳过" value="skipped" />
+        </el-select>
+        <el-input v-model="fSearch" clearable style="width: 260px" placeholder="搜索题号、标题、题干或答案..." />
+        <span class="shown-count">共筛选出 {{ filteredItems.length }} 题</span>
+      </div>
+    </div>
+
+    <div ref="workspaceRef" class="topic-list-main">
+      <!-- 1. Left Column: Document Pane (Original Question Page / Answer Page) -->
+      <div v-if="showDocPane" class="doc-pane-shell" :style="{ width: `${docPaneWidthPx}px` }">
+        <DocumentPane
+          :active-item="activeItem"
+          :mode="docMode"
+          :current-page="docPage"
+          :pages-base-url="activePagesBaseUrl"
+          :total-pages="totalPages"
+          :answer-pages="activeChapterAnswerPages"
+          @set-mode="setDocMode"
+          @set-page="setDocPage"
+          @open-modal="openCurrentDocModal"
+        />
+      </div>
+
+      <!-- Resizable splitter handle -->
+      <div
+        v-if="showDocPane"
+        class="pane-splitter"
+        title="左右拖拽调整文档对照栏宽度"
+        @mousedown="startResize"
+      />
+
+      <!-- 2. Center Column: Questions List + Inline Authoring & Operations -->
+      <main class="topic-list-wrapper">
+        <div v-if="loading" class="loading-box">正在加载题目数据...</div>
+        <template v-else>
+          <div ref="centerListRef" class="topic-list-container">
+            <TopicCard
+              v-for="(item, idx) in pagedItems"
+              :key="item.id"
+              :item="item"
+              :order="(page - 1) * pageSize + Number(idx) + 1"
+              :is-active="activeItemId === item.id"
+              :active-mode="docMode"
+              @edit="openEdit"
+              @view-page="openPageModal"
+              @focus-question="focusQuestion"
+              @focus-answer="focusAnswer"
+              @set-status="handleSetStatus"
+              @save-inline="handleSaveEdit"
+            />
+            <el-empty v-if="!pagedItems.length" description="当前筛选条件下没有题目" />
+          </div>
+          <div class="topic-list-pagination">
+            <el-pagination
+              v-model:current-page="page"
+              v-model:page-size="pageSize"
+              :total="filteredItems.length"
+              :page-sizes="[10, 20, 50, 100]"
+              size="small"
+              background
+              layout="total, sizes, prev, pager, next, jumper"
+            />
+          </div>
+        </template>
+      </main>
+
+      <!-- 3. Right Column: Chapter / Section Tree -->
+      <aside class="search-tree-right">
+        <div class="tree-title">
+          <div class="tree-subject">章节目录 · {{ sourceMeta.subject?.name || '必修数学' }}</div>
+          <div class="tree-version">{{ sourceMeta.chapter_version || sourceMeta.chapter || '当前教材' }}</div>
+        </div>
+        <div
+          class="tree-item"
+          :class="{ active: fChapter === 'all' && fSectionKey === 'all' }"
+          @click="selectAll"
+        >
+          <span>全部章节</span>
+          <span class="cnt">{{ items.length }}</span>
+        </div>
+        <div v-for="ch in chapterTree" :key="ch.name" class="tree-chapter-group">
+          <div
+            class="tree-item tree-chapter"
+            :class="{ active: fChapter === ch.name && fSectionKey === 'all' }"
+            @click="selectChapter(ch.name)"
+          >
+            <span class="chapter-left">
+              <span class="caret" @click.stop="toggleChapter(ch.name)">
+                {{ expandedChapters[ch.name] ? '▾' : '▸' }}
+              </span>
+              <span class="node-label" :title="ch.name">{{ ch.name }}</span>
+            </span>
+            <span class="cnt">{{ ch.count }}</span>
+          </div>
+          <div v-if="expandedChapters[ch.name]" class="tree-children">
+            <div
+              v-for="sec in ch.children"
+              :key="`${ch.name}::${sec.name}`"
+              class="tree-item tree-section"
+              :class="{ active: fSectionKey === `${ch.name}::${sec.name}` }"
+              @click="selectSection(ch.name, sec.name)"
+            >
+              <span class="node-label" :title="sec.name">{{ sec.name }}</span>
+              <span class="cnt">{{ sec.count }}</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Fullscreen Zoom Page Modal -->
+    <el-dialog v-model="pageModalOpen" :title="pageModalTitle" width="960px" top="3vh">
+      <div style="text-align: center; background: #e5e7eb; padding: 12px; max-height: 82vh; overflow: auto">
+        <img v-if="pageModalSrc" :src="pageModalSrc" style="max-width: 100%; height: auto" />
+      </div>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import TopicCard from './components/TopicCard.vue'
+import QuestionEditor from './components/QuestionEditor.vue'
+import DocumentPane from './components/DocumentPane.vue'
+
+const datasets = ref<any[]>([])
+const currentDatasetId = ref('')
+const currentDataset = computed(() => datasets.value.find((d) => d.id === currentDatasetId.value))
+const storageKey = computed(() => currentDataset.value?.storageKey || 'weixue_review_default')
+
+const loading = ref(true)
+const sourceMeta = ref<any>({})
+const items = ref<any[]>([])
+const editingItem = ref<any | null>(null)
+
+const fChapter = ref('all')
+const fSectionKey = ref('all')
+const expandedChapters = ref<Record<string, boolean>>({ 'Chapter 1': true })
+const fType = ref('all')
+const fRisk = ref('all')
+const fStatus = ref('all')
+const fSearch = ref('')
+const page = ref(1)
+const pageSize = ref(20)
+
+// 3-column linkage state
+const workspaceRef = ref<HTMLElement | null>(null)
+const centerListRef = ref<HTMLElement | null>(null)
+const showDocPane = ref(true)
+const docPaneWidthPx = ref(480)
+const activeItemId = ref('')
+const docMode = ref<'question' | 'answer'>('question')
+const docPage = ref(1)
+
+const pageModalOpen = ref(false)
+const pageModalTitle = ref('')
+const pageModalSrc = ref('')
+
+watch([fChapter, fSectionKey, fType, fRisk, fStatus, fSearch], () => {
+  page.value = 1
+})
+
+onMounted(async () => {
+  if (typeof window !== 'undefined') {
+    docPaneWidthPx.value = Math.max(360, Math.min(600, Math.round(window.innerWidth * 0.34)))
+  }
+  try {
+    const mResp = await fetch(`/workspaces/manifest.json?t=${Date.now()}`)
+    const manifest = await mResp.json()
+    datasets.value = manifest.datasets || []
+    if (datasets.value.length) {
+      currentDatasetId.value = datasets.value[0].id
+      await loadCurrentDataset()
+    } else {
+      loading.value = false
+    }
+  } catch {
+    loading.value = false
+  }
+})
+
+async function switchDataset() {
+  fChapter.value = 'all'
+  fSectionKey.value = 'all'
+  fType.value = 'all'
+  fRisk.value = 'all'
+  fStatus.value = 'all'
+  fSearch.value = ''
+  page.value = 1
+  await loadCurrentDataset()
+}
+
+function initActiveFromItems() {
+  const first = filteredItems.value[0] || items.value[0]
+  if (first) {
+    activeItemId.value = first.id
+    docMode.value = 'question'
+    docPage.value = first._meta?.page || 1
+  } else {
+    activeItemId.value = ''
+    docPage.value = 1
+  }
+}
+
+async function loadCurrentDataset() {
+  if (!currentDataset.value) return
+  loading.value = true
+  const resp = await fetch(`${currentDataset.value.itemsUrl}?t=${Date.now()}`)
+  const data = await resp.json()
+  try {
+    const saved = localStorage.getItem(storageKey.value)
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      if (Array.isArray(parsed.items) && parsed.items.length && parsed.build_id && parsed.build_id === data.build_id) {
+        sourceMeta.value = parsed.meta || {}
+        items.value = parsed.items
+        fChapter.value = 'all'
+        fSectionKey.value = 'all'
+        loading.value = false
+        initActiveFromItems()
+        return
+      }
+    }
+  } catch {}
+  sourceMeta.value = {
+    source_pdf: data.source_pdf,
+    subject: data.subject,
+    chapter: data.chapter,
+    chapter_version: data.chapter_version,
+    chapter_tree: data.chapter_tree,
+    tag_tree: data.tag_tree,
+    total_pages: data.total_pages,
+    pages_base_url: data.pages_base_url,
+    chapter_answer_pages: data.chapter_answer_pages,
+    answer_page_index: data.answer_page_index,
+    build_id: data.build_id,
+  }
+  items.value = data.items || []
+  fChapter.value = 'all'
+  fSectionKey.value = 'all'
+  loading.value = false
+  initActiveFromItems()
+}
+
+async function loadFresh() {
+  if (!currentDataset.value) return
+  loading.value = true
+  const resp = await fetch(`${currentDataset.value.itemsUrl}?t=${Date.now()}`)
+  const data = await resp.json()
+  sourceMeta.value = {
+    source_pdf: data.source_pdf,
+    subject: data.subject,
+    chapter: data.chapter,
+    chapter_version: data.chapter_version,
+    chapter_tree: data.chapter_tree,
+    tag_tree: data.tag_tree,
+    total_pages: data.total_pages,
+    pages_base_url: data.pages_base_url,
+    chapter_answer_pages: data.chapter_answer_pages,
+    answer_page_index: data.answer_page_index,
+    build_id: data.build_id,
+  }
+  items.value = data.items || []
+  fChapter.value = 'all'
+  fSectionKey.value = 'all'
+  loading.value = false
+  initActiveFromItems()
+}
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey.value, JSON.stringify({ build_id: sourceMeta.value.build_id, meta: sourceMeta.value, items: items.value }))
+  } catch (e) {
+    console.warn('localStorage save failed', e)
+  }
+}
+
+const chapterTree = computed(() => {
+  const chapters = new Map<string, { name: string; count: number; sections: Map<string, number> }>()
+  for (const it of items.value) {
+    const m = it._meta || {}
+    const chName = m.chapter_name || sourceMeta.value.chapter || '未分章'
+    const secName = m.section_name || m.node_name || '未分组'
+    let ch = chapters.get(chName)
+    if (!ch) {
+      ch = { name: chName, count: 0, sections: new Map() }
+      chapters.set(chName, ch)
+    }
+    ch.count += 1
+    ch.sections.set(secName, (ch.sections.get(secName) || 0) + 1)
+  }
+  return Array.from(chapters.values()).map((ch) => ({
+    name: ch.name,
+    count: ch.count,
+    children: Array.from(ch.sections.entries()).map(([name, count]) => ({ name, count })),
+  }))
+})
+
+function toggleChapter(name: string) {
+  expandedChapters.value[name] = !expandedChapters.value[name]
+}
+
+function selectAll() {
+  fChapter.value = 'all'
+  fSectionKey.value = 'all'
+  page.value = 1
+}
+
+function selectChapter(name: string) {
+  fChapter.value = name
+  fSectionKey.value = 'all'
+  expandedChapters.value[name] = true
+  page.value = 1
+}
+
+function selectSection(chName: string, secName: string) {
+  fChapter.value = chName
+  fSectionKey.value = `${chName}::${secName}`
+  page.value = 1
+}
+
+const stats = computed(() => {
+  const arr = items.value
+  return {
+    approved: arr.filter((i) => i._meta?.status === 'approved').length,
+    needsEdit: arr.filter((i) => i._meta?.status === 'needs_edit').length,
+    skipped: arr.filter((i) => i._meta?.status === 'skipped').length,
+    flagged: arr.filter((i) => (i._meta?.flags || []).length > 0).length,
+    fig: arr.filter((i) => Boolean(i._meta?.figure)).length,
+    dup: arr.filter((i) => Boolean(i._meta?.dedup?.is_duplicated)).length,
+  }
+})
+
+const filteredItems = computed(() => {
+  const kw = fSearch.value.trim().toLowerCase()
+  return items.value.filter((it) => {
+    const m = it._meta || {}
+    const chName = m.chapter_name || sourceMeta.value.chapter || '未分章'
+    const secName = m.section_name || m.node_name || '未分组'
+    if (fChapter.value !== 'all' && chName !== fChapter.value) return false
+    if (fSectionKey.value !== 'all' && `${chName}::${secName}` !== fSectionKey.value) return false
+    if (fType.value !== 'all' && it.type !== fType.value) return false
+    if (fRisk.value === 'flagged' && !(m.flags || []).length) return false
+    if (fRisk.value === 'fig' && !m.figure) return false
+    if (fRisk.value === 'dup' && !m.dedup?.is_duplicated) return false
+    if (fStatus.value !== 'all' && m.status !== fStatus.value) return false
+    if (kw) {
+      const sub0 = it.exercise?.item_list?.[0] || {}
+      const hay = `${it.id} ${m.seq} ${m.node_name} ${it.exercise?.title || ''} ${sub0.plain_text || ''} ${JSON.stringify(sub0.answer || '')}`.toLowerCase()
+      if (!hay.includes(kw)) return false
+    }
+    return true
+  })
+})
+
+const pagedItems = computed(() => {
+  const start = (page.value - 1) * pageSize.value
+  return filteredItems.value.slice(start, start + pageSize.value)
+})
+
+watch(
+  pagedItems,
+  (list) => {
+    if (centerListRef.value) centerListRef.value.scrollTop = 0
+    if (!list.length) return
+    if (!list.some((x) => x.id === activeItemId.value)) {
+      const first = list[0]
+      activeItemId.value = first.id
+      docMode.value = 'question'
+      docPage.value = first._meta?.page || 1
+    }
+  },
+  { flush: 'post' }
+)
+
+const activeItem = computed(() => items.value.find((x) => x.id === activeItemId.value) || null)
+
+const activeChapterAnswerPages = computed<number[]>(() => {
+  const it = activeItem.value
+  if (!it) return []
+  const direct = it._meta?.chapter_answer_pages
+  if (Array.isArray(direct) && direct.length) return direct
+  if (Array.isArray(sourceMeta.value?.chapter_answer_pages) && sourceMeta.value.chapter_answer_pages.length) {
+    return sourceMeta.value.chapter_answer_pages
+  }
+  const treeMatch = (sourceMeta.value?.chapter_tree || []).find((c: any) => c.name === it._meta?.chapter_name)
+  if (Array.isArray(treeMatch?.answer_pages) && treeMatch.answer_pages.length) return treeMatch.answer_pages
+  return it._meta?.answer_page ? [it._meta.answer_page] : []
+})
+
+const activePagesBaseUrl = computed(() => {
+  return (
+    activeItem.value?._meta?.page_base ||
+    sourceMeta.value?.pages_base_url ||
+    currentDataset.value?.pagesBaseUrl ||
+    '/workspaces/1A/pages_3x'
+  )
+})
+
+const totalPages = computed(() => Number(sourceMeta.value?.total_pages || currentDataset.value?.totalPages || 0))
+
+function focusQuestion(item: any) {
+  showDocPane.value = true
+  activeItemId.value = item.id
+  docMode.value = 'question'
+  if (item._meta?.page) docPage.value = Number(item._meta.page)
+}
+
+function focusAnswer(item: any) {
+  showDocPane.value = true
+  activeItemId.value = item.id
+  const chMatch = (sourceMeta.value?.chapter_tree || []).find((c: any) => c.name === item._meta?.chapter_name)
+  const fallback =
+    item._meta?.chapter_answer_pages?.[0] ||
+    chMatch?.answer_pages?.[0] ||
+    sourceMeta.value?.chapter_answer_pages?.[0] ||
+    0
+  const ap = Number(item._meta?.answer_page || fallback || 0)
+  if (ap > 0) {
+    docMode.value = 'answer'
+    docPage.value = ap
+  } else {
+    ElMessage.info('该题暂无绑定答案页码')
+  }
+}
+
+function setDocMode(mode: 'question' | 'answer') {
+  if (!activeItem.value) return
+  if (mode === 'answer') {
+    focusAnswer(activeItem.value)
+  } else {
+    focusQuestion(activeItem.value)
+  }
+}
+
+function setDocPage(p: number) {
+  docPage.value = p
+}
+
+function toggleDocPane() {
+  showDocPane.value = !showDocPane.value
+}
+
+function openCurrentDocModal() {
+  if (!docPage.value) return
+  const modeTxt = docMode.value === 'answer' ? '答案页' : '原题页'
+  pageModalTitle.value = `${activeItem.value?.exercise?.title || '文档对照'} — ${modeTxt} 第 ${docPage.value} 页`
+  pageModalSrc.value = `${activePagesBaseUrl.value}/p${String(docPage.value).padStart(3, '0')}.png`
+  pageModalOpen.value = true
+}
+
+let resizing = false
+function startResize(e: MouseEvent) {
+  resizing = true
+  e.preventDefault()
+  window.addEventListener('mousemove', onResizeMove)
+  window.addEventListener('mouseup', stopResize)
+}
+function onResizeMove(e: MouseEvent) {
+  if (!resizing || !workspaceRef.value) return
+  const rect = workspaceRef.value.getBoundingClientRect()
+  const next = Math.round(e.clientX - rect.left)
+  const maxW = Math.max(420, Math.round(rect.width * 0.6))
+  docPaneWidthPx.value = Math.max(320, Math.min(maxW, next))
+}
+function stopResize() {
+  resizing = false
+  window.removeEventListener('mousemove', onResizeMove)
+  window.removeEventListener('mouseup', stopResize)
+}
+onBeforeUnmount(stopResize)
+
+function quickFilter(risk: string, status: string) {
+  fRisk.value = risk
+  fStatus.value = status
+  page.value = 1
+}
+
+function openEdit(item: any) {
+  editingItem.value = item
+}
+
+function handleSaveEdit(updated: any, goNext?: boolean) {
+  const idx = items.value.findIndex((x) => x.id === updated.id)
+  if (idx !== -1) {
+    items.value[idx] = updated
+    persist()
+    ElMessage.success('已保存修改')
+  }
+  if (goNext) {
+    const fidx = filteredItems.value.findIndex((x) => x.id === updated.id)
+    if (fidx !== -1 && fidx + 1 < filteredItems.value.length) {
+      editingItem.value = filteredItems.value[fidx + 1]
+      return
+    }
+    ElMessage.info('已是当前筛选的最后一题')
+  }
+  editingItem.value = null
+}
+
+function handleSetStatus(id: string, status: string) {
+  const target = items.value.find((x) => x.id === id)
+  if (target) {
+    target._meta.status = target._meta.status === status ? 'pending' : status
+    persist()
+  }
+}
+
+function batchApprovePage() {
+  for (const it of pagedItems.value) {
+    it._meta.status = 'approved'
+  }
+  persist()
+  ElMessage.success(`已将本页 ${pagedItems.value.length} 题标记为「通过」`)
+}
+
+function openPageModal(item: any) {
+  const pno = item._meta?.page
+  const base = item._meta?.page_base || currentDataset.value?.pagesBaseUrl || '/workspaces/1A/pages_3x'
+  pageModalTitle.value = `${item.exercise?.title || item.id} — 原书第 ${pno} 页`
+  pageModalSrc.value = `${base}/p${String(pno).padStart(3, '0')}.png`
+  pageModalOpen.value = true
+}
+
+function exportMcpJson() {
+  const active = items.value.filter((i) => i._meta?.status !== 'skipped')
+  const out = {
+    schema_target: 'weixue-question-bank-线上 / question_import_submit',
+    exported_at: new Date().toISOString(),
+    ...sourceMeta.value,
+    summary: {
+      total: items.value.length,
+      active_for_import: active.length,
+      ...stats.value,
+    },
+    list: active.map((it) => ({
+      type: it.type,
+      content: it.content || [],
+      exercise: {
+        ...it.exercise,
+        item_list: (it.exercise?.item_list || []).map((sq: any) => {
+          const { relationTags, ...rest } = sq
+          return rest
+        }),
+      },
+    })),
+  }
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json;charset=utf-8' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = `${currentDatasetId.value || 'book'}_mcp_import_reviewed.json`
+  a.click()
+  ElMessage.success(`已导出 ${active.length} 条严格 MCP 结构记录`)
+}
+
+async function resetLocal() {
+  try {
+    await ElMessageBox.confirm('确定清空浏览器本地修改并重新加载初始数据吗？', '提示', { type: 'warning' })
+    localStorage.removeItem(storageKey.value)
+    await loadFresh()
+    ElMessage.success('已恢复初始数据')
+  } catch {}
+}
+</script>
+
+<style scoped>
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.filter-header {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 18px;
+  flex-shrink: 0;
+}
+.fh-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.fh-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.fh-tip {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 400;
+}
+.fh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.stat-pill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.stat-pill:hover {
+  border-color: #93c5fd;
+}
+.stat-pill.active {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+.stat-pill.ok strong {
+  color: #16a34a;
+}
+.stat-pill.warn strong {
+  color: #d97706;
+}
+.stat-pill.err strong {
+  color: #dc2626;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.shown-count {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.topic-list-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+.doc-pane-shell {
+  flex-shrink: 0;
+  height: 100%;
+  min-width: 300px;
+  max-width: 65%;
+  overflow: hidden;
+}
+.pane-splitter {
+  width: 5px;
+  flex-shrink: 0;
+  background: #e5e7eb;
+  cursor: col-resize;
+  transition: background-color 0.15s;
+}
+.pane-splitter:hover {
+  background: #60a5fa;
+}
+.topic-list-wrapper {
+  flex: 1;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.topic-list-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+}
+.topic-list-pagination {
+  padding: 10px 16px;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+}
+.loading-box {
+  padding: 60px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Right Chapter Tree Sidebar */
+.search-tree-right {
+  width: 245px;
+  flex-shrink: 0;
+  background: #fff;
+  border-left: 1px solid #e5e7eb;
+  padding: 12px;
+  overflow-y: auto;
+}
+.tree-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+  padding: 4px 8px 10px;
+  border-bottom: 1px solid #f0f2f5;
+  margin-bottom: 6px;
+}
+.tree-subject {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.tree-version {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.35;
+}
+.tree-chapter-group {
+  margin-top: 2px;
+}
+.tree-chapter {
+  font-weight: 600;
+  color: #1f2937;
+}
+.chapter-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #6b7280;
+  font-size: 11px;
+  border-radius: 3px;
+}
+.caret:hover {
+  background: #e5e7eb;
+}
+.tree-children {
+  padding-left: 14px;
+}
+.tree-section {
+  padding: 6px 8px;
+  font-size: 12.5px;
+  color: #4b5563;
+}
+.tree-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 2px;
+}
+.tree-item:hover {
+  background: #f3f4f6;
+}
+.tree-item.active {
+  background: #ecf5ff;
+  color: #409eff;
+  font-weight: 600;
+}
+.node-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 6px;
+}
+.cnt {
+  font-size: 11.5px;
+  color: #9ca3af;
+}
+</style>

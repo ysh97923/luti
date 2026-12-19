@@ -1,0 +1,521 @@
+import argparse
+import base64
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import copy
+import hashlib
+import json
+import os
+import sys
+import threading
+import time
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, SCRIPT_DIR)
+from mcp_client import call_tool
+
+
+def blocks_to_plain(blocks):
+    lines = []
+    for b in blocks or []:
+        if not isinstance(b, dict):
+            continue
+        parts = []
+        for c in b.get("children", []):
+            if not isinstance(c, dict):
+                continue
+            if c.get("_type") == "span":
+                parts.append(c.get("text", ""))
+            elif c.get("_type") == "latexFormula":
+                parts.append(c.get("latex", ""))
+        txt = "".join(parts).strip()
+        if txt:
+            lines.append(txt)
+    return "\n".join(lines)
+
+
+def walk_images(nodes, out_set):
+    if not isinstance(nodes, list):
+        return
+    for n in nodes:
+        if isinstance(n, dict):
+            if n.get("_type") == "image":
+                src = n.get("src") or n.get("url")
+                if src:
+                    out_set.add(src)
+            for v in n.values():
+                if isinstance(v, (list, dict)):
+                    walk_images(v if isinstance(v, list) else [v], out_set)
+
+
+def replace_images(nodes, uploaded):
+    if not isinstance(nodes, list):
+        return 0
+    cnt = 0
+    for n in nodes:
+        if isinstance(n, dict):
+            if n.get("_type") == "image":
+                src = n.get("src") or n.get("url")
+                if src in uploaded:
+                    n["src"] = uploaded[src]["url"]
+                    n["asset"] = None
+                    cnt += 1
+                elif isinstance(src, str) and src.startswith("/"):
+                    raise RuntimeError(f"Unmapped local image: {src}")
+                n.pop("_local_file", None)
+            for v in n.values():
+                if isinstance(v, (list, dict)):
+                    cnt += replace_images(v if isinstance(v, list) else [v], uploaded)
+    return cnt
+
+
+def ensure_catalog(book_data: dict, subject_id: int, cv_name: str, qnum_group_id: int, qnum_parent_id: int, max_qnum: int, allow_create: bool):
+    cv_list = call_tool("weixue-question-catalog-线上", "chapter_version_list", {"subject_id": subject_id}).get("data", [])
+    cv = next((x for x in cv_list if x["name"] == cv_name), None)
+    if not cv:
+        if not allow_create:
+            raise RuntimeError(f"Chapter version '{cv_name}' not found online. Pass --ensure-catalog to create it.")
+        h = hashlib.md5(cv_name.encode("utf-8")).hexdigest()[:10]
+        call_tool("weixue-question-catalog-线上", "chapter_version_create", {
+            "subject_id": subject_id,
+            "name": cv_name,
+            "idempotencyKey": f"cv_{subject_id}_{h}_v1",
+        })
+        cv_list = call_tool("weixue-question-catalog-线上", "chapter_version_list", {"subject_id": subject_id}).get("data", [])
+        cv = next((x for x in cv_list if x["name"] == cv_name), None)
+    cv_id = cv["id"]
+
+    existing_tree = call_tool("weixue-question-catalog-线上", "chapter_list", {
+        "subject_id": subject_id,
+        "chapter_version_id": str(cv_id),
+    }).get("data", [])
+
+    if not existing_tree:
+        if not allow_create:
+            raise RuntimeError(f"Chapter tree empty for cv_id={cv_id}. Pass --ensure-catalog to import chapter_tree.")
+        tree_payload = []
+        for idx, ch in enumerate(book_data["chapter_tree"], 1):
+            tree_payload.append({
+                "name": ch["name"],
+                "mark": f"{idx:02d}",
+                "children": [
+                    {"name": sec["name"], "mark": f"{idx:02d}.{sidx:02d}"}
+                    for sidx, sec in enumerate(ch["children"], 1)
+                ],
+            })
+        call_tool("weixue-question-catalog-线上", "chapter_import_tree", {
+            "subject_id": subject_id,
+            "subject_chapter_version_id": cv_id,
+            "target_parent_id": 0,
+            "position": "append",
+            "tree": tree_payload,
+            "idempotencyKey": f"ctree_{cv_id}_v1",
+        })
+        existing_tree = call_tool("weixue-question-catalog-线上", "chapter_list", {
+            "subject_id": subject_id,
+            "chapter_version_id": str(cv_id),
+        }).get("data", [])
+
+    chapter_map = {}
+    for ch in existing_tree:
+        for sec in ch.get("children", []):
+            chapter_map[f"{ch['name']}::{sec['name']}"] = sec["id"]
+
+    for ui in book_data["items"]:
+        m = ui["_meta"]
+        ck = f"{m['chapter_name']}::{m['section_name']}"
+        if ck not in chapter_map:
+            raise RuntimeError(f"Chapter leaf '{ck}' missing online under cv_id={cv_id} ({cv_name})")
+
+    def read_qnum_map():
+        m_out = {}
+        tt = call_tool("weixue-question-catalog-线上", "tag_tree", {"subject_id": subject_id})
+        for cat in tt.get("data", []):
+            for grp in cat.get("children", []):
+                if grp["id"] == qnum_group_id:
+                    for node in grp.get("children", []):
+                        if node["id"] == qnum_parent_id:
+                            for c in node.get("children", []):
+                                m_out[c["name"]] = c["id"]
+        return m_out
+
+    qnum_map = read_qnum_map()
+    needed = [n for n in range(1, max_qnum + 1) if f"第{n}题" not in qnum_map]
+    if needed:
+        if not allow_create:
+            raise RuntimeError(f"Missing qnum tags online: {[f'第{n}题' for n in needed]}. Pass --ensure-catalog.")
+        for n in needed:
+            call_tool("weixue-question-catalog-线上", "tag_node_save", {
+                "group_id": qnum_group_id,
+                "parent_id": qnum_parent_id,
+                "name": f"第{n}题",
+                "mark": f"{n:02d}",
+                "status": 0,
+                "idempotencyKey": f"tag_qnum_{subject_id}_{n}_v1",
+            })
+        qnum_map = read_qnum_map()
+
+    return {"chapter_version_id": cv_id, "chapter_map": chapter_map, "qnum_map": qnum_map}
+
+
+def upload_all_images(book_id: str, mcp_list: list, cache_path: str):
+    uploaded = {}
+    if os.path.exists(cache_path):
+        with open(cache_path, "r", encoding="utf-8") as f:
+            uploaded = json.load(f)
+
+    img_urls = set()
+    for it in mcp_list:
+        walk_images(it.get("content", []), img_urls)
+        for sq in it.get("exercise", {}).get("item_list", []):
+            walk_images(sq.get("text", []), img_urls)
+            walk_images(sq.get("answer", []), img_urls)
+            walk_images(sq.get("analysis", []), img_urls)
+            for opt in sq.get("options", []):
+                walk_images(opt.get("text", []), img_urls)
+
+    to_upload = []
+    for u in sorted(img_urls):
+        if not u.startswith("/"):
+            continue
+        lp = os.path.join(ROOT, u.lstrip("/").replace("/", os.sep))
+        with open(lp, "rb") as f:
+            raw = f.read()
+        md5 = hashlib.md5(raw).hexdigest()
+        prev = uploaded.get(u)
+        if isinstance(prev, dict) and prev.get("md5") == md5 and prev.get("url"):
+            continue
+        ext = os.path.splitext(lp)[1].lower()
+        mime = "image/png" if ext == ".png" else ("image/jpeg" if ext in (".jpg", ".jpeg") else "image/webp")
+        b64 = base64.b64encode(raw).decode("ascii")
+        to_upload.append((u, md5, mime, b64))
+
+    print(f"[Images] total={len(img_urls)}, cached={len(img_urls)-len(to_upload)}, upload_needed={len(to_upload)}")
+    lock = threading.Lock()
+    done_cnt = 0
+    errors = []
+
+    def one(item):
+        u, md5, mime, b64 = item
+        for attempt in range(4):
+            try:
+                suffix = "" if attempt == 0 else f"_r{attempt}"
+                res = call_tool("weixue-question-authoring-线上", "question_asset_upload_image", {
+                    "mimeType": mime,
+                    "data": b64,
+                    "idempotencyKey": f"{book_id}_img_{md5[:16]}_ok{suffix}",
+                })
+                if not res or not isinstance(res.get("data"), dict) or not res["data"].get("url"):
+                    raise RuntimeError(f"Invalid upload response: {res}")
+                return u, {"url": res["data"]["url"], "md5": md5, "data": res["data"]}
+            except Exception as e:
+                if attempt == 3:
+                    return u, RuntimeError(str(e))
+                time.sleep(1.5 * (attempt + 1))
+
+    if to_upload:
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            for fut in as_completed([ex.submit(one, x) for x in to_upload]):
+                u, r = fut.result()
+                with lock:
+                    if isinstance(r, Exception):
+                        errors.append((u, str(r)))
+                    else:
+                        uploaded[u] = r
+                        done_cnt += 1
+                        if done_cnt % 25 == 0 or done_cnt == len(to_upload):
+                            print(f"  Uploaded {done_cnt}/{len(to_upload)}")
+                            with open(cache_path, "w", encoding="utf-8") as f:
+                                json.dump(uploaded, f, ensure_ascii=False, indent=2)
+
+    with open(cache_path, "w", encoding="utf-8") as f:
+        json.dump(uploaded, f, ensure_ascii=False, indent=2)
+    if errors:
+        raise RuntimeError(f"Image uploads failed ({len(errors)}): {errors[:5]}")
+    return uploaded
+
+
+def fetch_online_all(subject_id: int, cv_id: int):
+    out = []
+    page = 1
+    while True:
+        res = call_tool("weixue-question-bank-线上", "question_bank_api_request", {
+            "method": "POST",
+            "path": "admin/resource/exercise/get-exercise-list",
+            "body": {"subject_id": subject_id, "chapter_version_id": cv_id, "page": page, "size": 100},
+        })
+        body = res["data"]["body"]["data"]
+        lst = body.get("list", [])
+        out.extend(lst)
+        pag = body.get("pagination", {})
+        if page >= pag.get("total_pages", 1) or not lst:
+            break
+        page += 1
+    return out
+
+
+def build_update_payload(oid: int, cur: dict, new_mcp: dict, subject_id: int) -> dict:
+    cur_ex = cur["exercise"]
+    old_items = cur_ex.get("item_list", [])
+    new_ex = copy.deepcopy(new_mcp["exercise"])
+    content = copy.deepcopy(new_mcp.get("content", []))
+
+    new_items = []
+    for idx, sq in enumerate(new_ex["item_list"]):
+        item_obj = {
+            "sort": idx + 1,
+            "type_code": sq["type_code"],
+            "text": sq["text"],
+            "answer": sq.get("answer", []),
+            "analysis": sq.get("analysis", []),
+            "search_text": sq.get("search_text") or sq.get("plain_text") or blocks_to_plain(sq["text"]),
+            "plain_text": sq.get("plain_text") or blocks_to_plain(sq["text"]),
+        }
+        if idx < len(old_items) and old_items[idx].get("type_code") == sq["type_code"]:
+            item_obj["id"] = old_items[idx]["id"]
+            old_opts = old_items[idx].get("options", [])
+        else:
+            old_opts = []
+
+        if "options" in sq:
+            new_opts = []
+            for oidx, opt in enumerate(sq["options"]):
+                o = {
+                    "text": opt["text"],
+                    "text_is_rich": True,
+                    "search_text": opt.get("search_text", "") or blocks_to_plain(opt["text"]),
+                    "type": opt.get("type", 0),
+                    "is_right": bool(opt.get("is_right")),
+                }
+                if oidx < len(old_opts) and old_opts[oidx].get("id"):
+                    o["id"] = old_opts[oidx]["id"]
+                new_opts.append(o)
+            item_obj["options"] = new_opts
+        new_items.append(item_obj)
+
+    return {
+        "material_title": cur.get("material_title", ""),
+        "attachment_title": cur.get("attachment_title", []),
+        "type": new_mcp["type"],
+        "origin_content": cur.get("origin_content", ""),
+        "content": content,
+        "search_text": blocks_to_plain(content),
+        "instruction_text": cur.get("instruction_text", ""),
+        "instruction_json": cur.get("instruction_json", []),
+        "attribute": {},
+        "exercise": {
+            "id": oid,
+            "type_id": new_ex["type_id"],
+            "type": new_ex["type"],
+            "title": new_ex["title"],
+            "mark": cur_ex.get("mark", ""),
+            "business_title_map": new_ex["business_title_map"],
+            "business_pic_map": [],
+            "subject_id": [subject_id],
+            "tag": new_ex["tag"],
+            "attribute": {},
+            "item_list": new_items,
+        },
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Universal textbook sync pipeline (upload images -> match/update existing -> import new -> verify online)")
+    parser.add_argument("--book", required=True, help="Book workspace id under workspaces/, e.g. 1A, 1B")
+    parser.add_argument("--subject-id", type=int, default=9)
+    parser.add_argument("--chapter-version", help="Override chapter_version name (default: read from full_book_items.json)")
+    parser.add_argument("--qnum-group-id", type=int, default=60)
+    parser.add_argument("--qnum-parent-id", type=int, default=2138)
+    parser.add_argument("--ensure-catalog", action="store_true", help="Create missing chapter_version, chapter tree, and qnum tags online")
+    parser.add_argument("--execute", action="store_true", help="Actually perform online updates & imports (default is dry-run plan only)")
+    args = parser.parse_args()
+
+    ws_dir = os.path.join(ROOT, "workspaces", args.book)
+    sync_dir = os.path.join(ws_dir, "sync")
+    os.makedirs(sync_dir, exist_ok=True)
+
+    with open(os.path.join(ws_dir, "full_book_items.json"), "r", encoding="utf-8") as f:
+        book_data = json.load(f)
+    with open(os.path.join(ws_dir, "full_book_mcp_import.json"), "r", encoding="utf-8") as f:
+        mcp_data = json.load(f)
+
+    cv_name = args.chapter_version or book_data.get("chapter_version")
+    max_qnum = max(int(it["_meta"]["qnum"]) for it in book_data["items"])
+    online_ids = ensure_catalog(
+        book_data, args.subject_id, cv_name, args.qnum_group_id, args.qnum_parent_id, max_qnum, args.ensure_catalog
+    )
+    with open(os.path.join(sync_dir, "online_ids.json"), "w", encoding="utf-8") as f:
+        json.dump(online_ids, f, ensure_ascii=False, indent=2)
+    cv_id = online_ids["chapter_version_id"]
+    inv_ch = {v: k for k, v in online_ids["chapter_map"].items()}
+    print(f"[Catalog] cv_id={cv_id} ({cv_name}), leaves={len(online_ids['chapter_map'])}, qnum_tags={len(online_ids['qnum_map'])}")
+
+    uploaded = upload_all_images(args.book, mcp_data["list"], os.path.join(sync_dir, "uploaded_images.json"))
+
+    mcp_online = copy.deepcopy(mcp_data)
+    for ui, mcp in zip(book_data["items"], mcp_online["list"]):
+        m = ui["_meta"]
+        ch_id = online_ids["chapter_map"][f"{m['chapter_name']}::{m['section_name']}"]
+        tag_id = online_ids["qnum_map"][f"第{int(m['qnum'])}题"]
+        seq = str(m.get("seq") or f"{int(m['qnum']):02d}")
+        ex = mcp["exercise"]
+        ex["tag"] = [{"subject_id": args.subject_id, "chapter_id": [ch_id], "knowledge_point_id": [], "tag_node_ids": [tag_id]}]
+        ex["business_title_map"] = [{"subject_id": args.subject_id, "title": seq}]
+        ex["business_pic_map"] = []
+        replace_images(mcp.get("content", []), uploaded)
+        if mcp.get("content") and not mcp.get("search_text"):
+            st = blocks_to_plain(mcp["content"])
+            if st:
+                mcp["search_text"] = st
+        for sq in ex.get("item_list", []):
+            replace_images(sq.get("text", []), uploaded)
+            replace_images(sq.get("answer", []), uploaded)
+            replace_images(sq.get("analysis", []), uploaded)
+            for opt in sq.get("options", []):
+                replace_images(opt.get("text", []), uploaded)
+                if "text_json" in opt:
+                    replace_images(opt["text_json"], uploaded)
+
+    online_json_path = os.path.join(ws_dir, "full_book_mcp_import_online.json")
+    with open(online_json_path, "w", encoding="utf-8") as f:
+        json.dump(mcp_online, f, ensure_ascii=False, indent=2)
+
+    online_items = fetch_online_all(args.subject_id, cv_id)
+    cur_by_id = {o["id"]: o for o in online_items}
+    rb_by_key = {
+        (f"{u['_meta']['chapter_name']}::{u['_meta']['section_name']}", str(u["_meta"]["seq"])): idx
+        for idx, u in enumerate(book_data["items"])
+    }
+
+    updates = {}
+    used_rb = set()
+    leftover = []
+    for o in online_items:
+        ex = o["exercise"]
+        sec = inv_ch.get(ex["tag"][0]["chapter_id"][0])
+        bt = ex["business_title_map"][0]["title"]
+        ridx = rb_by_key.get((sec, bt))
+        if ridx is not None and ridx not in used_rb and mcp_online["list"][ridx]["type"] == o["type"]:
+            updates[o["id"]] = ridx
+            used_rb.add(ridx)
+        else:
+            leftover.append(o)
+
+    for o in leftover:
+        target = next((i for i in range(len(mcp_online["list"])) if i not in used_rb and mcp_online["list"][i]["type"] == o["type"]), None)
+        if target is None:
+            raise RuntimeError(f"Online item {o['id']} ({o['type']}) exceeds local count for that type!")
+        updates[o["id"]] = target
+        used_rb.add(target)
+
+    creates = [i for i in range(len(mcp_online["list"])) if i not in used_rb]
+    print(f"[Plan] online_existing={len(online_items)} -> updates={len(updates)} (reassigned={len(leftover)}), creates={len(creates)}, target_total={len(mcp_online['list'])}")
+    if not args.execute:
+        print("Dry run complete. Pass --execute to write to online MCP.")
+        return
+
+    run_tag = time.strftime("%Y%m%d_%H%M%S")
+    # Execute updates
+    upd_ok = 0
+    upd_fail = []
+    lock = threading.Lock()
+
+    def run_upd(oid_num, ridx):
+        new_mcp = mcp_online["list"][ridx]
+        for attempt in range(4):
+            try:
+                cur = cur_by_id.get(oid_num)
+                if cur is None or attempt > 0:
+                    cur = call_tool("weixue-question-bank-线上", "question_bank_api_request", {
+                        "method": "GET",
+                        "path": "admin/resource/exercise/get-exercise",
+                        "query": {"id": oid_num},
+                    })["data"]["body"]["data"]
+                payload = build_update_payload(oid_num, cur, new_mcp, args.subject_id)
+                res = call_tool("weixue-question-bank-线上", "question_bank_api_request", {
+                    "method": "POST",
+                    "path": "admin/resource/exercise/update-exercise",
+                    "body": {"data": payload},
+                    "idempotencyKey": f"{args.book}_upd_{oid_num}_{run_tag}_a{attempt}",
+                })
+                body = (res.get("data") or {}).get("body") or {}
+                if res.get("state") != "succeeded" or body.get("code") != 0:
+                    raise RuntimeError(f"{res}")
+                return oid_num, None
+            except Exception as e:
+                if attempt == 3:
+                    return oid_num, str(e)
+                time.sleep(1.5 * (attempt + 1))
+
+    if updates:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            for fut in as_completed([ex.submit(run_upd, oid_num, ridx) for oid_num, ridx in sorted(updates.items())]):
+                oid_num, err = fut.result()
+                with lock:
+                    if err:
+                        upd_fail.append((oid_num, err))
+                    else:
+                        upd_ok += 1
+                    if (upd_ok + len(upd_fail)) % 50 == 0 or (upd_ok + len(upd_fail)) == len(updates):
+                        print(f"  [Updates] {upd_ok}/{len(updates)} ok, {len(upd_fail)} fail")
+        if upd_fail:
+            raise RuntimeError(f"Updates failed: {upd_fail[:5]}")
+
+    # Execute creates in batches of 50
+    batches = [creates[k:k + 50] for k in range(0, len(creates), 50)]
+    create_ok = 0
+    for b_idx, batch in enumerate(batches, 1):
+        payload_list = [mcp_online["list"][i] for i in batch]
+        ikey = f"{args.book}_create_{run_tag}_b{b_idx:02d}"
+        sub = call_tool("weixue-question-bank-线上", "question_import_submit", {
+            "list": payload_list,
+            "idempotencyKey": ikey,
+        })
+        task_id = sub.get("data", {}).get("task_id")
+        st_data = {}
+        for _ in range(150):
+            time.sleep(2)
+            try:
+                st = call_tool("weixue-question-bank-线上", "question_import_status", {"task_id": task_id})
+                st_data = st.get("data") or {}
+                if st_data.get("status") not in (None, "pending", "processing"):
+                    break
+            except Exception:
+                continue
+        succ = st_data.get("success_list", [])
+        fail = st_data.get("fail_list", [])
+        create_ok += len(succ)
+        print(f"  [Creates] Batch {b_idx}/{len(batches)}: success={len(succ)} fail={len(fail)} (cum={create_ok}/{len(creates)})")
+        if fail:
+            raise RuntimeError(f"Batch {b_idx} failures: {fail[:5]}")
+
+    # Final verification
+    final_online = fetch_online_all(args.subject_id, cv_id)
+    id_map_by_key = {}
+    for o in final_online:
+        ex = o["exercise"]
+        sec = inv_ch.get(ex["tag"][0]["chapter_id"][0])
+        bt = ex["business_title_map"][0]["title"]
+        id_map_by_key[(sec, bt)] = o["id"]
+
+    id_map = [
+        {
+            "local_id": it["id"],
+            "online_id": id_map_by_key.get((f"{it['_meta']['chapter_name']}::{it['_meta']['section_name']}", str(it["_meta"]["seq"]))),
+            "title": it["exercise"]["title"],
+            "type": it["type"],
+        }
+        for it in book_data["items"]
+    ]
+    with open(os.path.join(sync_dir, "online_id_map.json"), "w", encoding="utf-8") as f:
+        json.dump(id_map, f, ensure_ascii=False, indent=2)
+
+    missing = [x for x in id_map if not x["online_id"]]
+    print(f"[Verified] online={len(final_online)} vs local={len(book_data['items'])}, missing_map={len(missing)}")
+    if len(final_online) != len(book_data["items"]) or missing:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

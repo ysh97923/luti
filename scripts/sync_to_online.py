@@ -513,6 +513,16 @@ def main():
 
     missing = [x for x in id_map if not x["online_id"]]
     print(f"[Verified] online={len(final_online)} vs local={len(book_data['items'])}, missing_map={len(missing)}")
+    # Update onlineCount in workspaces/manifest.json if this book is registered
+    m_path = os.path.join(ROOT, "workspaces", "manifest.json")
+    if os.path.exists(m_path):
+        with open(m_path, "r", encoding="utf-8") as f:
+            mf = json.load(f)
+        for doc in mf.get("documents", []):
+            if doc.get("id") == args.book:
+                doc["onlineCount"] = len(final_online)
+        with open(m_path, "w", encoding="utf-8") as f:
+            json.dump(mf, f, ensure_ascii=False, indent=2)
     if len(final_online) != len(book_data["items"]) or missing:
         sys.exit(1)
 

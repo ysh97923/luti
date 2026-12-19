@@ -7,14 +7,24 @@
     @save="handleSaveEdit"
   />
 
+  <!-- Home Page: 文档入口大厅 (/? 无参数时展示) -->
+  <HomePage
+    v-else-if="!currentDatasetId"
+    :documents="documents"
+    :datasets="datasets"
+    @open="openDocument"
+    @reload="loadManifest"
+  />
+
   <!-- 3-Column Linked Review Workbench: Left [文档原页/答案页] | Center [录入列表+操作] | Right [章节树] -->
   <div v-else class="topic-list">
     <!-- Top FilterHeader -->
     <div class="filter-header">
       <div class="fh-top">
         <div class="fh-title">
+          <el-button size="small" plain @click="goHome">← 返回首页</el-button>
           <strong>题库录题核对台</strong>
-          <el-select v-model="currentDatasetId" size="small" style="width: 300px" @change="switchDataset">
+          <el-select v-model="currentDatasetId" size="small" style="width: 300px" @change="() => switchDataset(true)">
             <el-option v-for="d in datasets" :key="d.id" :label="d.label" :value="d.id" />
           </el-select>
           <span class="fh-tip">提示：点击题干联动原题页，点击绿色「参考答案」联动答案页</span>
@@ -196,7 +206,9 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import TopicCard from './components/TopicCard.vue'
 import QuestionEditor from './components/QuestionEditor.vue'
 import DocumentPane from './components/DocumentPane.vue'
+import HomePage from './components/HomePage.vue'
 
+const documents = ref<any[]>([])
 const datasets = ref<any[]>([])
 const currentDatasetId = ref('')
 const currentDataset = computed(() => datasets.value.find((d) => d.id === currentDatasetId.value))
@@ -234,26 +246,76 @@ watch([fChapter, fSectionKey, fType, fRisk, fStatus, fSearch], () => {
   page.value = 1
 })
 
-onMounted(async () => {
-  if (typeof window !== 'undefined') {
-    docPaneWidthPx.value = Math.max(360, Math.min(600, Math.round(window.innerWidth * 0.34)))
-  }
+function readDocFromUrl(): string {
+  if (typeof window === 'undefined') return ''
+  return new URLSearchParams(window.location.search).get('doc') || ''
+}
+
+function writeDocToUrl(docId: string, push = true) {
+  if (typeof window === 'undefined') return
+  const url = new URL(window.location.href)
+  if (docId) url.searchParams.set('doc', docId)
+  else url.searchParams.delete('doc')
+  if (push) window.history.pushState({ doc: docId }, '', url.toString())
+  else window.history.replaceState({ doc: docId }, '', url.toString())
+}
+
+async function loadManifest() {
   try {
     const mResp = await fetch(`/workspaces/manifest.json?t=${Date.now()}`)
     const manifest = await mResp.json()
+    documents.value = manifest.documents || []
     datasets.value = manifest.datasets || []
-    if (datasets.value.length) {
-      currentDatasetId.value = datasets.value[0].id
-      await loadCurrentDataset()
-    } else {
-      loading.value = false
-    }
   } catch {
+    documents.value = []
+    datasets.value = []
+  }
+}
+
+async function syncRouteFromUrl() {
+  const docId = readDocFromUrl()
+  editingItem.value = null
+  if (docId && datasets.value.some((d) => d.id === docId)) {
+    currentDatasetId.value = docId
+    await switchDataset(false)
+  } else {
+    currentDatasetId.value = ''
     loading.value = false
+  }
+}
+
+async function openDocument(datasetId: string) {
+  if (!datasets.value.some((d) => d.id === datasetId)) return
+  currentDatasetId.value = datasetId
+  writeDocToUrl(datasetId, true)
+  await switchDataset(false)
+}
+
+function goHome() {
+  editingItem.value = null
+  currentDatasetId.value = ''
+  writeDocToUrl('', true)
+}
+
+onMounted(async () => {
+  if (typeof window !== 'undefined') {
+    docPaneWidthPx.value = Math.max(360, Math.min(600, Math.round(window.innerWidth * 0.34)))
+    window.addEventListener('popstate', syncRouteFromUrl)
+  }
+  await loadManifest()
+  await syncRouteFromUrl()
+})
+
+onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('popstate', syncRouteFromUrl)
   }
 })
 
-async function switchDataset() {
+async function switchDataset(updateUrl = true) {
+  if (updateUrl && currentDatasetId.value) {
+    writeDocToUrl(currentDatasetId.value, false)
+  }
   fChapter.value = 'all'
   fSectionKey.value = 'all'
   fType.value = 'all'

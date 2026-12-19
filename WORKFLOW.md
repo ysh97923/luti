@@ -43,7 +43,7 @@
 1. 运行 `python books/<book_id>/build_book.py`，输出：
    - `workspaces/<book_id>/full_book_items.json`（含 `build_id`、树形 `chapter_tree`、每题 `answer_page`）
    - `workspaces/<book_id>/full_book_mcp_import.json`
-   - 自动更新 `workspaces/manifest.json`（供核对台加载）
+   - 调用 `scripts/weixue_builder.py` 的 `register_book_manifest(...)` 自动向 `workspaces/manifest.json` 注册文档卡片（`documents[]`，使 `http://127.0.0.1:5501/` 首页自动多出一个文档入口）与数据集列表。
 2. 运行静态质检脚本：
    ```powershell
    python scripts/audit_dataset.py --workspace "workspaces/<book_id>"
@@ -53,6 +53,7 @@
 ### Step 5：三栏联动核对台预览抽检
 1. 启动前端核对台（`Set-Location review-app; npm run dev`），访问 `http://127.0.0.1:5501/`。
 2. 抽检要点：
+   - 首页（`/`）已新增该文档入口卡片（封面缩略图、题量、配图数、线上状态）；点击「进入三栏核对台」跳转至 `/?doc=<book_id>_full`。
    - 右栏「章节」切换正常，左栏「文档」实时同步原题页；
    - 点击中间题干切回原题页，点击绿色「参考答案」切到对应 `answer_page` 答案页；
    - 图片、LaTeX 公式、选择题选项及「正式录题效果」「全屏编辑」均显示正常且控制台零报错。

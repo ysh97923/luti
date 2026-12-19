@@ -73,7 +73,7 @@ Write modular builders `books/<book_id>/build_ch1.py`, ..., and `books/<book_id>
 1. Run `python books/<book_id>/build_book.py` to generate:
    - `workspaces/<book_id>/full_book_items.json` (with fresh `build_id`, `total_pages`, `pages_base_url="/workspaces/<book_id>/pages_3x"`, `chapter_tree`, `answer_page_index`, and every item having `_meta.page`, `_meta.answer_page`, `_meta.chapter_answer_pages`, `_meta.page_base`)
    - `workspaces/<book_id>/full_book_mcp_import.json`
-   - Updated `workspaces/manifest.json` registering `<book_id>_full` (and per-chapter entries).
+   - Updated `workspaces/manifest.json` via `register_book_manifest(...)` from `scripts/weixue_builder.py`, which adds a dedicated document card to `documents[]` (the Home Page entrance at `http://127.0.0.1:5501/`) plus `<book_id>_full` & per-chapter datasets.
 2. Run the mandatory static audit:
    ```powershell
    python scripts/audit_dataset.py --workspace "workspaces/<book_id>"
@@ -90,7 +90,7 @@ Before touching online MCP:
    Set-Location "D:\work\agent\录题\review-app"; npm run dev
    ```
 2. Open `http://127.0.0.1:5501/` via the `browser` subagent (wait for completion; inspect the final screenshot):
-   - Switch selector to `<book_id>_full`.
+   - Confirm `<book_id>` appears as its own document card on the Home Page (`/`), then click **"进入三栏核对台 →"** (or open `/?doc=<book_id>_full`).
    - Verify 3-column linkage works: clicking a question stem updates Left Document Pane to `原题页 (p.XX)`; clicking green `参考答案` updates Left Document Pane to exact `答案页 (p.YY)` with no stale page flash.
    - Spot-check LaTeX math, multi-subquestion alignment, cropped PNG visuals (HTTP 200), 「正式录题效果」, and Right Chapter Tree filtering.
 3. Ask for or confirm user sign-off before executing online import if user didn't already instruct immediate online upload.

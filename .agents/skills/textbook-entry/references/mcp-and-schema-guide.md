@@ -6,7 +6,7 @@ Everything discovered and verified against live Weixue MCP servers in this works
 
 ## 1. Active MCP Servers & Python Client
 
-`scripts/mcp_client.py` reads `C:\Users\ysh97\.gemini\config\mcp_config.json` (or `WEIXUE_MCP_CONFIG`) and exposes `call_tool(server_name, tool_name, arguments)`:
+`scripts/mcp_client.py` resolves MCP config in priority order: `WEIXUE_MCP_CONFIG` env -> `.agents/mcp/weixue-textbook-entry.json` (project-local) -> `~/.gemini/config/mcp_config.json` (global), and exposes `call_tool(server_name, tool_name, arguments)`:
 
 | Server Name | Purpose |
 | :--- | :--- |

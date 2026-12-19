@@ -9,6 +9,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
 WS_1A = os.path.join(REPO_ROOT, "workspaces", "1A")
+sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
+from weixue_builder import register_book_manifest
 
 PARTS = [
     ("ch1", "Chapter 1", "01 Chapter 1 Basic Computation", [62, 63, 64]),
@@ -198,38 +200,75 @@ def main():
             ],
         }, f, ensure_ascii=False, indent=2)
 
-    m_path = os.path.join(REPO_ROOT, "workspaces", "manifest.json")
-    manifest = json.load(open(m_path, encoding="utf-8")) if os.path.exists(m_path) else {"datasets": []}
-    datasets = []
-    seen_ids = set()
-    full_entry = {
+    fig_urls = set()
+    def collect_figs(obj):
+        if isinstance(obj, list):
+            for x in obj:
+                collect_figs(x)
+        elif isinstance(obj, dict):
+            if obj.get("_type") == "image":
+                u = obj.get("src") or obj.get("url")
+                if u:
+                    fig_urls.add(u)
+            for v in obj.values():
+                if isinstance(v, (list, dict)):
+                    collect_figs(v)
+    for it in all_items:
+        collect_figs(it.get("content", []))
+        collect_figs(it.get("exercise", {}).get("item_list", []))
+
+    subq_total = sum(len(x["exercise"]["item_list"]) for x in all_items)
+    sync_map_path = os.path.join(WS_1A, "sync", "online_id_map.json")
+    online_cnt = None
+    if os.path.exists(sync_map_path):
+        try:
+            sm = json.load(open(sync_map_path, encoding="utf-8"))
+            online_cnt = sum(1 for x in sm if x.get("online_id"))
+        except Exception:
+            pass
+
+    default_ds = {
         "id": "1A_full",
         "label": f"教图 创新数学【教材 英文版】 1A · 全书 ({len(all_items)}题)",
+        "shortLabel": f"全书 ({len(all_items)}题)",
+        "count": len(all_items),
         "itemsUrl": "/workspaces/1A/full_book_items.json",
         "pagesBaseUrl": "/workspaces/1A/pages_3x",
         "totalPages": total_pages,
         "storageKey": "weixue_review_1A_full_v1",
     }
-    datasets.append(full_entry)
-    seen_ids.add("1A_full")
-    for part_dir, ch_label, _, _ in PARTS:
-        ds_id = f"1A_{part_dir}"
-        cnt = next(c["count"] for c in chapter_tree if c["name"] == ch_label)
-        datasets.append({
-            "id": ds_id,
-            "label": f"教图 创新数学 1A · {ch_label} ({cnt}题)",
+    chapter_ds = [
+        {
+            "id": f"1A_{part_dir}",
+            "label": f"教图 创新数学 1A · {ch_label} ({next(c['count'] for c in chapter_tree if c['name'] == ch_label)}题)",
+            "shortLabel": ch_label,
+            "count": next(c["count"] for c in chapter_tree if c["name"] == ch_label),
             "itemsUrl": f"/workspaces/1A/{part_dir}/items.json",
             "pagesBaseUrl": "/workspaces/1A/pages_3x",
             "totalPages": total_pages,
-            "storageKey": f"weixue_review_{ds_id}_v1",
-        })
-        seen_ids.add(ds_id)
-    for d in manifest.get("datasets", []):
-        if d["id"] not in seen_ids:
-            datasets.append(d)
-    manifest["datasets"] = datasets
-    with open(m_path, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
+            "storageKey": f"weixue_review_1A_{part_dir}_v1",
+        }
+        for part_dir, ch_label, _, _ in PARTS
+    ]
+
+    register_book_manifest(
+        book_id="1A",
+        title="教图 创新数学【教材 英文版】 1A",
+        source_pdf_rel="docs/教图 创新数学【教材 英文版】/教图 创新数学【教材 英文版】 1A.pdf",
+        subject_name="必修数学",
+        default_dataset=default_ds,
+        chapter_datasets=chapter_ds,
+        total_pages=total_pages,
+        question_count=len(all_items),
+        subquestion_count=subq_total,
+        figure_count=len(fig_urls),
+        chapter_count=len(chapter_tree),
+        build_id=build_id,
+        cover_url="/workspaces/1A/pages_3x/p001.png",
+        series="教图 创新数学【教材 英文版】",
+        category="教材",
+        online_count=online_cnt,
+    )
 
     print(f"Unified {len(all_items)} items (build_id={build_id}) -> {full_items_path}")
 

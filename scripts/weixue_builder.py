@@ -336,3 +336,77 @@ class ChapterBuilder:
 
         subq_total = sum(len(it["exercise"]["item_list"]) for it in self.items)
         print(f"[{ds_id}] Saved {len(self.items)} items ({subq_total} sub-questions) -> {items_path}")
+
+
+def register_book_manifest(
+    book_id: str,
+    title: str,
+    source_pdf_rel: str,
+    subject_name: str,
+    default_dataset: dict,
+    chapter_datasets: list,
+    total_pages: int,
+    question_count: int,
+    subquestion_count: int,
+    figure_count: int,
+    chapter_count: int,
+    build_id: str,
+    cover_url: str = None,
+    series: str = "",
+    category: str = "教材",
+    online_count: int = None,
+):
+    """Register or update a document card entry + datasets in workspaces/manifest.json for the Home Page."""
+    m_path = os.path.join(ROOT, "workspaces", "manifest.json")
+    os.makedirs(os.path.dirname(m_path), exist_ok=True)
+    manifest = {"documents": [], "datasets": []}
+    if os.path.exists(m_path):
+        with open(m_path, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+
+    # Preserve existing onlineCount if caller didn't override it
+    prev_doc = next((d for d in manifest.get("documents", []) if d.get("id") == book_id), None)
+    if online_count is None and prev_doc:
+        online_count = prev_doc.get("onlineCount")
+
+    doc_entry = {
+        "id": book_id,
+        "title": title,
+        "category": category,
+        "series": series or os.path.dirname(source_pdf_rel.replace("\\", "/")).split("/")[-1] or title,
+        "subject": subject_name,
+        "sourcePdf": source_pdf_rel.replace("\\", "/"),
+        "coverUrl": cover_url or f"/workspaces/{book_id}/pages_3x/p001.png",
+        "defaultDatasetId": default_dataset["id"],
+        "questionCount": question_count,
+        "subQuestionCount": subquestion_count,
+        "figureCount": figure_count,
+        "chapterCount": chapter_count,
+        "totalPages": total_pages,
+        "onlineCount": online_count,
+        "buildId": build_id,
+        "chapters": [
+            {"label": default_dataset.get("shortLabel", f"全书汇总 ({question_count}题)"), "datasetId": default_dataset["id"], "count": question_count},
+            *[
+                {"label": cd.get("shortLabel", cd["label"]), "datasetId": cd["id"], "count": cd.get("count", 0)}
+                for cd in chapter_datasets
+            ],
+        ],
+    }
+
+    docs = [d for d in manifest.get("documents", []) if d.get("id") != book_id]
+    docs.append(doc_entry)
+    manifest["documents"] = docs
+
+    # Update datasets list cleanly while keeping datasets from all other books
+    incoming_ds = [
+        {k: v for k, v in d.items() if k not in ("shortLabel", "count")}
+        for d in [default_dataset, *chapter_datasets]
+    ]
+    incoming_ids = {d["id"] for d in incoming_ds}
+    other_ds = [d for d in manifest.get("datasets", []) if d.get("id") not in incoming_ids]
+    manifest["datasets"] = incoming_ds + other_ds
+
+    with open(m_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    return m_path

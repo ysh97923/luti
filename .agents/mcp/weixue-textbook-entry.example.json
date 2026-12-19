@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "weixue-question-authoring-线上": {
+      "type": "http",
+      "url": "https://api.weixue100.com/buddy/mcp/question-authoring",
+      "headers": {
+        "X-Question-Bank-Tiku-Token": "<YOUR_TIKU_TOKEN>",
+        "X-Weixue-Editor-Token": "<YOUR_EDITOR_TOKEN>"
+      },
+      "disabled": false
+    },
+    "weixue-question-bank-线上": {
+      "type": "http",
+      "url": "https://api.weixue100.com/buddy/mcp",
+      "headers": {
+        "X-Question-Bank-Tiku-Token": "<YOUR_TIKU_TOKEN>",
+        "X-Weixue-Editor-Token": "<YOUR_EDITOR_TOKEN>"
+      },
+      "disabled": false
+    },
+    "weixue-question-catalog-线上": {
+      "type": "http",
+      "url": "https://api.weixue100.com/buddy/mcp/question-catalog",
+      "headers": {
+        "X-Question-Bank-Tiku-Token": "<YOUR_TIKU_TOKEN>"
+      },
+      "disabled": false
+    },
+    "weixue-question-papers-线上": {
+      "type": "http",
+      "url": "https://api.weixue100.com/buddy/mcp/question-papers",
+      "headers": {
+        "X-Question-Bank-Tiku-Token": "<YOUR_TIKU_TOKEN>",
+        "X-Weixue-Editor-Token": "<YOUR_EDITOR_TOKEN>"
+      },
+      "disabled": false
+    },
+    "weixue-question-practice-config-线上": {
+      "type": "http",
+      "url": "https://api.weixue100.com/buddy/mcp/question-practice-config",
+      "headers": {
+        "X-Question-Bank-Tiku-Token": "<YOUR_TIKU_TOKEN>"
+      },
+      "disabled": false
+    },
+    "weixue-question-query-线上": {
+      "type": "http",
+      "url": "https://api.weixue100.com/buddy/mcp/question-query",
+      "headers": {
+        "X-Question-Bank-Tiku-Token": "<YOUR_TIKU_TOKEN>"
+      },
+      "disabled": false
+    }
+  }
+}

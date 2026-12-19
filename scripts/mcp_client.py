@@ -2,9 +2,12 @@ import json
 import os
 import urllib.request
 
-CONFIG_PATH = os.environ.get(
-    "WEIXUE_MCP_CONFIG",
-    r"C:\Users\ysh97\.gemini\config\mcp_config.json",
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOCAL_MCP_PATH = os.path.join(REPO_ROOT, ".agents", "mcp", "weixue-textbook-entry.json")
+GLOBAL_MCP_PATH = os.path.expanduser(r"~\.gemini\config\mcp_config.json")
+
+CONFIG_PATH = os.environ.get("WEIXUE_MCP_CONFIG") or (
+    LOCAL_MCP_PATH if os.path.exists(LOCAL_MCP_PATH) else GLOBAL_MCP_PATH
 )
 
 with open(CONFIG_PATH, "r", encoding="utf-8") as f:

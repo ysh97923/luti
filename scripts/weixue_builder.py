@@ -164,6 +164,10 @@ class ChapterBuilder:
         item_list = []
 
         if qtype in ("single_choice", "multiple_choice"):
+            if correct is None and isinstance(answer, str):
+                _letters = [s.strip().upper() for s in answer.replace(",", " ").split() if s.strip().upper() in "ABCDEFGH"]
+                if _letters:
+                    correct = [ord(ch) - ord("A") + 1 for ch in _letters]
             cset = set(correct) if isinstance(correct, list) else {correct}
             opts = []
             opt_figs = option_figures or [None] * len(options or [])

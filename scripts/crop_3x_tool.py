@@ -24,30 +24,33 @@ def _get_doc():
     return _DOC_CACHE[PDF_PATH]
 
 
-def render_3x_lanczos_refined(page_num: int, rect_pt: tuple = None) -> Image.Image:
+def _get_effective_scale(page_width_pt: float, target_width: float = 2800.0) -> float:
+    """Compute effective PDF render scale so small-rect PDFs (e.g. 307pt wide 2A) render crisp >=2800px wide."""
+    return max(3.0, float(target_width) / max(1.0, page_width_pt))
+
+
+def render_3x_lanczos_refined(page_num: int, rect_pt: tuple = None, target_width: float = 2800.0) -> Image.Image:
     """
-    True 3x refinement from source PDF:
-    1) Extract native 1x region;
-    2) Upscale 3.0x with LANCZOS;
-    3) Edge-preserving JPEG deblocking in smooth fills while leaving crisp ink/lines untouched;
-    4) Near-white paper halo cleanup (removes faint >240 gray JPEG ringing around text on white paper
+    True high-res 3x refinement directly from source PDF:
+    1) Render natively at effective scale = max(3.0, target_width / page_width_pt) so small-rect
+       PDFs with 4K embedded scans keep full native sharpness instead of being downsampled to 1x first;
+    2) Edge-preserving JPEG deblocking in smooth fills while leaving crisp ink/lines untouched;
+    3) Near-white paper halo cleanup (removes faint >238 gray ringing around text on white paper
        while preserving colored/shaded fills);
-    5) Ink-selective unsharp enhancement + gentle contrast.
+    4) Ink-selective unsharp enhancement + gentle contrast.
     """
     doc = _get_doc()
     pg = doc[page_num - 1]
+    scale = _get_effective_scale(pg.rect.width, target_width=target_width)
     clip = fitz.Rect(*rect_pt) if rect_pt else None
-    pix1 = pg.get_pixmap(matrix=fitz.Matrix(1.0, 1.0), clip=clip, alpha=False)
-    im1 = Image.frombytes("RGB", [pix1.width, pix1.height], pix1.samples)
-
-    w3, h3 = im1.width * 3, im1.height * 3
-    im3 = im1.resize((w3, h3), Image.Resampling.LANCZOS)
+    pix = pg.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, alpha=False)
+    im3 = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
     arr = np.array(im3, dtype=np.float32)
 
-    smooth = np.array(im3.filter(ImageFilter.BoxBlur(radius=1.6)), dtype=np.float32)
+    smooth = np.array(im3.filter(ImageFilter.BoxBlur(radius=1.4)), dtype=np.float32)
     grad = np.max(np.abs(arr - smooth), axis=2, keepdims=True)
     flat_w = np.clip((24.0 - grad) / 16.0, 0.0, 1.0)
-    deblocked = arr * (1.0 - 0.75 * flat_w) + smooth * (0.75 * flat_w)
+    deblocked = arr * (1.0 - 0.70 * flat_w) + smooth * (0.70 * flat_w)
 
     luma = np.mean(deblocked, axis=2, keepdims=True)
     chroma = np.max(deblocked, axis=2, keepdims=True) - np.min(deblocked, axis=2, keepdims=True)
@@ -55,7 +58,7 @@ def render_3x_lanczos_refined(page_num: int, rect_pt: tuple = None) -> Image.Ima
     deblocked = deblocked * (1.0 - white_w) + 255.0 * white_w
 
     clean_im = Image.fromarray(np.clip(deblocked, 0, 255).astype(np.uint8), "RGB")
-    clean_im = clean_im.filter(ImageFilter.UnsharpMask(radius=1.6, percent=160, threshold=10))
+    clean_im = clean_im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=150, threshold=8))
     clean_im = ImageEnhance.Contrast(clean_im).enhance(1.05)
     return clean_im
 
@@ -79,6 +82,85 @@ def _remove_tiny_edge_specks(roi: np.ndarray, bg: np.ndarray, color_thresh: int,
     return out
 
 
+def _auto_expand_connected(
+    fg_buf: np.ndarray,
+    ix1: int,
+    iy1: int,
+    ix2: int,
+    iy2: int,
+    max_expand_px: int = 120,
+    bridge_px: int = 3,
+) -> tuple:
+    """
+    Pure-NumPy connected-stroke auto-expansion from the initial seed box (ix1, iy1, ix2, iy2)
+    inside the larger binary foreground mask `fg_buf` (H, W).
+    Any ink stroke touching/cut by the seed box edge is traced outward (8-connected BFS) until
+    clean whitespace is reached, capped at `max_expand_px` per side so stray page borders cannot
+    run away across the page.
+    """
+    H, W = fg_buf.shape
+    ix1 = max(0, min(W - 1, ix1))
+    iy1 = max(0, min(H - 1, iy1))
+    ix2 = max(ix1 + 1, min(W, ix2))
+    iy2 = max(iy1 + 1, min(H, iy2))
+
+    # Optional tiny bridge dilation (1px -> 3x3) so hairline JPEG breaks inside a clipped letter stay linked
+    if bridge_px >= 2:
+        work_im = Image.fromarray((fg_buf.astype(np.uint8) * 255), "L").filter(ImageFilter.MaxFilter(3))
+        work = np.array(work_im) > 0
+    else:
+        work = fg_buf
+
+    min_x = max(0, ix1 - max_expand_px)
+    max_x = min(W - 1, ix2 - 1 + max_expand_px)
+    min_y = max(0, iy1 - max_expand_px)
+    max_y = min(H - 1, iy2 - 1 + max_expand_px)
+
+    visited = np.zeros((H, W), dtype=bool)
+    from collections import deque
+    q = deque()
+
+    # Seed ONLY pixels inside the initial box that lie on its boundary ring (thickness 3px)
+    # so disconnected neighbor text outside the box is never pulled in.
+    seed_slices = [
+        (iy1, min(iy2, iy1 + 3), ix1, ix2),          # top edge
+        (max(iy1, iy2 - 3), iy2, ix1, ix2),          # bottom edge
+        (iy1, iy2, ix1, min(ix2, ix1 + 3)),          # left edge
+        (iy1, iy2, max(ix1, ix2 - 3), ix2),          # right edge
+    ]
+    for y0, y1, x0, x1 in seed_slices:
+        ys, xs = np.where(work[y0:y1, x0:x1])
+        for dy, dx in zip(ys, xs):
+            py, px = y0 + int(dy), x0 + int(dx)
+            if not visited[py, px]:
+                visited[py, px] = True
+                q.append((py, px))
+
+    ex1, ey1, ex2, ey2 = ix1, iy1, ix2, iy2
+    while q:
+        cy, cx = q.popleft()
+        if cx < ex1:
+            ex1 = cx
+        if cx + 1 > ex2:
+            ex2 = cx + 1
+        if cy < ey1:
+            ey1 = cy
+        if cy + 1 > ey2:
+            ey2 = cy + 1
+
+        ny0 = cy - 1 if cy > min_y else min_y
+        ny1 = cy + 1 if cy < max_y else max_y
+        nx0 = cx - 1 if cx > min_x else min_x
+        nx1 = cx + 1 if cx < max_x else max_x
+        for ny in range(ny0, ny1 + 1):
+            for nx in range(nx0, nx1 + 1):
+                if work[ny, nx] and not visited[ny, nx]:
+                    visited[ny, nx] = True
+                    q.append((ny, nx))
+
+    return ex1, ey1, ex2, ey2
+
+
 def smart_crop_3x(
     page_num: int,
     bbox_norm: list,
@@ -87,25 +169,30 @@ def smart_crop_3x(
     color_thresh: int = 18,
     erase_rects: list = None,
     use_lanczos_refine: bool = True,
+    auto_expand: bool = True,
+    max_expand_px: int = 120,
 ):
-    """Crop a diagram at true 3x Lanczos + deblock + white-halo refinement with ink-margin check."""
+    """Crop a diagram at true high-res 3x refinement with connected-stroke auto-expansion & ink-margin check."""
     doc = _get_doc()
     pg = doc[page_num - 1]
     pw, ph = pg.rect.width, pg.rect.height
 
     x1_n, y1_n, x2_n, y2_n = bbox_norm
-    mx, my = 18.0, 18.0
+    if max(abs(x1_n), abs(y1_n), abs(x2_n), abs(y2_n)) <= 1.05:
+        x1_n, y1_n, x2_n, y2_n = x1_n * 1000.0, y1_n * 1000.0, x2_n * 1000.0, y2_n * 1000.0
+    mx, my = (48.0, 40.0) if auto_expand else (18.0, 18.0)
     rx1_n = max(0.0, x1_n - mx)
     ry1_n = max(0.0, y1_n - my)
     rx2_n = min(1000.0, x2_n + mx)
     ry2_n = min(1000.0, y2_n + my)
 
+    scale = _get_effective_scale(pw)
     if use_lanczos_refine:
         rect_pt = (rx1_n / 1000.0 * pw, ry1_n / 1000.0 * ph, rx2_n / 1000.0 * pw, ry2_n / 1000.0 * ph)
         patch = render_3x_lanczos_refined(page_num, rect_pt=rect_pt)
-        W_full, H_full = int(round(pw * 3)), int(round(ph * 3))
-        off_x = int(round(rect_pt[0] * 3))
-        off_y = int(round(rect_pt[1] * 3))
+        W_full, H_full = int(round(pw * scale)), int(round(ph * scale))
+        off_x = int(round(rect_pt[0] * scale))
+        off_y = int(round(rect_pt[1] * scale))
         sx1 = max(0, int(round(x1_n / 1000.0 * W_full)) - off_x)
         sy1 = max(0, int(round(y1_n / 1000.0 * H_full)) - off_y)
         sx2 = min(patch.width, int(round(x2_n / 1000.0 * W_full)) - off_x)
@@ -120,25 +207,32 @@ def smart_crop_3x(
         sx2 = min(W_full, int(x2_n / 1000.0 * W_full))
         sy2 = min(H_full, int(y2_n / 1000.0 * H_full))
 
-    roi = np.array(patch.crop((sx1, sy1, sx2, sy2)), dtype=np.int16)
-    rh, rw, _ = roi.shape
-
+    patch_arr = np.array(patch, dtype=np.int16)
+    seed_roi = patch_arr[sy1:sy2, sx1:sx2]
     border = np.concatenate([
-        roi[0:3, :, :].reshape(-1, 3),
-        roi[-3:, :, :].reshape(-1, 3),
-        roi[:, 0:3, :].reshape(-1, 3),
-        roi[:, -3:, :].reshape(-1, 3),
+        seed_roi[0:3, :, :].reshape(-1, 3),
+        seed_roi[-3:, :, :].reshape(-1, 3),
+        seed_roi[:, 0:3, :].reshape(-1, 3),
+        seed_roi[:, -3:, :].reshape(-1, 3),
     ], axis=0)
     bg = np.median(border, axis=0).astype(np.uint8)
 
+    # Erase neighbor labels inside patch coordinates before expansion so flood-fill never chases erased text
     if erase_rects:
         for ex1_n, ey1_n, ex2_n, ey2_n in erase_rects:
-            ex1 = max(0, int(round(ex1_n / 1000.0 * W_full)) - off_x - sx1)
-            ey1 = max(0, int(round(ey1_n / 1000.0 * H_full)) - off_y - sy1)
-            ex2 = min(rw, int(round(ex2_n / 1000.0 * W_full)) - off_x - sx1)
-            ey2 = min(rh, int(round(ey2_n / 1000.0 * H_full)) - off_y - sy1)
+            ex1 = max(0, int(round(ex1_n / 1000.0 * W_full)) - off_x)
+            ey1 = max(0, int(round(ey1_n / 1000.0 * H_full)) - off_y)
+            ex2 = min(patch_arr.shape[1], int(round(ex2_n / 1000.0 * W_full)) - off_x)
+            ey2 = min(patch_arr.shape[0], int(round(ey2_n / 1000.0 * H_full)) - off_y)
             if ex2 > ex1 and ey2 > ey1:
-                roi[ey1:ey2, ex1:ex2, :] = bg
+                patch_arr[ey1:ey2, ex1:ex2, :] = bg
+
+    if auto_expand:
+        fg_buf = np.max(np.abs(patch_arr - bg.astype(np.int16)), axis=2) > max(color_thresh, 28)
+        sx1, sy1, sx2, sy2 = _auto_expand_connected(fg_buf, sx1, sy1, sx2, sy2, max_expand_px=max_expand_px)
+
+    roi = patch_arr[sy1:sy2, sx1:sx2].copy()
+    rh, rw, _ = roi.shape
 
     roi_u8 = _remove_tiny_edge_specks(roi.astype(np.uint8), bg, color_thresh)
     diff = np.max(np.abs(roi_u8.astype(np.int16) - bg.astype(np.int16)), axis=2)

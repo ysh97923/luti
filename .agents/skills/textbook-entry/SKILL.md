@@ -3,7 +3,8 @@ name: textbook-entry
 description: >-
   End-to-end textbook & exam paper question-entry pipeline for Weixue Question Bank in this repo.
   Activate whenever the user asks to start recording/importing a document (e.g. "开始录题 docs/xxx"),
-  rebuild chapters, refine 3x figure crops, preview in review-app, or sync questions to online MCP.
+  rebuild chapters, refine 3x figure crops, repair bad figure crops via pure-AI visual inspection,
+  preview in review-app, or sync questions to online MCP.
   Designed so a fresh agent with zero prior conversation context can execute the entire pipeline independently.
 ---
 
@@ -68,13 +69,74 @@ Write modular builders `books/<book_id>/build_ch1.py`, ..., and `books/<book_id>
 
 ---
 
-## Step 4: Unify Full Book & Pass Static Quality Gates
+## Step 4: Figure Visual QA & Pure-AI Visual Repair (配图视觉核对与纯 AI 视觉修复)
+
+**This is a MANDATORY gate. A figure that is visually wrong MUST be found and fixed HERE, before unification/sync — never left for the user to discover via screenshot.**
+
+### 铁律：修复配图只能靠「AI 目视」，不允许脚本判定好坏
+
+- **完全禁止**用脚本（例如自动墨迹检测、文字带识别、`audit_crops.py` 的自动判分）去判定一张配图是否合格、或去自动决定 bbox。历史教训：这类脚本在干净坐标网格上大量误报（把网格线当文字带）、同时漏报严重错位图，结果既浪费时间又漏掉坏图（如整张图裁到页面装饰区）。
+- **脚本只做机械劳动**：
+  - 渲染 3x 页面 / 生成 0–1000 网格 / 按给定 bbox 裁剪 / 把图拼成总览画廊 —— 这些可以脚本化；
+  - **「这张图对不对」和「正确 bbox 是多少」只能由 AI 打开文件用眼睛看**。
+- 判定工具只有一个：`read_file` 打开 PNG，AI 直接看。
+
+### 4.1 全量目视核对（逐张，不抽样）
+
+1. 生成每个章节的配图总览画廊（把该章所有 `figures/*.png` 拼成一张大图，每格带文件名），例如 `workspaces/<book_id>/tools/gallery_<part>_*.png`（脚本只负责拼图）。
+2. **用 `read_file` 逐张打开原始配图**（`workspaces/<book_id>/<part>/figures/*.png`），对每一张做目视判定。画廊用于快速定位，最终判定必须看原图。
+3. 对每张图检查以下 5 类问题（任一类命中即判为坏图）：
+   | 问题类型 | 表现 |
+   |---|---|
+   | 题干文字混入 | 图中出现 `(a) Complete...` / `Find x in the figure` / 选项 `A. 15 sq. units` 等文字 |
+   | 图形截断 | 顶点字母、角度数字、坐标轴箭头/标签、负号/指数被切在边缘 |
+   | 完全错位 | 裁到页面装饰区、空白处或邻题（典型：bbox 的 y 写错，如把 y≈115 的图写成 y≈640） |
+   | 子元素混入 | 混入相邻小题的 `(b)`、栏目名、页码 |
+   | 空/残片 | 只剩一条线、一个色块、蓝/红装饰边 |
+
+### 4.2 纯 AI 视觉定位正确 bbox（禁止脚本代劳）
+
+1. 对每张坏图，用 `make_zoom_grid`（或等价网格工具）生成该图所在页的**放大网格**，网格标签必须是页面级 `0..1000` 坐标、步长 10。
+2. **AI 目视网格**，从放大图中读出图形的真实外接框 `[x1,y1,x2,y2]`：
+   - 包含全部顶点字母、角度数字、坐标轴、标签；
+   - 排除题干文字与相邻小题；
+   - 边界外留 3–8 个归一化单位余量（禁用文字带修剪时更要留足，否则墨迹贴边被裁）。
+3. 若 builder 使用 `PRECISE_BBOX` 之类的覆盖字典，**必须改覆盖字典里的条目**（`C(...)` 里传入的 bbox 会被覆盖，改了不生效）——这是一个高频踩坑点。
+
+### 4.3 修复与复验（循环到干净）
+
+1. 把读到的精确 bbox 写回 builder（改覆盖字典 / CROP_SPECS）。
+2. **重跑该章节 builder** 重新生成配图（脚本只执行裁剪，不做判定）。
+3. **AI 再次用 `read_file` 目视打开修复后的图**，确认：图形完整、无题干污染、无贴边截断、图文 1-to-1 对应。
+4. 不合格则回到 4.2 继续微调，直到该图通过。
+5. 全部修完后重跑 `build_book.py` 与 `audit_dataset.py` 静态门禁。
+
+### 4.4 必须交付：修复对比列表
+
+每次配图修复完成后，在回复中给出**修复对比列表**（表格），逐项列出：
+`图片文件名 | 修复前问题 | 修复后 bbox | 修复后状态`，并如实区分「完全修复」与「仍有可接受的小瑕疵（如子题号 (a) 紧贴边缘）」。
+
+### 4.5 关键教训（真实踩坑记录）
+
+- **坐标完全错位不是边缘偏差**：曾有图 bbox 写成 `[667,640,765,720]`，而真实图形在 `[750,112,910,192]`，裁出来只有一条蓝色装饰边。目视网格才能发现，脚本判分发现不了。
+- **不要迷信「文字带修剪」**：为清理题干而做的自动修剪会误删图形内的角度表达式（如 `2x+39°`）、数轴数字标签（`0 1 2 3 4`）和图顶点字母。几何图应禁用修剪（`NO_TRIM`），靠精确 bbox 解决污染。
+- **`PRECISE_BBOX` 覆盖优先级**：改 `C(...)` 的参数无效，必须改覆盖字典。
+- **禁用修剪后 bbox 要留余量**：否则墨迹贴到裁剪边缘被切。
+
+---
+
+## Step 5: Unify Full Book & Pass Static Quality Gates
 
 1. Run `python books/<book_id>/build_book.py` to generate:
    - `workspaces/<book_id>/full_book_items.json` (with fresh `build_id`, `total_pages`, `pages_base_url="/workspaces/<book_id>/pages_3x"`, `chapter_tree`, `answer_page_index`, and every item having `_meta.page`, `_meta.answer_page`, `_meta.chapter_answer_pages`, `_meta.page_base`)
    - `workspaces/<book_id>/full_book_mcp_import.json`
    - Updated `workspaces/manifest.json` via `register_book_manifest(...)` from `scripts/weixue_builder.py`, which adds a dedicated document card to `documents[]` (the Home Page entrance at `http://127.0.0.1:5501/`) plus `<book_id>_full` & per-chapter datasets.
-2. Run the mandatory static audit:
+2. **Mandatory Post-Parse Figure HD Enhancement** (idempotent — safe to embed at the end of `build_book.py` and re-run anytime):
+   ```powershell
+   python scripts/enhance_figures.py --workspace "workspaces/<book_id>"
+   ```
+   Automatically classifies `diagram` vs `photo`, gently Lanczos-upscales sub-1100px crops (up to `2x`, max edge `2400px`), removes neutral white halos while preserving colored grids/fills, sharpens ink strokes, and tags PNG metadata (`weixue_enhanced=v1`) so subsequent runs skip already-enhanced files.
+3. Run the mandatory static audit:
    ```powershell
    python scripts/audit_dataset.py --workspace "workspaces/<book_id>"
    ```
@@ -82,7 +144,7 @@ Write modular builders `books/<book_id>/build_ch1.py`, ..., and `books/<book_id>
 
 ---
 
-## Step 5: Verify in 3-Column Linked `review-app` UI
+## Step 6: Verify in 3-Column Linked `review-app` UI
 
 Before touching online MCP:
 1. Start the local review server as a background daemon:
@@ -97,9 +159,9 @@ Before touching online MCP:
 
 ---
 
-## Step 6: Sync to Online MCP (`scripts/sync_to_online.py`)
+## Step 7: Sync to Online MCP (`scripts/sync_to_online.py`)
 
-Only after Steps 4–5 pass 100%:
+Only after Steps 4–6 pass 100%:
 1. **Dry-run first** (read-only check of online catalog, OSS image upload, and diff plan):
    - If the book's chapter version / chapter tree / question-number tags are **new** and need creation online, pass `--ensure-catalog`.
    - If the user stated **"学科/章节已入库，不需要处理"**, omit `--ensure-catalog` (read-only catalog check only):

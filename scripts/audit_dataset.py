@@ -35,7 +35,38 @@ def collect_images(obj, out):
                 collect_images(v, out)
 
 
-def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: bool = True):
+def check_edge_clip(fig_dir: str, thresh: int = 40, min_px: int = 8):
+    """Detect figures whose outermost 2px border still contains ink (potential clipped stroke/label)."""
+    if not fig_dir or not os.path.isdir(fig_dir):
+        return []
+    import numpy as np
+    from PIL import Image
+    clipped = []
+    for f in sorted(os.listdir(fig_dir)):
+        if not f.endswith(".png"):
+            continue
+        im = np.array(Image.open(os.path.join(fig_dir, f)).convert("RGB"))
+        border = np.concatenate([
+            im[0:3, :, :].reshape(-1, 3),
+            im[-3:, :, :].reshape(-1, 3),
+            im[:, 0:3, :].reshape(-1, 3),
+            im[:, -3:, :].reshape(-1, 3),
+        ])
+        bg = np.median(border, axis=0)
+        diff = np.max(np.abs(im.astype(np.float32) - bg), axis=2) > thresh
+        edges = {
+            "L": int(diff[:, :2].sum()),
+            "R": int(diff[:, -2:].sum()),
+            "T": int(diff[:2, :].sum()),
+            "B": int(diff[-2:, :].sum()),
+        }
+        hit = {k: v for k, v in edges.items() if v > min_px}
+        if hit:
+            clipped.append((f, hit))
+    return clipped
+
+
+def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: bool = True, check_crops: bool = False):
     ils_total = sum(len(x["exercise"].get("item_list", [])) for x in items)
 
     by_sec = {}
@@ -119,8 +150,11 @@ def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: b
     print(f"  empty_sq={len(empty_sq)} {empty_sq[:5]}")
     print(f"  missing_files={len(missing_files)} {missing_files[:5]}, unused_figs={unused_figs}")
     print(f"  cue_no_fig={cue_no_fig}")
+    clipped = check_edge_clip(fig_dir) if check_crops else []
+    if check_crops:
+        print(f"  clipped_edges={len(clipped)} {clipped[:10]}")
 
-    ok = not (gaps or stubs or bad_markers or empty_sq or missing_files or unused_figs or cue_no_fig)
+    ok = not (gaps or stubs or bad_markers or empty_sq or missing_files or unused_figs or cue_no_fig or clipped)
     return ok
 
 
@@ -128,6 +162,7 @@ def main():
     parser = argparse.ArgumentParser(description="Quality audit across chapter or full-book items.json datasets.")
     parser.add_argument("--workspace", required=True, help="Book workspace dir, e.g. workspaces/1A")
     parser.add_argument("--sections", nargs="*", help="Subdirs to check (default: auto-detect */items.json + full_book_items.json)")
+    parser.add_argument("--check-crops", action="store_true", help="Fail if any figure PNG has ink touching its outer 2px border (edge-clip risk)")
     args = parser.parse_args()
 
     ws = args.workspace if os.path.isabs(args.workspace) else os.path.join(ROOT, args.workspace)
@@ -148,7 +183,7 @@ def main():
             all_ok = False
             continue
         d = json.load(open(p, encoding="utf-8"))
-        ok = audit_items(sub, d.get("items", []), fig_dir=os.path.join(ws, sub, "figures"))
+        ok = audit_items(sub, d.get("items", []), fig_dir=os.path.join(ws, sub, "figures"), check_crops=args.check_crops)
         all_ok = all_ok and ok
 
     full_p = os.path.join(ws, "full_book_items.json")

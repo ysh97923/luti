@@ -39,12 +39,17 @@
    - 控制台 `EDGE_CLIP_RISK` 必须微调边距至清零（或确认无任何字符/图元裁切）；
    - 图文映射 1-to-1 正确，不串行、不漏切、不误切题干文字。
 
-### Step 4：全书汇总 + 静态质检门禁
+### Step 4：全书汇总 + 配图固定高清化 + 静态质检门禁
 1. 运行 `python books/<book_id>/build_book.py`，输出：
    - `workspaces/<book_id>/full_book_items.json`（含 `build_id`、树形 `chapter_tree`、每题 `answer_page`）
    - `workspaces/<book_id>/full_book_mcp_import.json`
    - 调用 `scripts/weixue_builder.py` 的 `register_book_manifest(...)` 自动向 `workspaces/manifest.json` 注册文档卡片（`documents[]`，使 `http://127.0.0.1:5501/` 首页自动多出一个文档入口）与数据集列表。
-2. 运行静态质检脚本：
+2. **解析完毕后固定执行配图高清化**（幂等脚本，重复运行自动跳过已带 `weixue_enhanced=v1` 元数据的图片，可内嵌于 `build_book.py` 末尾）：
+   ```powershell
+   python scripts/enhance_figures.py --workspace "workspaces/<book_id>"
+   ```
+   脚本自动区分 `diagram`（几何/图表/表格）与 `photo`（连续色调照片），对小图做柔和 Lanczos 超分、对中性白底去光晕（保留彩色网格线/浅色填充）、加深细墨迹并保护 OSS 体积上限。
+3. 运行静态质检脚本：
    ```powershell
    python scripts/audit_dataset.py --workspace "workspaces/<book_id>"
    ```

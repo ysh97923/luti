@@ -1,0 +1,14 @@
+{
+  "book_id": "3A",
+  "title": "教图 创新数学【教材 英文版】 3A",
+  "total_pages": 358,
+  "answer_pages": [
+    { "chapter": "Chapter 1", "pages": [39, 40], "printed_pages": ["1.38", "1.39"] },
+    { "chapter": "Chapter 2", "pages": [96, 97, 98], "printed_pages": ["2.53", "2.54", "2.55"] },
+    { "chapter": "Chapter 3", "pages": [170, 171, 172], "printed_pages": ["3.69", "3.70", "3.71"] },
+    { "chapter": "Chapter 4", "pages": [245, 246], "printed_pages": ["4.70", "4.71"] },
+    { "chapter": "Chapter 5", "pages": [301, 302, 303, 304], "printed_pages": ["5.52", "5.53", "5.54", "5.55"] },
+    { "chapter": "Chapter 6", "pages": [336, 337, 338], "printed_pages": ["6.29", "6.30", "6.31"] },
+    { "chapter": "Bonus Resources", "pages": [355], "printed_pages": ["A.14"] }
+  ]
+}

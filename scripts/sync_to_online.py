@@ -328,6 +328,7 @@ def main():
     parser.add_argument("--qnum-group-id", type=int, default=60)
     parser.add_argument("--qnum-parent-id", type=int, default=2138)
     parser.add_argument("--ensure-catalog", action="store_true", help="Create missing chapter_version, chapter tree, and qnum tags online")
+    parser.add_argument("--skip-updates", action="store_true", help="Skip updating already-matched online exercises (fast resume for creates only)")
     parser.add_argument("--execute", action="store_true", help="Actually perform online updates & imports (default is dry-run plan only)")
     args = parser.parse_args()
 
@@ -448,7 +449,7 @@ def main():
                     return oid_num, str(e)
                 time.sleep(1.5 * (attempt + 1))
 
-    if updates:
+    if updates and not args.skip_updates:
         with ThreadPoolExecutor(max_workers=4) as ex:
             for fut in as_completed([ex.submit(run_upd, oid_num, ridx) for oid_num, ridx in sorted(updates.items())]):
                 oid_num, err = fut.result()
@@ -461,34 +462,52 @@ def main():
                         print(f"  [Updates] {upd_ok}/{len(updates)} ok, {len(upd_fail)} fail")
         if upd_fail:
             raise RuntimeError(f"Updates failed: {upd_fail[:5]}")
+    elif args.skip_updates and updates:
+        print(f"  [Updates] Skipped {len(updates)} existing items (--skip-updates)")
 
-    # Execute creates in batches of 50
+    # Execute creates in batches of 50 with automatic transient-failure retry
     batches = [creates[k:k + 50] for k in range(0, len(creates), 50)]
     create_ok = 0
     for b_idx, batch in enumerate(batches, 1):
-        payload_list = [mcp_online["list"][i] for i in batch]
-        ikey = f"{args.book}_create_{run_tag}_b{b_idx:02d}"
-        sub = call_tool("weixue-question-bank-线上", "question_import_submit", {
-            "list": payload_list,
-            "idempotencyKey": ikey,
-        })
-        task_id = sub.get("data", {}).get("task_id")
-        st_data = {}
-        for _ in range(150):
-            time.sleep(2)
-            try:
-                st = call_tool("weixue-question-bank-线上", "question_import_status", {"task_id": task_id})
-                st_data = st.get("data") or {}
-                if st_data.get("status") not in (None, "pending", "processing"):
-                    break
-            except Exception:
-                continue
-        succ = st_data.get("success_list", [])
-        fail = st_data.get("fail_list", [])
-        create_ok += len(succ)
-        print(f"  [Creates] Batch {b_idx}/{len(batches)}: success={len(succ)} fail={len(fail)} (cum={create_ok}/{len(creates)})")
-        if fail:
-            raise RuntimeError(f"Batch {b_idx} failures: {fail[:5]}")
+        pending_idxs = list(batch)
+        batch_succ = 0
+        last_fail = []
+        for retry in range(4):
+            payload_list = [mcp_online["list"][i] for i in pending_idxs]
+            ikey = f"{args.book}_create_{run_tag}_b{b_idx:02d}_r{retry}"
+            sub = call_tool("weixue-question-bank-线上", "question_import_submit", {
+                "list": payload_list,
+                "idempotencyKey": ikey,
+            })
+            task_id = sub.get("data", {}).get("task_id")
+            st_data = {}
+            for _ in range(150):
+                time.sleep(2)
+                try:
+                    st = call_tool("weixue-question-bank-线上", "question_import_status", {"task_id": task_id})
+                    st_data = st.get("data") or {}
+                    if st_data.get("status") not in (None, "pending", "processing"):
+                        break
+                except Exception:
+                    continue
+            succ = st_data.get("success_list", [])
+            fail = st_data.get("fail_list", [])
+            batch_succ += len(succ)
+            last_fail = fail
+            if not fail:
+                pending_idxs = []
+                break
+            # Retry only failed rows inside this batch (index is 0-based into payload_list)
+            failed_local = [pending_idxs[f["index"]] for f in fail if isinstance(f.get("index"), int) and 0 <= f["index"] < len(pending_idxs)]
+            if not failed_local:
+                break
+            print(f"  [Creates] Batch {b_idx}/{len(batches)} retry {retry + 1}: retrying {len(failed_local)} transient fail(s): {fail[:2]}")
+            pending_idxs = failed_local
+            time.sleep(2.5)
+        create_ok += batch_succ
+        print(f"  [Creates] Batch {b_idx}/{len(batches)}: success={batch_succ} fail={len(pending_idxs)} (cum={create_ok}/{len(creates)})")
+        if last_fail and pending_idxs:
+            raise RuntimeError(f"Batch {b_idx} failures after retries: {last_fail[:5]}")
 
     # Final verification
     final_online = fetch_online_all(args.subject_id, cv_id)

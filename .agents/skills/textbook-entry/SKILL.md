@@ -61,6 +61,7 @@ Write modular builders `books/<book_id>/build_ch1.py`, ..., and `books/<book_id>
 
 - Call `set_source(PDF_PATH, PAGES_3X)` from `scripts/crop_3x_tool.py` at the top of each builder so `smart_crop_3x` reads the right PDF/pages directory!
 - Use `smart_crop_3x(page_num, bbox_norm, out_path, pad=24, erase_rects=...)` -> inspect printed `EDGE_CLIP_RISK` warnings (if `min(ink_margins) < 4`, expand `bbox_norm` slightly and re-run until text/diagram strokes have clean white margin).
+  - **CRITICAL Raster-Scan Native Extraction + ONNX Super-Resolution Rule**: PyMuPDF's `page.get_pixmap(matrix=high_scale)` uses **nearest-neighbor** pixel replication when upscaling embedded raster images (producing severe Minecraft stair-stepping). `crop_3x_tool.py` automatically extracts the lossless native embedded image (`doc.extract_image(xref)`), and when `workspaces/_models/realesr-animevideov3_fp32.onnx` (or `scripts/models/...`) + `onnxruntime` are present, runs **4× ONNX Real-ESRGAN** directly on the raw native pixels before sub-pixel Lanczos cropping to target size — producing razor-sharp, vector-like lines and math labels with zero halos/staircases (tagged `weixue_sr=realesr-animevideov3`). Falls back cleanly to pure `Image.Resampling.LANCZOS` if the model file is absent.
 - Generate side-by-side verification sheets `workspaces/<book_id>/verify_sheets/verify_chX_*.png` via `make_verification_sheets(...)` and **open every single verification sheet with `read_file`** to verify:
   1. Every figure belongs to the exact right question/subquestion/option (`0` shifted crops).
   2. No cut-off labels, no clipped exponents/minus signs, no stray fragments of neighbor problems.
@@ -135,7 +136,7 @@ Write modular builders `books/<book_id>/build_ch1.py`, ..., and `books/<book_id>
    ```powershell
    python scripts/enhance_figures.py --workspace "workspaces/<book_id>"
    ```
-   Automatically classifies `diagram` vs `photo`, gently Lanczos-upscales sub-1100px crops (up to `2x`, max edge `2400px`), removes neutral white halos while preserving colored grids/fills, sharpens ink strokes, and tags PNG metadata (`weixue_enhanced=v1`) so subsequent runs skip already-enhanced files.
+   Skips images already tagged `weixue_sr=realesr-animevideov3` (preserving pure vector-like ONNX Real-ESRGAN output), otherwise classifies `diagram` vs `photo`, gently Lanczos-upscales sub-1100px crops (up to `2x`, max edge `2400px`), removes neutral white halos while preserving colored grids/fills, and tags PNG metadata (`weixue_enhanced=v4`) so subsequent runs skip already-enhanced files.
 3. Run the mandatory static audit:
    ```powershell
    python scripts/audit_dataset.py --workspace "workspaces/<book_id>"

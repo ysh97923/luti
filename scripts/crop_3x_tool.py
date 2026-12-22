@@ -1,3 +1,4 @@
+import io
 import os
 import fitz
 import numpy as np
@@ -8,6 +9,73 @@ PDF_PATH = os.path.join(ROOT, "docs", "教图 创新数学【教材 英文版】
 PAGES_3X = os.path.join(ROOT, "workspaces", "1A", "pages_3x")
 
 _DOC_CACHE = {}
+_RAW_IMG_CACHE = {}
+_SR_SESSION = None
+_SR_CHECKED = False
+_SR_MODEL_CANDIDATES = [
+    os.path.join(ROOT, "workspaces", "_models", "realesr-animevideov3_fp32.onnx"),
+    os.path.join(ROOT, "scripts", "models", "realesr-animevideov3_fp32.onnx"),
+]
+
+
+def _get_sr_session():
+    """Lazily load realesr-animevideov3 ONNX session if available."""
+    global _SR_SESSION, _SR_CHECKED
+    if _SR_CHECKED:
+        return _SR_SESSION
+    _SR_CHECKED = True
+    try:
+        model_path = next((p for p in _SR_MODEL_CANDIDATES if os.path.exists(p)), None)
+        if not model_path:
+            return None
+        import onnxruntime as ort
+        _SR_SESSION = ort.InferenceSession(model_path, providers=["CPUExecutionProvider"])
+        return _SR_SESSION
+    except Exception:
+        return None
+
+
+def _run_onnx_sr_4x(im: Image.Image, tile: int = 512, overlap: int = 16) -> Image.Image:
+    """
+    Run 4x Real-ESRGAN (realesr-animevideov3) directly on a native-resolution RGB image.
+    Uses clean overlapping tiles for large crops to bound memory.
+    """
+    sess = _get_sr_session()
+    if sess is None:
+        return None
+    in_name = sess.get_inputs()[0].name
+    arr = np.array(im, dtype=np.float32) / 255.0
+    h, w, _ = arr.shape
+    if h <= tile and w <= tile:
+        inp = arr.transpose(2, 0, 1)[None, ...]
+        out = sess.run(None, {in_name: inp})[0][0]
+        out_u8 = np.clip(out.transpose(1, 2, 0) * 255.0, 0, 255).astype(np.uint8)
+        return Image.fromarray(out_u8, "RGB")
+
+    # Tiled 4x inference
+    scale = 4
+    out_canvas = np.zeros((h * scale, w * scale, 3), dtype=np.uint8)
+    for y0 in range(0, h, tile - overlap):
+        y1 = min(h, y0 + tile)
+        ty0 = max(0, y0 - overlap if y0 > 0 else 0)
+        ty1 = min(h, y1 + overlap if y1 < h else h)
+        for x0 in range(0, w, tile - overlap):
+            x1 = min(w, x0 + tile)
+            tx0 = max(0, x0 - overlap if x0 > 0 else 0)
+            tx1 = min(w, x1 + overlap if x1 < w else w)
+
+            patch = arr[ty0:ty1, tx0:tx1, :]
+            inp = patch.transpose(2, 0, 1)[None, ...]
+            res = sess.run(None, {in_name: inp})[0][0]
+            res_u8 = np.clip(res.transpose(1, 2, 0) * 255.0, 0, 255).astype(np.uint8)
+
+            # Copy only the non-overlapping valid interior
+            cy0 = (y0 - ty0) * scale
+            cx0 = (x0 - tx0) * scale
+            cy1 = cy0 + (y1 - y0) * scale
+            cx1 = cx0 + (x1 - x0) * scale
+            out_canvas[y0 * scale:y1 * scale, x0 * scale:x1 * scale, :] = res_u8[cy0:cy1, cx0:cx1, :]
+    return Image.fromarray(out_canvas, "RGB")
 
 
 def set_source(pdf_path: str, pages_3x_dir: str = None):
@@ -29,23 +97,141 @@ def _get_effective_scale(page_width_pt: float, target_width: float = 2800.0) -> 
     return max(3.0, float(target_width) / max(1.0, page_width_pt))
 
 
+def _extract_native_page_patch(doc, pg, rect_pt: tuple, scale: float):
+    """
+    For pure raster-scan PDFs (no text layer, single full-page embedded image),
+    bypass `fitz.get_pixmap(matrix=high_scale)` because PyMuPDF uses nearest-neighbor
+    pixel replication when upscaling embedded raster images — causing severe jagged
+    stair-stepping on diagonal lines and small math labels.
+
+    Instead, extract the exact lossless native image pixels (`doc.extract_image(xref)`),
+    crop in native pixel space, and resample with true `Image.Resampling.LANCZOS`.
+    Returns `(Image, True)` if handled via native extraction, or `(None, False)` for
+    vector PDFs / mixed pages.
+    """
+    try:
+        if pg.get_text("text").strip():
+            return None, False
+        imgs_full = pg.get_images(full=True)
+        imgs_info = pg.get_image_info()
+        if len(imgs_full) != 1 or len(imgs_info) != 1:
+            return None, False
+        xref = imgs_full[0][0]
+        info = imgs_info[0]
+        bx0, by0, bx1, by1 = [float(v) for v in info["bbox"]]
+        bw = bx1 - bx0
+        bh = by1 - by0
+        if bw <= 1.0 or bh <= 1.0:
+            return None, False
+
+        cache_key = (PDF_PATH, xref)
+        if cache_key not in _RAW_IMG_CACHE:
+            raw_bytes = doc.extract_image(xref)["image"]
+            _RAW_IMG_CACHE[cache_key] = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+            # Keep memory bounded
+            if len(_RAW_IMG_CACHE) > 24:
+                _RAW_IMG_CACHE.pop(next(iter(_RAW_IMG_CACHE)))
+        raw_im = _RAW_IMG_CACHE[cache_key]
+        rw, rh = raw_im.size
+        sx = rw / bw
+        sy = rh / bh
+
+        pw, ph = float(pg.rect.width), float(pg.rect.height)
+        rx0, ry0, rx1, ry1 = rect_pt if rect_pt else (0.0, 0.0, pw, ph)
+
+        # Map requested PDF-pt rect to exact native image pixel coordinates
+        px0 = max(0, int(np.floor((rx0 - bx0) * sx)))
+        py0 = max(0, int(np.floor((ry0 - by0) * sy)))
+        px1 = min(rw, int(np.ceil((rx1 - bx0) * sx)))
+        py1 = min(rh, int(np.ceil((ry1 - by0) * sy)))
+        if px1 <= px0 or py1 <= py0:
+            return None, False
+
+        native_crop = raw_im.crop((px0, py0, px1, py1))
+        out_w = max(1, int(round((rx1 - rx0) * scale)))
+        out_h = max(1, int(round((ry1 - ry0) * scale)))
+
+        # Prefer ONNX Real-ESRGAN 4x on raw native pixels when upscaling raster-scan diagrams
+        upscale_ratio = max(scale / max(0.1, sx), scale / max(0.1, sy))
+        if rect_pt is not None and upscale_ratio > 1.08 and _get_sr_session() is not None:
+            sr_full = _run_onnx_sr_4x(native_crop)
+            if sr_full is not None:
+                # Sub-pixel crop box inside the 4x SR patch matching exact requested rect_pt
+                fx0 = ((rx0 - bx0) * sx - px0) * 4.0
+                fy0 = ((ry0 - by0) * sy - py0) * 4.0
+                fx1 = ((rx1 - bx0) * sx - px0) * 4.0
+                fy1 = ((ry1 - by0) * sy - py0) * 4.0
+                fx0 = max(0.0, fx0)
+                fy0 = max(0.0, fy0)
+                fx1 = min(float(sr_full.width), fx1)
+                fy1 = min(float(sr_full.height), fy1)
+                im_out = sr_full.resize((out_w, out_h), Image.Resampling.LANCZOS, box=(fx0, fy0, fx1, fy1))
+                return im_out, "sr"
+
+        # Compute exact sub-pixel source box corresponding to rect_pt for zero drift
+        crop_box_f = (
+            (rx0 - bx0) * sx,
+            (ry0 - by0) * sy,
+            (rx1 - bx0) * sx,
+            (ry1 - by0) * sy,
+        )
+        # If crop_box_f is fully inside native image, use PIL exact floating-point box resample
+        if crop_box_f[0] >= 0 and crop_box_f[1] >= 0 and crop_box_f[2] <= rw and crop_box_f[3] <= rh:
+            im_out = raw_im.resize((out_w, out_h), Image.Resampling.LANCZOS, box=crop_box_f)
+        else:
+            im_out = native_crop.resize((out_w, out_h), Image.Resampling.LANCZOS)
+        return im_out, "lanczos"
+    except Exception:
+        return None, False
+
+
 def render_3x_lanczos_refined(page_num: int, rect_pt: tuple = None, target_width: float = 2800.0) -> Image.Image:
     """
     True high-res 3x refinement directly from source PDF:
-    1) Render natively at effective scale = max(3.0, target_width / page_width_pt) so small-rect
-       PDFs with 4K embedded scans keep full native sharpness instead of being downsampled to 1x first;
-    2) Edge-preserving JPEG deblocking in smooth fills while leaving crisp ink/lines untouched;
-    3) Near-white paper halo cleanup (removes faint >238 gray ringing around text on white paper
-       while preserving colored/shaded fills);
-    4) Ink-selective unsharp enhancement + gentle contrast.
+    1) For raster-scan PDFs (no text layer, single embedded image), extract the native
+       embedded image directly via `doc.extract_image(xref)` and upscale via ONNX
+       Real-ESRGAN (`realesr-animevideov3_fp32.onnx`) when available — falling back to
+       true `Image.Resampling.LANCZOS` (bypasses PyMuPDF's nearest-neighbor pixmap upscaling!);
+    2) For vector PDFs, render natively via PyMuPDF at effective scale = max(3.0, target_width / pw);
+    3) Gentle near-white neutral paper cleanup (preserves colored grids/pastel fills);
+    4) Controlled anti-halo unsharp enhancement (skipped when ONNX SR already produced crisp strokes).
     """
     doc = _get_doc()
     pg = doc[page_num - 1]
     scale = _get_effective_scale(pg.rect.width, target_width=target_width)
-    clip = fitz.Rect(*rect_pt) if rect_pt else None
-    pix = pg.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, alpha=False)
-    im3 = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+
+    im3, scan_mode = _extract_native_page_patch(doc, pg, rect_pt, scale)
+    if not scan_mode:
+        clip = fitz.Rect(*rect_pt) if rect_pt else None
+        pix = pg.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, alpha=False)
+        im3 = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+
+    if scan_mode == "sr":
+        # ONNX Real-ESRGAN already outputs razor-sharp vector-like strokes and clean fills.
+        # Only pull pure neutral near-white paper halos to #FFFFFF without touching pastel fills.
+        arr = np.array(im3, dtype=np.float32)
+        luma = np.mean(arr, axis=2, keepdims=True)
+        chroma = np.max(arr, axis=2, keepdims=True) - np.min(arr, axis=2, keepdims=True)
+        white_w = np.clip((luma - 242.0) / 10.0, 0.0, 1.0) * np.clip((8.0 - chroma) / 6.0, 0.0, 1.0)
+        cleaned = arr * (1.0 - white_w) + 255.0 * white_w
+        out = Image.fromarray(np.clip(cleaned, 0, 255).astype(np.uint8), "RGB")
+        out.info["weixue_sr"] = "realesr-animevideov3"
+        return out
+
     arr = np.array(im3, dtype=np.float32)
+
+    if scan_mode == "lanczos":
+        # Clean Lanczos-upscaled native scan: preserve smooth anti-aliased diagonals!
+        luma = np.mean(arr, axis=2, keepdims=True)
+        chroma = np.max(arr, axis=2, keepdims=True) - np.min(arr, axis=2, keepdims=True)
+        white_w = np.clip((luma - 238.0) / 12.0, 0.0, 1.0) * np.clip((10.0 - chroma) / 6.0, 0.0, 1.0)
+        cleaned = arr * (1.0 - white_w) + 255.0 * white_w
+
+        clean_im = Image.fromarray(np.clip(cleaned, 0, 255).astype(np.uint8), "RGB")
+        # Light, halo-free sharpening that keeps diagonals silky smooth
+        clean_im = clean_im.filter(ImageFilter.UnsharpMask(radius=0.85, percent=45, threshold=8))
+        clean_im = ImageEnhance.Contrast(clean_im).enhance(1.03)
+        return clean_im
 
     smooth = np.array(im3.filter(ImageFilter.BoxBlur(radius=1.4)), dtype=np.float32)
     grad = np.max(np.abs(arr - smooth), axis=2, keepdims=True)
@@ -251,7 +437,13 @@ def smart_crop_3x(
 
     cropped = Image.fromarray(roi_u8[ry1:ry2, rx1:rx2], "RGB")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    cropped.save(out_path, "PNG", optimize=True)
+    if patch.info.get("weixue_sr"):
+        from PIL import PngImagePlugin
+        pnginfo = PngImagePlugin.PngInfo()
+        pnginfo.add_text("weixue_sr", patch.info["weixue_sr"])
+        cropped.save(out_path, "PNG", optimize=True, pnginfo=pnginfo)
+    else:
+        cropped.save(out_path, "PNG", optimize=True)
 
     bx1 = off_x + sx1 + rx1
     by1 = off_y + sy1 + ry1

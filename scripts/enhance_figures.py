@@ -31,7 +31,7 @@ from typing import Iterable, List, Tuple
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter, PngImagePlugin
 
-ENHANCE_VERSION = "v1"
+ENHANCE_VERSION = "v4"
 META_KEY = "weixue_enhanced"
 MAX_PNG_BYTES = 3_800_000  # Safely under online upload base64 cap (~4.19 MB raw)
 
@@ -131,15 +131,24 @@ def enhance_image(
         arr = arr0
 
     if mode == "diagram":
-        arr = _deblock_flat(arr, strength=0.50)
-        arr = _clean_neutral_paper(arr)
-        arr = _darken_ink(arr)
-        out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
-        # Gentle unsharp pass scaled by whether image was enlarged
-        radius = 1.15 if scale > 1.0 else 0.95
-        percent = 125 if scale > 1.0 else 95
-        out = out.filter(ImageFilter.UnsharpMask(radius=radius, percent=percent, threshold=6))
-        out = ImageEnhance.Contrast(out).enhance(1.04)
+        is_upscaled = scale > 1.20 or max(w, h) < 700
+        if is_upscaled:
+            # Clean Lanczos path for native-extracted diagrams: keep smooth anti-aliased lines
+            # without aggressive sharpening halos or blocky darkening.
+            arr = _clean_neutral_paper(arr)
+            arr = _darken_ink(arr)
+            out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+            out = out.filter(ImageFilter.UnsharpMask(radius=0.85, percent=48, threshold=8))
+            out = ImageEnhance.Contrast(out).enhance(1.03)
+        else:
+            arr = _deblock_flat(arr, strength=0.45)
+            arr = _clean_neutral_paper(arr)
+            arr = _darken_ink(arr)
+            out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+            radius = 1.0 if scale > 1.0 else 0.9
+            percent = 85 if scale > 1.0 else 65
+            out = out.filter(ImageFilter.UnsharpMask(radius=radius, percent=percent, threshold=7))
+            out = ImageEnhance.Contrast(out).enhance(1.04)
     else:
         # Continuous-tone photo: preserve natural shading and gradients
         arr = _deblock_flat(arr, strength=0.35)
@@ -172,6 +181,9 @@ def _process_one(args: tuple) -> dict:
             meta = getattr(im, "info", {}) or {}
             if not force and meta.get(META_KEY) == ENHANCE_VERSION:
                 return {"path": path, "status": "skipped", "mode": meta.get("weixue_enhance_mode", "?"), "old_bytes": old_bytes, "new_bytes": old_bytes, "scale": 1.0}
+            if not force and meta.get("weixue_sr"):
+                # Already super-resolved at native crop time via ONNX Real-ESRGAN: keep pure crisp output!
+                return {"path": path, "status": "skipped", "mode": "sr", "old_bytes": old_bytes, "new_bytes": old_bytes, "scale": 1.0}
             orig_size = im.size
             if dry_run:
                 arr0 = np.array(im.convert("RGB"), dtype=np.float32)

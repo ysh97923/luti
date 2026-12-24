@@ -2,7 +2,6 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import fs from 'node:fs'
 import path from 'node:path'
-import { execFile } from 'node:child_process'
 
 const WORKSPACE_ROOT = path.resolve(__dirname, '..')
 
@@ -36,45 +35,6 @@ export default defineConfig({
     {
       name: 'serve-workspace-assets',
       configureServer(server) {
-        // On-demand single-.docx preview renderer (avoids pre-converting hundreds of docx files upfront)
-        const inflightDocx = new Map<string, Promise<string>>()
-        server.middlewares.use('/api/docx-preview', (req, res) => {
-          const urlObj = new URL(req.url || '/', 'http://127.0.0.1')
-          const rel = (urlObj.searchParams.get('rel') || '').trim()
-          if (!rel || rel.includes('..') || !/\.docx?$/i.test(rel)) {
-            res.statusCode = 400
-            res.setHeader('Content-Type', 'application/json; charset=utf-8')
-            res.end(JSON.stringify({ error: 'Invalid rel parameter' }))
-            return
-          }
-          let job = inflightDocx.get(rel)
-          if (!job) {
-            const scriptPath = path.join(WORKSPACE_ROOT, 'scripts', 'render_single_docx.py')
-            job = new Promise<string>((resolve, reject) => {
-              execFile('python', [scriptPath, '--docx', rel], { cwd: WORKSPACE_ROOT }, (err, stdout, stderr) => {
-                inflightDocx.delete(rel)
-                if (err) {
-                  reject(new Error(stderr || err.message))
-                  return
-                }
-                const lastLine = stdout.trim().split(/\r?\n/).pop() || '{}'
-                resolve(lastLine)
-              })
-            })
-            inflightDocx.set(rel, job)
-          }
-          job
-            .then((jsonText) => {
-              res.setHeader('Content-Type', 'application/json; charset=utf-8')
-              res.end(jsonText)
-            })
-            .catch((e) => {
-              res.statusCode = 500
-              res.setHeader('Content-Type', 'application/json; charset=utf-8')
-              res.end(JSON.stringify({ error: String(e?.message || e) }))
-            })
-        })
-
         server.middlewares.use('/api/docs-inventory', (_req, res) => {
           const docsDir = path.join(WORKSPACE_ROOT, 'docs')
           const files: Array<{ relPath: string; name: string; folder: string; sizeBytes: number }> = []

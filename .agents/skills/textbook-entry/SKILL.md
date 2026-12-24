@@ -33,25 +33,21 @@ Use this branch whenever the source under `docs/` consists of `.docx` teacher re
   - **Bilingual / temp / non-question files**: skip `_S_B.docx` when English `_S_E.docx` exists; skip Word temp locks (`~$*`, `.~*`); skip Table of Contents (`*_Contents_*`) and teacher appendices (`*_Appendix*`); deduplicate byte-identical `Answers` files by MD5.
 - Write `books/<book_id>/sources.json` with `role` (`question` | `answer` | `solution`), `module`, `sub_dir`, `label`, and relative `path`.
 
-### Step D2: XML-First Structured Extraction, 3-Engine Formula Decode & `<wp:extent>` Capture (ZERO PDF Conversion Needed!)
+### Step D2: Per-Module Word COM Export -> Vector PDF -> 3x Pages
+- For large packs (multiple modules / 100+ `.docx` files), run `scripts/docx_to_pdf.py` **per module** (into `workspaces/<book_id>/<mod>/merged_source.pdf`, `page_map.json`, and `pages_3x/p001.png ...`) instead of one monolithic multi-thousand-page PDF:
+  ```powershell
+  python scripts/docx_to_pdf.py --manifest workspaces/<book_id>/<mod>/sources_mod.json
+  ```
+- Each item records its own `_meta.page_base = "/workspaces/<book_id>/<mod>/pages_3x"`, `_meta.total_pages`, and exact document ranges (`question_doc`, `answer_doc`, `analysis_doc`, each `{label, start_page, end_page}`), powering `review-app`'s **virtualized vertical scroll + lazy loading + 3-way linkage (`题目文档` / `答案文档` / `解析文档`)** seamlessly.
+
+### Step D3: Structured XML Extraction, 3-Engine Formula Decode & `<wp:extent>` Capture
 ```powershell
 python scripts/docx_extract.py --manifest books/<book_id>/sources.json
 ```
-Extracts hundreds of `.docx` files directly in ~15–20 seconds (NO Word COM / PDF conversion required):
+Automatically handles:
 - **3-Engine Formula-to-LaTeX**: MathType 6 (`MTEF v5`) + Equation Editor 3.0 (`MTEF v3`) + Word native OMML (`m:oMath`), plus Symbol-font recovery (`+ - = × ÷ < > ° ∠ △ ∴ ∵`).
 - **KaTeX Safety Fixes**: MathType left-brace `PILE` systems auto-convert to `\begin{cases}...\end{cases}` block math; split Word superscript runs (`^{15} ^{–} ^{2}`) merge cleanly into `^{15-2}` to prevent KaTeX double-superscript errors.
-- **Original Display Dimensions & Bitmaps**: copies lossless `word/media/*.png` to `raw_media/` and captures `<wp:extent cx cy>` (and VML fallback) into `media_extents` (`[w_css, h_css]`).
-
-### Step D3: Selective PDF Conversion — ONLY for Necessary Files!
-**NEVER blindly pre-convert all `.docx` files to PDF upfront!** Only run `scripts/docx_to_pdf.py` on the specific `.docx` files that genuinely need vector PDF rendering (e.g., chapters with Word grouped vector shapes `w:drawing`/`w:pict` requiring 3x figure cropping like `Workbook Ch6`):
-```powershell
-# Option A: Auto-select ONLY files with >= N Word vector drawings from docx_draft/_summary.json
-python scripts/docx_to_pdf.py --manifest books/<book_id>/sources.json --only-drawings 10
-
-# Option B: Explicitly specify only the few keys needing 3x vector cropping
-python scripts/docx_to_pdf.py --manifest books/<book_id>/sources.json --only-keys ch6_q ch6_sol rev_q
-```
-- **For all other `.docx` files (no pre-conversion needed!)**: simply record `source_docx` on `_meta.question_doc`, `_meta.answer_doc`, and `_meta.analysis_doc`. When a reviewer opens a question in `review-app`, `DocumentPane.vue` automatically calls `/api/docx-preview?rel=<source_docx>` (`scripts/render_single_docx.py`) to lazy-render **ONLY that single `.docx` on demand (~1s, cached forever)** into the virtualized vertical scroll view!
+- **Original Display Dimensions**: captures `<wp:extent cx cy>` (and VML fallback) into `media_extents` (`[w_css, h_css]`) alongside extracted lossless PNGs in `raw_media/`.
 
 ### Step D4: Clean Catalog Hierarchy, 3-Way Page Linkage & Logical Image Widths
 - **Catalog Naming Gate (MUST confirm Subject + Chapter Tree with user before online sync)**:

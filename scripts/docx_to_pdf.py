@@ -158,14 +158,7 @@ def render_merged_pdf_3x(pdf_path: str, out_dir: str, workers: int = 6, target_w
     return total
 
 
-def build_from_manifest(
-    manifest_path: str,
-    force_pdf: bool = False,
-    force_render: bool = False,
-    workers: int = 6,
-    only_keys: list[str] = None,
-    only_drawings_min: int = 0,
-):
+def build_from_manifest(manifest_path: str, force_pdf: bool = False, force_render: bool = False, workers: int = 6):
     with open(manifest_path, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
@@ -181,19 +174,6 @@ def build_from_manifest(
     os.makedirs(pages_dir, exist_ok=True)
 
     entries = cfg["sources"]
-    if only_keys:
-        key_set = set(only_keys)
-        entries = [e for e in entries if e.get("key") in key_set]
-    if only_drawings_min > 0:
-        summary_path = os.path.join(ws_dir, "docx_draft", "_summary.json")
-        if not os.path.exists(summary_path):
-            raise FileNotFoundError(f"Run docx_extract.py first so {summary_path} exists before --only-drawings")
-        summ = {x["key"]: x for x in json.load(open(summary_path, encoding="utf-8"))}
-        entries = [e for e in entries if summ.get(e.get("key"), {}).get("drawings", 0) >= only_drawings_min]
-        print(f"[docx_to_pdf] Selective mode (--only-drawings >= {only_drawings_min}): {len(entries)}/{len(cfg['sources'])} necessary docx files.")
-    if not entries:
-        print("[docx_to_pdf] No matching .docx files require PDF conversion. Skipping.")
-        return {"book_id": book_id, "total_pages": 0, "entries": []}
     pairs = []
     resolved = []
     for idx, entry in enumerate(entries, start=1):
@@ -263,23 +243,14 @@ def build_from_manifest(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="DOCX Branch Selective Converter: Word COM -> vector PDF -> 3x pages (only necessary files)")
+    parser = argparse.ArgumentParser(description="DOCX Branch Step 1: Word COM -> vector PDF -> merged_source.pdf -> 3x pages")
     parser.add_argument("--manifest", required=True, help="Path to books/<book_id>/sources.json")
-    parser.add_argument("--only-keys", nargs="*", help="Only convert specific source keys (selective PDF conversion)")
-    parser.add_argument("--only-drawings", type=int, default=0, help="Only convert docx files with >= N Word vector drawings in docx_draft/_summary.json")
-    parser.add_argument("--force-pdf", action="store_true", help="Re-export selected .docx files via Word COM")
-    parser.add_argument("--force-render", action="store_true", help="Re-render selected 3x page PNGs")
+    parser.add_argument("--force-pdf", action="store_true", help="Re-export all .docx files via Word COM")
+    parser.add_argument("--force-render", action="store_true", help="Re-render all 3x page PNGs")
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
     m_path = args.manifest if os.path.isabs(args.manifest) else os.path.join(ROOT, args.manifest)
-    build_from_manifest(
-        m_path,
-        force_pdf=args.force_pdf,
-        force_render=args.force_render,
-        workers=args.workers,
-        only_keys=args.only_keys,
-        only_drawings_min=args.only_drawings,
-    )
+    build_from_manifest(m_path, force_pdf=args.force_pdf, force_render=args.force_render, workers=args.workers)
 
 
 if __name__ == "__main__":

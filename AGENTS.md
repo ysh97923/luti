@@ -14,7 +14,7 @@ summary: Project rules, directory layout, and zero-context textbook question-ent
 1. **激活工作流技能与分支选择**：收到「开始录题 `docs/...`」「重建某书/某章」「精修切图」或「同步线上」等请求时，**必须先读取** [.agents/skills/textbook-entry/SKILL.md](.agents/skills/textbook-entry/SKILL.md) 与 [08-教材录题与章节标签规范.md](08-教材录题与章节标签规范.md)，再按源文档类型选择 **PDF 分支**（参考 `books/1A/`）或 **DOCX 分支**（参考 `books/1A_TR/`、`books/1A_WB/`、`scripts/parse_1a_tr.py`）。
 2. **PDF 答案反查 / DOCX 结构化去重**：
    - **PDF 分支**：禁止盲信空白 OCR 或盲猜题干；必须先渲染 3x 页面，人工/视觉逐页核对答案页列出的全部题号，按一题一记录、`(a)/(b)` 小问独立拆入 `item_list`，禁止 `[CC9 #1-3]` 类合并占位或 `? (check ...)` 未决标记。
-   - **DOCX 分支（XML 优先 · 仅必要文件做 PDF 转码）**：自动跳过已有解压目录的 `.zip`、已有同名 `.docx` 的 `.pdf`、双语重复稿 `_S_B.docx`、临时锁文件与 `Contents`/`Appendix` 非习题文件；默认走 `docx_extract.py`（直接读 XML + MTEF v5/v3 + OMML 三引擎公式解码 + `word/media/` 原图 + `<wp:extent>` 排版尺寸，**不预先批量转 PDF**）；**仅对含 Word 矢量组合图形需 3x 精裁的必要文件**运行 `docx_to_pdf.py --only-drawings / --only-keys`，其余文件由 `review-app` 通过 `/api/docx-preview`（`render_single_docx.py`）按需单份懒渲染缓存并支持三向联动与虚拟滚动。
+   - **DOCX 分支**：自动跳过已有解压目录的 `.zip`、已有同名 `.docx` 的 `.pdf`、双语重复稿 `_S_B.docx`、临时锁文件与 `Contents`/`Appendix` 非习题文件；通过 `docx_to_pdf.py`（按模块 Word COM 矢量导出）+ `docx_extract.py`（MTEF v5/v3 + OMML 三引擎公式解码 + `<wp:extent>` 排版尺寸采集）产出结构化草稿，并自动回填 `question_doc`/`answer_doc`/`analysis_doc` 实现核对台三向联动与虚拟滚动。
 3. **高清配图、逻辑显示宽度与拼板门禁**：
    - PDF/Word 矢量组合图经 `scripts/make_grid_pages.py` 标尺网格定位、`scripts/crop_3x_tool.py` 3x 精修并人工目视复验（无 `EDGE_CLIP_RISK`、无邻题文字串入、图文 1-to-1 对应）；
    - 图片节点按原排版 `<wp:extent>` 或 3x 比例写入逻辑 `width`（宽 `84px–440px`、高 `≤ 250px`），兼顾高清像素与正常阅读比例；

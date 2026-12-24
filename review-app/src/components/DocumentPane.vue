@@ -48,14 +48,28 @@
           {{ modeLinkedLabel }}
         </span>
         <span class="linked-title">{{ activeDocBanner }}</span>
-        <span v-if="docPageCount > 0" class="doc-range-chip">
-          共 {{ docPageCount }} 页 · 虚拟加载 {{ visibleSlots.length }} 页
+        <span v-if="activeDocRange" class="doc-range-chip">
+          共 {{ docPageCount }} 页
         </span>
+      </div>
+
+      <div v-if="mode === 'answer' && answerPages.length > 1 && !activeDocRange" class="ans-page-pills">
+        <span class="ans-pills-label">本章答案页：</span>
+        <button
+          v-for="ap in answerPages"
+          :key="ap"
+          type="button"
+          class="ans-pill"
+          :class="{ active: currentPage === ap }"
+          @click="emit('setPage', ap)"
+        >
+          p.{{ ap }}
+        </button>
       </div>
 
       <div class="doc-toolbar">
         <div class="nav-group">
-          <el-button size="small" :disabled="displayPage <= minNavPage" @click="stepPage(-1)">◀ 上页</el-button>
+          <el-button size="small" :disabled="currentPage <= minNavPage" @click="stepPage(-1)">◀ 上页</el-button>
           <span class="page-jump">
             p.
             <input
@@ -70,7 +84,7 @@
             <span v-if="activeDocRange" class="total-p">({{ activeDocRange.start_page }}–{{ activeDocRange.end_page }})</span>
             <span v-else-if="totalPages" class="total-p">/ {{ totalPages }}</span>
           </span>
-          <el-button size="small" :disabled="maxNavPage > 0 && displayPage >= maxNavPage" @click="stepPage(1)">
+          <el-button size="small" :disabled="maxNavPage > 0 && currentPage >= maxNavPage" @click="stepPage(1)">
             下页 ▶
           </el-button>
         </div>
@@ -86,67 +100,29 @@
       </div>
     </div>
 
-    <!-- True Virtualized Vertical Scroll Container (renders only viewport ± overscan pages) -->
-    <div ref="scrollBodyRef" class="doc-pane-body" @scroll.passive="onScroll">
-      <div v-if="!pagesBaseUrl || docPageCount === 0" class="doc-empty">
+    <div ref="scrollBodyRef" class="doc-pane-body">
+      <div v-if="!pageImgSrc" class="doc-empty">
         <el-empty description="请选择右侧章节或点击中间题目 / 答案 / 解析以对照原文档" />
       </div>
-
-      <div
-        v-else
-        class="doc-virtual-stage"
-        :style="{ height: `${totalStageHeight}px`, width: stageWidthStyle }"
-      >
-        <div
-          v-for="slot in visibleSlots"
-          :key="`${pagesBaseUrl}-${slot.pno}`"
-          class="doc-page-card"
-          :class="{
-            'is-target-page': slot.pno === currentPage,
-            'is-ans-target': slot.pno === currentPage && mode === 'answer',
-            'is-ana-target': slot.pno === currentPage && mode === 'analysis',
-          }"
-          :style="{
-            transform: `translateY(${slot.top}px)`,
-            height: `${cardHeight}px`,
-            width: `${renderedPageWidth}px`,
-          }"
-          @click="emit('setPage', slot.pno)"
-        >
-          <div class="doc-page-ribbon">
-            <span class="ribbon-idx">
-              第 {{ slot.idx + 1 }} / {{ docPageCount }} 页
-              <span class="ribbon-abs">(p.{{ slot.pno }})</span>
-            </span>
-            <span v-if="slot.pno === currentPage" class="ribbon-target-tag" :class="modeBadgeClass">
-              当前联动页
-            </span>
-          </div>
-          <div class="doc-page-img-wrap" :style="{ height: `${imgHeight}px` }">
-            <div v-if="!loadedSet.has(slot.src) && !errorSet.has(slot.src)" class="doc-page-skeleton">
-              正在按需加载第 {{ slot.pno }} 页...
-            </div>
-            <img
-              v-if="!errorSet.has(slot.src)"
-              :src="slot.src"
-              loading="lazy"
-              decoding="async"
-              class="doc-page-img"
-              :class="{ 'is-loaded': loadedSet.has(slot.src) }"
-              :alt="`Page ${slot.pno}`"
-              @load="markLoaded(slot.src)"
-              @error="markError(slot.src)"
-            />
-            <div v-else class="doc-err">未能加载页面图片：{{ slot.src }}</div>
-          </div>
-        </div>
+      <div v-else class="doc-canvas">
+        <div v-if="imgLoading && !imgError" class="doc-loading-bar">正在载入第 {{ currentPage }} 页...</div>
+        <img
+          :key="pageImgSrc"
+          :src="pageImgSrc"
+          :style="imgStyle"
+          class="doc-page-img"
+          :alt="`Page ${currentPage}`"
+          @error="onImgError"
+          @load="onImgLoad"
+        />
+        <div v-if="imgError" class="doc-err">未能加载原书页面图片：{{ pageImgSrc }}</div>
       </div>
     </div>
   </aside>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 export type DocMode = 'question' | 'answer' | 'analysis'
 
@@ -171,53 +147,12 @@ const emit = defineEmits<{
   (e: 'openModal'): void
 }>()
 
-const A4_RATIO = 297 / 210
-const RIBBON_H = 29
-const PAGE_GAP = 14
-const OVERSCAN = 1
-
 const scrollBodyRef = ref<HTMLElement | null>(null)
-const viewportWidth = ref(440)
-const viewportHeight = ref(720)
-const scrollTop = ref(0)
-
 const zoomMode = ref<'fit' | 'custom'>('fit')
 const zoom = ref(100)
 const pageInput = ref<number>(props.currentPage || 1)
-const scrolledPage = ref<number>(props.currentPage || 1)
-
-// Reactive load/error tracking for smooth skeleton fade-in
-const loadedSet = ref<Set<string>>(new Set())
-const errorSet = ref<Set<string>>(new Set())
-
-let resizeObserver: ResizeObserver | null = null
-let programmaticScrollUntil = 0
-
-function measureViewport() {
-  const el = scrollBodyRef.value
-  if (!el) return
-  // Subtract horizontal padding (24px) and tiny scrollbar allowance
-  viewportWidth.value = Math.max(240, el.clientWidth - 24)
-  viewportHeight.value = Math.max(300, el.clientHeight)
-}
-
-onMounted(() => {
-  measureViewport()
-  if (typeof ResizeObserver !== 'undefined' && scrollBodyRef.value) {
-    resizeObserver = new ResizeObserver(() => {
-      measureViewport()
-    })
-    resizeObserver.observe(scrollBodyRef.value)
-  }
-  scrollToPage(props.currentPage || minNavPage.value, false)
-})
-
-onBeforeUnmount(() => {
-  if (resizeObserver) {
-    resizeObserver.disconnect()
-    resizeObserver = null
-  }
-})
+const imgLoading = ref(false)
+const imgError = ref(false)
 
 const activeDocRange = computed<DocRange | null>(() => {
   const m = props.activeItem?._meta
@@ -240,117 +175,9 @@ const maxNavPage = computed(() => {
 })
 
 const docPageCount = computed(() => {
-  if (!props.pagesBaseUrl) return 0
-  const count = maxNavPage.value - minNavPage.value + 1
-  return count > 0 ? count : 0
+  if (!activeDocRange.value) return props.totalPages || 0
+  return Math.max(0, Number(activeDocRange.value.end_page) - Number(activeDocRange.value.start_page) + 1)
 })
-
-const renderedPageWidth = computed(() => {
-  if (zoomMode.value === 'fit') return viewportWidth.value
-  return Math.round((viewportWidth.value * zoom.value) / 100)
-})
-
-const stageWidthStyle = computed(() =>
-  zoomMode.value === 'fit' ? '100%' : `${renderedPageWidth.value}px`
-)
-
-const imgHeight = computed(() => Math.round(renderedPageWidth.value * A4_RATIO))
-const cardHeight = computed(() => imgHeight.value + RIBBON_H)
-const stride = computed(() => cardHeight.value + PAGE_GAP)
-const totalStageHeight = computed(() =>
-  docPageCount.value > 0 ? docPageCount.value * stride.value - PAGE_GAP : 0
-)
-
-function pageSrc(pno: number) {
-  return `${props.pagesBaseUrl}/p${String(pno).padStart(3, '0')}.png`
-}
-
-// Compute ONLY the pages currently in viewport ± OVERSCAN
-const visibleSlots = computed(() => {
-  const count = docPageCount.value
-  if (count === 0) return []
-  const st = stride.value
-  const firstIdx = Math.max(0, Math.floor(scrollTop.value / st) - OVERSCAN)
-  const lastIdx = Math.min(count - 1, Math.ceil((scrollTop.value + viewportHeight.value) / st) + OVERSCAN)
-  const startP = minNavPage.value
-  const out: Array<{ idx: number; pno: number; top: number; src: string }> = []
-  for (let i = firstIdx; i <= lastIdx; i++) {
-    const pno = startP + i
-    out.push({
-      idx: i,
-      pno,
-      top: i * st,
-      src: pageSrc(pno),
-    })
-  }
-  return out
-})
-
-const displayPage = computed(() => scrolledPage.value || props.currentPage || minNavPage.value)
-
-function onScroll() {
-  const el = scrollBodyRef.value
-  if (!el) return
-  scrollTop.value = el.scrollTop
-  if (Date.now() < programmaticScrollUntil) return
-  const idx = Math.max(0, Math.min(docPageCount.value - 1, Math.round(el.scrollTop / stride.value)))
-  const pno = minNavPage.value + idx
-  if (pno !== scrolledPage.value) {
-    scrolledPage.value = pno
-    pageInput.value = pno
-  }
-}
-
-function scrollToPage(pno: number, smooth = true) {
-  const el = scrollBodyRef.value
-  if (!el || docPageCount.value === 0) return
-  const clamped = Math.max(minNavPage.value, Math.min(maxNavPage.value, pno))
-  const idx = clamped - minNavPage.value
-  const targetTop = idx * stride.value
-  scrolledPage.value = clamped
-  pageInput.value = clamped
-  programmaticScrollUntil = Date.now() + (smooth ? 450 : 120)
-  nextTick(() => {
-    if (!scrollBodyRef.value) return
-    scrollBodyRef.value.scrollTo({
-      top: targetTop,
-      behavior: smooth ? 'smooth' : 'auto',
-    })
-    scrollTop.value = targetTop
-  })
-}
-
-watch(
-  () => [props.currentPage, props.mode, props.activeItem?.id, props.pagesBaseUrl, minNavPage.value, maxNavPage.value],
-  ([newP], oldVal) => {
-    const pno = Number(newP) || minNavPage.value
-    const docChanged =
-      !oldVal ||
-      oldVal[1] !== props.mode ||
-      oldVal[3] !== props.pagesBaseUrl ||
-      oldVal[4] !== minNavPage.value ||
-      oldVal[5] !== maxNavPage.value
-    // Instant jump when switching documents so viewport immediately mounts the exact target page
-    scrollToPage(pno, !docChanged)
-  },
-  { flush: 'post' }
-)
-
-function markLoaded(src: string) {
-  if (!loadedSet.value.has(src)) {
-    const next = new Set(loadedSet.value)
-    next.add(src)
-    loadedSet.value = next
-  }
-}
-
-function markError(src: string) {
-  if (!errorSet.value.has(src)) {
-    const next = new Set(errorSet.value)
-    next.add(src)
-    errorSet.value = next
-  }
-}
 
 const questionPage = computed(() => props.activeItem?._meta?.page || 0)
 const hasAnswerPage = computed(() => Boolean(props.activeItem?._meta?.answer_page || props.answerPages.length))
@@ -378,9 +205,9 @@ const modeBadgeClass = computed(() => {
   return 'is-q'
 })
 const modeBadgeText = computed(() => {
-  if (props.mode === 'answer') return `答案文档 · p.${displayPage.value}`
-  if (props.mode === 'analysis') return `解析文档 · p.${displayPage.value}`
-  return `题目文档 · p.${displayPage.value}`
+  if (props.mode === 'answer') return `答案文档 · p.${props.currentPage}`
+  if (props.mode === 'analysis') return `解析文档 · p.${props.currentPage}`
+  return `题目文档 · p.${props.currentPage}`
 })
 const modeLinkedLabel = computed(() => {
   if (props.mode === 'answer') return '已联动答案'
@@ -392,36 +219,63 @@ const activeDocBanner = computed(() => {
   return props.activeItem?.exercise?.title || props.activeItem?.id || ''
 })
 
+const pageImgSrc = computed(() => {
+  if (!props.currentPage || !props.pagesBaseUrl) return ''
+  return `${props.pagesBaseUrl}/p${String(props.currentPage).padStart(3, '0')}.png`
+})
+
+const imgStyle = computed(() => {
+  if (zoomMode.value === 'fit') return { width: '100%', height: 'auto' }
+  return { width: `${zoom.value}%`, maxWidth: 'none', height: 'auto' }
+})
+
+watch(
+  () => props.currentPage,
+  (val) => {
+    pageInput.value = val || minNavPage.value
+  }
+)
+
+watch(pageImgSrc, (src) => {
+  imgError.value = false
+  imgLoading.value = Boolean(src)
+  if (scrollBodyRef.value) scrollBodyRef.value.scrollTop = 0
+})
+
+function onImgLoad() {
+  imgLoading.value = false
+  imgError.value = false
+}
+
+function onImgError() {
+  imgLoading.value = false
+  imgError.value = true
+}
+
 function stepPage(delta: number) {
-  const next = Math.max(minNavPage.value, displayPage.value + delta)
+  const next = Math.max(minNavPage.value, props.currentPage + delta)
   const clamped = maxNavPage.value > 0 ? Math.min(maxNavPage.value, next) : next
   emit('setPage', clamped)
-  scrollToPage(clamped, true)
 }
 
 function commitPageInput() {
   const n = Number(pageInput.value)
   if (!Number.isFinite(n) || n < minNavPage.value) {
-    pageInput.value = displayPage.value
+    pageInput.value = props.currentPage
     return
   }
   const clamped = maxNavPage.value > 0 ? Math.min(maxNavPage.value, Math.round(n)) : Math.round(n)
   emit('setPage', clamped)
-  scrollToPage(clamped, true)
 }
 
 function adjustZoom(delta: number) {
-  const keepPage = displayPage.value
   zoomMode.value = 'custom'
   zoom.value = Math.min(250, Math.max(50, zoom.value + delta))
-  scrollToPage(keepPage, false)
 }
 
 function resetFit() {
-  const keepPage = displayPage.value
   zoomMode.value = 'fit'
   zoom.value = 100
-  scrollToPage(keepPage, false)
 }
 </script>
 
@@ -547,6 +401,32 @@ function resetFit() {
   border-radius: 999px;
   font-weight: 600;
 }
+.ans-page-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 12px;
+}
+.ans-pills-label {
+  color: #64748b;
+  font-size: 11.5px;
+}
+.ans-pill {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ans-pill.active {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+}
 .doc-toolbar {
   display: flex;
   align-items: center;
@@ -594,103 +474,31 @@ function resetFit() {
   background: #e2e8f0;
   padding: 12px;
 }
-.doc-virtual-stage {
-  position: relative;
-  margin: 0 auto;
-}
-.doc-page-card {
-  position: absolute;
-  left: 0;
-  top: 0;
-  background: #fff;
-  border: 2px solid transparent;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
-  box-sizing: border-box;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.doc-page-card.is-target-page {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
-}
-.doc-page-card.is-ans-target {
-  border-color: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
-}
-.doc-page-card.is-ana-target {
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
-}
-.doc-page-ribbon {
-  height: 27px;
+.doc-canvas {
+  min-height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 10px;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-  font-size: 11.5px;
-  color: #475569;
-  font-weight: 600;
-  box-sizing: border-box;
-}
-.ribbon-abs {
-  color: #94a3b8;
-  font-weight: 400;
-  margin-left: 4px;
-}
-.ribbon-target-tag {
-  padding: 1px 6px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-}
-.ribbon-target-tag.is-q {
-  background: #dbeafe;
-  color: #1d4ed8;
-}
-.ribbon-target-tag.is-ans {
-  background: #dcfce7;
-  color: #15803d;
-}
-.ribbon-target-tag.is-ana {
-  background: #ede9fe;
-  color: #6d28d9;
-}
-.doc-page-img-wrap {
-  position: relative;
-  width: 100%;
-  background: #fff;
-  overflow: hidden;
-}
-.doc-page-skeleton {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: #64748b;
-  background: linear-gradient(110deg, #f8fafc 30%, #f1f5f9 50%, #f8fafc 70%);
 }
 .doc-page-img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
   background: #fff;
-  opacity: 0;
-  transition: opacity 0.15s ease-in;
-}
-.doc-page-img.is-loaded {
-  opacity: 1;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  border-radius: 2px;
 }
 .doc-err {
-  padding: 24px 12px;
-  text-align: center;
+  margin-top: 12px;
   color: #dc2626;
   font-size: 12.5px;
+}
+.doc-loading-bar {
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  background: #fff;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #2563eb;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
 }
 .doc-empty {
   padding: 40px 12px;

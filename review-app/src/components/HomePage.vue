@@ -24,8 +24,8 @@
             <span class="kpi-label">已入库</span>
           </div>
           <div class="kpi-box muted">
-            <span class="kpi-num">{{ pendingDocs.length }}</span>
-            <span class="kpi-label">待录文档</span>
+            <span class="kpi-num">{{ pendingGroups.length }}</span>
+            <span class="kpi-label">待录目录</span>
           </div>
         </div>
       </div>
@@ -154,26 +154,69 @@
       </div>
       <el-empty v-else description="暂无已录题文档入口。请向 Agent 发送「开始录题 docs/xxx.pdf」" />
 
-      <!-- Pending docs/ inventory -->
-      <section v-if="pendingDocs.length" class="pending-section">
+      <!-- Pending docs/ inventory (grouped & collapsed by default to avoid DOM bloat) -->
+      <section v-if="pendingGroups.length" class="pending-section">
         <div class="pending-head">
           <div>
-            <h2 class="sec-heading">`docs/` 待录文档队列（{{ pendingDocs.length }}）</h2>
-            <p class="pending-sub">以下文档位于本地 `docs/` 目录且尚未生成录题入口，可复制指令直接发给 Agent 开始录题：</p>
+            <h2 class="sec-heading">
+              `docs/` 待录文档目录（{{ pendingGroups.length }} 个目录 / {{ pendingDocs.length }} 个文件）
+            </h2>
+            <p class="pending-sub">已按目录聚合且默认收起（已排除已录目录）。点击目录展开或直接复制录题指令发给 Agent：</p>
+          </div>
+          <div class="pending-actions">
+            <el-button size="small" @click="showPendingSection = !showPendingSection">
+              {{ showPendingSection ? '收起目录列表' : `展开目录列表 (${pendingGroups.length})` }}
+            </el-button>
           </div>
         </div>
 
-        <div class="pending-grid">
-          <div v-for="pf in pendingDocs" :key="pf.relPath" class="pending-card">
-            <div class="pc-left">
-              <div class="pc-title">{{ pf.name }}</div>
-              <div class="pc-meta">
-                <span>目录：{{ pf.folder }}</span>
-                <span>大小：{{ formatSize(pf.sizeBytes) }}</span>
+        <div v-if="showPendingSection" class="pending-group-list">
+          <div v-for="grp in pendingGroups" :key="grp.key" class="pending-group">
+            <div class="pg-head" @click="toggleGroup(grp.key)">
+              <div class="pg-title-row">
+                <span class="pg-arrow">{{ expandedGroups.has(grp.key) ? '▾' : '▸' }}</span>
+                <span class="pg-name">{{ grp.key }}</span>
+                <el-tag size="small" type="info" effect="plain">{{ grp.files.length }} 个文件</el-tag>
+                <span class="pg-meta">{{ formatSize(grp.totalBytes) }} · {{ grp.extSummary }}</span>
               </div>
-              <code class="pc-cmd">开始录题 {{ pf.relPath }}</code>
+              <el-button
+                size="small"
+                type="primary"
+                plain
+                @click.stop="copyCommand(grp.relDir)"
+              >
+                复制目录指令
+              </el-button>
             </div>
-            <el-button size="small" type="primary" plain @click="copyCommand(pf.relPath)">复制录题指令</el-button>
+
+            <div v-if="expandedGroups.has(grp.key)" class="pg-body">
+              <div class="pending-grid">
+                <div
+                  v-for="pf in grp.files.slice(0, groupLimits[grp.key] || 24)"
+                  :key="pf.relPath"
+                  class="pending-card"
+                >
+                  <div class="pc-left">
+                    <div class="pc-title" :title="pf.name">{{ pf.name }}</div>
+                    <div class="pc-meta">
+                      <span>{{ pf.folder }}</span>
+                      <span>{{ formatSize(pf.sizeBytes) }}</span>
+                    </div>
+                  </div>
+                  <el-button size="small" plain @click="copyCommand(pf.relPath)">复制指令</el-button>
+                </div>
+              </div>
+              <div v-if="grp.files.length > (groupLimits[grp.key] || 24)" class="pg-more">
+                <el-button
+                  size="small"
+                  link
+                  type="primary"
+                  @click="groupLimits[grp.key] = (groupLimits[grp.key] || 24) + 48"
+                >
+                  显示更多（已显示 {{ groupLimits[grp.key] || 24 }} / {{ grp.files.length }}）
+                </el-button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -199,6 +242,9 @@ const search = ref('')
 const fCategory = ref('全部')
 const docsInventory = ref<Array<{ relPath: string; name: string; folder: string; sizeBytes: number }>>([])
 const reviewProgress = ref<Record<string, { approved: number; total: number }>>({})
+const showPendingSection = ref(false)
+const expandedGroups = ref<Set<string>>(new Set())
+const groupLimits = ref<Record<string, number>>({})
 
 const documentList = computed(() => {
   if (props.documents.length) return props.documents
@@ -246,11 +292,52 @@ const totalOnline = computed(() =>
   documentList.value.reduce((acc, d) => acc + (typeof d.onlineCount === 'number' ? d.onlineCount : 0), 0)
 )
 
-const recordedPdfs = computed(() => new Set(documentList.value.map((d) => String(d.sourcePdf || '').replace(/\\/g, '/'))))
+const recordedSources = computed(() =>
+  documentList.value
+    .map((d) => String(d.sourcePdf || '').replace(/\\/g, '/').replace(/\/+$/, ''))
+    .filter(Boolean)
+)
 
 const pendingDocs = computed(() =>
-  docsInventory.value.filter((f) => !recordedPdfs.value.has(f.relPath.replace(/\\/g, '/')))
+  docsInventory.value.filter((f) => {
+    const p = f.relPath.replace(/\\/g, '/')
+    return !recordedSources.value.some((src) => p === src || p.startsWith(`${src}/`))
+  })
 )
+
+const pendingGroups = computed(() => {
+  const map = new Map<string, { key: string; relDir: string; files: typeof docsInventory.value; totalBytes: number; exts: Record<string, number> }>()
+  for (const f of pendingDocs.value) {
+    const parts = f.folder.split('/').filter(Boolean)
+    const key = parts.length >= 2 ? `${parts[0]} / ${parts[1]}` : (parts[0] || '根目录')
+    const relDir = key === '根目录' ? 'docs' : `docs/${parts.slice(0, Math.min(2, parts.length)).join('/')}`
+    let grp = map.get(key)
+    if (!grp) {
+      grp = { key, relDir, files: [], totalBytes: 0, exts: {} }
+      map.set(key, grp)
+    }
+    grp.files.push(f)
+    grp.totalBytes += f.sizeBytes || 0
+    const ext = (f.name.match(/\.[^.]+$/)?.[0] || '').toLowerCase() || '其他'
+    grp.exts[ext] = (grp.exts[ext] || 0) + 1
+  }
+  return Array.from(map.values())
+    .sort((a, b) => a.key.localeCompare(b.key, 'zh-CN'))
+    .map((g) => ({
+      ...g,
+      extSummary: Object.entries(g.exts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(', '),
+    }))
+})
+
+function toggleGroup(key: string) {
+  const next = new Set(expandedGroups.value)
+  if (next.has(key)) next.delete(key)
+  else next.add(key)
+  expandedGroups.value = next
+}
 
 onMounted(async () => {
   // Read local review progress per default dataset
@@ -587,21 +674,82 @@ async function copyCommand(relPath: string) {
   padding-top: 22px;
   border-top: 1px solid #e5e7eb;
 }
+.pending-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
 .pending-sub {
-  margin: 4px 0 14px;
+  margin: 4px 0 0;
   font-size: 12.5px;
   color: #6b7280;
 }
-.pending-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+.pending-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pending-group {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.pg-head {
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.pg-head:hover {
+  background: #f8fafc;
+}
+.pg-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.pg-arrow {
+  color: #64748b;
+  font-size: 12px;
+  width: 14px;
+}
+.pg-name {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 13.5px;
+}
+.pg-meta {
+  font-size: 12px;
+  color: #64748b;
+}
+.pg-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid #f1f5f9;
+  background: #fafbfc;
+}
+.pg-more {
+  margin-top: 10px;
+  text-align: center;
+}
+.pending-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 10px;
 }
 .pending-card {
   background: #fff;
   border: 1px dashed #cbd5e1;
   border-radius: 8px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -614,28 +762,17 @@ async function copyCommand(relPath: string) {
 .pc-title {
   font-weight: 600;
   color: #1f2937;
-  font-size: 13.5px;
+  font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .pc-meta {
   display: flex;
+  justify-content: space-between;
   gap: 12px;
-  font-size: 12px;
-  color: #6b7280;
-  margin: 3px 0 6px;
-}
-.pc-cmd {
-  display: inline-block;
   font-size: 11.5px;
-  background: #f1f5f9;
-  color: #334155;
-  padding: 2px 6px;
-  border-radius: 4px;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: #6b7280;
+  margin-top: 3px;
 }
 </style>

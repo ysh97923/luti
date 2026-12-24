@@ -27,7 +27,7 @@
           <el-select v-model="currentDatasetId" size="small" style="width: 300px" @change="() => switchDataset(true)">
             <el-option v-for="d in datasets" :key="d.id" :label="d.label" :value="d.id" />
           </el-select>
-          <span class="fh-tip">提示：点击题干联动原题页，点击绿色「参考答案」联动答案页</span>
+          <span class="fh-tip">提示：点击题干联动题目文档，点击「参考答案」联动答案文档，点击「题目解析」联动解析文档</span>
         </div>
         <div class="fh-actions">
           <el-button @click="toggleDocPane">{{ showDocPane ? '收起左栏文档' : '展开左栏文档' }}</el-button>
@@ -128,6 +128,7 @@
               @view-page="openPageModal"
               @focus-question="focusQuestion"
               @focus-answer="focusAnswer"
+              @focus-analysis="focusAnalysis"
               @set-status="handleSetStatus"
               @save-inline="handleSaveEdit"
             />
@@ -235,7 +236,7 @@ const centerListRef = ref<HTMLElement | null>(null)
 const showDocPane = ref(true)
 const docPaneWidthPx = ref(480)
 const activeItemId = ref('')
-const docMode = ref<'question' | 'answer'>('question')
+const docMode = ref<'question' | 'answer' | 'analysis'>('question')
 const docPage = ref(1)
 
 const pageModalOpen = ref(false)
@@ -533,7 +534,9 @@ const activePagesBaseUrl = computed(() => {
   )
 })
 
-const totalPages = computed(() => Number(sourceMeta.value?.total_pages || currentDataset.value?.totalPages || 0))
+const totalPages = computed(() =>
+  Number(activeItem.value?._meta?.total_pages || sourceMeta.value?.total_pages || currentDataset.value?.totalPages || 0)
+)
 
 function focusQuestion(item: any) {
   showDocPane.value = true
@@ -560,10 +563,29 @@ function focusAnswer(item: any) {
   }
 }
 
-function setDocMode(mode: 'question' | 'answer') {
+function focusAnalysis(item: any) {
+  showDocPane.value = true
+  activeItemId.value = item.id
+  const sp = Number(
+    item._meta?.analysis_page ||
+      item._meta?.analysis_doc?.start_page ||
+      item._meta?.answer_page ||
+      0
+  )
+  if (sp > 0) {
+    docMode.value = 'analysis'
+    docPage.value = sp
+  } else {
+    ElMessage.info('该题暂无绑定解析文档')
+  }
+}
+
+function setDocMode(mode: 'question' | 'answer' | 'analysis') {
   if (!activeItem.value) return
   if (mode === 'answer') {
     focusAnswer(activeItem.value)
+  } else if (mode === 'analysis') {
+    focusAnalysis(activeItem.value)
   } else {
     focusQuestion(activeItem.value)
   }
@@ -579,7 +601,7 @@ function toggleDocPane() {
 
 function openCurrentDocModal() {
   if (!docPage.value) return
-  const modeTxt = docMode.value === 'answer' ? '答案页' : '原题页'
+  const modeTxt = docMode.value === 'answer' ? '答案文档' : docMode.value === 'analysis' ? '解析文档' : '题目文档'
   pageModalTitle.value = `${activeItem.value?.exercise?.title || '文档对照'} — ${modeTxt} 第 ${docPage.value} 页`
   pageModalSrc.value = `${activePagesBaseUrl.value}/p${String(docPage.value).padStart(3, '0')}.png`
   pageModalOpen.value = true
@@ -813,7 +835,7 @@ async function resetLocal() {
 .topic-list-container {
   flex: 1;
   overflow-y: auto;
-  padding: 14px 16px;
+  padding: 0 16px 14px;
 }
 .topic-list-pagination {
   padding: 10px 16px;

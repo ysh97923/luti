@@ -225,8 +225,7 @@ def collect_figure_paths(workspace: str = None, dirs: Iterable[str] = None) -> L
     paths: List[str] = []
     if workspace:
         patterns = [
-            os.path.join(workspace, "ch*", "figures", "*.png"),
-            os.path.join(workspace, "bonus", "figures", "*.png"),
+            os.path.join(workspace, "*", "figures", "*.png"),
             os.path.join(workspace, "figures", "*.png"),
         ]
         for pat in patterns:

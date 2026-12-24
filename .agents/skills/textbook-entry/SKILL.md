@@ -15,12 +15,70 @@ Follow this playbook sequentially whenever the user asks to record or rebuild an
 ## Before You Start
 
 1. Read [08-教材录题与章节标签规范.md](../../../08-教材录题与章节标签规范.md) for the mandatory business-tag & chapter hierarchy rules (two-digit zero-padded sequence codes `01`, `01.01`, question `seq = "01".."99"`).
-2. Check if [books/1A/build_book.py](../../../books/1A/build_book.py) and `books/1A/build_ch1.py` exist as the canonical reference implementation.
+2. Choose the right upstream branch before extracting (both branches converge into the exact same downstream contract: `books/<book_id>/` -> `weixue_builder.py` -> `enhance_figures.py` -> `review-app` -> `sync_to_online.py`):
+   - **PDF Branch** (scanned / native PDF books or exam papers): follow Step 1–7 below; reference `books/1A/build_book.py`.
+   - **DOCX Branch** (teacher resource `.docx` packs such as Workbook, Question Bank, Lesson Worksheets, Further Practice, Test Paper, Exam, Bridging, All-in-one Exam Pack): follow the **DOCX Upstream Branch (Step D1–D6)** below, then merge into Step 5–7; reference `books/1A_TR/sources.json`, `scripts/parse_1a_tr.py`, and `books/1A_WB/`.
 3. For detailed MCP tool signatures, online IDs (`subject_id=9`, `group_id=60`, `tag_parent_id=2138`), `update-exercise` constraints, and Portable Text node rules, read [references/mcp-and-schema-guide.md](./references/mcp-and-schema-guide.md) BEFORE building online payloads or running `sync_to_online.py`.
 
 ---
 
-## Step 1: Identify Target Book ID & Render 3x Source Pages
+## DOCX Upstream Branch (For `.docx` Teacher Resource Packs, Step D1–D6)
+
+Use this branch whenever the source under `docs/` consists of `.docx` teacher resource packs:
+
+### Step D1: Inventory, Deduplicate & Generate `books/<book_id>/sources.json`
+- Scan the target folder recursively and apply strict deduplication rules:
+  - **`.zip` archives**: ignore if a same-name extracted directory already exists; unzip ONLY archives that have no extracted directory.
+  - **`.pdf` files**: ignore if a same-name `.docx` exists; keep only unique PDFs without a `.docx` counterpart.
+  - **Bilingual / temp / non-question files**: skip `_S_B.docx` when English `_S_E.docx` exists; skip Word temp locks (`~$*`, `.~*`); skip Table of Contents (`*_Contents_*`) and teacher appendices (`*_Appendix*`); deduplicate byte-identical `Answers` files by MD5.
+- Write `books/<book_id>/sources.json` with `role` (`question` | `answer` | `solution`), `module`, `sub_dir`, `label`, and relative `path`.
+
+### Step D2: Per-Module Word COM Export -> Vector PDF -> 3x Pages
+- For large packs (multiple modules / 100+ `.docx` files), run `scripts/docx_to_pdf.py` **per module** (into `workspaces/<book_id>/<mod>/merged_source.pdf`, `page_map.json`, and `pages_3x/p001.png ...`) instead of one monolithic multi-thousand-page PDF:
+  ```powershell
+  python scripts/docx_to_pdf.py --manifest workspaces/<book_id>/<mod>/sources_mod.json
+  ```
+- Each item records its own `_meta.page_base = "/workspaces/<book_id>/<mod>/pages_3x"`, `_meta.total_pages`, and exact document ranges (`question_doc`, `answer_doc`, `analysis_doc`, each `{label, start_page, end_page}`), powering `review-app`'s **virtualized vertical scroll + lazy loading + 3-way linkage (`题目文档` / `答案文档` / `解析文档`)** seamlessly.
+
+### Step D3: Structured XML Extraction, 3-Engine Formula Decode & `<wp:extent>` Capture
+```powershell
+python scripts/docx_extract.py --manifest books/<book_id>/sources.json
+```
+Automatically handles:
+- **3-Engine Formula-to-LaTeX**: MathType 6 (`MTEF v5`) + Equation Editor 3.0 (`MTEF v3`) + Word native OMML (`m:oMath`), plus Symbol-font recovery (`+ - = × ÷ < > ° ∠ △ ∴ ∵`).
+- **KaTeX Safety Fixes**: MathType left-brace `PILE` systems auto-convert to `\begin{cases}...\end{cases}` block math; split Word superscript runs (`^{15} ^{–} ^{2}`) merge cleanly into `^{15-2}` to prevent KaTeX double-superscript errors.
+- **Original Display Dimensions**: captures `<wp:extent cx cy>` (and VML fallback) into `media_extents` (`[w_css, h_css]`) alongside extracted lossless PNGs in `raw_media/`.
+
+### Step D4: Clean Catalog Hierarchy, 3-Way Page Linkage & Logical Image Widths
+- **Catalog Naming Gate (MUST confirm Subject + Chapter Tree with user before online sync)**:
+  - Once the top-level `chapter_version` already carries the book code & language (e.g., `教图 创新数学【教师资源 英文版】 1A`), **NEVER repeat `1A`, `1A01`, `_E`, `_S_E`, `_Main_E`, or nested zip folder paths** in Level-1/Level-2 chapter names!
+  - Use clean publication-grade English titles (2-level tree: `01 Workbook`, `02 Question Bank`, `03 Lesson Worksheets`, …, `12 All-in-one Exam Pack` -> clean leaf names like `1.1 Divisibility`, `Basic · 1.1`, `Chapter Test 2 (Pre)`, `01 Numbers and Arithmetic Operations`), max leaf length ≤ 60 chars.
+  - Guarantee continuous unique `qnum` (`1..N`) and `seq` (`01..N`) inside every `(chapter_name, section_name)` leaf so online `rb_by_key` never collides.
+- **Parsing & Formatting Rules** (reference `scripts/parse_1a_tr.py`):
+  - Separate `_Sol` documents containing repeated stems + `Answer:` + `Solution:` via `parse_sol_file_maps()` so `answer` gets ONLY the clean final answer (no `=`, no `1A` mark, no stem leak) and `analysis` gets ONLY the solution steps.
+  - Escape HKD currency `$` (e.g., `\$1250`, `\$x and \$y`) so inline math `$...$` never breaks.
+  - Auto-map exact `page`, `answer_page`, and `analysis_page` by probing each module's `merged_source.pdf` text layer within the doc's `[start_page, end_page]`.
+  - Write logical CSS display width (`width` and `styles.width`, scaled ~1.35× from `<wp:extent>`, clamped to width `84px–440px` and height `≤ 250px`; for 3x vector crops, `natural_width / 2.6`) via `weixue_builder.py` so Retina-crisp assets render at natural reading size both in `review-app` and online!
+  - For modules with heavy Word vector shapes (`w:drawing`/`w:pict`, like Workbook Ch6), follow the 0–1000 grid + `crop_3x_tool.py` + AI visual verification flow (reference `books/1A_WB/`).
+  - Output BOTH `workspaces/<book_id>/full_book_items.json` AND `workspaces/<book_id>/full_book_mcp_import.json`.
+
+### Step D5: Non-Bloated HD Figure Repair (Mandatory)
+- For DOCX native bitmaps, run HD repair WITHOUT blindly upscaling print-DPI diagrams to `1100px`:
+  ```powershell
+  python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-min-edge 360 --max-scale 2.0 --force
+  ```
+  Performs chroma-aware white-paper cleanup, fine-ink darkening, and crisp unsharp repair across all figures while only gently upscaling genuinely tiny `< 360px` crops (keeping OSS payloads compact and sharp).
+
+### Step D6: Pre-Sync Invariants, Review-App QA & Online Sync
+- Verify all invariants before dry-run: `len(items) == len(mcp_list)`, `dups == 0`, `bad_book_code_in_chapters == []`, `empty_ans == 0`, `missing_imgs == 0`.
+- Preview in `review-app` (`http://127.0.0.1:5501/?doc=<book_id>_full`): verify virtualized left-pane vertical scroll, 3-way linkage (`题目文档` / `答案文档` / `解析文档`), sticky `.topic-header`, logical figure widths, and KaTeX rendering.
+- Run dry-run first: `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --ensure-catalog`.
+  - *Note*: On large trees (200+ leaf nodes), `chapter_import_tree` may finish committing ~4–5s asynchronously; if the first `chapter_list` read raises leaf missing right after import, re-run the same dry-run command once to confirm `leaves == expected`, `qnum_tags == max_qnum`, 100% OSS upload, and clean `[Plan]`.
+- Execute live sync (`--execute`) and verify final `[Verified] online == local, missing_map == 0` plus `onlineCount` updated in `workspaces/manifest.json`.
+
+---
+
+## Step 1 (PDF Branch): Identify Target Book ID & Render 3x Source Pages
 
 Choose a short `<book_id>` (e.g., `1B`, `2A`, `2B`, `exam_2025`) matching the target file under `docs/`.
 

@@ -45,7 +45,15 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
         for fig in figs:
             if not fig:
                 continue
-            ikey = make_key(f"{seed_prefix}_img_{fig}")
+            if isinstance(fig, dict):
+                fname = fig.get("file") or fig.get("src") or ""
+                img_w = fig.get("width") or "auto"
+            else:
+                fname = str(fig)
+                img_w = "auto"
+            if not fname:
+                continue
+            ikey = make_key(f"{seed_prefix}_img_{fname}")
             blocks.append({
                 "_key": f"{ikey}-blk",
                 "_type": "block",
@@ -53,16 +61,16 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
                 "children": [{
                     "_type": "image",
                     "_key": ikey,
-                    "src": f"{fig_url_prefix}/{fig}" if fig_url_prefix else fig,
+                    "src": f"{fig_url_prefix}/{fname}" if fig_url_prefix else fname,
                     "asset": None,
                     "status": "success",
-                    "caption": fig,
-                    "styles": {"display": "block", "alignment": "center", "verticalAlign": "baseline", "width": "auto", "height": "auto"},
+                    "caption": fname,
+                    "styles": {"display": "block", "alignment": "center", "verticalAlign": "baseline", "width": img_w, "height": "auto"},
                     "display": "block",
                     "alignment": "center",
-                    "width": "auto",
+                    "width": img_w,
                     "height": "auto",
-                    "_local_file": fig,
+                    "_local_file": fname,
                 }],
                 "markDefs": [],
             })
@@ -146,6 +154,8 @@ class ChapterBuilder:
         title_num=None,
         flags=None,
         answer_page=None,
+        analysis=None,
+        analysis_figure=None,
     ):
         seq = f"{qnum:02d}"
         qid = f"{self.ws_sub}_{section_key}_{seq}"
@@ -183,13 +193,18 @@ class ChapterBuilder:
                     "is_right": idx in cset,
                 })
             plain = to_plain(stem)
+            ana_pt = (
+                text_to_pt(analysis, f"{qid}_ana", figure=analysis_figure, fig_url_prefix=self.fig_url_prefix)
+                if (analysis or analysis_figure)
+                else []
+            )
             item_list.append({
                 "id": 0,
                 "type_code": qtype,
                 "sort": 1,
                 "text": text_to_pt(stem, f"{qid}_stem", figure=figure, fig_url_prefix=self.fig_url_prefix),
                 "options": opts,
-                "analysis": [],
+                "analysis": ana_pt,
                 "plain_text": plain,
                 "search_text": plain,
                 "text_is_rich": True,
@@ -200,6 +215,16 @@ class ChapterBuilder:
             if stem_parts:
                 _, ans_parts = split_parts(answer)
                 ans_map = {lbl: seg for lbl, seg in ans_parts}
+                ana_map = {}
+                if isinstance(analysis, dict):
+                    ana_map = {k.strip("() "): v for k, v in analysis.items()}
+                elif isinstance(analysis, str) and analysis.strip():
+                    _, ana_parts = split_parts(analysis)
+                    if ana_parts:
+                        ana_map = {lbl: seg for lbl, seg in ana_parts}
+                    else:
+                        ana_map = {"a": analysis}
+                ana_fig_map = analysis_figure if isinstance(analysis_figure, dict) else {}
                 if prefix or figure:
                     content = text_to_pt(prefix, f"{qid}_content", figure=figure, fig_url_prefix=self.fig_url_prefix)
                 for idx, (lbl, seg) in enumerate(stem_parts, start=1):
@@ -208,6 +233,15 @@ class ChapterBuilder:
                         a_text = a_text[len(f"({lbl})"):].strip()
                     elif not a_text and idx == 1 and answer:
                         a_text = answer
+                    ana_text = ana_map.get(lbl, "")
+                    if ana_text.startswith(f"({lbl})"):
+                        ana_text = ana_text[len(f"({lbl})"):].strip()
+                    ana_fig = ana_fig_map.get(lbl) if isinstance(analysis_figure, dict) else (analysis_figure if idx == 1 else None)
+                    ana_pt = (
+                        text_to_pt(ana_text, f"{qid}_ana{idx}", figure=ana_fig, fig_url_prefix=self.fig_url_prefix)
+                        if (ana_text or ana_fig)
+                        else []
+                    )
                     plain = to_plain(seg)
                     item_list.append({
                         "id": 0,
@@ -215,7 +249,7 @@ class ChapterBuilder:
                         "sort": idx,
                         "text": text_to_pt(seg, f"{qid}_sq{idx}"),
                         "answer": text_to_pt(a_text, f"{qid}_ans{idx}"),
-                        "analysis": [],
+                        "analysis": ana_pt,
                         "plain_text": plain,
                         "search_text": plain,
                         "text_is_rich": True,
@@ -223,13 +257,19 @@ class ChapterBuilder:
                     })
             else:
                 plain = to_plain(stem)
+                ana_str = analysis if isinstance(analysis, str) else ""
+                ana_pt = (
+                    text_to_pt(ana_str, f"{qid}_ana", figure=analysis_figure, fig_url_prefix=self.fig_url_prefix)
+                    if (ana_str or analysis_figure)
+                    else []
+                )
                 item_list.append({
                     "id": 0,
                     "type_code": "short_answer",
                     "sort": 1,
                     "text": text_to_pt(stem, f"{qid}_stem", figure=figure, fig_url_prefix=self.fig_url_prefix),
                     "answer": text_to_pt(answer, f"{qid}_ans"),
-                    "analysis": [],
+                    "analysis": ana_pt,
                     "plain_text": plain,
                     "search_text": plain,
                     "text_is_rich": True,

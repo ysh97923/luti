@@ -1,20 +1,72 @@
-# 标准化教材录题运行模式（SOP）
+# 标准化教材与教师资源录题运行模式（双分支 SOP：PDF 分支 + DOCX 分支）
 
-当用户提出 **「开始录题 `docs/xxx`」**（支持首次入库或重构全量覆盖）时，严格按以下 6 个阶段执行。
+本工程采用 **「上游双分支（PDF / DOCX）→ 统一中间契约 → 下游 100% 共享（静态审计 / 配图增强 / review-app 三栏审核页 / 线上同步）」** 架构。
+当用户提出 **「开始录题 `docs/xxx`」** 时，先判断源文档形态：
+- **PDF 分支**：扫描版 / 纯 PDF 教材或试卷（沿用现有 3x 页面渲染 + AI 视觉读题 + 3x 切图/超分流程）。
+- **DOCX 分支**：教师资源 `.docx` 文档包（如 Workbook、Question Bank、Test paper、ExamPack 等，含原题/简答/SolQAS 详解），走 Word COM 矢量导出合卷 + `docx_extract.py` 结构化与三引擎公式直转 LaTeX（MathType MTEF v5 / MTEF v3 / Word OMML）+ 矢量 3x 精裁 + AI 视觉复核。
 
 ---
 
 ## 一、目录与 Git 边界约定
 
 - **永不入库大文件**：`docs/` 原文档及附件、`workspaces/` 全部渲染页/切图/拼板/中间 JSON、`_archive/`、`node_modules/` 均由 `.gitignore` 忽略。
-- **代码与配方可复现**：通用工具沉淀于 `scripts/`，单本教材的章节定义与精修裁切坐标沉淀于 `books/<book_id>/`。
-- **关键数据字段契约**：
-  - 每道题的 `_meta` 必须包含：`page`（原题物理 PDF 页码）、`answer_page`（精确答案物理 PDF 页码）、`chapter_answer_pages`（所在章答案页列表）、`page_base`（统一指向 `/workspaces/<book_id>/pages_3x`）。
+- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；共享下游：`weixue_builder.py`、`enhance_figures.py`、`audit_dataset.py`、`sync_to_online.py`），单本资料配方沉淀于 `books/<book_id>/`。
+- **关键数据字段契约（两条分支完全一致）**：
+  - 每道题的 `_meta` 必须包含：`page`（原题物理 PDF 页码）、`answer_page`（精确答案/详解物理 PDF 页码）、`chapter_answer_pages`（所在章答案/详解页列表）、`page_base`（统一指向 `/workspaces/<book_id>/pages_3x`）。
+  - DOCX 教师资源如含步骤详解（如 `SolQAS`），同步写入 `item_list[*].analysis`（`ChapterBuilder.add(..., analysis=..., analysis_figure=...)`），与 `review-app` 和 `sync_to_online.py` 无缝兼容。
   - 业务标签和序号严格对齐 [08-教材录题与章节标签规范.md](./08-教材录题与章节标签规范.md)。
 
 ---
 
-## 二、端到端六步执行流水线
+## 二、DOCX 分支完整流水线（Step D1–D6，面向教师资源 `.docx` 文档包）
+
+### Step D1：目录盘点、去重与清单生成（`books/<book_id>/sources.json`）
+- 递归扫描 `docs/` 目标目录并严格去重：
+  - 已有同名解压目录的 `.zip` 直接忽略（仅解压尚未解压的 `.zip`）；
+  - 已有同名 `.docx` 的 `.pdf` 直接忽略（仅保留无 `.docx` 对应的独有 PDF）；
+  - 跳过双语重复稿 `_S_B.docx`（当英文 `_S_E.docx` 存在时）、Word 临时锁文件（`~$*` / `.~*`）、目录页（`*_Contents_*`）与教师附录（`*_Appendix*`）；同 MD5 重复 `Answers` 文件只保留一份。
+- 生成 `books/<book_id>/sources.json`（标明 `module`、`sub_dir`、`role`: `question`/`answer`/`solution`、`label`、`path`）。
+
+### Step D2：按模块 Word COM 无损导出 + 3x 矢量页图渲染
+- 大体量教师资源包**按模块分批**调用 `scripts/docx_to_pdf.py`（避免合并数千页单 PDF），每个模块产出 `workspaces/<book_id>/<mod>/merged_source.pdf`、`page_map.json` 和 `pages_3x/p001.png ...`：
+  ```powershell
+  python scripts/docx_to_pdf.py --manifest workspaces/<book_id>/<mod>/sources_mod.json
+  ```
+- 每题记录独立 `_meta.page_base`、`_meta.total_pages` 与三套文档页码区间（`question_doc` / `answer_doc` / `analysis_doc`），直接驱动 `review-app` 左栏**虚拟列表连续滚动 + 按需懒加载 + 题目/答案/解析三向联动**。
+
+### Step D3：结构化抽取、三引擎公式直转与 `<wp:extent>` 排版尺寸采集
+```powershell
+python scripts/docx_extract.py --manifest books/<book_id>/sources.json
+```
+自动完成：
+- **三引擎公式直转 LaTeX**：MathType 6 (`MTEF v5`) + Equation Editor 3.0 (`MTEF v3`) + Word 原生 OMML (`m:oMath`) + Symbol 字体符号恢复；
+- **KaTeX 语法清洗**：MathType 左大括号方程组自动转 `\begin{cases}...\end{cases}` 块级公式；Word 拆分连续上标 run 自动合并（避免双上标报红）；
+- **原始排版尺寸采集**：读取 `<wp:extent>` / VML 尺寸写入 `media_extents`，同时将无损位图提取至 `raw_media/`。
+
+### Step D4：精简章节目录规划、三向页码映射与逻辑配图宽度
+- **目录命名规范（入库前必须向用户输出「学科 + 完整章节树」确认）**：
+  - 顶层 `chapter_version` 已包含册次与语言（如 `教图 创新数学【教师资源 英文版】 1A`）时，一级与二级章节名**严禁再重复出现 `1A`/`1A01`、`_E`/`_S_E`/`_Main_E` 或压缩包套娃目录**；
+  - 采用清晰的二级教学目录结构（如 `01 Workbook` → `12 All-in-one Exam Pack`）与正式英文章节/单元标题，保证每个叶子章节下 `qnum`（`1..N`）与 `seq` 连续唯一。
+- **解析与格式规范**（参考 [scripts/parse_1a_tr.py](./scripts/parse_1a_tr.py) 与 `books/1A_WB/`）：
+  - `_Sol` 文档经 `parse_sol_file_maps()` 分离重复题干、`Answer:` 与 `Solution:`，去除 `Public Exam Reference:` 串行与评分标记；港币 `$` 统一转义为 `\$`；
+  - 读取各模块 `merged_source.pdf` 文本层，自动回填每题精确 `page`、`answer_page`、`analysis_page`；
+  - 根据 `<wp:extent>`（按 ~1.35× 换算，宽 `84px–440px`、高 `≤ 250px`；3x 矢量精裁图按 `自然宽 / 2.6`）写入图片节点的 `width` 与 `styles.width`，兼顾 Retina 锐利度与正常阅读尺寸；
+  - 含大量 Word 矢量组合图形的模块（如 `Workbook Ch6`）结合 0–1000 网格 + `crop_3x_tool.py` + AI 目视复核精裁；
+  - 同步产出 `full_book_items.json` 与 `full_book_mcp_import.json`。
+
+### Step D5：无膨胀高清配图修复
+```powershell
+python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-min-edge 360 --max-scale 2.0 --force
+```
+对全部配图执行去白底杂色 + 细墨迹加深 + 柔和锐化修复，仅对真正 `< 360px` 的小图做轻度补足（不将原生印刷图无脑拉大到 `1100px`），体积紧凑且锐利。
+
+### Step D6：核对台抽检与线上幂等入库
+- 核对前置不变量（`dups=0`、`bad_book_code=[]`、`empty_ans=0`、`missing_imgs=0`），在 `review-app` 抽检虚拟列表滚动、三向联动、粘性头部与逻辑图宽；
+- 按下方 **Step 6** 先执行 `--ensure-catalog` 干跑（大目录 200+ 叶子节点首次 `chapter_import_tree` 若异步落库延迟，等待数秒重跑一次干跑即可确认 `leaves`、`qnum_tags`、OSS 上传与 `[Plan]`），确认无误后再 `--execute` 批量入库并回查 `online == local, missing_map == 0`。
+
+---
+
+## 三、PDF 分支端到端六步执行流水线（Step 4–6 与 DOCX 分支完全共享）
 
 ### Step 1：3 倍高清整页渲染与目录 / 答案页测绘
 1. 将原 PDF 全部物理页以 3 倍清晰度渲染至 `workspaces/<book_id>/pages_3x/`：
@@ -58,10 +110,9 @@
 ### Step 5：三栏联动核对台预览抽检
 1. 启动前端核对台（`Set-Location review-app; npm run dev`），访问 `http://127.0.0.1:5501/`。
 2. 抽检要点：
-   - 首页（`/`）已新增该文档入口卡片（封面缩略图、题量、配图数、线上状态）；点击「进入三栏核对台」跳转至 `/?doc=<book_id>_full`。
-   - 右栏「章节」切换正常，左栏「文档」实时同步原题页；
-   - 点击中间题干切回原题页，点击绿色「参考答案」切到对应 `answer_page` 答案页；
-   - 图片、LaTeX 公式、选择题选项及「正式录题效果」「全屏编辑」均显示正常且控制台零报错。
+   - 首页（`/`）已新增该文档入口卡片（封面缩略图、题量、配图数、线上状态）；`docs/` 待录队列默认按目录聚合收起，已录目录自动排除；
+   - 左栏支持**虚拟列表连续上下滚动 + 按需懒加载**（视口仅挂载 3–5 页），并支持 **题目文档 / 答案文档 / 解析文档** 三向联动（点击题干切原题、点击绿色参考答案切答案、点击紫色题目解析切解析）；
+   - 中栏题卡头部支持**粘性吸顶**（`0px` 缝隙），图片按逻辑 `width` 正常比例高清渲染，LaTeX 公式、选择题选项及「正式录题效果」「全屏编辑」均显示正常且控制台零报错。
 
 ### Step 6：线上 MCP 幂等同步与全量回查
 1. 先执行只读试跑（Dry-run），检查线上章节树/标签状态与更新/新增数量：

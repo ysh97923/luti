@@ -88,7 +88,13 @@
 
     <!-- True Virtualized Vertical Scroll Container (renders only viewport ± overscan pages) -->
     <div ref="scrollBodyRef" class="doc-pane-body" @scroll.passive="onScroll">
-      <div v-if="!pagesBaseUrl || docPageCount === 0" class="doc-empty">
+      <div v-if="onDemandLoading" class="doc-empty">
+        <div class="doc-ondemand-msg">正在按需渲染原文档「{{ activeDocBanner }}」...（首次约 1 秒，渲染后自动缓存）</div>
+      </div>
+      <div v-else-if="onDemandError" class="doc-empty">
+        <div class="doc-err">按需渲染原文档失败：{{ onDemandError }}</div>
+      </div>
+      <div v-else-if="!effectivePagesBaseUrl || docPageCount === 0" class="doc-empty">
         <el-empty description="请选择右侧章节或点击中间题目 / 答案 / 解析以对照原文档" />
       </div>
 
@@ -99,7 +105,7 @@
       >
         <div
           v-for="slot in visibleSlots"
-          :key="`${pagesBaseUrl}-${slot.pno}`"
+          :key="`${effectivePagesBaseUrl}-${slot.pno}`"
           class="doc-page-card"
           :class="{
             'is-target-page': slot.pno === currentPage,
@@ -152,6 +158,7 @@ export type DocMode = 'question' | 'answer' | 'analysis'
 
 interface DocRange {
   label: string
+  source_docx?: string
   start_page: number
   end_page: number
 }
@@ -190,6 +197,11 @@ const scrolledPage = ref<number>(props.currentPage || 1)
 const loadedSet = ref<Set<string>>(new Set())
 const errorSet = ref<Set<string>>(new Set())
 
+// On-demand single-.docx lazy preview cache (used when upfront PDF conversion was skipped!)
+const onDemandCache = ref<Record<string, { pagesBaseUrl: string; totalPages: number; label: string }>>({})
+const onDemandLoading = ref(false)
+const onDemandError = ref('')
+
 let resizeObserver: ResizeObserver | null = null
 let programmaticScrollUntil = 0
 
@@ -219,17 +231,74 @@ onBeforeUnmount(() => {
   }
 })
 
-const activeDocRange = computed<DocRange | null>(() => {
+const rawActiveDoc = computed<DocRange | null>(() => {
   const m = props.activeItem?._meta
   if (!m) return null
-  let doc: DocRange | undefined
-  if (props.mode === 'question') doc = m.question_doc
-  else if (props.mode === 'answer') doc = m.answer_doc || m.analysis_doc || m.question_doc
-  else if (props.mode === 'analysis') doc = m.analysis_doc || m.answer_doc
-  if (doc && Number(doc.start_page) > 0 && Number(doc.end_page) >= Number(doc.start_page)) {
+  if (props.mode === 'question') return m.question_doc || null
+  if (props.mode === 'answer') return m.answer_doc || m.analysis_doc || m.question_doc || null
+  if (props.mode === 'analysis') return m.analysis_doc || m.answer_doc || null
+  return null
+})
+
+const needsOnDemandRender = computed(() => {
+  const d = rawActiveDoc.value
+  return Boolean(d && d.source_docx && (!d.start_page || d.end_page < d.start_page))
+})
+
+const activeOnDemandMeta = computed(() => {
+  const rel = rawActiveDoc.value?.source_docx
+  return rel ? onDemandCache.value[rel] || null : null
+})
+
+watch(
+  () => [needsOnDemandRender.value, rawActiveDoc.value?.source_docx],
+  async ([need, rel]) => {
+    onDemandError.value = ''
+    if (!need || !rel || typeof rel !== 'string') {
+      onDemandLoading.value = false
+      return
+    }
+    if (onDemandCache.value[rel]) {
+      onDemandLoading.value = false
+      return
+    }
+    onDemandLoading.value = true
+    try {
+      const resp = await fetch(`/api/docx-preview?rel=${encodeURIComponent(rel)}`)
+      const data = await resp.json()
+      if (!resp.ok || data.error) throw new Error(data.error || `HTTP ${resp.status}`)
+      onDemandCache.value = { ...onDemandCache.value, [rel]: data }
+    } catch (e: any) {
+      onDemandError.value = String(e?.message || e)
+    } finally {
+      onDemandLoading.value = false
+    }
+  },
+  { immediate: true }
+)
+
+const activeDocRange = computed<DocRange | null>(() => {
+  const doc = rawActiveDoc.value
+  if (!doc) return null
+  if (Number(doc.start_page) > 0 && Number(doc.end_page) >= Number(doc.start_page)) {
     return doc
   }
+  if (activeOnDemandMeta.value && activeOnDemandMeta.value.totalPages > 0) {
+    return {
+      label: doc.label || activeOnDemandMeta.value.label,
+      source_docx: doc.source_docx,
+      start_page: 1,
+      end_page: activeOnDemandMeta.value.totalPages,
+    }
+  }
   return null
+})
+
+const effectivePagesBaseUrl = computed(() => {
+  if (needsOnDemandRender.value && activeOnDemandMeta.value) {
+    return activeOnDemandMeta.value.pagesBaseUrl
+  }
+  return props.pagesBaseUrl
 })
 
 const minNavPage = computed(() => (activeDocRange.value ? Number(activeDocRange.value.start_page) : 1))
@@ -240,7 +309,7 @@ const maxNavPage = computed(() => {
 })
 
 const docPageCount = computed(() => {
-  if (!props.pagesBaseUrl) return 0
+  if (!effectivePagesBaseUrl.value) return 0
   const count = maxNavPage.value - minNavPage.value + 1
   return count > 0 ? count : 0
 })
@@ -262,7 +331,7 @@ const totalStageHeight = computed(() =>
 )
 
 function pageSrc(pno: number) {
-  return `${props.pagesBaseUrl}/p${String(pno).padStart(3, '0')}.png`
+  return `${effectivePagesBaseUrl.value}/p${String(pno).padStart(3, '0')}.png`
 }
 
 // Compute ONLY the pages currently in viewport ± OVERSCAN
@@ -694,5 +763,15 @@ function resetFit() {
 }
 .doc-empty {
   padding: 40px 12px;
+}
+.doc-ondemand-msg {
+  text-align: center;
+  color: #4f46e5;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
 }
 </style>

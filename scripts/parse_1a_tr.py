@@ -1005,32 +1005,51 @@ def main():
                         )
                         if not has_a:
                             sq["answer"] = [{"_key": f"{added_it['id']}_af{sq.get('sort',1)}", "_type": "block", "style": "normal", "children": [{"_type": "span", "_key": f"{added_it['id']}_af{sq.get('sort',1)}-0", "text": "See solution.", "marks": []}], "markDefs": []}]
+                meta_ref = added_it["_meta"]
+                q_rel = f"{cfg['base_dir']}/{s['path']}".replace("\\", "/")
+                a_src_entry = ans_docs.get(pair_key) or sol_docs.get(pair_key) or s
+                s_src_entry = sol_docs.get(pair_key) or (s if sol_txt else None)
+                a_rel = f"{cfg['base_dir']}/{a_src_entry['path']}".replace("\\", "/") if a_src_entry else None
+                s_rel = f"{cfg['base_dir']}/{s_src_entry['path']}".replace("\\", "/") if s_src_entry else None
+
+                # Always record source_docx so review-app can lazy-render single .docx on demand without pre-converting PDFs!
+                meta_ref["question_doc"] = {
+                    "label": os.path.basename(q_rel),
+                    "source_docx": q_rel,
+                    "start_page": 0,
+                    "end_page": 0,
+                }
+                if a_rel:
+                    meta_ref["answer_doc"] = {
+                        "label": os.path.basename(a_rel),
+                        "source_docx": a_rel,
+                        "start_page": 0,
+                        "end_page": 0,
+                    }
+                if s_rel:
+                    meta_ref["analysis_doc"] = {
+                        "label": os.path.basename(s_rel),
+                        "source_docx": s_rel,
+                        "start_page": 0,
+                        "end_page": 0,
+                    }
+
                 if page_idx:
-                    meta_ref = added_it["_meta"]
                     meta_ref["total_pages"] = mod_total_pages
                     meta_ref["analysis_page"] = sol_page
                     q_e = page_idx["by_key"].get(q_entry_key)
                     a_e = page_idx["by_key"].get(ans_entry_key) if ans_entry_key else None
                     s_e = page_idx["by_key"].get(sol_entry_key) if sol_entry_key else None
                     if q_e:
-                        meta_ref["question_doc"] = {
-                            "label": os.path.basename(q_e.get("source_docx") or q_e["label"]),
-                            "start_page": int(q_e["start_page"]),
-                            "end_page": int(q_e["end_page"]),
-                        }
-                    if a_e:
-                        meta_ref["answer_doc"] = {
-                            "label": os.path.basename(a_e.get("source_docx") or a_e["label"]),
-                            "start_page": int(a_e["start_page"]),
-                            "end_page": int(a_e["end_page"]),
-                        }
+                        meta_ref["question_doc"]["start_page"] = int(q_e["start_page"])
+                        meta_ref["question_doc"]["end_page"] = int(q_e["end_page"])
+                    if a_e and "answer_doc" in meta_ref:
+                        meta_ref["answer_doc"]["start_page"] = int(a_e["start_page"])
+                        meta_ref["answer_doc"]["end_page"] = int(a_e["end_page"])
                         meta_ref["chapter_answer_pages"] = list(range(int(a_e["start_page"]), int(a_e["end_page"]) + 1))
-                    if s_e:
-                        meta_ref["analysis_doc"] = {
-                            "label": os.path.basename(s_e.get("source_docx") or s_e["label"]),
-                            "start_page": int(s_e["start_page"]),
-                            "end_page": int(s_e["end_page"]),
-                        }
+                    if s_e and "analysis_doc" in meta_ref:
+                        meta_ref["analysis_doc"]["start_page"] = int(s_e["start_page"])
+                        meta_ref["analysis_doc"]["end_page"] = int(s_e["end_page"])
 
             if q_seq > 0:
                 sec_counts[sec_label] = q_seq

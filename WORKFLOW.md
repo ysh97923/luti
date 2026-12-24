@@ -27,21 +27,24 @@
   - 跳过双语重复稿 `_S_B.docx`（当英文 `_S_E.docx` 存在时）、Word 临时锁文件（`~$*` / `.~*`）、目录页（`*_Contents_*`）与教师附录（`*_Appendix*`）；同 MD5 重复 `Answers` 文件只保留一份。
 - 生成 `books/<book_id>/sources.json`（标明 `module`、`sub_dir`、`role`: `question`/`answer`/`solution`、`label`、`path`）。
 
-### Step D2：按模块 Word COM 无损导出 + 3x 矢量页图渲染
-- 大体量教师资源包**按模块分批**调用 `scripts/docx_to_pdf.py`（避免合并数千页单 PDF），每个模块产出 `workspaces/<book_id>/<mod>/merged_source.pdf`、`page_map.json` 和 `pages_3x/p001.png ...`：
-  ```powershell
-  python scripts/docx_to_pdf.py --manifest workspaces/<book_id>/<mod>/sources_mod.json
-  ```
-- 每题记录独立 `_meta.page_base`、`_meta.total_pages` 与三套文档页码区间（`question_doc` / `answer_doc` / `analysis_doc`），直接驱动 `review-app` 左栏**虚拟列表连续滚动 + 按需懒加载 + 题目/答案/解析三向联动**。
-
-### Step D3：结构化抽取、三引擎公式直转与 `<wp:extent>` 排版尺寸采集
+### Step D2：XML 直抽、三引擎公式直转与 `<wp:extent>` 排版尺寸采集（无需转 PDF！）
 ```powershell
 python scripts/docx_extract.py --manifest books/<book_id>/sources.json
 ```
-自动完成：
+直接读取 `.docx` XML（369 份约 19 秒跑完，**不经过 PDF / OCR**），自动完成：
 - **三引擎公式直转 LaTeX**：MathType 6 (`MTEF v5`) + Equation Editor 3.0 (`MTEF v3`) + Word 原生 OMML (`m:oMath`) + Symbol 字体符号恢复；
 - **KaTeX 语法清洗**：MathType 左大括号方程组自动转 `\begin{cases}...\end{cases}` 块级公式；Word 拆分连续上标 run 自动合并（避免双上标报红）；
-- **原始排版尺寸采集**：读取 `<wp:extent>` / VML 尺寸写入 `media_extents`，同时将无损位图提取至 `raw_media/`。
+- **原始排版尺寸与位图采集**：提取无损位图至 `raw_media/`，并读取 `<wp:extent>` / VML 尺寸写入 `media_extents`。
+
+### Step D3：仅对必要文件做选择性 PDF 转码（严禁无脑全量预转！）
+**原则：只有必要的文件才做 PDF 转码。** 仅对包含 Word 矢量组合图形（`w:drawing`/`w:pict`，需要 3x 精裁，如 `Workbook Ch6`）的少数 `.docx` 运行 `docx_to_pdf.py`：
+```powershell
+# 按需仅转换含大量 Word 矢量组合图的文件
+python scripts/docx_to_pdf.py --manifest books/<book_id>/sources.json --only-drawings 10
+# 或手动指定少数必要文件的 key
+python scripts/docx_to_pdf.py --manifest books/<book_id>/sources.json --only-keys ch6_q ch6_sol rev_q
+```
+- **其余未预转 PDF 的 `.docx`**：在 `question_doc` / `answer_doc` / `analysis_doc` 中写入 `source_docx` 即可；审核员在 `review-app` 点开某题/答案/解析时，前端自动调用 `/api/docx-preview`（[scripts/render_single_docx.py](./scripts/render_single_docx.py)）**按需实时渲染那 1 份 `.docx` 并落盘缓存（~1 秒）**，彻底省去批量预转 20 分钟等待与 GB 级无用页图。
 
 ### Step D4：精简章节目录规划、三向页码映射与逻辑配图宽度
 - **目录命名规范（入库前必须向用户输出「学科 + 完整章节树」确认）**：

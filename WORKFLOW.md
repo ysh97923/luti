@@ -18,40 +18,42 @@
 
 ---
 
-## 二、DOCX 分支完整流水线（Step D1–D6，面向教师资源 `.docx` 文档包）
+## 二、DOCX 分支完整流水线（Step D1–D6，面向教师资源 `.docx` 文档包，强制执行）
 
-### Step D1：目录盘点、去重与清单生成（`books/<book_id>/sources.json`）
-- 递归扫描 `docs/` 目标目录并严格去重：
-  - 已有同名解压目录的 `.zip` 直接忽略（仅解压尚未解压的 `.zip`）；
-  - 已有同名 `.docx` 的 `.pdf` 直接忽略（仅保留无 `.docx` 对应的独有 PDF）；
-  - 跳过双语重复稿 `_S_B.docx`（当英文 `_S_E.docx` 存在时）、Word 临时锁文件（`~$*` / `.~*`）、目录页（`*_Contents_*`）与教师附录（`*_Appendix*`）；同 MD5 重复 `Answers` 文件只保留一份。
-- 生成 `books/<book_id>/sources.json`（标明 `module`、`sub_dir`、`role`: `question`/`answer`/`solution`、`label`、`path`）。
+### Step D1：目录盘点、全局去重、业务坐标配对与体检报告（`books/<book_id>/sources.json`）
+- 自动兼容 **平铺模块目录（1A/1B）** 与 **4 大类嵌套目录（2A/2B/3A/3B：`Assessment / Bridging / Exam Preparation / Lesson Preparation and Teaching Resources`）**，执行严格去重与过滤：
+  - 已有同名完整解压目录的 `.zip` 直接忽略（仅解压尚未解压或文件数缺失的 `.zip`）；已有同名 `.docx` 的 `.pdf` 直接忽略；
+  - **跨目录全局 MD5 去重（强制）**：严禁仅按同目录 `(sub_dir, md5)` 去重，必须按 **`(module, md5, role)` 全局去重**（优先保留路径更短、不含 ` 2` 等重名后缀、且目录语义一致的原件），彻底消除 macOS 解压副本、套娃重复子目录（如 Boosting 夹带 Basic）以及多目录重复 `Answers` 文件；
+  - 跳过双语重复稿 `_S_B.docx`（当英文 `_S_E.docx` 存在时）、Word 临时锁文件（`~$*` / `.~*`）、目录页（`*_Contents_*`）、教师附录（`*_Appendix*`）、教学计划（`*_tp_E.docx`）及纯知识点提示资料（`Supplementary Learning Kit`）；遇到新形态模块（如 `Teacher’s Example` `*_te_E.docx`）或章节/层级缺口时，必须列出清单并前置确认录入口径。
+- **规范化业务坐标配对（禁止脆弱路径匹配）**：按 `(module, chapter/unit, section, tier)` 配对题/答/解析，强制输出**孤儿题卷 / 孤儿解析 / 章节缺口报告**（杜绝 `BridgingExerciseS2_01_E` vs `BridgingExercise_S2_01_Sol_E`、`WB_*_RevMC_E` vs `WB_*_SolQAS_RevisionTest_E` 等跨目录异名失配）。
+- 生成 `books/<book_id>/sources.json` 与轻量 `books/<book_id>/book_config.json`（禁止每册复制整份 `parse_xx_tr.py` 或残留 `_tmp_*.py`）。
 
-### Step D2：按模块 Word COM 无损导出 + 3x 矢量页图渲染
-- 大体量教师资源包**按模块分批**调用 `scripts/docx_to_pdf.py`（避免合并数千页单 PDF），每个模块产出 `workspaces/<book_id>/<mod>/merged_source.pdf`、`page_map.json` 和 `pages_3x/p001.png ...`：
-  ```powershell
-  python scripts/docx_to_pdf.py --manifest workspaces/<book_id>/<mod>/sources_mod.json
-  ```
-- 每题记录独立 `_meta.page_base`、`_meta.total_pages` 与三套文档页码区间（`question_doc` / `answer_doc` / `analysis_doc`），直接驱动 `review-app` 左栏**虚拟列表连续滚动 + 按需懒加载 + 题目/答案/解析三向联动**。
+### Step D2：两阶段解耦执行 —— 先秒级 XML 体检，再按模块 Word COM 导出 3x 页图
+- **阶段一（秒级 XML 试跑与确认）**：先对全册执行 `docx_extract.py` + 试解析 + 静态体检，向用户确认章节目录、配对率与缺图范围后，再启动耗时的 Word COM 转 PDF，避免目录/口径未定型就白渲染数千页图。
+- **阶段二（按模块 Word COM 矢量导出 + 3x 渲染）**：
+  - 按模块调用 `scripts/docx_to_pdf.py` 并通过 `--out-dir` 直接输出至 `workspaces/<book_id>/<mod>/`（严禁先写根目录再 `shutil.move`）；
+  - 每转换 30–50 份重启一次 `Word.Application` 防内存泄漏/挂死，单文件加异常隔离与重试；
+  - 每题记录独立 `_meta.page_base`、`_meta.total_pages` 与三套文档页码区间（`question_doc` / `answer_doc` / `analysis_doc`），驱动 `review-app` 左栏虚拟滚动与三向联动。
 
-### Step D3：结构化抽取、三引擎公式直转与 `<wp:extent>` 排版尺寸采集
+### Step D3：零吞字 XML 抽取、全量 PUA 映射、三引擎公式直转与图形三分类
 ```powershell
 python scripts/docx_extract.py --manifest books/<book_id>/sources.json
 ```
-自动完成：
-- **三引擎公式直转 LaTeX**：MathType 6 (`MTEF v5`) + Equation Editor 3.0 (`MTEF v3`) + Word 原生 OMML (`m:oMath`) + Symbol 字体符号恢复；
-- **KaTeX 语法清洗**：MathType 左大括号方程组自动转 `\begin{cases}...\end{cases}` 块级公式；Word 拆分连续上标 run 自动合并（避免双上标报红）；
-- **原始排版尺寸采集**：读取 `<wp:extent>` / VML 尺寸写入 `media_extents`，同时将无损位图提取至 `raw_media/`。
+必须满足以下底线不变量：
+- **零静默吞字（强制）**：`para_to_text()` 必须**递归展开** `w:smartTag`、`w:sdt`/`w:sdtContent`、`w:fldSimple`、`w:hyperlink`、`w:ins`，杜绝度量单位（如 `56.5 kg`）和答案首项被 `<w:smartTag>` 静默吞掉；
+- **Symbol / Wingdings 分表全映射（强制）**：必含 `Symbol` `U+F07E`（`~`/`\sim`）、`U+F040`（`≅`/`\cong`）、`U+F0B7`（`•`）、`U+F0D7`（`·`）、`U+F0AB`（`↔`）、`U+F0BE`、`U+F066` 及 `Wingdings` 圆圈数字/勾选框，最终产物 **`U+E000–U+F8FF` 私有区乱码必须为 `0`**；
+- **三引擎公式直转与 KaTeX 清洗**：支持 MathType 6 (`MTEF v5`) + Equation Editor 3.0 (`MTEF v3`) + OMML (`m:oMath`)，原生支持方程组开放左花括号（`\begin{cases}...\end{cases}`）与弧符号模板，合并拆分连续上标；最终严禁残留 `[[CHECK]]` / `[[EQ_CHECK]]` / `[formula]`；
+- **原始排版尺寸采集与 `w:drawing` 三分类（禁止静默丢图）**：读取 `<wp:extent>` / VML 尺寸写入 `media_extents`；将 `w:drawing` 明确拆分为 `DECORATIVE`（页眉装饰框，直接过滤）、`HYBRID_FIG`（底图 + 文本框标签混排图）、`VECTOR_FIG`（纯矢量几何图），**严禁把 `HYBRID_FIG` / `VECTOR_FIG` 静默丢弃只留 `VECTOR_DRAWING_CHECK` 标记**。
 
-### Step D4：精简章节目录规划、三向页码映射与逻辑配图宽度
-- **目录命名规范（入库前必须向用户输出「学科 + 完整章节树」确认）**：
-  - 顶层 `chapter_version` 已包含册次与语言（如 `教图 创新数学【教师资源 英文版】 1A`）时，一级与二级章节名**严禁再重复出现 `1A`/`1A01`、`_E`/`_S_E`/`_Main_E` 或压缩包套娃目录**；
-  - 采用清晰的二级教学目录结构（如 `01 Workbook` → `12 All-in-one Exam Pack`）与正式英文章节/单元标题，保证每个叶子章节下 `qnum`（`1..N`）与 `seq` 连续唯一。
-- **解析与格式规范**（参考 [scripts/parse_1a_tr.py](./scripts/parse_1a_tr.py) 与 `books/1A_WB/`）：
-  - `_Sol` 文档经 `parse_sol_file_maps()` 分离重复题干、`Answer:` 与 `Solution:`，去除 `Public Exam Reference:` 串行与评分标记；港币 `$` 统一转义为 `\$`；
-  - 读取各模块 `merged_source.pdf` 文本层，自动回填每题精确 `page`、`answer_page`、`analysis_page`；
-  - 根据 `<wp:extent>`（按 ~1.35× 换算，宽 `84px–440px`、高 `≤ 250px`；3x 矢量精裁图按 `自然宽 / 2.6`）写入图片节点的 `width` 与 `styles.width`，兼顾 Retina 锐利度与正常阅读尺寸；
-  - 含大量 Word 矢量组合图形的模块（如 `Workbook Ch6`）结合 0–1000 网格 + `crop_3x_tool.py` + AI 目视复核精裁；
+### Step D4：作用域答案解析、精简章节目录、三向页码映射与矢量图目视精修
+- **目录命名规范（入库前必须向用户输出「学科 + 完整章节树 + 特殊模块口径」确认）**：
+  - 顶层 `chapter_version` 已包含册次与语言（如 `教图 创新数学【教师资源 英文版】 2B`）时，一级与二级章节名**严禁再重复 `1A`/`2B`/`2B07`、`_E`/`_S_E`/`_Main_E` 或压缩包套娃目录**；
+  - 保证每个叶子章节下 `qnum`（`1..N`）与 `seq` 连续唯一。
+- **解析与格式铁律**（统一走配置驱动通用解析器）：
+  - **多章共享答案作用域拆分（强制）**：单文件覆盖多章/多单元且题号重启的答案文件（如 `WB_*_Answers_E`、`BridgingExercise*_Answers_E`）严禁使用扁平 `dict[int, str]`，必须按章/节标题切分作用域并拆分同行 Tab 横排多题；
+  - **答案与解析清洗**：`_Sol` 文档经 `parse_sol_file_maps()` 分离题干、`Answer:` 与 `Solution:`，剥离答案中的 `\underline{...}` 与行尾评分标记（`1M`、`1A`、`1M+1A`），兼容文末自带 `Answers` 的文档（如 Further Practice Boosting / Section Quiz / PrepWS）以及非数字题头（如 `Example X.YT`），港币 `$` 统一转义为 `\$`，严禁大面积退化为 `See solution.` / `Refer to source document.` 兜底；
+  - **三向页码与逻辑图宽**：读取模块 `merged_source.pdf` 文本层自动回填精确 `page`/`answer_page`/`analysis_page`；按 `<wp:extent>`（×1.35，宽 `84px–440px`、高 `≤ 250px`；3x 矢量精裁图 `自然宽 / 2.6`）写入 `width` 与 `styles.width`；
+  - **混排图 / 矢量图必须走 PDF 3x 精裁 + AI 目视复核**：所有真实 `HYBRID_FIG` / `VECTOR_FIG` 必须经 0–1000 网格 + `crop_3x_tool.py` + `read_file` 纯 AI 目视复验补齐后方可入库；
   - 同步产出 `full_book_items.json` 与 `full_book_mcp_import.json`。
 
 ### Step D5：无膨胀高清配图修复
@@ -60,8 +62,12 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
 ```
 对全部配图执行去白底杂色 + 细墨迹加深 + 柔和锐化修复，仅对真正 `< 360px` 的小图做轻度补足（不将原生印刷图无脑拉大到 `1100px`），体积紧凑且锐利。
 
-### Step D6：核对台抽检与线上幂等入库
-- 核对前置不变量（`dups=0`、`bad_book_code=[]`、`empty_ans=0`、`missing_imgs=0`），在 `review-app` 抽检虚拟列表滚动、三向联动、粘性头部与逻辑图宽；
+### Step D6：DOCX 强制质检门禁、核对台抽检与线上幂等入库
+- **入库前置门禁（全部达标才允许预览与同步）**：
+  - `len(items) == len(mcp_list)`、`dups == 0`、`bad_book_code == []`、`empty_ans == 0`、`missing_imgs == 0`、跨文件重复题干 `== 0`；
+  - PUA 私有区乱码 `== 0`、`[[CHECK]]`/`[[EQ_CHECK]]`/`[formula]` `== 0`、未闭合/未转义货币 `$` 与双上标错误 `== 0`；
+  - 未修复真实 `HYBRID_FIG`/`VECTOR_FIG` 缺图 `== 0`、孤儿配对失配 `== 0`、兜底答案逐项核实并报告占比。
+- 在 `review-app` 抽检虚拟列表滚动、三向联动、粘性头部与逻辑图宽；
 - 按下方 **Step 6** 先执行 `--ensure-catalog` 干跑（大目录 200+ 叶子节点首次 `chapter_import_tree` 若异步落库延迟，等待数秒重跑一次干跑即可确认 `leaves`、`qnum_tags`、OSS 上传与 `[Plan]`），确认无误后再 `--execute` 批量入库并回查 `online == local, missing_map == 0`。
 
 ---

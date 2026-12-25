@@ -9,10 +9,10 @@
 | `08-教材录题与章节标签规范.md` | 追踪 | 业务标签树、章节层级与共用序号规范 |
 | `WORKFLOW.md` | 追踪 | 标准化项目运行模式（收到「开始录题 docs/xxx」后的端到端 SOP） |
 | `scripts/` | 追踪 | 通用工具链（3x PDF 渲染、0–1000 网格、3x 精修切图、Portable Text 构建、静态质检、线上同步） |
-| `books/<book_id>/` | 追踪 | 单本教材的可复现构建配方（如 `books/1A/` 下的 `build_ch*.py`、`build_book.py`、`answer_page_index.json`） |
+| `books/<book_id>/` | **忽略**（仅留占位） | 单本教材的本地解析配方与配置（保留 `books/README.md` 占位） |
 | `review-app/` | 追踪 | 三栏联动录题核对台（左「文档原页/答案页」 \| 中「录入列表+操作」 \| 右「章节树」） |
-| `docs/` | **忽略** | 原始输入 PDF / Word 与随书附件 |
-| `workspaces/` | **忽略** | 按教材生成的 `pages_3x/`、配图 `figures/`、核对拼板 `verify_sheets/`、`full_book_items.json` 及线上同步缓存 |
+| `docs/` | **忽略**（仅留占位） | 原始输入 PDF / Word 与随书附件（保留 `docs/README.md` 占位） |
+| `workspaces/` | **忽略**（仅留占位） | 按教材生成的 `pages_3x/`、配图 `figures/`、核对拼板 `verify_sheets/`、`full_book_items.json` 及线上同步缓存（保留 `workspaces/README.md` 占位） |
 | `_archive/` | **忽略** | 历史旧产物归档 |
 
 ## 快速开始

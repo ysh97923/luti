@@ -19,6 +19,14 @@ PUA_CHAR_MAP = {
     "\uf02e": ".", "\uf05d": "]",
     "\uf08c": "①", "\uf08d": "②", "\uf08e": "③", "\uf08f": "④",
     "\uf090": "⑤", "\uf091": "⑥", "\uf092": "⑦",
+    # 3A_TR full-book visual verification (2026-12-25): tick/cards/digits/placeholders
+    "\uf063": "✓", "\uf050": "✓", "\uf0fc": "✓",
+    "\uf0b6": "★", "\uf0ab": "★", "\uf074": "★",
+    "\uf0aa": "♠", "\uf0a9": "♥", "\uf0a8": "♦",
+    "\uf083": "◀", "\uf047": "Γ", "\uf09d": "⊙", "\uf073": "σ",
+    "\uf028": "(", "\uf030": "0", "\uf031": "1", "\uf032": "2", "\uf033": "3",
+    "\uf034": "4", "\uf035": "5", "\uf036": "6", "\uf038": "8", "\uf039": "9",
+    "\uf0bc": "…",
 }
 
 
@@ -97,6 +105,9 @@ def _fix_latex_symbols(latex: str) -> str:
                    lambda m: "\\sqrt{" + m.group(1).strip("()") + "}", latex)
     for src, dst in _LATEX_UNI:
         latex = latex.replace(src, dst)
+    latex = (latex.replace("σ", r"\sigma ").replace("★", r"\star ")
+             .replace("♥", r"\heartsuit ").replace("♠", r"\spadesuit ")
+             .replace("♦", r"\diamondsuit ").replace("Γ", r"\Gamma "))
     latex = latex.replace("°", r"^\circ")
     if "|" in latex and not re.search(r"\\left\||\\right\||\\begin\{array\}|\\begin\{tabular\}|\\lvert|\\rvert|\\mid", latex):
         latex = latex.replace("|", r"\mid ")
@@ -111,6 +122,25 @@ def _fix_latex_symbols(latex: str) -> str:
         latex = re.sub(r"_\{([^{}]+)\}_\{([^{}]+)\}", r"_{\1\2}", latex)
     latex = re.sub(r"(?<![A-Za-z0-9}\]\)])([_^]\{)", r"{}\1", latex)
     latex = re.sub(r"(?<![A-Za-z0-9}\]\)])([_^])(?=[A-Za-z0-9])", r"{}\1", latex)
+    _depth = 0
+    _min = 0
+    _i = 0
+    while _i < len(latex):
+        _c = latex[_i]
+        if _c == "\\":
+            _i += 2
+            continue
+        if _c == "{":
+            _depth += 1
+        elif _c == "}":
+            _depth -= 1
+            _min = min(_min, _depth)
+        _i += 1
+    if _min < 0:
+        latex = "{" * (-_min) + latex
+        _depth -= _min
+    if _depth > 0:
+        latex += "}" * _depth
     if "\\\\" in latex and "\\begin{" not in latex:
         latex = f"\\begin{{aligned}} {latex} \\end{{aligned}}"
     return latex

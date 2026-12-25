@@ -29,10 +29,10 @@
         >
           {{
             activeMode === 'answer'
-              ? `看答案 p.${meta.answer_page || '-'}`
+              ? meta.answer_page ? `看答案 p.${meta.answer_page}` : '答案待定位'
               : activeMode === 'analysis'
-              ? `看解析 p.${meta.analysis_page || meta.answer_page || '-'}`
-              : `看原题 p.${meta.page}`
+              ? meta.analysis_page ? `看解析 p.${meta.analysis_page}` : '解析待定位'
+              : meta.source_ready === false ? '原页未就绪' : meta.page ? `看原题 p.${meta.page}` : '原题待定位'
           }}
         </el-tag>
         <el-tag
@@ -51,17 +51,18 @@
         <el-button type="primary" link @click="toggleAuthoringPreview">
           {{ showPreview ? '收起录题效果' : '正式录题效果' }}
         </el-button>
-        <el-button type="primary" link @click="emit('focusQuestion', item)">看原题 (p.{{ meta.page }})</el-button>
+        <el-button type="primary" link :disabled="meta.source_ready === false" @click="emit('focusQuestion', item)">看原题 ({{ meta.page ? `p.${meta.page}` : '待定位' }})</el-button>
         <el-button v-if="meta.answer_page" type="success" link @click="emit('focusAnswer', item)">
           看答案 (p.{{ meta.answer_page }})
         </el-button>
         <el-button v-if="meta.analysis_page || meta.analysis_doc" type="warning" link @click="emit('focusAnalysis', item)">
-          看解析 (p.{{ meta.analysis_page || meta.analysis_doc?.start_page }})
+          看解析 ({{ meta.analysis_page ? `p.${meta.analysis_page}` : '待定位' }})
         </el-button>
         <el-button type="primary" link @click="showJson = !showJson">{{ showJson ? '隐藏JSON' : 'MCP JSON' }}</el-button>
         <span class="sep">|</span>
         <el-button
           :type="meta.status === 'approved' ? 'success' : 'default'"
+          :disabled="meta.source_ready === false"
           size="small"
           plain
           @click="emit('setStatus', item.id, 'approved')"
@@ -140,7 +141,7 @@
                 <WeixueRenderVue :model-value="sub.analysis || []" />
               </div>
               <span v-if="meta.analysis_page || meta.analysis_doc" class="ana-jump-hint">
-                解析文档 p.{{ meta.analysis_page || meta.analysis_doc?.start_page }} ↗
+                {{ meta.analysis_page ? `解析文档 p.${meta.analysis_page}` : '解析文档（题目位置待定位）' }} ↗
               </span>
             </div>
           </div>
@@ -195,7 +196,7 @@
                 <WeixueRenderVue :model-value="sub.analysis || []" />
               </div>
               <span v-if="meta.analysis_page || meta.analysis_doc" class="ana-jump-hint">
-                解析文档 p.{{ meta.analysis_page || meta.analysis_doc?.start_page }} ↗
+                {{ meta.analysis_page ? `解析文档 p.${meta.analysis_page}` : '解析文档（题目位置待定位）' }} ↗
               </span>
             </div>
           </div>
@@ -221,7 +222,7 @@
 
     <!-- TopicFooter -->
     <div class="topic-footer">
-      <span>原书页码：p.{{ meta.page }}</span>
+      <span>原书页码：{{ meta.page ? `p.${meta.page}` : meta.source_ready === false ? '原页未就绪' : '待定位' }}</span>
       <span>难度分级：{{ meta.level }}</span>
       <span>题目标题：<code>{{ exercise.title }}</code></span>
     </div>

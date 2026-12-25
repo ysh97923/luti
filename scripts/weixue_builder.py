@@ -156,6 +156,7 @@ class ChapterBuilder:
         answer_page=None,
         analysis=None,
         analysis_figure=None,
+        answer_figure=None,
     ):
         seq = f"{qnum:02d}"
         qid = f"{self.ws_sub}_{section_key}_{seq}"
@@ -243,12 +244,21 @@ class ChapterBuilder:
                         else []
                     )
                     plain = to_plain(seg)
+                    # Distribute a multi-image answer_figure across sub-questions when
+                    # counts match (e.g. graphical (a)-(d) answers, one image per part);
+                    # otherwise attach all answer figures to the first sub-question.
+                    if isinstance(answer_figure, list) and len(answer_figure) == len(stem_parts):
+                        _ans_fig = [answer_figure[idx - 1]]
+                    elif idx == 1:
+                        _ans_fig = answer_figure
+                    else:
+                        _ans_fig = None
                     item_list.append({
                         "id": 0,
                         "type_code": "short_answer",
                         "sort": idx,
                         "text": text_to_pt(seg, f"{qid}_sq{idx}"),
-                        "answer": text_to_pt(a_text, f"{qid}_ans{idx}"),
+                        "answer": text_to_pt(a_text, f"{qid}_ans{idx}", figure=_ans_fig, fig_url_prefix=self.fig_url_prefix),
                         "analysis": ana_pt,
                         "plain_text": plain,
                         "search_text": plain,
@@ -268,7 +278,7 @@ class ChapterBuilder:
                     "type_code": "short_answer",
                     "sort": 1,
                     "text": text_to_pt(stem, f"{qid}_stem", figure=figure, fig_url_prefix=self.fig_url_prefix),
-                    "answer": text_to_pt(answer, f"{qid}_ans"),
+                    "answer": text_to_pt(answer, f"{qid}_ans", figure=answer_figure, fig_url_prefix=self.fig_url_prefix),
                     "analysis": ana_pt,
                     "plain_text": plain,
                     "search_text": plain,

@@ -117,7 +117,14 @@ def enhance_image(
     max_scale: float = 2.0,
 ) -> Tuple[Image.Image, str, float]:
     """Return (enhanced_rgb_image, mode, applied_scale)."""
-    rgb = im.convert("RGB")
+    # Safely composite transparent RGBA/LA/palette-transparency PNGs onto pure white
+    # instead of calling bare .convert("RGB"), which turns transparent pixels BLACK!
+    if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+        rgba = im.convert("RGBA")
+        bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+        rgb = Image.alpha_composite(bg, rgba).convert("RGB")
+    else:
+        rgb = im.convert("RGB")
     arr0 = np.array(rgb, dtype=np.float32)
     mode = classify_image(arr0)
 

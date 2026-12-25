@@ -1,0 +1,192 @@
+{
+  "blocks": {
+    "wb_013_WB_2A_SolQAS_Ch06_E": [
+      {
+        "index": 311,
+        "before": "[[DRAWING]]\t\tIn △ABC and △CDA,",
+        "after": "\t\tIn △ABC and △CDA,",
+        "provenance": "Viewed original workbook page 195: this drawing is only the rectangular border around the transcribed student proof, not an illustration."
+      }
+    ],
+    "qb_028_QB_2A_Ch05_5_3_E": [
+      {
+        "index": 1206,
+        "before": "(a)\t126 sq.units",
+        "after": "(b)\t126 sq.units",
+        "provenance": "Original solution gives area 126 for part (b); duplicated answer label (a) is a source typo."
+      }
+    ],
+    "exam_002_2A_On_SA_S_Sol_E": [
+      {
+        "index": 311,
+        "before": "(b)\t0.625%",
+        "after": "(c)\t0.625%",
+        "provenance": "0.625 percent is part (c), confirmed by the worked solution."
+      },
+      {
+        "index": 54,
+        "before": "∵\tThe graph of x + 2y - 7 = 0 and the graph of x + 2y - 7 = 0 intersect at (-3, 5).",
+        "after": "∵\tThe graph of x + 2y - 7 = 0 and the graph of 5x + 4y = 5 intersect at (-3, 5).",
+        "provenance": "Source erratum: AI browser inspection of original exam question p1 and solution p16 confirmed the second line equation is 5x+4y=5; the solution prose incorrectly repeats the first line equation. Figure, intersection and answer D all agree."
+      }
+    ],
+    "prep_ws_003_PreparationWS_2A_Ch01_1_3_S_E": [
+      {
+        "index": 29,
+        "before": "[[DRAWING]]\t(b)\tFor division of algebraic fractions, rewrite $\\frac{A}{B}\\div \\frac{C}{D}$ as $\\frac{A}{B}\\times$    first.",
+        "after": "(b)\tFor division of algebraic fractions, rewrite $\\frac{A}{B}\\div\\frac{C}{D}$ as $\\frac{A}{B}\times\\boxed{\\phantom{\\frac{C}{D}}}$ first.",
+        "provenance": "AI viewed original prep worksheet physical page 7: these VML shapes are empty answer boxes, restored at their original inline mathematical positions."
+      }
+    ],
+    "prep_ws_014_PreparationWS_2A_Ch04_4_2_S_E": [
+      {
+        "index": 11,
+        "before": "[[DRAWING]]\t\t(ii)\ta : b =$\\frac{a}{k}:$",
+        "after": "(ii)\ta : b = $\\frac{a}{k}$ : $\\boxed{\\phantom{\\frac{b}{k}}}$",
+        "provenance": "AI viewed original prep worksheet physical page 39: these VML shapes are empty answer boxes, restored at their original inline mathematical positions."
+      }
+    ],
+    "prep_ws_015_PreparationWS_2A_Ch04_4_3_S_E": [
+      {
+        "index": 27,
+        "before": "[[DRAWING]][[DRAWING]]\t(b)\tScale =$\\frac{ }{ }$",
+        "after": "(b)\tScale = $\\dfrac{\\boxed{\\phantom{XXXXXXXX}}}{\\boxed{\\phantom{XXXXXXXX}}}$",
+        "provenance": "AI viewed original prep worksheet physical page 45: these VML shapes are empty answer boxes, restored at their original inline mathematical positions."
+      }
+    ],
+    "prep_ws_016_PreparationWS_2A_Ch04_4_4_S_E": [
+      {
+        "index": 12,
+        "before": "[[DRAWING]][[DRAWING]]\t\t(ii)\ta : b =$\\frac{a}{k}:$ \t:",
+        "after": "(ii)\ta : b = $\\frac{a}{k}$ : $\\boxed{\\phantom{\\frac{b}{k}}}$ : $\\boxed{\\phantom{\\frac{c}{k}}}$",
+        "provenance": "AI viewed original prep worksheet physical page 47: these VML shapes are empty answer boxes, restored at their original inline mathematical positions."
+      }
+    ],
+    "lesson_ws_027_LessonWS_Basic_2A_Ch02_2_2_Sol_E": [
+      {
+        "index": 62,
+        "before": "(b)\tSolve the simultaneous equations $x+2y=4y=x-1{$[[CHECK]] graphically.",
+        "after": "(b)\tSolve the simultaneous equations $\\begin{cases}x+2y=4\\\\y=x-1\\end{cases}$ graphically.",
+        "provenance": "AI viewed original solution physical page 360 and confirmed both system rows."
+      }
+    ],
+    "further_practice_030_FurtherPractice_Basic_2A_Ch04_4_1_S_E_Sol": [
+      {
+        "index": 64,
+        "before": "=$\\frac{}{}\\times 50 g$[[CHECK]]\t\t\t\t\t1M",
+        "after": "= $\\frac{\\$300}{2\\times50\\,\\text{g}}$",
+        "provenance": "AI read original solution physical page 307; numerator, denominator and units transcribed exactly."
+      }
+    ],
+    "bridging_ex_017_BridgingExercise_S2_06_Sol_E": [
+      {
+        "index": 235,
+        "before": "=$\\frac{1}{2}\\times [6-(-5)]\\times [4-(-2)]$[[CHECK]]+$\\frac{1}{2}\\times [6-(-5)]\\times [-2-(-4)]$[[CHECK]]sq. units",
+        "after": "=$\\frac{1}{2}\\times [6-(-5)]\\times [4-(-2)]$+$\\frac{1}{2}\\times [6-(-5)]\\times [-2-(-4)]$sq. units",
+        "provenance": "AI read original solution physical page 169; all decoded terms and brackets visually confirmed."
+      },
+      {
+        "index": 374,
+        "before": "=$[5-(-3)]\\times [5-(-4)]-\\frac{1}{2}\\times [5-(-3)]\\times (5-2)$[[CHECK]]-$\\frac{1}{2}\\times [5-(-4)]\\times [2-(-3)]$",
+        "after": "=$[5-(-3)]\\times [5-(-4)]-\\frac{1}{2}\\times [5-(-3)]\\times (5-2)$-$\\frac{1}{2}\\times [5-(-4)]\\times [2-(-3)]$",
+        "provenance": "AI read original solution physical page 173; all decoded terms and brackets visually confirmed."
+      },
+      {
+        "index": 375,
+        "before": "-$\\frac{1}{2}\\times [2-(-4)]\\times (5-2)$[[CHECK]]sq. units",
+        "after": "-$\\frac{1}{2}\\times [2-(-4)]\\times (5-2)$sq. units",
+        "provenance": "AI read original solution physical page 173; all decoded terms and brackets visually confirmed."
+      }
+    ],
+    "prep_ws_007_PreparationWS_2A_Ch02_2_2_S_E": [
+      {
+        "index": 23,
+        "before": "1.\t(a)\tsimultaneous linear equations in two unknowns（聯立二元一次方程）",
+        "after": "1.\tsimultaneous linear equations in two unknowns（聯立二元一次方程）",
+        "provenance": "AI compared source question page 18 and answer page 20: question 1 has one unlettered blank; redundant (a) removed from its answer only."
+      }
+    ],
+    "dse_ws_012_2A_Ch06_DSEWS_Sol_E": [
+      {
+        "index": 20,
+        "before": "[[IMG:vector_6cd1ef668e529472b0.png]]\t(b)\tIn △BCD and △EDC,",
+        "after": "(b)\tIn △BCD and △EDC,",
+        "provenance": "AI compared original p105: object is the vertical rule separating proof statements and reasons, not an illustration. Removing the layout-only divider restores the leading (b) subpart marker."
+      }
+    ]
+  },
+  "items": {
+    "prep_ws_s023_03": {
+      "answer": "△LMN ≅ △XYZ (SSS).",
+      "analysis": "LM = XY = 9, MN = YZ = 7 and LN = XZ = 5 (given). Therefore △LMN ≅ △XYZ by SSS.",
+      "supplementary": true,
+      "provenance": "Supplementary proof derived from the original diagram, individually visually inspected. The source preparation worksheet provides no answer section for this exercise."
+    },
+    "prep_ws_s023_04": {
+      "answer": "△EFG ≅ △TSR (SAS).",
+      "analysis": "EG = TR = 6, FG = SR = 7 and ∠EGF = ∠TRS = 36° (given). Therefore △EFG ≅ △TSR by SAS.",
+      "supplementary": true,
+      "provenance": "Supplementary proof derived from the original diagram, individually visually inspected. The source preparation worksheet provides no answer section for this exercise."
+    },
+    "prep_ws_s023_05": {
+      "answer": "(a) △EFG ≅ △STR (AAS).\n(b) △LMN ≅ △QRP (ASA).",
+      "analysis": "(a) ∠EFG = ∠STR = 35°, ∠EGF = ∠SRT = 24° and EG = SR = 17 (given). Therefore △EFG ≅ △STR by AAS.\n(b) ∠MLN = ∠RQP, ∠MNL = ∠RPQ and LN = QP (given by the angle and side marks). Therefore △LMN ≅ △QRP by ASA.",
+      "supplementary": true,
+      "provenance": "Supplementary proof derived from the original diagram, individually visually inspected. The source preparation worksheet provides no answer section for this exercise."
+    },
+    "prep_ws_s023_06": {
+      "answer": "△EFG ≅ △MNL (RHS).",
+      "analysis": "∠FEG = ∠NML = 90°, EF = MN = 8 and FG = NL = 19 (given). Therefore the right triangles △EFG and △MNL are congruent by RHS.",
+      "supplementary": true,
+      "provenance": "Supplementary proof derived from the original diagram, individually visually inspected. The source preparation worksheet provides no answer section for this exercise."
+    },
+    "prep_ws_s024_01": {
+      "answer": "(a) △PQR ≅ △PSR (AAS).\n(b) PQ = PS.",
+      "analysis": "(a) ∠PQR = ∠PSR and ∠PRQ = ∠PRS (given). Also PR = PR (common side). Therefore △PQR ≅ △PSR by AAS.\n(b) PQ = PS because corresponding sides of congruent triangles are equal.",
+      "supplementary": true,
+      "provenance": "Supplementary proof derived from the original diagram, individually visually inspected. The source preparation worksheet provides no answer section for this exercise."
+    },
+    "prep_ws_s007_04": {
+      "answer": "(a) [[IMG:vector_ace7f544fae8242bbb.png]]\n(b) x = 3, y = 0.",
+      "analysis": "(a) For 2x + 3y = 6, the line passes through (0, 2), (3, 0) and (6, -2).\n[[IMG:vector_ace7f544fae8242bbb.png]]\n(b) The graphs intersect at (3, 0).",
+      "supplementary": true,
+      "provenance": "Part (a) supplements the answer with the existing original worked graph for the identical equations in Lesson Worksheets Basic 2.2, source solution physical page 361. Part (b) is given in the preparation worksheet."
+    },
+    "prep_ws_s019_02": {
+      "provenance": "AI viewed source preparation worksheet physical page 57 and its answers at page 59: two independent three-option subquestions, (a) C and (b) B.",
+      "choice_parts": [
+        {
+          "stem": "In each of the following, choose the correct relationship between the 3 sides of the given right-angled triangle.\n(a) [[IMG:PreparationWS_2A_Ch05_5.2_S_E__image4.png]]",
+          "options": [
+            "$a^{2}+b^{2}=c^{2}$",
+            "$b^{2}+c^{2}=a^{2}$",
+            "$a^{2}+c^{2}=b^{2}$"
+          ],
+          "correct": 3
+        },
+        {
+          "stem": "In each of the following, choose the correct relationship between the 3 sides of the given right-angled triangle.\n(b) [[IMG:PreparationWS_2A_Ch05_5.2_S_E__image5.png]]",
+          "options": [
+            "$x^{2}+y^{2}=z^{2}$",
+            "$y^{2}+z^{2}=x^{2}$",
+            "$x^{2}+z^{2}=y^{2}$"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    "wb_s001_10": {
+      "answer": "(a) a(5b + 2)\n(b) (5b + 2)(a - 2)",
+      "provenance": "Source erratum verified by AI on original Workbook solution page 19. Printed short answer (a) repeats the unfactorized stem 5ab+2a, while the same page worked solution explicitly concludes a(5b+2). Corrected short answer to the existing worked result; part (b) unchanged.",
+      "source_erratum": true
+    },
+    "bridging_ex_s001_44": {
+      "stem": "If a cake is cut into p equal parts, each part weighs 400 g.\n[[IMG:BridgingExerciseS2_01_E__image11.jpg]]\n(a)\tExpress, in kg, the weight of the cake in terms of p.\n(b)\tIf the cake is cut into 4p equal parts, find the weight of each part in kg.",
+      "provenance": "Original question-document context illustration omitted by the solution draft. AI opened the original source bitmap and confirmed cake/soccer content for this question; restored existing source image without reconstruction."
+    },
+    "bridging_ex_s002_40": {
+      "stem": "In a soccer league, a team will get 3 points for a win, 1 point for a draw and no point for a loss. In last season, the Dragon Team played 22 matches. The number of draw matches was twice as many as the loss matches, and the number of win matches was 7 more than the draw matches.\n[[IMG:BridgingExerciseS2_02_E__image17.jpg]]\n(a)\t(i)\tHow many loss matches did the team have last season?\n(ii)\tHow many points did the team get last season?\n(b)\tIn this season, 22 matches will be played. The team manager predicts that the number of win matches will not be more than last season. Can the team get more than 50 points this season? Explain your answer.",
+      "provenance": "Original question-document context illustration omitted by the solution draft. AI opened the original source bitmap and confirmed cake/soccer content for this question; restored existing source image without reconstruction."
+    }
+  }
+}

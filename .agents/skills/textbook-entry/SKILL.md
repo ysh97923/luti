@@ -62,16 +62,35 @@ Automatically handles:
   - For modules with heavy Word vector shapes (`w:drawing`/`w:pict`, like Workbook Ch6), follow the 0–1000 grid + `crop_3x_tool.py` + AI visual verification flow (reference `books/1A_WB/`).
   - Output BOTH `workspaces/<book_id>/full_book_items.json` AND `workspaces/<book_id>/full_book_mcp_import.json`.
 
-### Step D5: Non-Bloated HD Figure Repair (Mandatory)
-- For DOCX native bitmaps, run HD repair WITHOUT blindly upscaling print-DPI diagrams to `1100px`:
-  ```powershell
-  python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-min-edge 360 --max-scale 2.0 --force
-  ```
-  Performs chroma-aware white-paper cleanup, fine-ink darkening, and crisp unsharp repair across all figures while only gently upscaling genuinely tiny `< 360px` crops (keeping OSS payloads compact and sharp).
+### Step D5: Mandatory Word Vector Figure Recovery & Non-Bloated HD Repair
+1. **Recover ALL Word Vector Drawings (`w:drawing` / `v:group` / shapes with zero PNG/BMP)**:
+   - Many Word questions (geometry, symmetry, coordinate planes, histograms, charts) contain **NO bitmap image** in the `.docx` archive—only Word vector drawing objects. **Never leave `VECTOR_DRAWING_CHECK` questions image-less!**
+   - Run `scripts/recover_vector_figures.py` against each module's Word-COM vector `merged_source.pdf` (`page.get_drawings()` + inline image-rect fallback + `1.\t` same-baseline merge + stacked `stem_max_y1` clamping + monotonic page-window deduplication):
+     ```powershell
+     python scripts/recover_vector_figures.py --book <book_id> --gallery workspaces/<book_id>/tools/vec_sample.png
+     ```
+   - **AI Visual Gate**: Open the generated gallery via `read_file` to confirm crisp 3x vector crops, no stray prose edges, and no cross-page duplicates; re-crop any duplicate/outlier item with a monotonic `[prev_anchor, next_anchor]` page window.
+2. **Recover Embedded `.bmp`/`.tif`/`.webp` Bitmaps**:
+   - `docx_extract.py` may skip non-PNG/JPG/GIF embedded bitmaps (e.g., 144 `.bmp` files in `1B_TR` Workbook/QB). Always scan every `.docx` zip for `word/media/*.{bmp,tif,tiff,webp}` and extract them losslessly to `raw_media/` as `{doc_label}__{stem}.png` (see `extract_missing_bmp_media` in `scripts/parse_1b_tr.py`).
+3. **Non-Bloated HD Figure Repair (Alpha-Safe!)**:
+   ```powershell
+   python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-min-edge 360 --max-scale 2.0 --force
+   ```
+   - **CRITICAL**: `enhance_figures.py` MUST composite transparent `RGBA`/`LA`/palette-transparency PNGs onto pure `#FFFFFF` (`Image.alpha_composite`) before `.convert("RGB")`; bare `.convert("RGB")` turns transparent black-line geometry diagrams into solid black squares (428/1653 in `1B_TR`!).
 
-### Step D6: Pre-Sync Invariants, Review-App QA & Online Sync
-- Verify all invariants before dry-run: `len(items) == len(mcp_list)`, `dups == 0`, `bad_book_code_in_chapters == []`, `empty_ans == 0`, `missing_imgs == 0`.
-- Preview in `review-app` (`http://127.0.0.1:5501/?doc=<book_id>_full`): verify left-pane single-page flip viewer, 3-way linkage (`题目文档` / `答案文档` / `解析文档`), sticky `.topic-header`, logical figure widths, and KaTeX rendering.
+### Step D6: Pre-Sync Invariants, Proactive Issue Reporting, Review-App QA & Online Sync
+- **Proactive Issue-Reporting Gate (MANDATORY — NEVER HIDE OR SILENTLY SKIP)**:
+  - Whenever ANY anomaly occurs during extraction, parsing, figure recovery, enhancement, or visual inspection—including missing/vector-only figures (`cue_no_fig`), blackened/transparent-loss figures (`dark_figs`), repeated/decorative/QR icons (`repeated_figs`), KaTeX errors or unescaped `%` (`bare_pct_latex`), raw `$ ... $` formulas, `Wrong Answer Feedback` leaks (`waf_leaks`), abnormal `multiple_choice` ratios (`>10%`), `Key Concepts` stubs, cross-page figure mismatches, or remaining unrecovered items—**MUST proactively report the exact count, affected modules/IDs, root cause, and fix/status directly to the user in the main summary** (never bury them or leave them for the user to discover via screenshot!).
+- **DOCX Branch Battle-Tested Checklist (Never Repeat These Bugs)**:
+  1. **Verify real chapter/section titles** directly from `.docx` headers (`QB`, `LessonWS`, `WB`) — never trust guessed placeholder titles.
+  2. **Deduplicate shared Answers by `(module, md5, role)`** (e.g., identical `WB_1B_Answers_E.docx` across 7 chapter folders), while keeping `answer_doc` linked for all chapters.
+  3. **Preprocessor order before parsing** (`scripts/parse_1b_tr.py`): strip anchor-only `[[DRAWING]]`, move floating `[[IMG:...]]`/`[[DRAWING ...]]` before `1.\t` to the line after it (prevents 0-question docs!), split two-column `1. ...\t\t2. ...` questions, fix `A\t` missing-dot typo, and split multi-column option rows `A.\t\tB.` using **non-consuming lookahead** so `\t+` isn't eaten.
+  4. **Section-reset & subcode pairing**: handle `Workbook` `SolQAS` section-header resets (`7.1 -> 7.2 -> 1.`), and pair `All-in-one Exam Pack` (`1A`/`1B`/`14A`) strictly by `(sub_code, orig_qnum)` with `\s+` (not `\t+|\s{2,}`) so answers never collide and inflate `multiple_choice` counts.
+  5. **Strip non-question blocks**: filter `Useful Tools` / `Key Concepts` / `Calculator Programs` front matter in `Exam Pack`, and truncate `Wrong Answer Feedback:` inside BOTH `_Sol` and inline `SolQAS`/QB parsers.
+  6. **KaTeX-safe currency & math cleanup**: NEVER run a naive `$123` currency regex over `$133\frac{1}{3}\%$` or `$30=27+b$`; inside `$...$` trim leading/trailing spaces, escape bare `% -> \%`, upgrade multiline `\\` to `$$\begin{aligned}...\end{aligned}$$`, and outside `$...$` escape HKD amounts (including `$18.5, $32.4 and $43.8`).
+  7. **Decorative/QR icon gallery audit**: generate a contact sheet of repeated/small images (by content MD5) and visually inspect via `read_file` to blacklist cartoon avatars, exclamation badges, pushpins, and QR player frames before final build.
+- Run `python scripts/audit_dataset.py --workspace "workspaces/<book_id>"` and confirm all invariants: `len(items) == len(mcp_list)`, `dups == 0`, `bad_book_code_in_chapters == []`, `empty_ans == 0`, `missing_imgs == 0`, `dark_figs == 0`, `waf_leaks == 0`, `bare_pct_latex == 0`, plus inspect any `[WARN]` (`repeated_figs`, `HIGH MC RATIO`, `cue_no_fig`).
+- Preview in `review-app` (`http://127.0.0.1:5501/?doc=<book_id>_full`): verify left-pane single-page flip viewer, 3-way linkage (`题目文档` / `答案文档` / `解析文档`), sticky `.topic-header`, logical figure widths, zero raw `$ ... $`/red KaTeX errors, and hard-refresh after any rebuild.
 - Run dry-run first: `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --ensure-catalog`.
   - *Note*: On large trees (200+ leaf nodes), `chapter_import_tree` may finish committing ~4–5s asynchronously; if the first `chapter_list` read raises leaf missing right after import, re-run the same dry-run command once to confirm `leaves == expected`, `qnum_tags == max_qnum`, 100% OSS upload, and clean `[Plan]`.
 - Execute live sync (`--execute`) and verify final `[Verified] online == local, missing_map == 0` plus `onlineCount` updated in `workspaces/manifest.json`.

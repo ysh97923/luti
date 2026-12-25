@@ -20,7 +20,7 @@
             :class="{ active: mode === 'question' }"
             @click="emit('setMode', 'question')"
           >
-            题目文档 ({{ questionPage ? `p.${questionPage}` : '-' }})
+            题目文档 ({{ questionPage ? `p.${questionPage}` : sourceReady ? '待定位' : '未就绪' }})
           </button>
           <button
             type="button"
@@ -67,7 +67,7 @@
         </button>
       </div>
 
-      <div class="doc-toolbar">
+      <div class="doc-toolbar" v-if="sourceReady">
         <div class="nav-group">
           <el-button size="small" :disabled="currentPage <= minNavPage" @click="stepPage(-1)">◀ 上页</el-button>
           <span class="page-jump">
@@ -101,7 +101,10 @@
     </div>
 
     <div ref="scrollBodyRef" class="doc-pane-body">
-      <div v-if="!pageImgSrc" class="doc-empty">
+      <div v-if="!sourceReady" class="doc-empty">
+        <el-empty description="该模块的原页尚未生成，暂不能核对。导出完成后重新加载数据。" />
+      </div>
+      <div v-else-if="!pageImgSrc" class="doc-empty">
         <el-empty description="请选择右侧章节或点击中间题目 / 答案 / 解析以对照原文档" />
       </div>
       <div v-else class="doc-canvas">
@@ -153,6 +156,7 @@ const zoom = ref(100)
 const pageInput = ref<number>(props.currentPage || 1)
 const imgLoading = ref(false)
 const imgError = ref(false)
+const sourceReady = computed(() => props.activeItem?._meta?.source_ready !== false)
 
 const activeDocRange = computed<DocRange | null>(() => {
   const m = props.activeItem?._meta
@@ -180,18 +184,18 @@ const docPageCount = computed(() => {
 })
 
 const questionPage = computed(() => props.activeItem?._meta?.page || 0)
-const hasAnswerPage = computed(() => Boolean(props.activeItem?._meta?.answer_page || props.answerPages.length))
+const hasAnswerPage = computed(() => sourceReady.value && Boolean(props.activeItem?._meta?.answer_page || props.answerPages.length || props.activeItem?._meta?.answer_doc))
 const hasAnalysisPage = computed(() =>
-  Boolean(props.activeItem?._meta?.analysis_page || props.activeItem?._meta?.analysis_doc)
+  sourceReady.value && Boolean(props.activeItem?._meta?.analysis_page || props.activeItem?._meta?.analysis_doc)
 )
 
 const answerPageLabel = computed(() => {
   const ap = props.activeItem?._meta?.answer_page || props.answerPages[0]
-  return ap ? `p.${ap}` : '无'
+  return ap ? `p.${ap}` : props.activeItem?._meta?.answer_doc ? '待定位' : '无'
 })
 const analysisPageLabel = computed(() => {
-  const sp = props.activeItem?._meta?.analysis_page || props.activeItem?._meta?.analysis_doc?.start_page
-  return sp ? `p.${sp}` : '无'
+  const sp = props.activeItem?._meta?.analysis_page
+  return sp ? `p.${sp}` : props.activeItem?._meta?.analysis_doc ? '待定位' : '无'
 })
 
 const modeTagType = computed(() => {
@@ -205,6 +209,9 @@ const modeBadgeClass = computed(() => {
   return 'is-q'
 })
 const modeBadgeText = computed(() => {
+  if (!sourceReady.value) return '原页未就绪'
+  const key = props.mode === 'answer' ? 'answer_page' : props.mode === 'analysis' ? 'analysis_page' : 'page'
+  if (!props.activeItem?._meta?.[key]) return `文档 p.${props.currentPage} · 题目位置待核对`
   if (props.mode === 'answer') return `答案文档 · p.${props.currentPage}`
   if (props.mode === 'analysis') return `解析文档 · p.${props.currentPage}`
   return `题目文档 · p.${props.currentPage}`
@@ -220,7 +227,7 @@ const activeDocBanner = computed(() => {
 })
 
 const pageImgSrc = computed(() => {
-  if (!props.currentPage || !props.pagesBaseUrl) return ''
+  if (!sourceReady.value || !props.currentPage || !props.pagesBaseUrl) return ''
   return `${props.pagesBaseUrl}/p${String(props.currentPage).padStart(3, '0')}.png`
 })
 

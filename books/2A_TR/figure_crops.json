@@ -1,0 +1,134 @@
+{
+  "qb_s032_06": {
+    "module": "qb",
+    "source_key": "qb_032_QB_2A_Ch06_6_1_E",
+    "page": 1259,
+    "bbox_norm": [
+      397,
+      179,
+      613,
+      278
+    ],
+    "file": "qb_s032_06_reflection.png",
+    "width": "230px",
+    "placement": "common",
+    "visual_verified": true,
+    "before": "ABCD reflection diagram was missing from the common stem",
+    "after": "A/B/C/D labels, BC reflection axis and shaded triangle complete; no surrounding question text",
+    "evidence": "/workspaces/2A_TR/qb/grid_pages/grid_p1259.png"
+  },
+  "further_practice_s025_02": {
+    "module": "further_practice",
+    "source_key": "further_practice_050_FurtherPractice_Basic_2A_Ch06_6_4_Sol_E",
+    "page": 526,
+    "bbox_norm": [
+      143,
+      220,
+      880,
+      446
+    ],
+    "file": "further_practice_s025_02_panel.png",
+    "width": "440px",
+    "placement": "stem",
+    "stem_text": "In the following, find three pairs of congruent figures by observation.",
+    "visual_verified": true,
+    "before": "Separate table drawings lost spatial association with figure labels A-J; one native triangle lost its base.",
+    "after": "Full source panel retaining all ten shapes and their A-J labels.",
+    "evidence": "/workspaces/2A_TR/further_practice/grid_pages/grid_p526.png"
+  },
+  "lesson_ws_s030_29": {
+    "module": "lesson_ws",
+    "source_key": "lesson_ws_020_LessonWS_Boosting_2A_Ch01_1_5_Sol_E",
+    "page": 281,
+    "bbox_norm": [
+      728,
+      85,
+      879,
+      211
+    ],
+    "file": "lesson_ws_s030_29_cylinder.png",
+    "width": "150px",
+    "placement": "common",
+    "visual_verified": true,
+    "before": "Cylinder illustration floating before source question 24 was dropped while finding the question anchor.",
+    "after": "Full cylinder with h cm, r cm and dashed base radius.",
+    "evidence": "/workspaces/2A_TR/lesson_ws/grid_pages/grid_p281.png"
+  },
+  "lesson_ws_s021_04": {
+    "module": "lesson_ws",
+    "source_key": "lesson_ws_076_LessonWS_Basic_2A_Ch05_5_4_Sol_E",
+    "page": 893,
+    "bbox_norm": [
+      127,
+      366,
+      367,
+      487
+    ],
+    "file": "lesson_ws_s021_04_analysis.png",
+    "width": "267px",
+    "placement": "replace_image",
+    "replaces": "vector_469a1981ba9e1d4743.png",
+    "visual_verified": true,
+    "before": "Native Word object export lost the upper AD edge of the analysis trapezium.",
+    "after": "PDF original crop retains complete ABCD, auxiliary DE, dimensions and right-angle marks.",
+    "evidence": "/workspaces/2A_TR/lesson_ws/grid_pages/zoom_p893_analysis.png"
+  },
+  "wb_s002_04": {
+    "module": "wb",
+    "source_key": "wb_005_WB_2A_SolQAS_Ch02_E",
+    "original_question_source_key": "wb_004_WB_2A_Ch02_E",
+    "page": 40,
+    "file": "wb_s002_04_grid_a.png",
+    "width": "200px",
+    "parts": [
+      {
+        "sub_index": 0,
+        "page": 40,
+        "bbox_norm": [
+          195,
+          460,
+          435,
+          645
+        ],
+        "file": "wb_s002_04_grid_a.png",
+        "width": "200px"
+      },
+      {
+        "sub_index": 1,
+        "page": 40,
+        "bbox_norm": [
+          520,
+          460,
+          810,
+          645
+        ],
+        "file": "wb_s002_04_grid_b.png",
+        "width": "240px"
+      }
+    ],
+    "placement": "subquestion_figures",
+    "visual_verified": true,
+    "before": "Authoritative solution draft omits the two blank plotting grids present in the question document.",
+    "after": "Original question grids restored after the value table in each respective subquestion.",
+    "evidence": "/workspaces/2A_TR/browser_qa/WORKBOOK_CH2_GRID_AUDIT.md"
+  },
+  "qb_s033_83": {
+    "module": "qb",
+    "source_key": "qb_033_QB_2A_Ch06_6_2_E",
+    "page": 1338,
+    "bbox_norm": [
+      370,
+      323,
+      629,
+      385
+    ],
+    "file": "qb_s033_83_complete.png",
+    "width": "280px",
+    "placement": "replace_image",
+    "replaces": "vector_7aeaa354cc593fc43d.png",
+    "visual_verified": true,
+    "before": "Word EMF export lost AE segment but retained its arrow, making it look like a stray marker.",
+    "after": "Original PDF crop restores full AE parallel segment and all A-E labels and angles.",
+    "evidence": "/workspaces/2A_TR/qb/grid_pages/zoom_p1338_q83.png"
+  }
+}

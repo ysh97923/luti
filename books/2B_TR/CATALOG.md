@@ -1,0 +1,224 @@
+# 教图 创新数学【教师资源 英文版】 2B
+
+学科：DSE > 必修数学（`subject_id=9`）
+
+以下为拟录题完整两级章节目录（顶层版本已含册次与语言，下级章节不含 `2B` / `_E` / `_S_E` / 压缩包套娃名）。
+已排除：`Suggested Teaching Plan and Teacher’s Example`（教师教案附录 12 份）、`Supplementary Learning Kit`（知识提示资料 30 份）、`BridgingExerciseS2_Contents_E.docx`（目录页 1 份）、以及 MD5 完全重复副本（Workbook 答案重复 6 份、Further Practice Ch8 重复 3 份、Lesson Worksheets Ch8 Basic 重复 6 份）。
+
+- 01 Workbook
+  - 01.01 Chapter 7 Similar Triangles
+  - 01.02 Chapter 8 Laws of Integral Indices
+  - 01.03 Chapter 9 Triangles and Polygons
+  - 01.04 Chapter 10 Trigonometry (1)
+  - 01.05 Chapter 11 Area and Volume (2)
+  - 01.06 Chapter 12 Statistical Charts (2)
+  - 01.07 Revision Test (Multiple-choice Questions)
+- 02 Question Bank
+  - 02.01 7.0 Concept Review
+  - 02.02 7.1 Concept of Similar Triangles
+  - 02.03 7.2 Conditions for Similar Triangles
+  - 02.04 7.3 More about Similar Triangles
+  - 02.05 7.4 Similar Plane Figures
+  - 02.06 Chapter 7 Multiple-choice Questions
+  - 02.07 8.0 Concept Review
+  - 02.08 8.1 Zero Index and Negative Integral Indices
+  - 02.09 8.2 Scientific Notation
+  - 02.10 8.3 Denary System and Binary System
+  - 02.11 Chapter 8 Multiple-choice Questions
+  - 02.12 9.0 Concept Review
+  - 02.13 9.1 Special Triangles
+  - 02.14 9.2 Proofs Related to Special Triangles
+  - 02.15 9.3 Sum of Interior Angles of a Polygon
+  - 02.16 9.4 Sum of Exterior Angles of a Polygon
+  - 02.17 9.6 Geometric Constructions
+  - 02.18 Chapter 9 Multiple-choice Questions
+  - 02.19 10.0 Concept Review
+  - 02.20 10.1 Introduction to Trigonometric Ratios
+  - 02.21 10.2 Sine Ratio
+  - 02.22 10.3 Cosine Ratio
+  - 02.23 10.4 Tangent Ratio
+  - 02.24 10.5 Simple Applications of Trigonometry
+  - 02.25 Chapter 10 Multiple-choice Questions
+  - 02.26 11.1 Circumferences and Arc Lengths
+  - 02.27 11.2 Areas of Circles and Sectors
+  - 02.28 11.3 Volumes and Total Surface Areas of Cylinders
+  - 02.29 Chapter 11 Integrated Questions
+  - 02.30 Chapter 11 Multiple-choice Questions
+  - 02.31 12.0 Concept Review
+  - 02.32 12.1 Frequency Polygons and Frequency Curves
+  - 02.33 12.2 Cumulative Frequency Polygons and Curves
+  - 02.34 12.3 Uses and Abuses of Statistical Charts
+  - 02.35 Chapter 12 Multiple-choice Questions
+- 03 Lesson Worksheets
+  - 03.01 Basic · 7.1
+  - 03.02 Basic · 7.2
+  - 03.03 Basic · 7.3
+  - 03.04 Basic · 7.4
+  - 03.05 Basic · 8.1
+  - 03.06 Basic · 8.2
+  - 03.07 Basic · 8.3
+  - 03.08 Basic · 9.1
+  - 03.09 Basic · 9.2
+  - 03.10 Basic · 9.3
+  - 03.11 Basic · 9.4
+  - 03.12 Basic · 9.6
+  - 03.13 Basic · 10.1
+  - 03.14 Basic · 10.2
+  - 03.15 Basic · 10.3
+  - 03.16 Basic · 10.4
+  - 03.17 Basic · 10.5
+  - 03.18 Basic · 11.1
+  - 03.19 Basic · 11.2
+  - 03.20 Basic · 11.3
+  - 03.21 Basic · 12.1
+  - 03.22 Basic · 12.2
+  - 03.23 Basic · 12.3
+  - 03.24 Boosting · 7.1
+  - 03.25 Boosting · 7.2
+  - 03.26 Boosting · 7.3
+  - 03.27 Boosting · 7.4
+  - 03.28 Boosting · 8.1
+  - 03.29 Boosting · 8.2
+  - 03.30 Boosting · 8.3
+  - 03.31 Boosting · 9.1
+  - 03.32 Boosting · 9.2
+  - 03.33 Boosting · 9.3
+  - 03.34 Boosting · 9.4
+  - 03.35 Boosting · 9.6
+  - 03.36 Boosting · 10.1
+  - 03.37 Boosting · 10.2
+  - 03.38 Boosting · 10.3
+  - 03.39 Boosting · 10.4
+  - 03.40 Boosting · 10.5
+  - 03.41 Boosting · 11.1
+  - 03.42 Boosting · 11.2
+  - 03.43 Boosting · 11.3
+  - 03.44 Boosting · 12.1
+  - 03.45 Boosting · 12.2
+  - 03.46 Boosting · 12.3
+- 04 Further Practice
+  - 04.01 Basic · 7.1
+  - 04.02 Basic · 7.2
+  - 04.03 Basic · 7.3
+  - 04.04 Basic · 7.4
+  - 04.05 Basic · 8.1
+  - 04.06 Basic · 8.2
+  - 04.07 Basic · 8.3
+  - 04.08 Basic · 9.1
+  - 04.09 Basic · 9.2
+  - 04.10 Basic · 9.3
+  - 04.11 Basic · 9.4
+  - 04.12 Basic · 9.6
+  - 04.13 Basic · 10.1
+  - 04.14 Basic · 10.2
+  - 04.15 Basic · 10.3
+  - 04.16 Basic · 10.4
+  - 04.17 Basic · 10.5
+  - 04.18 Basic · 11.1
+  - 04.19 Basic · 11.2
+  - 04.20 Basic · 11.3
+  - 04.21 Basic · 12.1
+  - 04.22 Basic · 12.2
+  - 04.23 Basic · 12.3
+  - 04.24 Boosting · 7.1
+  - 04.25 Boosting · 7.2
+  - 04.26 Boosting · 7.3
+  - 04.27 Boosting · 7.4
+  - 04.28 Boosting · 8.1
+  - 04.29 Boosting · 8.2
+  - 04.30 Boosting · 8.3
+  - 04.31 Boosting · 9.1
+  - 04.32 Boosting · 9.2
+  - 04.33 Boosting · 9.3
+  - 04.34 Boosting · 9.4
+  - 04.35 Boosting · 9.6
+  - 04.36 Boosting · 11.1
+  - 04.37 Boosting · 11.2
+  - 04.38 Boosting · 11.3
+  - 04.39 Boosting · 12.1
+  - 04.40 Boosting · 12.2
+  - 04.41 Boosting · 12.3
+- 05 Preparation Worksheets
+  - 05.01 7.1 Concept of Similar Triangles
+  - 05.02 7.2 Conditions for Similar Triangles
+  - 05.03 7.3 More about Similar Triangles
+  - 05.04 7.4 Similar Plane Figures
+  - 05.05 8.1 Zero Index and Negative Integral Indices
+  - 05.06 8.2 Scientific Notation
+  - 05.07 8.3 Denary System and Binary System
+  - 05.08 9.1 Special Triangles
+  - 05.09 9.2 Proofs Related to Special Triangles
+  - 05.10 9.3 Sum of Interior Angles of a Polygon
+  - 05.11 9.4 Sum of Exterior Angles of a Polygon
+  - 05.12 9.6 Geometric Constructions
+  - 05.13 10.1 Introduction to Trigonometric Ratios
+  - 05.14 10.2 Sine Ratio
+  - 05.15 10.3 Cosine Ratio
+  - 05.16 10.4 Tangent Ratio
+  - 05.17 10.5 Simple Applications of Trigonometry
+  - 05.18 11.1 Circumferences and Arc Lengths
+  - 05.19 11.2 Areas of Circles and Sectors
+  - 05.20 11.3 Volumes and Total Surface Areas of Cylinders
+  - 05.21 12.1 Frequency Polygons and Frequency Curves
+  - 05.22 12.2 Cumulative Frequency Polygons and Curves
+  - 05.23 12.3 Uses and Abuses of Statistical Charts
+- 06 Test Paper
+  - 06.01 Chapter Test 7 (Pre)
+  - 06.02 Chapter Test 7
+  - 06.03 Chapter Test 8 (Pre)
+  - 06.04 Chapter Test 8
+  - 06.05 Chapter Test 9 (Pre)
+  - 06.06 Chapter Test 9
+  - 06.07 Chapter Test 10 (Pre)
+  - 06.08 Chapter Test 10
+  - 06.09 Chapter Test 11 (Pre)
+  - 06.10 Chapter Test 11
+  - 06.11 Chapter Test 12 (Pre)
+  - 06.12 Chapter Test 12
+  - 06.13 Section Quiz 7.1
+  - 06.14 Section Quiz 7.2
+  - 06.15 Section Quiz 7.3
+  - 06.16 Section Quiz 7.4
+  - 06.17 Section Quiz 8.1
+  - 06.18 Section Quiz 8.2
+  - 06.19 Section Quiz 8.3
+  - 06.20 Section Quiz 9.1
+  - 06.21 Section Quiz 9.2
+  - 06.22 Section Quiz 9.3
+  - 06.23 Section Quiz 9.4
+  - 06.24 Section Quiz 9.6
+  - 06.25 Section Quiz 10.1
+  - 06.26 Section Quiz 10.2
+  - 06.27 Section Quiz 10.3
+  - 06.28 Section Quiz 10.4
+  - 06.29 Section Quiz 10.5
+  - 06.30 Section Quiz 11.1
+  - 06.31 Section Quiz 11.2
+  - 06.32 Section Quiz 11.3
+  - 06.33 Section Quiz 12.1
+  - 06.34 Section Quiz 12.2
+  - 06.35 Section Quiz 12.3
+- 07 Exam
+  - 07.01 Second Term Exam
+  - 07.02 Final Exam Paper 1
+  - 07.03 Final Exam Paper 2
+- 08 DSE Preparation Worksheets
+  - 08.01 Chapter 7 DSE Preparation
+  - 08.02 Chapter 8 DSE Preparation
+  - 08.03 Chapter 9 DSE Preparation
+  - 08.04 Chapter 10 DSE Preparation
+  - 08.05 Chapter 11 DSE Preparation
+  - 08.06 Chapter 12 DSE Preparation
+- 09 Exercises for Bridging to S2
+  - 09.01 01 Algebraic Expressions
+  - 09.02 02 Linear Equations in One Unknown
+  - 09.03 03 Polynomials
+  - 09.04 04 Area and Volume (1)
+  - 09.05 05 Numerical Estimation
+  - 09.06 06 Coordinate Geometry (1)
+  - 09.07 07 Percentages (1)
+  - 09.08 08 Identities
+  - 09.09 09 Angles and Parallel Lines
+  - 09.10 10 Statistical Charts (1)
+
+合计：**9 个一级模块，206 个末级文档节点**。

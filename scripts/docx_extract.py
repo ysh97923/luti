@@ -40,6 +40,31 @@ NS = {
 # 1. Pure-Python CFBF OLE Reader -> Equation Native -> MTEF v5 -> LaTeX
 # ============================================================================
 
+def render_original_media(data: bytes):
+    """Render original media, retaining WMF's declared coordinate extent."""
+    import io
+    from PIL import Image
+    if data[:6] in (b'\x01\x00\x09\x00\x00\x03', b'\x02\x00\x09\x00\x00\x03'):
+        position=18;origin=(0,0);extent=None
+        while position+6<=len(data):
+            words,function=struct.unpack_from('<IH',data,position)
+            if words<3 or position+words*2>len(data):break
+            if function==0x020B:origin=struct.unpack_from('<hh',data,position+6)
+            if function==0x020C:extent=struct.unpack_from('<hh',data,position+6)
+            position+=words*2
+        if extent:
+            y,x=origin;h,w=extent
+            header=struct.pack('<IHhhhhHI',0x9AC6CDD7,0,min(x,x+w),min(y,y+h),max(x,x+w),max(y,y+h),1440,0)
+            checksum=0
+            for word in struct.unpack('<10H',header):checksum^=word
+            data=header+struct.pack('<H',checksum)+data
+    with Image.open(io.BytesIO(data)) as original:
+        if original.format in ('WMF','EMF'):
+            dpi=min(288,max(24,int(2400*72/max(original.size))))
+            original.load(dpi=dpi)
+        rgba=original.convert('RGBA')
+        return Image.alpha_composite(Image.new('RGBA',rgba.size,'white'),rgba).convert('RGB')
+
 def parse_ole_streams(data: bytes) -> dict[str, bytes]:
     if len(data) < 512 or data[:8] != b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
         return {}
@@ -887,11 +912,15 @@ SYMBOL_ASCII_MAP = {
 }
 
 
-def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
+def extract_docx(docx_path: str, media_out_dir: str = None, vector_images: dict = None) -> dict:
     """
     Extract ordered blocks (paragraphs & tables) with inline LaTeX formulas,
     native image filenames, and DrawingML/VML figure markers.
     """
+    _ab = os.path.abspath(docx_path)
+    _src_rel = os.path.relpath(_ab, ROOT).replace("\\", "/")
+    if len(_ab) > 240 and not _ab.startswith("\\\\?\\"):
+        docx_path = "\\\\?\\" + _ab
     with zipfile.ZipFile(docx_path) as z:
         # Load relationships
         rels = {}
@@ -904,7 +933,14 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
                 if rid:
                     rels[rid] = (target, rtype)
 
-        # Optionally extract non-WMF bitmap media files (png/jpg) for inspection / reuse
+        doc_root = ET.fromstring(z.read("word/document.xml"))
+        standalone_vector_targets = set()
+        for node in doc_root.findall('.//w:drawing', NS) + doc_root.findall('.//w:r/w:pict', NS):
+            for media in node.findall('.//a:blip', NS) + node.findall('.//v:imagedata', NS):
+                rid = media.attrib.get(f"{{{NS['r']}}}embed", media.attrib.get(f"{{{NS['r']}}}id", ''))
+                standalone_vector_targets.add(rels.get(rid, ('', ''))[0])
+        # Preserve original standalone media. Equation previews are handled only
+        # when their equation decoder fails, rather than copying every formula.
         extracted_media = {}
         if media_out_dir:
             os.makedirs(media_out_dir, exist_ok=True)
@@ -912,11 +948,22 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
             for name in z.namelist():
                 if name.startswith("word/media/"):
                     ext = os.path.splitext(name)[1].lower()
-                    if ext in (".png", ".jpg", ".jpeg", ".gif"):
-                        out_name = f"{prefix}__{os.path.basename(name)}"
+                    if ext in ('.wmf', '.emf') and name.replace('word/', '') not in standalone_vector_targets:
+                        continue
+                    if ext in (".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp", ".wmf", ".emf"):
+                        convert = ext not in (".png", ".jpg", ".jpeg", ".gif")
+                        out_name = f"{prefix}__{os.path.basename(name)}" + ('.png' if convert else '')
                         out_p = os.path.join(media_out_dir, out_name)
-                        with open(out_p, "wb") as mf:
-                            mf.write(z.read(name))
+                        if convert:
+                            try:
+                                render_original_media(z.read(name)).save(out_p)
+                            except Exception:
+                                # A corrupt/degenerate WMF/EMF preview must not abort
+                                # the whole manifest extraction; skip this media file.
+                                continue
+                        else:
+                            with open(out_p, "wb") as mf:
+                                mf.write(z.read(name))
                         extracted_media[name.replace("word/", "")] = out_name
 
         ole_cache = {}
@@ -992,7 +1039,32 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
                     ole = child.find(".//o:OLEObject", NS)
                     if ole is not None:
                         rid = ole.attrib.get(f"{{{NS['r']}}}id", "")
-                        out.append(decode_ole(rid))
+                        progid = ole.attrib.get('ProgID', '').lower()
+                        decoded = decode_ole(rid) if any(k in progid for k in ('equation', 'dsmt', 'mathtype')) else ''
+                        # Word.Picture OLE objects are diagrams, not MathType formulas.
+                        # Preserve the actual embedded vector preview instead of dropping it.
+                        if (not decoded or '[[EQ_CHECK:' in decoded or '[[OLE_MISSING]]' in decoded) and media_out_dir:
+                            preview = child.find('.//v:imagedata', NS)
+                            preview_rid = preview.attrib.get(f"{{{NS['r']}}}id", '') if preview is not None else ''
+                            target, _ = rels.get(preview_rid, ('', ''))
+                            preview_path = 'word/' + target.lstrip('/')
+                            if target and preview_path in z.namelist():
+                                try:
+                                    from PIL import Image
+                                    import io
+                                    fname = os.path.splitext(os.path.basename(docx_path))[0] + '__olepreview_' + rid + '.png'
+                                    render_original_media(z.read(preview_path)).save(os.path.join(media_out_dir, fname))
+                                    shape = child.find('.//v:shape', NS)
+                                    style = shape.attrib.get('style', '') if shape is not None else ''
+                                    w = re.search(r'width\s*:\s*([\d.]+)pt', style)
+                                    h = re.search(r'height\s*:\s*([\d.]+)pt', style)
+                                    if w and h:media_extents[fname] = [round(float(w[1])*4/3), round(float(h[1])*4/3)]
+                                    out.append(f'[[IMG:{fname}]]')
+                                    stats['bitmaps'] += 1
+                                    continue
+                                except (OSError, ValueError):
+                                    pass
+                        out.append(decoded or decode_ole(rid))
                 elif ltag == "AlternateContent":
                     # Handle mc:AlternateContent nested inside w:r (only take mc:Choice!)
                     choice = child.find("mc:Choice", NS)
@@ -1002,6 +1074,17 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
                             fake_r.append(sub)
                         out.append(run_to_text(fake_r))
                 elif ltag == "drawing":
+                    native_vector = None
+                    doc_pr = child.find('.//wp:docPr', NS)
+                    if doc_pr is not None and vector_images:
+                        native_name = doc_pr.attrib.get('name', '')
+                        native_vector = vector_images.get(native_name+'::'+doc_pr.attrib.get('id','')) or vector_images.get(native_name)
+                    if native_vector:
+                        fname = native_vector['file']
+                        media_extents[fname] = native_vector['extent']
+                        out.append(f'[[IMG:{fname}]]')
+                        stats['bitmaps'] += 1
+                        continue
                     # Check if simple embedded bitmap or vector drawing
                     blips = child.findall(".//a:blip", NS)
                     txbx = child.findall(".//w:txbxContent", NS)
@@ -1016,7 +1099,7 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
                         for b in blips:
                             rid = b.attrib.get(f"{{{NS['r']}}}embed", "")
                             target, _ = rels.get(rid, ("", ""))
-                            if target and not target.lower().endswith(".wmf"):
+                            if target and target in extracted_media:
                                 stats["bitmaps"] += 1
                                 fname = extracted_media.get(target, os.path.basename(target))
                                 if ext_px and fname not in media_extents:
@@ -1039,7 +1122,7 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
                     if im is not None:
                         rid = im.attrib.get(f"{{{NS['r']}}}id", "")
                         target, _ = rels.get(rid, ("", ""))
-                        if target and not target.lower().endswith(".wmf"):
+                        if target and target in extracted_media:
                             stats["bitmaps"] += 1
                             fname = extracted_media.get(target, os.path.basename(target))
                             shape = child.find(".//v:shape", NS)
@@ -1087,12 +1170,11 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
                                 fake_r = ET.Element(f"{{{NS['w']}}}r")
                                 fake_r.append(sub)
                                 parts.append(run_to_text(fake_r))
-                elif ltag == "hyperlink":
-                    for sr in child.findall("w:r", NS):
-                        parts.append(run_to_text(sr))
-                elif ltag == "ins":
-                    for sr in child.findall("w:r", NS):
-                        parts.append(run_to_text(sr))
+                elif ltag in ("hyperlink", "ins", "smartTag", "sdt", "sdtContent", "customXml", "fldSimple"):
+                    # Legacy smart tags frequently wrap coefficients/variables. Walk
+                    # their content in order, retaining run fonts and superscripts.
+                    # Deleted revisions and AlternateContent fallbacks stay excluded.
+                    parts.append(para_to_text(child))
             s = "".join(parts)
             # Merge adjacent superscript/subscript runs like `$^{15}$$^{-2}$` -> `$^{15-2}$` before merging `$ $`
             while re.search(r"\^\{([^{}]+)\}\$\s*\$\^\{([^{}]+)\}", s):
@@ -1101,7 +1183,6 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
             s = re.sub(r"\$\s*\$", " ", s)
             return s
 
-        doc_root = ET.fromstring(z.read("word/document.xml"))
         body = doc_root.find("w:body", NS)
         blocks = []
         for child in body:
@@ -1115,11 +1196,8 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
                 for tr in child.findall("w:tr", NS):
                     cells = []
                     for tc in tr.findall("w:tc", NS):
-                        ct = "\n".join(
-                            para_to_text(p).strip()
-                            for p in tc.findall("w:p", NS)
-                            if para_to_text(p).strip()
-                        )
+                        paragraphs = [para_to_text(p).strip() for p in tc.findall("w:p", NS)]
+                        ct = "\n".join(t for t in paragraphs if t)
                         cells.append(ct)
                     if any(cells):
                         rows.append(cells)
@@ -1127,7 +1205,7 @@ def extract_docx(docx_path: str, media_out_dir: str = None) -> dict:
                     blocks.append({"type": "tbl", "rows": rows})
 
         return {
-            "source_docx": os.path.relpath(docx_path, ROOT).replace("\\", "/"),
+            "source_docx": _src_rel,
             "stats": stats,
             "extracted_media": extracted_media,
             "media_extents": media_extents,
@@ -1155,7 +1233,12 @@ def extract_from_manifest(manifest_path: str):
         rel = entry["path"]
         src_abs = rel if os.path.isabs(rel) else os.path.join(base_dir or ROOT, rel)
         key = entry.get("key") or f"{idx:02d}_{os.path.splitext(os.path.basename(src_abs))[0]}"
-        res = extract_docx(src_abs, media_out_dir=media_dir)
+        vector_path = os.path.join(ws_dir, 'vector_native', key, 'assets.json')
+        vector_images = None
+        if os.path.exists(vector_path):
+            with open(vector_path, encoding='utf-8') as vf:
+                vector_images = json.load(vf)
+        res = extract_docx(src_abs, media_out_dir=media_dir, vector_images=vector_images)
         res["key"] = key
         res["role"] = entry.get("role", "question")
         res["chapter"] = entry.get("chapter")

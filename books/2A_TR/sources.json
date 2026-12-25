@@ -1,0 +1,4460 @@
+{
+  "book_id": "2A_TR",
+  "book_name": "教图 创新数学【教师资源 英文版】 2A",
+  "series": "教图 创新数学【教师资源 英文版】",
+  "category": "教师资源",
+  "subject_id": 9,
+  "subject_name": "必修数学",
+  "base_dir": "docs/教图 创新数学【教师资源 英文版】/教图 创新数学【教师资源 英文版】2A",
+  "meta": {
+    "module_order": [
+      "wb",
+      "qb",
+      "lesson_ws",
+      "further_practice",
+      "prep_ws",
+      "test_paper",
+      "exam",
+      "dse_ws",
+      "supp_kit",
+      "bridging_ex"
+    ],
+    "module_titles": {
+      "wb": "01 Workbook",
+      "qb": "02 Question Bank",
+      "lesson_ws": "03 Lesson Worksheets",
+      "further_practice": "04 Further Practice",
+      "prep_ws": "05 Preparation Worksheets",
+      "test_paper": "06 Test Paper",
+      "exam": "07 First Term Exam",
+      "dse_ws": "08 DSE Preparation Worksheets",
+      "supp_kit": "09 Supplementary Learning Kit",
+      "bridging_ex": "10 Exercises for Bridging to S2"
+    }
+  },
+  "archives": [
+    {
+      "path": "Assessment Resources/First Term Exam/2A_TermExam_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Question Bank S2/2A01_QuestionBank_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Question Bank S2/2A03_QuestionBank_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Question Bank S2/2A04_QuestionBank_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Question Bank S2/2A05_QuestionBank_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Question Bank S2/2A06_QuestionBank_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A01_ChapterTest_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A02_ChapterTest_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A03_ChapterTest_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A04_ChapterTest_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A05_ChapterTest_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A06_ChapterTest_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A03_SectionQuiz_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A01_DSEWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A02_DSEWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A03_DSEWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A04_DSEWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A05_DSEWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A06_DSEWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A03_FurtherPractice_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Boosting_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A01_PrepWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A02_PrepWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A03_PrepWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A04_PrepWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A05_PrepWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A06_PrepWS_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch01_Appendix_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch02_Appendix_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch03_Appendix_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch04_Appendix_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch05_Appendix_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch06_Appendix_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A01_SupplementaryLearningKit_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A02_SupplementaryLearningKit_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A03_SupplementaryLearningKit_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A04_SupplementaryLearningKit_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A05_SupplementaryLearningKit_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A06_SupplementaryLearningKit_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A02_Workbook_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A03_Workbook_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A04_Workbook_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A05_Workbook_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A06_Workbook_E.zip",
+      "reason": "already_extracted"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2ARev_Workbook_E.zip",
+      "reason": "already_extracted"
+    }
+  ],
+  "skipped": [
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A02_Workbook_E/WB_2A_Answers_E.docx",
+      "reason": "identical_content",
+      "duplicate_of": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_Answers_E.docx"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A03_Workbook_E/WB_2A_Answers_E.docx",
+      "reason": "identical_content",
+      "duplicate_of": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_Answers_E.docx"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A04_Workbook_E/WB_2A_Answers_E.docx",
+      "reason": "identical_content",
+      "duplicate_of": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_Answers_E.docx"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A05_Workbook_E/WB_2A_Answers_E.docx",
+      "reason": "identical_content",
+      "duplicate_of": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_Answers_E.docx"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A06_Workbook_E/WB_2A_Answers_E.docx",
+      "reason": "identical_content",
+      "duplicate_of": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_Answers_E.docx"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2ARev_Workbook_E/WB_2A_Answers_E.docx",
+      "reason": "identical_content",
+      "duplicate_of": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_Answers_E.docx"
+    },
+    {
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_Contents_E.docx",
+      "reason": "non_exercise"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch01_Appendix_E/SS_2A_Ch01_te_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch01_Appendix_E/SS_2A_Ch01_tp_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch02_Appendix_E/SS_2A_Ch02_te_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch02_Appendix_E/SS_2A_Ch02_tp_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch03_Appendix_E/SS_2A_Ch03_te_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch03_Appendix_E/SS_2A_Ch03_tp_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch04_Appendix_E/SS_2A_Ch04_te_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch04_Appendix_E/SS_2A_Ch04_tp_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch05_Appendix_E/SS_2A_Ch05_te_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch05_Appendix_E/SS_2A_Ch05_tp_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch06_Appendix_E/SS_2A_Ch06_te_E.docx",
+      "reason": "teacher_appendix"
+    },
+    {
+      "path": "Lesson Preparation and Teaching Resources/Suggested Teaching Plan and Teacher’s Example/2A_Ch06_Appendix_E/SS_2A_Ch06_tp_E.docx",
+      "reason": "teacher_appendix"
+    }
+  ],
+  "sources": [
+    {
+      "key": "wb_001_WB_2A_Answers_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A01_Workbook_E",
+      "role": "answer",
+      "chapter": "wb",
+      "label": "WB_2A_Answers_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_Answers_E.docx",
+      "md5": "d3f88ff8ceedd256e2e6646acd06f820"
+    },
+    {
+      "key": "wb_002_WB_2A_Ch01_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A01_Workbook_E",
+      "role": "question",
+      "chapter": "wb",
+      "label": "WB_2A_Ch01_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_Ch01_E.docx",
+      "md5": "e35bddf0cba19370286d2127728ac178"
+    },
+    {
+      "key": "wb_003_WB_2A_SolQAS_Ch01_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A01_Workbook_E",
+      "role": "solution",
+      "chapter": "wb",
+      "label": "WB_2A_SolQAS_Ch01_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A01_Workbook_E/WB_2A_SolQAS_Ch01_E.docx",
+      "md5": "9cfd677b5b09283fbda7afc2209dc0e0"
+    },
+    {
+      "key": "wb_004_WB_2A_Ch02_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A02_Workbook_E",
+      "role": "question",
+      "chapter": "wb",
+      "label": "WB_2A_Ch02_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A02_Workbook_E/WB_2A_Ch02_E.docx",
+      "md5": "8cdfb008d71e7047500a3a1eeb4a049c"
+    },
+    {
+      "key": "wb_005_WB_2A_SolQAS_Ch02_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A02_Workbook_E",
+      "role": "solution",
+      "chapter": "wb",
+      "label": "WB_2A_SolQAS_Ch02_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A02_Workbook_E/WB_2A_SolQAS_Ch02_E.docx",
+      "md5": "eeeaec4455d79f9567d9fe754c2cca62"
+    },
+    {
+      "key": "wb_006_WB_2A_Ch03_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A03_Workbook_E",
+      "role": "question",
+      "chapter": "wb",
+      "label": "WB_2A_Ch03_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A03_Workbook_E/WB_2A_Ch03_E.docx",
+      "md5": "50774803656f2b25856470b416f06002"
+    },
+    {
+      "key": "wb_007_WB_2A_SolQAS_Ch03_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A03_Workbook_E",
+      "role": "solution",
+      "chapter": "wb",
+      "label": "WB_2A_SolQAS_Ch03_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A03_Workbook_E/WB_2A_SolQAS_Ch03_E.docx",
+      "md5": "cfa447e5d88ddbd70e2bfb769b3dd8c6"
+    },
+    {
+      "key": "wb_008_WB_2A_Ch04_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A04_Workbook_E",
+      "role": "question",
+      "chapter": "wb",
+      "label": "WB_2A_Ch04_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A04_Workbook_E/WB_2A_Ch04_E.docx",
+      "md5": "f66c99387f1a886654299ffcd7da26c2"
+    },
+    {
+      "key": "wb_009_WB_2A_SolQAS_Ch04_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A04_Workbook_E",
+      "role": "solution",
+      "chapter": "wb",
+      "label": "WB_2A_SolQAS_Ch04_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A04_Workbook_E/WB_2A_SolQAS_Ch04_E.docx",
+      "md5": "4e0cdcb756311c560b9fbc9e5a173474"
+    },
+    {
+      "key": "wb_010_WB_2A_Ch05_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A05_Workbook_E",
+      "role": "question",
+      "chapter": "wb",
+      "label": "WB_2A_Ch05_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A05_Workbook_E/WB_2A_Ch05_E.docx",
+      "md5": "282b5611396b0de67992b955f49f3fa2"
+    },
+    {
+      "key": "wb_011_WB_2A_SolQAS_Ch05_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A05_Workbook_E",
+      "role": "solution",
+      "chapter": "wb",
+      "label": "WB_2A_SolQAS_Ch05_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A05_Workbook_E/WB_2A_SolQAS_Ch05_E.docx",
+      "md5": "81445f44f2683a2273df72def7a98071"
+    },
+    {
+      "key": "wb_012_WB_2A_Ch06_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A06_Workbook_E",
+      "role": "question",
+      "chapter": "wb",
+      "label": "WB_2A_Ch06_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A06_Workbook_E/WB_2A_Ch06_E.docx",
+      "md5": "297f93da9e78de58cd8c98ccda983b22"
+    },
+    {
+      "key": "wb_013_WB_2A_SolQAS_Ch06_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2A06_Workbook_E",
+      "role": "solution",
+      "chapter": "wb",
+      "label": "WB_2A_SolQAS_Ch06_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2A06_Workbook_E/WB_2A_SolQAS_Ch06_E.docx",
+      "md5": "d203db574c92c9c4fea4a495794d0250"
+    },
+    {
+      "key": "wb_014_WB_2A_RevMC_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2ARev_Workbook_E",
+      "role": "question",
+      "chapter": "wb",
+      "label": "WB_2A_RevMC_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2ARev_Workbook_E/WB_2A_RevMC_E.docx",
+      "md5": "ed4728fbe6936e3074f31ce40d993e26"
+    },
+    {
+      "key": "wb_015_WB_2A_SolQAS_RevMC_E",
+      "module": "wb",
+      "module_title": "01 Workbook",
+      "sub_dir": "S.2/2ARev_Workbook_E",
+      "role": "solution",
+      "chapter": "wb",
+      "label": "WB_2A_SolQAS_RevMC_E",
+      "path": "Lesson Preparation and Teaching Resources/Workbook/S.2/2ARev_Workbook_E/WB_2A_SolQAS_RevMC_E.docx",
+      "md5": "44935a10a3f31aded1e7489357db2dd8"
+    },
+    {
+      "key": "qb_001_QB_2A_Ch01_1_1_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A01_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch01_1.1_E",
+      "path": "Assessment Resources/Question Bank S2/2A01_QuestionBank_E/QB_2A_Ch01_1.1_E.docx",
+      "md5": "a9bc6856f3298beca84be27609efcbf9"
+    },
+    {
+      "key": "qb_002_QB_2A_Ch01_1_2_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A01_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch01_1.2_E",
+      "path": "Assessment Resources/Question Bank S2/2A01_QuestionBank_E/QB_2A_Ch01_1.2_E.docx",
+      "md5": "c01ad5a55e3c619ec883f5b058ef7a51"
+    },
+    {
+      "key": "qb_003_QB_2A_Ch01_1_3_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A01_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch01_1.3_E",
+      "path": "Assessment Resources/Question Bank S2/2A01_QuestionBank_E/QB_2A_Ch01_1.3_E.docx",
+      "md5": "a1461abed4f003ad13eeed027cdcf103"
+    },
+    {
+      "key": "qb_004_QB_2A_Ch01_1_4_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A01_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch01_1.4_E",
+      "path": "Assessment Resources/Question Bank S2/2A01_QuestionBank_E/QB_2A_Ch01_1.4_E.docx",
+      "md5": "5bdabce4015217dc1f0680ea1fc45fa0"
+    },
+    {
+      "key": "qb_005_QB_2A_Ch01_1_5_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A01_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch01_1.5_E",
+      "path": "Assessment Resources/Question Bank S2/2A01_QuestionBank_E/QB_2A_Ch01_1.5_E.docx",
+      "md5": "70621b71fbbb808618b41f2149360f07"
+    },
+    {
+      "key": "qb_006_QB_2A_Ch01_ic_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A01_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch01_ic_E",
+      "path": "Assessment Resources/Question Bank S2/2A01_QuestionBank_E/QB_2A_Ch01_ic_E.docx",
+      "md5": "4a6c610f8d0aa816e96eccdd19c8cd4e"
+    },
+    {
+      "key": "qb_007_QB_2A_Ch01_mc_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A01_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch01_mc_E",
+      "path": "Assessment Resources/Question Bank S2/2A01_QuestionBank_E/QB_2A_Ch01_mc_E.docx",
+      "md5": "44e038020044a894a792968db4824edc"
+    },
+    {
+      "key": "qb_008_QB_2A_Ch02_2_0_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A02_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch02_2.0_E",
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E/QB_2A_Ch02_2.0_E.docx",
+      "md5": "1ce4e9de8482f69643c26436e368ba26"
+    },
+    {
+      "key": "qb_009_QB_2A_Ch02_2_1_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A02_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch02_2.1_E",
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E/QB_2A_Ch02_2.1_E.docx",
+      "md5": "9d9ed8075c9a70803e051ef37349c382"
+    },
+    {
+      "key": "qb_010_QB_2A_Ch02_2_2_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A02_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch02_2.2_E",
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E/QB_2A_Ch02_2.2_E.docx",
+      "md5": "6cab6080d3a484a9ff7574aba31bbb4c"
+    },
+    {
+      "key": "qb_011_QB_2A_Ch02_2_3_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A02_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch02_2.3_E",
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E/QB_2A_Ch02_2.3_E.docx",
+      "md5": "1a2e5d2b21d2524944bad6dfb9a234e7"
+    },
+    {
+      "key": "qb_012_QB_2A_Ch02_2_4_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A02_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch02_2.4_E",
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E/QB_2A_Ch02_2.4_E.docx",
+      "md5": "731abb3e4235bbcfe8021fc52600cf25"
+    },
+    {
+      "key": "qb_013_QB_2A_Ch02_2_5_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A02_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch02_2.5_E",
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E/QB_2A_Ch02_2.5_E.docx",
+      "md5": "63bec22473058645e72394b2b8c55b58"
+    },
+    {
+      "key": "qb_014_QB_2A_Ch02_ic_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A02_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch02_ic_E",
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E/QB_2A_Ch02_ic_E.docx",
+      "md5": "3743dbf38fff9bf3b0528f97769f3060"
+    },
+    {
+      "key": "qb_015_QB_2A_Ch02_mc_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A02_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch02_mc_E",
+      "path": "Assessment Resources/Question Bank S2/2A02_QuestionBank_E/QB_2A_Ch02_mc_E.docx",
+      "md5": "09741d09b20df39858c23d5e5731fffd"
+    },
+    {
+      "key": "qb_016_QB_2A_Ch03_3_0_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A03_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch03_3.0_E",
+      "path": "Assessment Resources/Question Bank S2/2A03_QuestionBank_E/QB_2A_Ch03_3.0_E.docx",
+      "md5": "8c64b91998b909f0589dcbad89a96129"
+    },
+    {
+      "key": "qb_017_QB_2A_Ch03_3_1_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A03_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch03_3.1_E",
+      "path": "Assessment Resources/Question Bank S2/2A03_QuestionBank_E/QB_2A_Ch03_3.1_E.docx",
+      "md5": "f74ca673323e7dc752f521333329d926"
+    },
+    {
+      "key": "qb_018_QB_2A_Ch03_3_2_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A03_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch03_3.2_E",
+      "path": "Assessment Resources/Question Bank S2/2A03_QuestionBank_E/QB_2A_Ch03_3.2_E.docx",
+      "md5": "4ea030f19071d587af634d7d5259c55b"
+    },
+    {
+      "key": "qb_019_QB_2A_Ch03_mc_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A03_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch03_mc_E",
+      "path": "Assessment Resources/Question Bank S2/2A03_QuestionBank_E/QB_2A_Ch03_mc_E.docx",
+      "md5": "64973183a0e32f1894217aa639a65c92"
+    },
+    {
+      "key": "qb_020_QB_2A_Ch04_4_1_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A04_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch04_4.1_E",
+      "path": "Assessment Resources/Question Bank S2/2A04_QuestionBank_E/QB_2A_Ch04_4.1_E.docx",
+      "md5": "922e7a946d785cf0064bc7207a1806aa"
+    },
+    {
+      "key": "qb_021_QB_2A_Ch04_4_2_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A04_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch04_4.2_E",
+      "path": "Assessment Resources/Question Bank S2/2A04_QuestionBank_E/QB_2A_Ch04_4.2_E.docx",
+      "md5": "8e845a6ed18cf7011e1d2f93d8fb047d"
+    },
+    {
+      "key": "qb_022_QB_2A_Ch04_4_3_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A04_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch04_4.3_E",
+      "path": "Assessment Resources/Question Bank S2/2A04_QuestionBank_E/QB_2A_Ch04_4.3_E.docx",
+      "md5": "5566169070c33daf380f05ef6b42db04"
+    },
+    {
+      "key": "qb_023_QB_2A_Ch04_4_4_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A04_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch04_4.4_E",
+      "path": "Assessment Resources/Question Bank S2/2A04_QuestionBank_E/QB_2A_Ch04_4.4_E.docx",
+      "md5": "7764758498595f9129746f61ed45057c"
+    },
+    {
+      "key": "qb_024_QB_2A_Ch04_4_5_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A04_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch04_4.5_E",
+      "path": "Assessment Resources/Question Bank S2/2A04_QuestionBank_E/QB_2A_Ch04_4.5_E.docx",
+      "md5": "52d0c740c64321d5e3d2c8cb37e74309"
+    },
+    {
+      "key": "qb_025_QB_2A_Ch04_mc_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A04_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch04_mc_E",
+      "path": "Assessment Resources/Question Bank S2/2A04_QuestionBank_E/QB_2A_Ch04_mc_E.docx",
+      "md5": "3c962a21129040cd9218c1decba6d5f2"
+    },
+    {
+      "key": "qb_026_QB_2A_Ch05_5_1_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A05_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch05_5.1_E",
+      "path": "Assessment Resources/Question Bank S2/2A05_QuestionBank_E/QB_2A_Ch05_5.1_E.docx",
+      "md5": "00090de1554746202e82caeb13f8abf0"
+    },
+    {
+      "key": "qb_027_QB_2A_Ch05_5_2_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A05_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch05_5.2_E",
+      "path": "Assessment Resources/Question Bank S2/2A05_QuestionBank_E/QB_2A_Ch05_5.2_E.docx",
+      "md5": "970ee9fc76bf432895639179ccdbd942"
+    },
+    {
+      "key": "qb_028_QB_2A_Ch05_5_3_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A05_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch05_5.3_E",
+      "path": "Assessment Resources/Question Bank S2/2A05_QuestionBank_E/QB_2A_Ch05_5.3_E.docx",
+      "md5": "18425aacfafd180146f888a83a50cae0"
+    },
+    {
+      "key": "qb_029_QB_2A_Ch05_5_4_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A05_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch05_5.4_E",
+      "path": "Assessment Resources/Question Bank S2/2A05_QuestionBank_E/QB_2A_Ch05_5.4_E.docx",
+      "md5": "074da8bb51fb399a4fa1d511b45efd97"
+    },
+    {
+      "key": "qb_030_QB_2A_Ch05_mc_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A05_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch05_mc_E",
+      "path": "Assessment Resources/Question Bank S2/2A05_QuestionBank_E/QB_2A_Ch05_mc_E.docx",
+      "md5": "8951d4d22f1883b8cc435b22a1b69aae"
+    },
+    {
+      "key": "qb_031_QB_2A_Ch06_6_0_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A06_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch06_6.0_E",
+      "path": "Assessment Resources/Question Bank S2/2A06_QuestionBank_E/QB_2A_Ch06_6.0_E.docx",
+      "md5": "0555f625e3b134e91ce325043c8a704a"
+    },
+    {
+      "key": "qb_032_QB_2A_Ch06_6_1_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A06_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch06_6.1_E",
+      "path": "Assessment Resources/Question Bank S2/2A06_QuestionBank_E/QB_2A_Ch06_6.1_E.docx",
+      "md5": "44a2577a95c85e7b2be15e6972b4baf5"
+    },
+    {
+      "key": "qb_033_QB_2A_Ch06_6_2_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A06_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch06_6.2_E",
+      "path": "Assessment Resources/Question Bank S2/2A06_QuestionBank_E/QB_2A_Ch06_6.2_E.docx",
+      "md5": "42c13efa701ad1a2a6ab45d0a7b4e854"
+    },
+    {
+      "key": "qb_034_QB_2A_Ch06_6_3_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A06_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch06_6.3_E",
+      "path": "Assessment Resources/Question Bank S2/2A06_QuestionBank_E/QB_2A_Ch06_6.3_E.docx",
+      "md5": "66cba5d1a85b5b8bc537b9ab64447146"
+    },
+    {
+      "key": "qb_035_QB_2A_Ch06_6_4_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A06_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch06_6.4_E",
+      "path": "Assessment Resources/Question Bank S2/2A06_QuestionBank_E/QB_2A_Ch06_6.4_E.docx",
+      "md5": "1578ed96f618e54f39f0a0c9479500cc"
+    },
+    {
+      "key": "qb_036_QB_2A_Ch06_mc_E",
+      "module": "qb",
+      "module_title": "02 Question Bank",
+      "sub_dir": "2A06_QuestionBank_E",
+      "role": "question",
+      "chapter": "qb",
+      "label": "QB_2A_Ch06_mc_E",
+      "path": "Assessment Resources/Question Bank S2/2A06_QuestionBank_E/QB_2A_Ch06_mc_E.docx",
+      "md5": "e4907e45a578774a461d6b9586b8c6e1"
+    },
+    {
+      "key": "lesson_ws_001_LessonWS_Basic_2A_Ch01_1_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/LessonWS_Basic_2A_Ch01_1.1_S_E.docx",
+      "md5": "d0b380d698f97362dc09b9ae5c6762f2"
+    },
+    {
+      "key": "lesson_ws_002_LessonWS_Basic_2A_Ch01_1_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/LessonWS_Basic_2A_Ch01_1.2_S_E.docx",
+      "md5": "83a77761dea8fdeb197afb8491508a5b"
+    },
+    {
+      "key": "lesson_ws_003_LessonWS_Basic_2A_Ch01_1_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/LessonWS_Basic_2A_Ch01_1.3_S_E.docx",
+      "md5": "7296f3332584d56b1caec8c8923f0250"
+    },
+    {
+      "key": "lesson_ws_004_LessonWS_Basic_2A_Ch01_1_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/LessonWS_Basic_2A_Ch01_1.4_S_E.docx",
+      "md5": "bb86180fe4c39cdffe127a8df9348cec"
+    },
+    {
+      "key": "lesson_ws_005_LessonWS_Basic_2A_Ch01_1_5_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/LessonWS_Basic_2A_Ch01_1.5_S_E.docx",
+      "md5": "4aad905b018f1762223dc88b3b1d5c15"
+    },
+    {
+      "key": "lesson_ws_006_LessonWS_Basic_2A_Ch01_1_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch01_1.1_Sol_E.docx",
+      "md5": "8d869c9e5ceba39817c37820c7cfeb0e"
+    },
+    {
+      "key": "lesson_ws_007_LessonWS_Basic_2A_Ch01_1_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch01_1.2_Sol_E.docx",
+      "md5": "4092d3080004cf89c5be3127789b9cb0"
+    },
+    {
+      "key": "lesson_ws_008_LessonWS_Basic_2A_Ch01_1_3_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch01_1.3_Sol_E.docx",
+      "md5": "2bb59252e095cb6f0bbefb07a0d284a2"
+    },
+    {
+      "key": "lesson_ws_009_LessonWS_Basic_2A_Ch01_1_4_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch01_1.4_Sol_E.docx",
+      "md5": "dc76867c5022e8dacb111fa0230c68e4"
+    },
+    {
+      "key": "lesson_ws_010_LessonWS_Basic_2A_Ch01_1_5_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch01_1.5_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch01_1.5_Sol_E.docx",
+      "md5": "f5d2fb5a868a2646d07672e24f31343c"
+    },
+    {
+      "key": "lesson_ws_011_LessonWS_Boosting_2A_Ch01_1_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch01_1.1_S_E.docx",
+      "md5": "d5c2265df0d23eeb50bef6f63352d4be"
+    },
+    {
+      "key": "lesson_ws_012_LessonWS_Boosting_2A_Ch01_1_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch01_1.2_S_E.docx",
+      "md5": "502344c3c99aeb0280938913f7a4827e"
+    },
+    {
+      "key": "lesson_ws_013_LessonWS_Boosting_2A_Ch01_1_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch01_1.3_S_E.docx",
+      "md5": "73fb6e004d9915b5be3bc9c2ab4e3359"
+    },
+    {
+      "key": "lesson_ws_014_LessonWS_Boosting_2A_Ch01_1_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch01_1.4_S_E.docx",
+      "md5": "d4023c32b7e8d223e2700d715048be28"
+    },
+    {
+      "key": "lesson_ws_015_LessonWS_Boosting_2A_Ch01_1_5_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch01_1.5_S_E.docx",
+      "md5": "0285f880e6a6dc7ec4a43eb455df4c50"
+    },
+    {
+      "key": "lesson_ws_016_LessonWS_Boosting_2A_Ch01_1_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch01_1.1_Sol_E.docx",
+      "md5": "566dcc4dc917b3ea60d9ed28284edabf"
+    },
+    {
+      "key": "lesson_ws_017_LessonWS_Boosting_2A_Ch01_1_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch01_1.2_Sol_E.docx",
+      "md5": "c9297538586829fd49052ad8bde41237"
+    },
+    {
+      "key": "lesson_ws_018_LessonWS_Boosting_2A_Ch01_1_3_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch01_1.3_Sol_E.docx",
+      "md5": "297dccac74fdd45f473c64f64b51a4c4"
+    },
+    {
+      "key": "lesson_ws_019_LessonWS_Boosting_2A_Ch01_1_4_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch01_1.4_Sol_E.docx",
+      "md5": "57b46e12b385e353f8fd88043d230d33"
+    },
+    {
+      "key": "lesson_ws_020_LessonWS_Boosting_2A_Ch01_1_5_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A01_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch01_1.5_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A01_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch01_1.5_Sol_E.docx",
+      "md5": "40d36388aa72346bae82f217ca1db872"
+    },
+    {
+      "key": "lesson_ws_021_LessonWS_Basic_2A_Ch02_2_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/LessonWS_Basic_2A_Ch02_2.1_S_E.docx",
+      "md5": "50a58cf9c0235e4b7f9c1e0f036f07d2"
+    },
+    {
+      "key": "lesson_ws_022_LessonWS_Basic_2A_Ch02_2_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/LessonWS_Basic_2A_Ch02_2.2_S_E.docx",
+      "md5": "220aff32c9c296bb46c953a67905c220"
+    },
+    {
+      "key": "lesson_ws_023_LessonWS_Basic_2A_Ch02_2_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/LessonWS_Basic_2A_Ch02_2.3_S_E.docx",
+      "md5": "d29e5fb5b078acfcb2b6d77f010e77e6"
+    },
+    {
+      "key": "lesson_ws_024_LessonWS_Basic_2A_Ch02_2_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/LessonWS_Basic_2A_Ch02_2.4_S_E.docx",
+      "md5": "8999ed1c1f0d849fc0b45b89fefd7a64"
+    },
+    {
+      "key": "lesson_ws_025_LessonWS_Basic_2A_Ch02_2_5_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/LessonWS_Basic_2A_Ch02_2.5_S_E.docx",
+      "md5": "28302264a945200cc520d2160852fa2a"
+    },
+    {
+      "key": "lesson_ws_026_LessonWS_Basic_2A_Ch02_2_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch02_2.1_Sol_E.docx",
+      "md5": "c6b4f606aed0b6ba14b1edbb726f7b23"
+    },
+    {
+      "key": "lesson_ws_027_LessonWS_Basic_2A_Ch02_2_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch02_2.2_Sol_E.docx",
+      "md5": "8bb18ea0ff3b32a9f9aad147f535dd8b"
+    },
+    {
+      "key": "lesson_ws_028_LessonWS_Basic_2A_Ch02_2_3_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch02_2.3_Sol_E.docx",
+      "md5": "38202d2b6b36105951be16a2f148287f"
+    },
+    {
+      "key": "lesson_ws_029_LessonWS_Basic_2A_Ch02_2_4_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch02_2.4_Sol_E.docx",
+      "md5": "6cb083f89f4933a1d6dc0028abefc4f7"
+    },
+    {
+      "key": "lesson_ws_030_LessonWS_Basic_2A_Ch02_2_5_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch02_2.5_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch02_2.5_Sol_E.docx",
+      "md5": "bdeab2f8a343e28009a4284f8f7f57f9"
+    },
+    {
+      "key": "lesson_ws_031_LessonWS_Boosting_2A_Ch02_2_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch02_2.1_S_E.docx",
+      "md5": "3a4e4441790a7db9c84d53da2e723cc0"
+    },
+    {
+      "key": "lesson_ws_032_LessonWS_Boosting_2A_Ch02_2_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch02_2.2_S_E.docx",
+      "md5": "9831cc487f7534bb89f88851ca43def1"
+    },
+    {
+      "key": "lesson_ws_033_LessonWS_Boosting_2A_Ch02_2_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch02_2.3_S_E.docx",
+      "md5": "49e5639798e569a6f2d846d4ecbc68bb"
+    },
+    {
+      "key": "lesson_ws_034_LessonWS_Boosting_2A_Ch02_2_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch02_2.4_S_E.docx",
+      "md5": "a1bd626961cb9d1538c5f47deee4d2c7"
+    },
+    {
+      "key": "lesson_ws_035_LessonWS_Boosting_2A_Ch02_2_5_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch02_2.5_S_E.docx",
+      "md5": "55dd8e49176419d7aca92729034ff1ad"
+    },
+    {
+      "key": "lesson_ws_036_LessonWS_Boosting_2A_Ch02_2_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch02_2.1_Sol_E.docx",
+      "md5": "2d2358f86e14e0647f98c8ad3caaedab"
+    },
+    {
+      "key": "lesson_ws_037_LessonWS_Boosting_2A_Ch02_2_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch02_2.2_Sol_E.docx",
+      "md5": "922d5fd5440c0fa48541192aae677162"
+    },
+    {
+      "key": "lesson_ws_038_LessonWS_Boosting_2A_Ch02_2_3_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch02_2.3_Sol_E.docx",
+      "md5": "90109297915ee687263269158723b1a3"
+    },
+    {
+      "key": "lesson_ws_039_LessonWS_Boosting_2A_Ch02_2_4_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch02_2.4_Sol_E.docx",
+      "md5": "5fe537396f93a98d90f4b1327ef8e2d7"
+    },
+    {
+      "key": "lesson_ws_040_LessonWS_Boosting_2A_Ch02_2_5_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A02_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch02_2.5_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A02_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch02_2.5_Sol_E.docx",
+      "md5": "0e7d1cf800beb75f366b64ea15b82922"
+    },
+    {
+      "key": "lesson_ws_041_LessonWS_Basic_2A_Ch03_3_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A03_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch03_3.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Basic_E/LessonWS_Basic_2A_Ch03_3.1_S_E.docx",
+      "md5": "b15b8d5b0a089f7bfcfad3b08860b1da"
+    },
+    {
+      "key": "lesson_ws_042_LessonWS_Basic_2A_Ch03_3_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A03_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch03_3.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Basic_E/LessonWS_Basic_2A_Ch03_3.2_S_E.docx",
+      "md5": "057d8cabc83a04ee013ae58d68eaf6f3"
+    },
+    {
+      "key": "lesson_ws_043_LessonWS_Basic_2A_Ch03_3_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A03_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch03_3.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch03_3.1_Sol_E.docx",
+      "md5": "36c7c95fa8ea2895c17e6eb52bd98294"
+    },
+    {
+      "key": "lesson_ws_044_LessonWS_Basic_2A_Ch03_3_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A03_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch03_3.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch03_3.2_Sol_E.docx",
+      "md5": "7c4541a8d4a0caca49907ecabb206136"
+    },
+    {
+      "key": "lesson_ws_045_LessonWS_Boosting_2A_Ch03_3_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A03_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch03_3.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch03_3.1_S_E.docx",
+      "md5": "bf97008f14e5caee736f9702f09c5fc0"
+    },
+    {
+      "key": "lesson_ws_046_LessonWS_Boosting_2A_Ch03_3_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A03_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch03_3.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch03_3.2_S_E.docx",
+      "md5": "b96daf1c25a056d34abcf9a024bde5ce"
+    },
+    {
+      "key": "lesson_ws_047_LessonWS_Boosting_2A_Ch03_3_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A03_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch03_3.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch03_3.1_Sol_E.docx",
+      "md5": "90afdc6ab1a6dd34b678b3b20d7fbfc5"
+    },
+    {
+      "key": "lesson_ws_048_LessonWS_Boosting_2A_Ch03_3_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A03_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch03_3.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A03_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch03_3.2_Sol_E.docx",
+      "md5": "54caefbe281a90b0d809b30f355341fa"
+    },
+    {
+      "key": "lesson_ws_049_LessonWS_Basic_2A_Ch04_4_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/LessonWS_Basic_2A_Ch04_4.1_S_E.docx",
+      "md5": "cdcc2c42bb99b44ce706b3c8ba7678b5"
+    },
+    {
+      "key": "lesson_ws_050_LessonWS_Basic_2A_Ch04_4_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/LessonWS_Basic_2A_Ch04_4.2_S_E.docx",
+      "md5": "0d3a94aec2a30f1898413e316f1c52b5"
+    },
+    {
+      "key": "lesson_ws_051_LessonWS_Basic_2A_Ch04_4_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/LessonWS_Basic_2A_Ch04_4.3_S_E.docx",
+      "md5": "a79237d53b46bbb09949b664fac62b17"
+    },
+    {
+      "key": "lesson_ws_052_LessonWS_Basic_2A_Ch04_4_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/LessonWS_Basic_2A_Ch04_4.4_S_E.docx",
+      "md5": "8897d5509cd6648fca8dfe73ae5883f1"
+    },
+    {
+      "key": "lesson_ws_053_LessonWS_Basic_2A_Ch04_4_5_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/LessonWS_Basic_2A_Ch04_4.5_S_E.docx",
+      "md5": "869dbc3f2363519432ed35d452ba1ba8"
+    },
+    {
+      "key": "lesson_ws_054_LessonWS_Basic_2A_Ch04_4_1_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.1_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch04_4.1_S_E_Sol.docx",
+      "md5": "67569ebeff2b3803c97988611fe47515"
+    },
+    {
+      "key": "lesson_ws_055_LessonWS_Basic_2A_Ch04_4_2_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.2_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch04_4.2_S_E_Sol.docx",
+      "md5": "2e0eac215ca5090e9cf4445bd3bfa3c8"
+    },
+    {
+      "key": "lesson_ws_056_LessonWS_Basic_2A_Ch04_4_3_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.3_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch04_4.3_S_E_Sol.docx",
+      "md5": "8e01892708bf350130bb73f4d62d6125"
+    },
+    {
+      "key": "lesson_ws_057_LessonWS_Basic_2A_Ch04_4_4_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.4_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch04_4.4_S_E_Sol.docx",
+      "md5": "0c854e292024abfd0fafc9c8d6ff9b96"
+    },
+    {
+      "key": "lesson_ws_058_LessonWS_Basic_2A_Ch04_4_5_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch04_4.5_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch04_4.5_S_E_Sol.docx",
+      "md5": "fa0d45d81ffd50e334a5efc139535212"
+    },
+    {
+      "key": "lesson_ws_059_LessonWS_Boosting_2A_Ch04_4_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch04_4.1_S_E.docx",
+      "md5": "5898a706a59179644022179bf65c7775"
+    },
+    {
+      "key": "lesson_ws_060_LessonWS_Boosting_2A_Ch04_4_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch04_4.2_S_E.docx",
+      "md5": "be06486cc7a9f3ecf8bdced72eb3afd3"
+    },
+    {
+      "key": "lesson_ws_061_LessonWS_Boosting_2A_Ch04_4_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch04_4.3_S_E.docx",
+      "md5": "1081e4c4f35d91dc359a60d8a7cb88ab"
+    },
+    {
+      "key": "lesson_ws_062_LessonWS_Boosting_2A_Ch04_4_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch04_4.4_S_E.docx",
+      "md5": "c6ec3f6cdd8321f2a2678eaa2ae0da99"
+    },
+    {
+      "key": "lesson_ws_063_LessonWS_Boosting_2A_Ch04_4_5_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch04_4.5_S_E.docx",
+      "md5": "b6bc2510995a4127e18947aa37e5ddf6"
+    },
+    {
+      "key": "lesson_ws_064_LessonWS_Boosting_2A_Ch04_4_1_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.1_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch04_4.1_S_E_Sol.docx",
+      "md5": "7d1811a580da769ee7e00de0195e1cab"
+    },
+    {
+      "key": "lesson_ws_065_LessonWS_Boosting_2A_Ch04_4_2_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.2_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch04_4.2_S_E_Sol.docx",
+      "md5": "677f5f66ff17b3c37f175a81e7f66ad2"
+    },
+    {
+      "key": "lesson_ws_066_LessonWS_Boosting_2A_Ch04_4_3_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.3_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch04_4.3_S_E_Sol.docx",
+      "md5": "f7c92f40852870dd8427196dee7f0de7"
+    },
+    {
+      "key": "lesson_ws_067_LessonWS_Boosting_2A_Ch04_4_4_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.4_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch04_4.4_S_E_Sol.docx",
+      "md5": "5595b4873299c7d34e24a724eb226f7c"
+    },
+    {
+      "key": "lesson_ws_068_LessonWS_Boosting_2A_Ch04_4_5_S_E_Sol",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A04_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch04_4.5_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A04_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch04_4.5_S_E_Sol.docx",
+      "md5": "c2b7f0ab1b57fffe99199da85b85d554"
+    },
+    {
+      "key": "lesson_ws_069_LessonWS_Basic_2A_Ch05_5_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch05_5.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E/LessonWS_Basic_2A_Ch05_5.1_S_E.docx",
+      "md5": "3c21aef2ccb3fcc0a3c84891e86198af"
+    },
+    {
+      "key": "lesson_ws_070_LessonWS_Basic_2A_Ch05_5_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch05_5.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E/LessonWS_Basic_2A_Ch05_5.2_S_E.docx",
+      "md5": "c763f4b795dada1503860e004c63f635"
+    },
+    {
+      "key": "lesson_ws_071_LessonWS_Basic_2A_Ch05_5_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch05_5.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E/LessonWS_Basic_2A_Ch05_5.3_S_E.docx",
+      "md5": "d86c8726029d12322c06ca9a9b21ff29"
+    },
+    {
+      "key": "lesson_ws_072_LessonWS_Basic_2A_Ch05_5_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch05_5.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E/LessonWS_Basic_2A_Ch05_5.4_S_E.docx",
+      "md5": "6fa186adef71c60fa8849b83194bd901"
+    },
+    {
+      "key": "lesson_ws_073_LessonWS_Basic_2A_Ch05_5_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch05_5.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch05_5.1_Sol_E.docx",
+      "md5": "771dd0174e77ffa2c00b5f217fc19874"
+    },
+    {
+      "key": "lesson_ws_074_LessonWS_Basic_2A_Ch05_5_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch05_5.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch05_5.2_Sol_E.docx",
+      "md5": "393bc885673263138bca79aad53e9612"
+    },
+    {
+      "key": "lesson_ws_075_LessonWS_Basic_2A_Ch05_5_3_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch05_5.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch05_5.3_Sol_E.docx",
+      "md5": "c7ef24f56f575d41b78e31406c6faf71"
+    },
+    {
+      "key": "lesson_ws_076_LessonWS_Basic_2A_Ch05_5_4_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch05_5.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch05_5.4_Sol_E.docx",
+      "md5": "fefe8219060d80f82067b036a0cc3d99"
+    },
+    {
+      "key": "lesson_ws_077_LessonWS_Boosting_2A_Ch05_5_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch05_5.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch05_5.1_S_E.docx",
+      "md5": "585d84a5e0041eefe10f47d9ff1004ae"
+    },
+    {
+      "key": "lesson_ws_078_LessonWS_Boosting_2A_Ch05_5_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch05_5.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch05_5.2_S_E.docx",
+      "md5": "946ea67d4634332d6fa2edf13333e0ae"
+    },
+    {
+      "key": "lesson_ws_079_LessonWS_Boosting_2A_Ch05_5_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch05_5.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch05_5.3_S_E.docx",
+      "md5": "6b0b73acd39f30fcf306b7e76281527b"
+    },
+    {
+      "key": "lesson_ws_080_LessonWS_Boosting_2A_Ch05_5_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch05_5.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch05_5.4_S_E.docx",
+      "md5": "e191e506d04680f99c55f388db8e846f"
+    },
+    {
+      "key": "lesson_ws_081_LessonWS_Boosting_2A_Ch05_5_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch05_5.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch05_5.1_Sol_E.docx",
+      "md5": "6d3fa190656e546131d95e29a7b6fa3f"
+    },
+    {
+      "key": "lesson_ws_082_LessonWS_Boosting_2A_Ch05_5_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch05_5.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch05_5.2_Sol_E.docx",
+      "md5": "ceafffb8bf4134ddfd096189ba75a965"
+    },
+    {
+      "key": "lesson_ws_083_LessonWS_Boosting_2A_Ch05_5_3_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch05_5.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch05_5.3_Sol_E.docx",
+      "md5": "550b18a4768177e52dcf06f4d99e3a30"
+    },
+    {
+      "key": "lesson_ws_084_LessonWS_Boosting_2A_Ch05_5_4_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A05_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch05_5.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A05_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch05_5.4_Sol_E.docx",
+      "md5": "6dbe95369d8df390f488fc3cbfa17253"
+    },
+    {
+      "key": "lesson_ws_085_LessonWS_Basic_2A_Ch06_6_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch06_6.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E/LessonWS_Basic_2A_Ch06_6.1_S_E.docx",
+      "md5": "faf9e705cc4257d24925a7d5eeecfeaf"
+    },
+    {
+      "key": "lesson_ws_086_LessonWS_Basic_2A_Ch06_6_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch06_6.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E/LessonWS_Basic_2A_Ch06_6.2_S_E.docx",
+      "md5": "e24362d9c1ceafa5251fd13d55eb3fbe"
+    },
+    {
+      "key": "lesson_ws_087_LessonWS_Basic_2A_Ch06_6_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch06_6.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E/LessonWS_Basic_2A_Ch06_6.3_S_E.docx",
+      "md5": "f8e66d2395b61588ec2c8b0763393e07"
+    },
+    {
+      "key": "lesson_ws_088_LessonWS_Basic_2A_Ch06_6_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Basic_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch06_6.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E/LessonWS_Basic_2A_Ch06_6.4_S_E.docx",
+      "md5": "f2f727a383b3f57a73463ed21cf287cb"
+    },
+    {
+      "key": "lesson_ws_089_LessonWS_Basic_2A_Ch06_6_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch06_6.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch06_6.1_Sol_E.docx",
+      "md5": "ab39673b9bcad93a8cc9a51fe03fcf90"
+    },
+    {
+      "key": "lesson_ws_090_LessonWS_Basic_2A_Ch06_6_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch06_6.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch06_6.2_Sol_E.docx",
+      "md5": "0e6cf7305a840781345b46eb60e1ef2b"
+    },
+    {
+      "key": "lesson_ws_091_LessonWS_Basic_2A_Ch06_6_3_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch06_6.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch06_6.3_Sol_E.docx",
+      "md5": "121215956096ab50ea6061957f57faf4"
+    },
+    {
+      "key": "lesson_ws_092_LessonWS_Basic_2A_Ch06_6_4_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Basic_2A_Ch06_6.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Basic_E/Solutions/LessonWS_Basic_2A_Ch06_6.4_Sol_E.docx",
+      "md5": "01009a9a9c79042f08bf6aa33adb7964"
+    },
+    {
+      "key": "lesson_ws_093_LessonWS_Boosting_2A_Ch06_6_1_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch06_6.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch06_6.1_S_E.docx",
+      "md5": "3ecc959b6bb25626fb66a140b996789b"
+    },
+    {
+      "key": "lesson_ws_094_LessonWS_Boosting_2A_Ch06_6_2_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch06_6.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch06_6.2_S_E.docx",
+      "md5": "e2063b84b989f3f8f294750d5232beeb"
+    },
+    {
+      "key": "lesson_ws_095_LessonWS_Boosting_2A_Ch06_6_3_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch06_6.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch06_6.3_S_E.docx",
+      "md5": "20ec834f446bb96f95840152a2fc8e67"
+    },
+    {
+      "key": "lesson_ws_096_LessonWS_Boosting_2A_Ch06_6_4_S_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Boosting_E",
+      "role": "question",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch06_6.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E/LessonWS_Boosting_2A_Ch06_6.4_S_E.docx",
+      "md5": "f05ccbbcfa6c03a1953f2ef410b38f06"
+    },
+    {
+      "key": "lesson_ws_097_LessonWS_Boosting_2A_Ch06_6_1_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch06_6.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch06_6.1_Sol_E.docx",
+      "md5": "f4eb9686a4ef63902fde3a3501a61322"
+    },
+    {
+      "key": "lesson_ws_098_LessonWS_Boosting_2A_Ch06_6_2_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch06_6.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch06_6.2_Sol_E.docx",
+      "md5": "5e4821708513a6239ef487401f784a8d"
+    },
+    {
+      "key": "lesson_ws_099_LessonWS_Boosting_2A_Ch06_6_3_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch06_6.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch06_6.3_Sol_E.docx",
+      "md5": "69431166df5fcbfde3ad5861d9b8d535"
+    },
+    {
+      "key": "lesson_ws_100_LessonWS_Boosting_2A_Ch06_6_4_Sol_E",
+      "module": "lesson_ws",
+      "module_title": "03 Lesson Worksheets",
+      "sub_dir": "S.2/2A06_LessonWS_Boosting_E/Solutions",
+      "role": "solution",
+      "chapter": "lesson_ws",
+      "label": "LessonWS_Boosting_2A_Ch06_6.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Lesson Worksheets/S.2/2A06_LessonWS_Boosting_E/Solutions/LessonWS_Boosting_2A_Ch06_6.4_Sol_E.docx",
+      "md5": "73cf4befb444a72053188fab622b8e08"
+    },
+    {
+      "key": "further_practice_001_FurtherPractice_Basic_2A_Ch01_1_1_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch01_1.1_S_E.docx",
+      "md5": "0bd628043d4a9fa39d263918305846bd"
+    },
+    {
+      "key": "further_practice_002_FurtherPractice_Basic_2A_Ch01_1_2_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch01_1.2_S_E.docx",
+      "md5": "5cf6f01ae867d1b2a35804c5bb83b2f2"
+    },
+    {
+      "key": "further_practice_003_FurtherPractice_Basic_2A_Ch01_1_3_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch01_1.3_S_E.docx",
+      "md5": "2a199bd45bb325c0ca9ab61070e7b00b"
+    },
+    {
+      "key": "further_practice_004_FurtherPractice_Basic_2A_Ch01_1_4_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch01_1.4_S_E.docx",
+      "md5": "6bd1a5c417156e8f155248efdb3d8877"
+    },
+    {
+      "key": "further_practice_005_FurtherPractice_Basic_2A_Ch01_1_5_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch01_1.5_S_E.docx",
+      "md5": "65292bb82460a653dc852ccf27f6b935"
+    },
+    {
+      "key": "further_practice_006_FurtherPractice_Basic_2A_Ch01_1_1_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch01_1.1_Sol_E.docx",
+      "md5": "56588917097afb852ea8e64f6dcdbfbf"
+    },
+    {
+      "key": "further_practice_007_FurtherPractice_Basic_2A_Ch01_1_2_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch01_1.2_Sol_E.docx",
+      "md5": "fa4347294e3e40ab70d4a0b7719c6fcc"
+    },
+    {
+      "key": "further_practice_008_FurtherPractice_Basic_2A_Ch01_1_3_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch01_1.3_Sol_E.docx",
+      "md5": "26bcf7ad246d46fe153d72adf3ec0f5d"
+    },
+    {
+      "key": "further_practice_009_FurtherPractice_Basic_2A_Ch01_1_4_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch01_1.4_Sol_E.docx",
+      "md5": "431537d015e62d4d156cab57d08ac7bc"
+    },
+    {
+      "key": "further_practice_010_FurtherPractice_Basic_2A_Ch01_1_5_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A01_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch01_1.5_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A01_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch01_1.5_Sol_E.docx",
+      "md5": "22792048a06275d5c4506303387c8cbb"
+    },
+    {
+      "key": "further_practice_011_FurtherPractice_Basic_2A_Ch02_2_1_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.1_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch02_2.1_E.docx",
+      "md5": "c0b82a8503dff10af239d6cd37cadcfc"
+    },
+    {
+      "key": "further_practice_012_FurtherPractice_Basic_2A_Ch02_2_2_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.2_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch02_2.2_E.docx",
+      "md5": "03cbbca82906c2a80e67fbacd3301087"
+    },
+    {
+      "key": "further_practice_013_FurtherPractice_Basic_2A_Ch02_2_3_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.3_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch02_2.3_E.docx",
+      "md5": "f143dc77af87b907e4b9f809df3d7f83"
+    },
+    {
+      "key": "further_practice_014_FurtherPractice_Basic_2A_Ch02_2_4_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.4_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch02_2.4_E.docx",
+      "md5": "759a2ed65713b740fb54bfa12f1b84ce"
+    },
+    {
+      "key": "further_practice_015_FurtherPractice_Basic_2A_Ch02_2_5_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.5_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch02_2.5_E.docx",
+      "md5": "2cdcd98a3c5f8236ce9d01fc1f458be7"
+    },
+    {
+      "key": "further_practice_016_FurtherPractice_Basic_2A_Ch02_2_1_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch02_2.1_Sol_E.docx",
+      "md5": "7a4e2bb2aefce360166b7d3176aa57c7"
+    },
+    {
+      "key": "further_practice_017_FurtherPractice_Basic_2A_Ch02_2_2_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch02_2.2_Sol_E.docx",
+      "md5": "3bfdacd57c7bcbc4ebea976e686cb866"
+    },
+    {
+      "key": "further_practice_018_FurtherPractice_Basic_2A_Ch02_2_3_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch02_2.3_Sol_E.docx",
+      "md5": "6266bf061290cb562a27a21c3ee601fd"
+    },
+    {
+      "key": "further_practice_019_FurtherPractice_Basic_2A_Ch02_2_4_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch02_2.4_Sol_E.docx",
+      "md5": "c75b802b7d3e0738f5ebc8a92326f90b"
+    },
+    {
+      "key": "further_practice_020_FurtherPractice_Basic_2A_Ch02_2_5_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A02_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch02_2.5_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A02_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch02_2.5_Sol_E.docx",
+      "md5": "6ca1dc31c22bee187fe8ed9a59e32463"
+    },
+    {
+      "key": "further_practice_021_FurtherPractice_Basic_2A_Ch03_3_1_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A03_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch03_3.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A03_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch03_3.1_S_E.docx",
+      "md5": "75202c8051a2851c20660d7bf3e652c7"
+    },
+    {
+      "key": "further_practice_022_FurtherPractice_Basic_2A_Ch03_3_2_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A03_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch03_3.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A03_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch03_3.2_S_E.docx",
+      "md5": "62027afd3e0547b3dbda358671e9c4fe"
+    },
+    {
+      "key": "further_practice_023_FurtherPractice_Basic_2A_Ch03_3_1_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A03_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch03_3.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A03_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch03_3.1_Sol_E.docx",
+      "md5": "abb4bbb7af216f552ca4b79fe010012e"
+    },
+    {
+      "key": "further_practice_024_FurtherPractice_Basic_2A_Ch03_3_2_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A03_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch03_3.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A03_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch03_3.2_Sol_E.docx",
+      "md5": "204ee058f61b1c44b1a1dfeff60477a3"
+    },
+    {
+      "key": "further_practice_025_FurtherPractice_Basic_2A_Ch04_4_1_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch04_4.1_S_E.docx",
+      "md5": "0d6b69f3e7a0e8d36deabd130515f0e7"
+    },
+    {
+      "key": "further_practice_026_FurtherPractice_Basic_2A_Ch04_4_2_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch04_4.2_S_E.docx",
+      "md5": "c69f2ba1dfbb6fca389313e7ed96afe2"
+    },
+    {
+      "key": "further_practice_027_FurtherPractice_Basic_2A_Ch04_4_3_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch04_4.3_S_E.docx",
+      "md5": "e39d3bddf0052c0699c0d41a749869fa"
+    },
+    {
+      "key": "further_practice_028_FurtherPractice_Basic_2A_Ch04_4_4_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch04_4.4_S_E.docx",
+      "md5": "f05207c5149f2dd260926af4c7a58cec"
+    },
+    {
+      "key": "further_practice_029_FurtherPractice_Basic_2A_Ch04_4_5_S_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch04_4.5_S_E.docx",
+      "md5": "6b1a84fb18af4a42d1cfe904ceae03a7"
+    },
+    {
+      "key": "further_practice_030_FurtherPractice_Basic_2A_Ch04_4_1_S_E_Sol",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.1_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch04_4.1_S_E_Sol.docx",
+      "md5": "4f35c35fc387da8cef1f7a7407f4388d"
+    },
+    {
+      "key": "further_practice_031_FurtherPractice_Basic_2A_Ch04_4_2_S_E_Sol",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.2_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch04_4.2_S_E_Sol.docx",
+      "md5": "87f105b83f6da55e18a97db0541c1023"
+    },
+    {
+      "key": "further_practice_032_FurtherPractice_Basic_2A_Ch04_4_3_S_E_Sol",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.3_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch04_4.3_S_E_Sol.docx",
+      "md5": "01a7496e78a17e5c0a85a18d28e5c1fb"
+    },
+    {
+      "key": "further_practice_033_FurtherPractice_Basic_2A_Ch04_4_4_S_E_Sol",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.4_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch04_4.4_S_E_Sol.docx",
+      "md5": "636916e21ba3575950c3cce1922e3bca"
+    },
+    {
+      "key": "further_practice_034_FurtherPractice_Basic_2A_Ch04_4_5_S_E_Sol",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A04_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch04_4.5_S_E_Sol",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A04_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch04_4.5_S_E_Sol.docx",
+      "md5": "3d6b18ee2e376ef1b798c3b518208cde"
+    },
+    {
+      "key": "further_practice_035_FurtherPractice_Basic_2A_Ch05_5_1_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A05_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch05_5.1_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch05_5.1_E.docx",
+      "md5": "338c3db4f290965fdd551d0c30d81cfc"
+    },
+    {
+      "key": "further_practice_036_FurtherPractice_Basic_2A_Ch05_5_2_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A05_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch05_5.2_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch05_5.2_E.docx",
+      "md5": "185eebce4dd5ee7b4f5d33a440daf273"
+    },
+    {
+      "key": "further_practice_037_FurtherPractice_Basic_2A_Ch05_5_3_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A05_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch05_5.3_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch05_5.3_E.docx",
+      "md5": "455e87098e49bc51a555dd95096ea90c"
+    },
+    {
+      "key": "further_practice_038_FurtherPractice_Basic_2A_Ch05_5_4_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A05_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch05_5.4_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch05_5.4_E.docx",
+      "md5": "690889fa5449b6ede5543ba2887bd0d8"
+    },
+    {
+      "key": "further_practice_039_FurtherPractice_Basic_2A_Ch05_5_1_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A05_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch05_5.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch05_5.1_Sol_E.docx",
+      "md5": "de009fb69b11488c3974fe0595205b88"
+    },
+    {
+      "key": "further_practice_040_FurtherPractice_Basic_2A_Ch05_5_2_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A05_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch05_5.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch05_5.2_Sol_E.docx",
+      "md5": "a04a96aa145d1886bdd94d54774b9ae8"
+    },
+    {
+      "key": "further_practice_041_FurtherPractice_Basic_2A_Ch05_5_3_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A05_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch05_5.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch05_5.3_Sol_E.docx",
+      "md5": "d9fdb404869d993952a9d3a28e8404fc"
+    },
+    {
+      "key": "further_practice_042_FurtherPractice_Basic_2A_Ch05_5_4_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A05_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch05_5.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A05_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch05_5.4_Sol_E.docx",
+      "md5": "39a460fa7ddf71af2f56269a8148c304"
+    },
+    {
+      "key": "further_practice_043_FurtherPractice_Basic_2A_Ch06_6_1_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A06_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch06_6.1_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch06_6.1_E.docx",
+      "md5": "5c7f48c6c5bf2a6257f9b3c292807fcd"
+    },
+    {
+      "key": "further_practice_044_FurtherPractice_Basic_2A_Ch06_6_2_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A06_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch06_6.2_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch06_6.2_E.docx",
+      "md5": "4990c75b17d2e9e7420dbb52b58e1d78"
+    },
+    {
+      "key": "further_practice_045_FurtherPractice_Basic_2A_Ch06_6_3_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A06_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch06_6.3_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch06_6.3_E.docx",
+      "md5": "a741b5324a2b06ca9b6bea8de1d83d83"
+    },
+    {
+      "key": "further_practice_046_FurtherPractice_Basic_2A_Ch06_6_4_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A06_FurtherPractice_Basic_E",
+      "role": "question",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch06_6.4_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E/FurtherPractice_Basic_2A_Ch06_6.4_E.docx",
+      "md5": "26aa622595ea0071e49c892586e9385f"
+    },
+    {
+      "key": "further_practice_047_FurtherPractice_Basic_2A_Ch06_6_1_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A06_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch06_6.1_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch06_6.1_Sol_E.docx",
+      "md5": "2b2b02eef09e72097213c7a20d666ad0"
+    },
+    {
+      "key": "further_practice_048_FurtherPractice_Basic_2A_Ch06_6_2_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A06_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch06_6.2_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch06_6.2_Sol_E.docx",
+      "md5": "d9cd96a55012d7ac6ee9ba4d02028a61"
+    },
+    {
+      "key": "further_practice_049_FurtherPractice_Basic_2A_Ch06_6_3_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A06_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch06_6.3_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch06_6.3_Sol_E.docx",
+      "md5": "b7a92dfb0e6b8300ce83c39096a36d16"
+    },
+    {
+      "key": "further_practice_050_FurtherPractice_Basic_2A_Ch06_6_4_Sol_E",
+      "module": "further_practice",
+      "module_title": "04 Further Practice",
+      "sub_dir": "S.2/2A06_FurtherPractice_Basic_E/Solutions",
+      "role": "solution",
+      "chapter": "further_practice",
+      "label": "FurtherPractice_Basic_2A_Ch06_6.4_Sol_E",
+      "path": "Lesson Preparation and Teaching Resources/Further Practice/S.2/2A06_FurtherPractice_Basic_E/Solutions/FurtherPractice_Basic_2A_Ch06_6.4_Sol_E.docx",
+      "md5": "c066b16ef63254160751006ee91501f4"
+    },
+    {
+      "key": "prep_ws_001_PreparationWS_2A_Ch01_1_1_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A01_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch01_1.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A01_PrepWS_E/PreparationWS_2A_Ch01_1.1_S_E.docx",
+      "md5": "e7c9b095a958178cdb8e8e25d0c3d6d1"
+    },
+    {
+      "key": "prep_ws_002_PreparationWS_2A_Ch01_1_2_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A01_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch01_1.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A01_PrepWS_E/PreparationWS_2A_Ch01_1.2_S_E.docx",
+      "md5": "ad5805db6d48ae38418328b5ec32ca14"
+    },
+    {
+      "key": "prep_ws_003_PreparationWS_2A_Ch01_1_3_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A01_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch01_1.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A01_PrepWS_E/PreparationWS_2A_Ch01_1.3_S_E.docx",
+      "md5": "299311eca66a7370b5ab46d82c34529a"
+    },
+    {
+      "key": "prep_ws_004_PreparationWS_2A_Ch01_1_4_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A01_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch01_1.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A01_PrepWS_E/PreparationWS_2A_Ch01_1.4_S_E.docx",
+      "md5": "8ae1e590edbe11052d2fdddee4f6b084"
+    },
+    {
+      "key": "prep_ws_005_PreparationWS_2A_Ch01_1_5_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A01_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch01_1.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A01_PrepWS_E/PreparationWS_2A_Ch01_1.5_S_E.docx",
+      "md5": "8b59036af73ee6ee1c7167b71162da79"
+    },
+    {
+      "key": "prep_ws_006_PreparationWS_2A_Ch02_2_1_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A02_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch02_2.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A02_PrepWS_E/PreparationWS_2A_Ch02_2.1_S_E.docx",
+      "md5": "16fb14ccb242939cd2062762e7f16d5d"
+    },
+    {
+      "key": "prep_ws_007_PreparationWS_2A_Ch02_2_2_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A02_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch02_2.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A02_PrepWS_E/PreparationWS_2A_Ch02_2.2_S_E.docx",
+      "md5": "00e7f8d4d0f1ab5b4b89ff651ee73bab"
+    },
+    {
+      "key": "prep_ws_008_PreparationWS_2A_Ch02_2_3_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A02_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch02_2.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A02_PrepWS_E/PreparationWS_2A_Ch02_2.3_S_E.docx",
+      "md5": "88f88d9640d446dae0d93800b6839551"
+    },
+    {
+      "key": "prep_ws_009_PreparationWS_2A_Ch02_2_4_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A02_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch02_2.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A02_PrepWS_E/PreparationWS_2A_Ch02_2.4_S_E.docx",
+      "md5": "b49dfc1b16c91ad4b33d106add34cc41"
+    },
+    {
+      "key": "prep_ws_010_PreparationWS_2A_Ch02_2_5_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A02_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch02_2.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A02_PrepWS_E/PreparationWS_2A_Ch02_2.5_S_E.docx",
+      "md5": "8559b97ef0d8e3734ac969f4a3fad9a8"
+    },
+    {
+      "key": "prep_ws_011_PreparationWS_2A_Ch03_3_1_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A03_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch03_3.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A03_PrepWS_E/PreparationWS_2A_Ch03_3.1_S_E.docx",
+      "md5": "3ebda81592cd5fef90652944e1753a3a"
+    },
+    {
+      "key": "prep_ws_012_PreparationWS_2A_Ch03_3_2_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A03_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch03_3.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A03_PrepWS_E/PreparationWS_2A_Ch03_3.2_S_E.docx",
+      "md5": "bf185e26d20de442ee658bce742f4af9"
+    },
+    {
+      "key": "prep_ws_013_PreparationWS_2A_Ch04_4_1_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A04_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch04_4.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A04_PrepWS_E/PreparationWS_2A_Ch04_4.1_S_E.docx",
+      "md5": "39732ba8ff4430fc9aeac5d50eb577cf"
+    },
+    {
+      "key": "prep_ws_014_PreparationWS_2A_Ch04_4_2_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A04_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch04_4.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A04_PrepWS_E/PreparationWS_2A_Ch04_4.2_S_E.docx",
+      "md5": "e1af6b13ade3ea4c8b21042525a7e975"
+    },
+    {
+      "key": "prep_ws_015_PreparationWS_2A_Ch04_4_3_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A04_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch04_4.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A04_PrepWS_E/PreparationWS_2A_Ch04_4.3_S_E.docx",
+      "md5": "ecf91208960eb48b9310be1d4a39735e"
+    },
+    {
+      "key": "prep_ws_016_PreparationWS_2A_Ch04_4_4_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A04_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch04_4.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A04_PrepWS_E/PreparationWS_2A_Ch04_4.4_S_E.docx",
+      "md5": "748cb7fce18d20ea43a4a1ea8abda7ac"
+    },
+    {
+      "key": "prep_ws_017_PreparationWS_2A_Ch04_4_5_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A04_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch04_4.5_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A04_PrepWS_E/PreparationWS_2A_Ch04_4.5_S_E.docx",
+      "md5": "e7504b8a67dc8b6aef1ba72a0d4cccbb"
+    },
+    {
+      "key": "prep_ws_018_PreparationWS_2A_Ch05_5_1_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A05_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch05_5.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A05_PrepWS_E/PreparationWS_2A_Ch05_5.1_S_E.docx",
+      "md5": "fc3b25b47b20f204aefad713c90f24da"
+    },
+    {
+      "key": "prep_ws_019_PreparationWS_2A_Ch05_5_2_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A05_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch05_5.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A05_PrepWS_E/PreparationWS_2A_Ch05_5.2_S_E.docx",
+      "md5": "6ff3131908d91895eaf7db074997575a"
+    },
+    {
+      "key": "prep_ws_020_PreparationWS_2A_Ch05_5_3_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A05_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch05_5.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A05_PrepWS_E/PreparationWS_2A_Ch05_5.3_S_E.docx",
+      "md5": "09c8397ed8b7f5b0f3dc4cd355abf18f"
+    },
+    {
+      "key": "prep_ws_021_PreparationWS_2A_Ch05_5_4_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A05_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch05_5.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A05_PrepWS_E/PreparationWS_2A_Ch05_5.4_S_E.docx",
+      "md5": "1646af28bd38d9a8ed0917ec12c4965e"
+    },
+    {
+      "key": "prep_ws_022_PreparationWS_2A_Ch06_6_1_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A06_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch06_6.1_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A06_PrepWS_E/PreparationWS_2A_Ch06_6.1_S_E.docx",
+      "md5": "d22dfeab4f6ca384b7c3e49c844f48f4"
+    },
+    {
+      "key": "prep_ws_023_PreparationWS_2A_Ch06_6_2_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A06_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch06_6.2_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A06_PrepWS_E/PreparationWS_2A_Ch06_6.2_S_E.docx",
+      "md5": "9c64bf9edbd718b3af6f4a17ec99c5eb"
+    },
+    {
+      "key": "prep_ws_024_PreparationWS_2A_Ch06_6_3_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A06_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch06_6.3_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A06_PrepWS_E/PreparationWS_2A_Ch06_6.3_S_E.docx",
+      "md5": "40abf7973e49c2b4a7aedede5bf44fdc"
+    },
+    {
+      "key": "prep_ws_025_PreparationWS_2A_Ch06_6_4_S_E",
+      "module": "prep_ws",
+      "module_title": "05 Preparation Worksheets",
+      "sub_dir": "2A06_PrepWS_E",
+      "role": "question",
+      "chapter": "prep_ws",
+      "label": "PreparationWS_2A_Ch06_6.4_S_E",
+      "path": "Lesson Preparation and Teaching Resources/Preparation Worksheets/2A06_PrepWS_E/PreparationWS_2A_Ch06_6.4_S_E.docx",
+      "md5": "c9b07e1a58660ec14d7c9eefc0be271b"
+    },
+    {
+      "key": "test_paper_001_ChapterTest_2A_Ch01_pre_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A01_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch01_pre_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A01_ChapterTest_E/ChapterTest_2A_Ch01_pre_S_E.docx",
+      "md5": "ad7f44eb3b589680b65305d905bc0ec9"
+    },
+    {
+      "key": "test_paper_002_ChapterTest_2A_Ch01_pre_S_E_Sol",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A01_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch01_pre_S_E_Sol",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A01_ChapterTest_E/ChapterTest_2A_Ch01_pre_S_E_Sol.docx",
+      "md5": "312397d401623c4ff0898fa51c4807ec"
+    },
+    {
+      "key": "test_paper_003_ChapterTest_2A_Ch01_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A01_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch01_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A01_ChapterTest_E/ChapterTest_2A_Ch01_S_E.docx",
+      "md5": "372e202b389533019e03aebe378aed95"
+    },
+    {
+      "key": "test_paper_004_ChapterTest_2A_Ch01_S_E_Sol",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A01_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch01_S_E_Sol",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A01_ChapterTest_E/ChapterTest_2A_Ch01_S_E_Sol.docx",
+      "md5": "491f4e36dc8eafd4aae96447b0983f30"
+    },
+    {
+      "key": "test_paper_005_ChapterTest_2A_Ch02_pre_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A02_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch02_pre_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A02_ChapterTest_E/ChapterTest_2A_Ch02_pre_S_E.docx",
+      "md5": "da8e4134c8e490689ec6cbf6302a50b4"
+    },
+    {
+      "key": "test_paper_006_ChapterTest_2A_Ch02_pre_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A02_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch02_pre_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A02_ChapterTest_E/ChapterTest_2A_Ch02_pre_Sol_E.docx",
+      "md5": "bbaab08e37b998a626f284e85adda59b"
+    },
+    {
+      "key": "test_paper_007_ChapterTest_2A_Ch02_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A02_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch02_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A02_ChapterTest_E/ChapterTest_2A_Ch02_S_E.docx",
+      "md5": "350e96d93e5d5735492978ae7d47cd7f"
+    },
+    {
+      "key": "test_paper_008_ChapterTest_2A_Ch02_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A02_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch02_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A02_ChapterTest_E/ChapterTest_2A_Ch02_Sol_E.docx",
+      "md5": "50570f4325d0dc7897d80474862e161c"
+    },
+    {
+      "key": "test_paper_009_ChapterTest_2A_Ch03_pre_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A03_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch03_pre_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A03_ChapterTest_E/ChapterTest_2A_Ch03_pre_S_E.docx",
+      "md5": "83a0511d3d54604d2013cb2b09c705d7"
+    },
+    {
+      "key": "test_paper_010_ChapterTest_2A_Ch03_pre_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A03_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch03_pre_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A03_ChapterTest_E/ChapterTest_2A_Ch03_pre_Sol_E.docx",
+      "md5": "9535400fe076856eeb9c2c481b7ed4d3"
+    },
+    {
+      "key": "test_paper_011_ChapterTest_2A_Ch03_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A03_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch03_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A03_ChapterTest_E/ChapterTest_2A_Ch03_S_E.docx",
+      "md5": "f6cca88f07274b3da780b873320cece6"
+    },
+    {
+      "key": "test_paper_012_ChapterTest_2A_Ch03_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A03_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch03_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A03_ChapterTest_E/ChapterTest_2A_Ch03_Sol_E.docx",
+      "md5": "0c53dcf4d8cf0d873306ecb6b5b5d4b8"
+    },
+    {
+      "key": "test_paper_013_ChapterTest_2A_Ch04_pre_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A04_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch04_pre_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A04_ChapterTest_E/ChapterTest_2A_Ch04_pre_S_E.docx",
+      "md5": "29926fbb69895f646ff06083dbd4fb21"
+    },
+    {
+      "key": "test_paper_014_ChapterTest_2A_Ch04_pre_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A04_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch04_pre_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A04_ChapterTest_E/ChapterTest_2A_Ch04_pre_Sol_E.docx",
+      "md5": "76318d5b15b3665bb1ca30c23a81e0b1"
+    },
+    {
+      "key": "test_paper_015_ChapterTest_2A_Ch04_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A04_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch04_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A04_ChapterTest_E/ChapterTest_2A_Ch04_S_E.docx",
+      "md5": "ebd76dc7d514f3b090b46d523ed84273"
+    },
+    {
+      "key": "test_paper_016_ChapterTest_2A_Ch04_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A04_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch04_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A04_ChapterTest_E/ChapterTest_2A_Ch04_Sol_E.docx",
+      "md5": "56e9ae3d0684b2238431b22eb629151a"
+    },
+    {
+      "key": "test_paper_017_ChapterTest_2A_Ch05_pre_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A05_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch05_pre_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A05_ChapterTest_E/ChapterTest_2A_Ch05_pre_S_E.docx",
+      "md5": "4170ac6f3998ecfc43e09b9fd619facc"
+    },
+    {
+      "key": "test_paper_018_ChapterTest_2A_Ch05_pre_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A05_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch05_pre_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A05_ChapterTest_E/ChapterTest_2A_Ch05_pre_Sol_E.docx",
+      "md5": "093a19cc22e023598c48824d4dc11b6a"
+    },
+    {
+      "key": "test_paper_019_ChapterTest_2A_Ch05_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A05_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch05_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A05_ChapterTest_E/ChapterTest_2A_Ch05_S_E.docx",
+      "md5": "7f3fa51a4a177f0ac086a548bf4ff819"
+    },
+    {
+      "key": "test_paper_020_ChapterTest_2A_Ch05_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A05_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch05_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A05_ChapterTest_E/ChapterTest_2A_Ch05_Sol_E.docx",
+      "md5": "536130be48d6b50d1e0ad53647d30129"
+    },
+    {
+      "key": "test_paper_021_ChapterTest_2A_Ch06_pre_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A06_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch06_pre_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A06_ChapterTest_E/ChapterTest_2A_Ch06_pre_S_E.docx",
+      "md5": "36ce345429600b34b9a6f42a462bdf2f"
+    },
+    {
+      "key": "test_paper_022_ChapterTest_2A_Ch06_pre_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A06_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch06_pre_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A06_ChapterTest_E/ChapterTest_2A_Ch06_pre_Sol_E.docx",
+      "md5": "dea238cfe9b86894fc78c03bf84ed188"
+    },
+    {
+      "key": "test_paper_023_ChapterTest_2A_Ch06_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A06_ChapterTest_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch06_S_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A06_ChapterTest_E/ChapterTest_2A_Ch06_S_E.docx",
+      "md5": "2d3a1a68b9eaddf11e0701b99111f753"
+    },
+    {
+      "key": "test_paper_024_ChapterTest_2A_Ch06_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Chapter Test/S.2/2A06_ChapterTest_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "ChapterTest_2A_Ch06_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Chapter Test/S.2/2A06_ChapterTest_E/ChapterTest_2A_Ch06_Sol_E.docx",
+      "md5": "beecbf964445fe61ed933dcf6326056d"
+    },
+    {
+      "key": "test_paper_025_SectionQuiz_2A_Ch01_1_1_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.1_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.1_S_E.docx",
+      "md5": "e66c5b49322e7648b9948978a3c59b9c"
+    },
+    {
+      "key": "test_paper_026_SectionQuiz_2A_Ch01_1_1_S_E_Sol",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.1_S_E_Sol",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.1_S_E_Sol.docx",
+      "md5": "1b38eb4163e4d1029e3bcc517acca5b6"
+    },
+    {
+      "key": "test_paper_027_SectionQuiz_2A_Ch01_1_2_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.2_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.2_S_E.docx",
+      "md5": "fc74e7a06f2b7fbe761f97626e74062f"
+    },
+    {
+      "key": "test_paper_028_SectionQuiz_2A_Ch01_1_2_S_E_Sol",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.2_S_E_Sol",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.2_S_E_Sol.docx",
+      "md5": "f9b03b2ec6b01d3a03374a3e058fcc47"
+    },
+    {
+      "key": "test_paper_029_SectionQuiz_2A_Ch01_1_3_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.3_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.3_S_E.docx",
+      "md5": "54c752f3e1311b4a8ada7ef212f11551"
+    },
+    {
+      "key": "test_paper_030_SectionQuiz_2A_Ch01_1_3_S_E_Sol",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.3_S_E_Sol",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.3_S_E_Sol.docx",
+      "md5": "9bd54b78b80d71b114f6e5fa8804da28"
+    },
+    {
+      "key": "test_paper_031_SectionQuiz_2A_Ch01_1_4_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.4_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.4_S_E.docx",
+      "md5": "c2bbe5712a61908d21f9a5b6ecb89dec"
+    },
+    {
+      "key": "test_paper_032_SectionQuiz_2A_Ch01_1_4_S_E_Sol",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.4_S_E_Sol",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.4_S_E_Sol.docx",
+      "md5": "aa1e1db7da41c155a1fd6e2a48562a92"
+    },
+    {
+      "key": "test_paper_033_SectionQuiz_2A_Ch01_1_5_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.5_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.5_S_E.docx",
+      "md5": "e70e1b30f3d30da865ef433569d879b4"
+    },
+    {
+      "key": "test_paper_034_SectionQuiz_2A_Ch01_1_5_S_E_Sol",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A01_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch01_1.5_S_E_Sol",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A01_SectionQuiz_E/SectionQuiz_2A_Ch01_1.5_S_E_Sol.docx",
+      "md5": "2bb886d3a868a25f0570f7206a5e7335"
+    },
+    {
+      "key": "test_paper_035_SectionQuiz_2A_Ch02_2_1_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.1_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.1_S_E.docx",
+      "md5": "56eae8f7ea4457ae8b8078d7afc7a4c1"
+    },
+    {
+      "key": "test_paper_036_SectionQuiz_2A_Ch02_2_1_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.1_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.1_Sol_E.docx",
+      "md5": "5e169f4c3a3744248b648ad809ee8cdb"
+    },
+    {
+      "key": "test_paper_037_SectionQuiz_2A_Ch02_2_2_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.2_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.2_S_E.docx",
+      "md5": "8bde35dca4cf700ccf85e2e97d306e79"
+    },
+    {
+      "key": "test_paper_038_SectionQuiz_2A_Ch02_2_2_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.2_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.2_Sol_E.docx",
+      "md5": "277f5cc9867c189f9ddcba9c1548c137"
+    },
+    {
+      "key": "test_paper_039_SectionQuiz_2A_Ch02_2_3_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.3_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.3_S_E.docx",
+      "md5": "7e8004a9ee4e484b699c5d3f8ecf97f9"
+    },
+    {
+      "key": "test_paper_040_SectionQuiz_2A_Ch02_2_3_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.3_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.3_Sol_E.docx",
+      "md5": "1d72c1f50f7da2dd98353c4e4c72d8dc"
+    },
+    {
+      "key": "test_paper_041_SectionQuiz_2A_Ch02_2_4_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.4_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.4_S_E.docx",
+      "md5": "253514d4e60bcdbb995ea8430dcb881e"
+    },
+    {
+      "key": "test_paper_042_SectionQuiz_2A_Ch02_2_4_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.4_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.4_Sol_E.docx",
+      "md5": "0979c52fb6c3f937049d7296fb1f6f51"
+    },
+    {
+      "key": "test_paper_043_SectionQuiz_2A_Ch02_2_5_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.5_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.5_S_E.docx",
+      "md5": "e593a175e4f19940c3f12bfdc2c2ab36"
+    },
+    {
+      "key": "test_paper_044_SectionQuiz_2A_Ch02_2_5_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A02_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch02_2.5_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A02_SectionQuiz_E/SectionQuiz_2A_Ch02_2.5_Sol_E.docx",
+      "md5": "4c6d0f1b08127bb26f6d4bd7de9da90d"
+    },
+    {
+      "key": "test_paper_045_SectionQuiz_2A_Ch03_3_1_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A03_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch03_3.1_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A03_SectionQuiz_E/SectionQuiz_2A_Ch03_3.1_S_E.docx",
+      "md5": "7e5344f0413af933438bc22de053965f"
+    },
+    {
+      "key": "test_paper_046_SectionQuiz_2A_Ch03_3_1_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A03_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch03_3.1_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A03_SectionQuiz_E/SectionQuiz_2A_Ch03_3.1_Sol_E.docx",
+      "md5": "419cdf9be7072df2432dcf3d05924f38"
+    },
+    {
+      "key": "test_paper_047_SectionQuiz_2A_Ch03_3_2_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A03_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch03_3.2_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A03_SectionQuiz_E/SectionQuiz_2A_Ch03_3.2_S_E.docx",
+      "md5": "39630e6b1c0989a0e1f290c35b6c4ee2"
+    },
+    {
+      "key": "test_paper_048_SectionQuiz_2A_Ch03_3_2_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A03_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch03_3.2_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A03_SectionQuiz_E/SectionQuiz_2A_Ch03_3.2_Sol_E.docx",
+      "md5": "4a022d8bedb213f100638d01640a7bc3"
+    },
+    {
+      "key": "test_paper_049_SectionQuiz_2A_Ch04_4_1_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.1_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.1_S_E.docx",
+      "md5": "e024a085d34d58e0c7564420e01fa8c9"
+    },
+    {
+      "key": "test_paper_050_SectionQuiz_2A_Ch04_4_1_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.1_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.1_Sol_E.docx",
+      "md5": "55070a46bde572b801535256a2430f02"
+    },
+    {
+      "key": "test_paper_051_SectionQuiz_2A_Ch04_4_2_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.2_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.2_S_E.docx",
+      "md5": "8f601003fcd8327005dbe1431c63d1df"
+    },
+    {
+      "key": "test_paper_052_SectionQuiz_2A_Ch04_4_2_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.2_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.2_Sol_E.docx",
+      "md5": "315500a30d1f300d3169502c36e0f6eb"
+    },
+    {
+      "key": "test_paper_053_SectionQuiz_2A_Ch04_4_3_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.3_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.3_S_E.docx",
+      "md5": "eeb15deec7fe45d646b4e51b8e2f4d4e"
+    },
+    {
+      "key": "test_paper_054_SectionQuiz_2A_Ch04_4_3_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.3_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.3_Sol_E.docx",
+      "md5": "84028ce8795b06bb5c684b3adf542c71"
+    },
+    {
+      "key": "test_paper_055_SectionQuiz_2A_Ch04_4_4_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.4_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.4_S_E.docx",
+      "md5": "947eadfbb8384c1798f93dc3d3bd850f"
+    },
+    {
+      "key": "test_paper_056_SectionQuiz_2A_Ch04_4_4_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.4_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.4_Sol_E.docx",
+      "md5": "8fce409911356040973da321bf67873b"
+    },
+    {
+      "key": "test_paper_057_SectionQuiz_2A_Ch04_4_5_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.5_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.5_S_E.docx",
+      "md5": "702a89c3cf658db53ba255a57c31db46"
+    },
+    {
+      "key": "test_paper_058_SectionQuiz_2A_Ch04_4_5_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A04_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch04_4.5_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A04_SectionQuiz_E/SectionQuiz_2A_Ch04_4.5_Sol_E.docx",
+      "md5": "d43e24cabc1171cf71f7f3b47c465668"
+    },
+    {
+      "key": "test_paper_059_SectionQuiz_2A_Ch05_5_1_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A05_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch05_5.1_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E/SectionQuiz_2A_Ch05_5.1_S_E.docx",
+      "md5": "4f782c9de1566439606a893a48f7448c"
+    },
+    {
+      "key": "test_paper_060_SectionQuiz_2A_Ch05_5_1_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A05_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch05_5.1_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E/SectionQuiz_2A_Ch05_5.1_Sol_E.docx",
+      "md5": "d5c87c0e00997f046592725567372e3e"
+    },
+    {
+      "key": "test_paper_061_SectionQuiz_2A_Ch05_5_2_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A05_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch05_5.2_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E/SectionQuiz_2A_Ch05_5.2_S_E.docx",
+      "md5": "e996e426447c5f1f17f09c780f1e17a9"
+    },
+    {
+      "key": "test_paper_062_SectionQuiz_2A_Ch05_5_2_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A05_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch05_5.2_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E/SectionQuiz_2A_Ch05_5.2_Sol_E.docx",
+      "md5": "5ac4de88fad479972ebbd1cdf4f9457c"
+    },
+    {
+      "key": "test_paper_063_SectionQuiz_2A_Ch05_5_3_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A05_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch05_5.3_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E/SectionQuiz_2A_Ch05_5.3_S_E.docx",
+      "md5": "e629f79d8fe70d4f2cfd0ff9f3a535ff"
+    },
+    {
+      "key": "test_paper_064_SectionQuiz_2A_Ch05_5_3_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A05_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch05_5.3_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E/SectionQuiz_2A_Ch05_5.3_Sol_E.docx",
+      "md5": "8a526816b285ed29cf890d6d27d67ddd"
+    },
+    {
+      "key": "test_paper_065_SectionQuiz_2A_Ch05_5_4_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A05_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch05_5.4_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E/SectionQuiz_2A_Ch05_5.4_S_E.docx",
+      "md5": "b01303da548b3f9a05031d58b38d0fe0"
+    },
+    {
+      "key": "test_paper_066_SectionQuiz_2A_Ch05_5_4_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A05_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch05_5.4_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A05_SectionQuiz_E/SectionQuiz_2A_Ch05_5.4_Sol_E.docx",
+      "md5": "903753b50984d56be6a17f685e5e320f"
+    },
+    {
+      "key": "test_paper_067_SectionQuiz_2A_Ch06_6_1_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A06_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch06_6.1_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E/SectionQuiz_2A_Ch06_6.1_S_E.docx",
+      "md5": "f396a2f512d680ec6ae4ada5b5600cc6"
+    },
+    {
+      "key": "test_paper_068_SectionQuiz_2A_Ch06_6_1_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A06_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch06_6.1_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E/SectionQuiz_2A_Ch06_6.1_Sol_E.docx",
+      "md5": "722ebfa893c47cf58a4b62c5fe793ccc"
+    },
+    {
+      "key": "test_paper_069_SectionQuiz_2A_Ch06_6_2_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A06_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch06_6.2_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E/SectionQuiz_2A_Ch06_6.2_S_E.docx",
+      "md5": "5de851ccddba36481661d5ad4298cead"
+    },
+    {
+      "key": "test_paper_070_SectionQuiz_2A_Ch06_6_2_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A06_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch06_6.2_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E/SectionQuiz_2A_Ch06_6.2_Sol_E.docx",
+      "md5": "d3a6148a803c49c09a68917d8fc9a801"
+    },
+    {
+      "key": "test_paper_071_SectionQuiz_2A_Ch06_6_3_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A06_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch06_6.3_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E/SectionQuiz_2A_Ch06_6.3_S_E.docx",
+      "md5": "4f186735a013a9eaa5086740450cf23b"
+    },
+    {
+      "key": "test_paper_072_SectionQuiz_2A_Ch06_6_3_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A06_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch06_6.3_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E/SectionQuiz_2A_Ch06_6.3_Sol_E.docx",
+      "md5": "901ebfcf4ac44b931ccbc16f61e292e9"
+    },
+    {
+      "key": "test_paper_073_SectionQuiz_2A_Ch06_6_4_S_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A06_SectionQuiz_E",
+      "role": "question",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch06_6.4_S_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E/SectionQuiz_2A_Ch06_6.4_S_E.docx",
+      "md5": "002c4bebc113572462302c16f40a28d7"
+    },
+    {
+      "key": "test_paper_074_SectionQuiz_2A_Ch06_6_4_Sol_E",
+      "module": "test_paper",
+      "module_title": "06 Test Paper",
+      "sub_dir": "Section Quiz/S.2/2A06_SectionQuiz_E",
+      "role": "solution",
+      "chapter": "test_paper",
+      "label": "SectionQuiz_2A_Ch06_6.4_Sol_E",
+      "path": "Assessment Resources/Test paper-S2/Section Quiz/S.2/2A06_SectionQuiz_E/SectionQuiz_2A_Ch06_6.4_Sol_E.docx",
+      "md5": "e615a429e19e2d9b729b0b5c182dc828"
+    },
+    {
+      "key": "exam_001_2A_On_SA_S_E",
+      "module": "exam",
+      "module_title": "07 First Term Exam",
+      "sub_dir": "2A_TermExam_E",
+      "role": "question",
+      "chapter": "exam",
+      "label": "2A_On_SA_S_E",
+      "path": "Assessment Resources/First Term Exam/2A_TermExam_E/2A_On_SA_S_E.docx",
+      "md5": "a15db58b2531fe56c94e0869212c3e3c"
+    },
+    {
+      "key": "exam_002_2A_On_SA_S_Sol_E",
+      "module": "exam",
+      "module_title": "07 First Term Exam",
+      "sub_dir": "2A_TermExam_E",
+      "role": "solution",
+      "chapter": "exam",
+      "label": "2A_On_SA_S_Sol_E",
+      "path": "Assessment Resources/First Term Exam/2A_TermExam_E/2A_On_SA_S_Sol_E.docx",
+      "md5": "db3a63443467388806aaeafe37bb8239"
+    },
+    {
+      "key": "dse_ws_001_2A_Ch01_DSEWS_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A01_DSEWS_E",
+      "role": "question",
+      "chapter": "dse_ws",
+      "label": "2A_Ch01_DSEWS_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A01_DSEWS_E/2A_Ch01_DSEWS_E.docx",
+      "md5": "c214eff5b2bae3e9bbade891a85d9dc8"
+    },
+    {
+      "key": "dse_ws_002_2A_Ch01_DSEWS_Sol_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A01_DSEWS_E",
+      "role": "solution",
+      "chapter": "dse_ws",
+      "label": "2A_Ch01_DSEWS_Sol_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A01_DSEWS_E/2A_Ch01_DSEWS_Sol_E.docx",
+      "md5": "611513554348bd2e7ed73a9295f8f5b2"
+    },
+    {
+      "key": "dse_ws_003_2A_Ch02_DSEWS_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A02_DSEWS_E",
+      "role": "question",
+      "chapter": "dse_ws",
+      "label": "2A_Ch02_DSEWS_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A02_DSEWS_E/2A_Ch02_DSEWS_E.docx",
+      "md5": "bcffc6738b9509f61215f3a2010af3ed"
+    },
+    {
+      "key": "dse_ws_004_2A_Ch02_DSEWS_Sol_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A02_DSEWS_E",
+      "role": "solution",
+      "chapter": "dse_ws",
+      "label": "2A_Ch02_DSEWS_Sol_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A02_DSEWS_E/2A_Ch02_DSEWS_Sol_E.docx",
+      "md5": "b04765f9f1007b33e6d9b324eea74164"
+    },
+    {
+      "key": "dse_ws_005_2A_Ch03_DSEWS_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A03_DSEWS_E",
+      "role": "question",
+      "chapter": "dse_ws",
+      "label": "2A_Ch03_DSEWS_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A03_DSEWS_E/2A_Ch03_DSEWS_E.docx",
+      "md5": "8a54c837d802deced906e49998e9cd2f"
+    },
+    {
+      "key": "dse_ws_006_2A_Ch03_DSEWS_Sol_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A03_DSEWS_E",
+      "role": "solution",
+      "chapter": "dse_ws",
+      "label": "2A_Ch03_DSEWS_Sol_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A03_DSEWS_E/2A_Ch03_DSEWS_Sol_E.docx",
+      "md5": "88f6a6da3042acbc7b00f6153172878c"
+    },
+    {
+      "key": "dse_ws_007_2A_Ch04_DSEWS_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A04_DSEWS_E",
+      "role": "question",
+      "chapter": "dse_ws",
+      "label": "2A_Ch04_DSEWS_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A04_DSEWS_E/2A_Ch04_DSEWS_E.docx",
+      "md5": "ceb5368b0e9053a6269e789256d28c06"
+    },
+    {
+      "key": "dse_ws_008_2A_Ch04_DSEWS_Sol_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A04_DSEWS_E",
+      "role": "solution",
+      "chapter": "dse_ws",
+      "label": "2A_Ch04_DSEWS_Sol_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A04_DSEWS_E/2A_Ch04_DSEWS_Sol_E.docx",
+      "md5": "81bb2db8568d4a6583a58cbb51315a51"
+    },
+    {
+      "key": "dse_ws_009_2A_Ch05_DSEWS_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A05_DSEWS_E",
+      "role": "question",
+      "chapter": "dse_ws",
+      "label": "2A_Ch05_DSEWS_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A05_DSEWS_E/2A_Ch05_DSEWS_E.docx",
+      "md5": "4a13133f055cd0a67ec45c33cb98cf16"
+    },
+    {
+      "key": "dse_ws_010_2A_Ch05_DSEWS_Sol_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A05_DSEWS_E",
+      "role": "solution",
+      "chapter": "dse_ws",
+      "label": "2A_Ch05_DSEWS_Sol_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A05_DSEWS_E/2A_Ch05_DSEWS_Sol_E.docx",
+      "md5": "040550bda204ec6e07c9aef766d0ac46"
+    },
+    {
+      "key": "dse_ws_011_2A_Ch06_DSEWS_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A06_DSEWS_E",
+      "role": "question",
+      "chapter": "dse_ws",
+      "label": "2A_Ch06_DSEWS_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A06_DSEWS_E/2A_Ch06_DSEWS_E.docx",
+      "md5": "ae9b871d75ba509c407eebf3813f944d"
+    },
+    {
+      "key": "dse_ws_012_2A_Ch06_DSEWS_Sol_E",
+      "module": "dse_ws",
+      "module_title": "08 DSE Preparation Worksheets",
+      "sub_dir": "2A06_DSEWS_E",
+      "role": "solution",
+      "chapter": "dse_ws",
+      "label": "2A_Ch06_DSEWS_Sol_E",
+      "path": "Exam Preparation Resources/DSE Preparation Worksheets/2A06_DSEWS_E/2A_Ch06_DSEWS_Sol_E.docx",
+      "md5": "3f2d64dd801cbcf177abd437970cccd9"
+    },
+    {
+      "key": "supp_kit_001_2A_Ch1_1_1_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A01_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch1_1.1_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A01_SupplementaryLearningKit_E/2A_Ch1_1.1_SuppKit_E.docx",
+      "md5": "ac1b9dbfca751e924f9e1aa550721092",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_002_2A_Ch1_1_2_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A01_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch1_1.2_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A01_SupplementaryLearningKit_E/2A_Ch1_1.2_SuppKit_E.docx",
+      "md5": "e688b9206d7e24476060fb011d7de06e",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_003_2A_Ch1_1_3_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A01_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch1_1.3_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A01_SupplementaryLearningKit_E/2A_Ch1_1.3_SuppKit_E.docx",
+      "md5": "07f86ae67ba9bfd4427e55664b6d8749",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_004_2A_Ch1_1_4_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A01_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch1_1.4_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A01_SupplementaryLearningKit_E/2A_Ch1_1.4_SuppKit_E.docx",
+      "md5": "3ee703c52dcbc9999258d40d12aab885",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_005_2A_Ch1_1_5_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A01_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch1_1.5_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A01_SupplementaryLearningKit_E/2A_Ch1_1.5_SuppKit_E.docx",
+      "md5": "15dbb01b1a68d53e79ec43bd8e73d99f",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_006_2A_Ch1_Rev_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A01_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch1_Rev_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A01_SupplementaryLearningKit_E/2A_Ch1_Rev_SuppKit_E.docx",
+      "md5": "83109f4cfea36044301e036042dffac5",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_007_2A_Ch2_2_1_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A02_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch2_2.1_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A02_SupplementaryLearningKit_E/2A_Ch2_2.1_SuppKit_E.docx",
+      "md5": "a0e4f9fd28af5406b436312e27434722",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_008_2A_Ch2_2_2_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A02_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch2_2.2_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A02_SupplementaryLearningKit_E/2A_Ch2_2.2_SuppKit_E.docx",
+      "md5": "2977c249900614045db54589d0a25377",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_009_2A_Ch2_2_3_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A02_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch2_2.3_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A02_SupplementaryLearningKit_E/2A_Ch2_2.3_SuppKit_E.docx",
+      "md5": "bf4cb35c3bd9af9bcda0447338f418fc",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_010_2A_Ch2_2_4_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A02_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch2_2.4_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A02_SupplementaryLearningKit_E/2A_Ch2_2.4_SuppKit_E.docx",
+      "md5": "da80531f2711b06bd8fe93c057b32804",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_011_2A_Ch2_2_5_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A02_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch2_2.5_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A02_SupplementaryLearningKit_E/2A_Ch2_2.5_SuppKit_E.docx",
+      "md5": "159cd9c4b0f224ab072c4638c491e299",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_012_2A_Ch2_Rev_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A02_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch2_Rev_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A02_SupplementaryLearningKit_E/2A_Ch2_Rev_SuppKit_E.docx",
+      "md5": "dcf653f2e066c489c16e8c17cb288b7c",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_013_2A_Ch3_3_1_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A03_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch3_3.1_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A03_SupplementaryLearningKit_E/2A_Ch3_3.1_SuppKit_E.docx",
+      "md5": "4058cf84e407af416ad3dbc9a047a61f",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_014_2A_Ch3_3_2_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A03_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch3_3.2_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A03_SupplementaryLearningKit_E/2A_Ch3_3.2_SuppKit_E.docx",
+      "md5": "9b10d070772cfc1ad3e9213c8c61828e",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_015_2A_Ch3_Rev_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A03_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch3_Rev_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A03_SupplementaryLearningKit_E/2A_Ch3_Rev_SuppKit_E.docx",
+      "md5": "3b0bca70804683f19e8f36f9cc3504c4",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_016_2A_Ch4_4_1_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A04_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch4_4.1_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A04_SupplementaryLearningKit_E/2A_Ch4_4.1_SuppKit_E.docx",
+      "md5": "5613ac75078ce37589201a44316088c0",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_017_2A_Ch4_4_2_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A04_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch4_4.2_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A04_SupplementaryLearningKit_E/2A_Ch4_4.2_SuppKit_E.docx",
+      "md5": "acf0f15d833f05b68b031f8284fcf224",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_018_2A_Ch4_4_3_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A04_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch4_4.3_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A04_SupplementaryLearningKit_E/2A_Ch4_4.3_SuppKit_E.docx",
+      "md5": "ef6c3946b1b93f0d84ef0749890f4718",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_019_2A_Ch4_4_4_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A04_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch4_4.4_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A04_SupplementaryLearningKit_E/2A_Ch4_4.4_SuppKit_E.docx",
+      "md5": "ea40036df47259b4b3c6ab3f48784b3b",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_020_2A_Ch4_4_5_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A04_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch4_4.5_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A04_SupplementaryLearningKit_E/2A_Ch4_4.5_SuppKit_E.docx",
+      "md5": "cbe6864a3427832be5ac11c6e1b674b8",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_021_2A_Ch4_Rev_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A04_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch4_Rev_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A04_SupplementaryLearningKit_E/2A_Ch4_Rev_SuppKit_E.docx",
+      "md5": "4d06d975f0d70c3a46670d5a0955876e",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_022_2A_Ch5_5_1_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A05_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch5_5.1_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A05_SupplementaryLearningKit_E/2A_Ch5_5.1_SuppKit_E.docx",
+      "md5": "a4f30094dc468f14e5e0758e5e465cb8",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_023_2A_Ch5_5_2_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A05_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch5_5.2_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A05_SupplementaryLearningKit_E/2A_Ch5_5.2_SuppKit_E.docx",
+      "md5": "aaf561ecf7375e3a939e3080435212e1",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_024_2A_Ch5_5_3_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A05_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch5_5.3_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A05_SupplementaryLearningKit_E/2A_Ch5_5.3_SuppKit_E.docx",
+      "md5": "9d2ca086f3be221aaf4e6d77c0c0a69b",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_025_2A_Ch5_5_4_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A05_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch5_5.4_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A05_SupplementaryLearningKit_E/2A_Ch5_5.4_SuppKit_E.docx",
+      "md5": "7850687a53cf783a6cb67fb960e30cf4",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_026_2A_Ch5_Rev_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A05_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch5_Rev_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A05_SupplementaryLearningKit_E/2A_Ch5_Rev_SuppKit_E.docx",
+      "md5": "a89135a0d4b1d829679226e64867c9c0",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_027_2A_Ch6_6_1_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A06_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch6_6.1_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A06_SupplementaryLearningKit_E/2A_Ch6_6.1_SuppKit_E.docx",
+      "md5": "537c4dd839b8ce5dc37e90386bcb193f",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_028_2A_Ch6_6_2_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A06_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch6_6.2_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A06_SupplementaryLearningKit_E/2A_Ch6_6.2_SuppKit_E.docx",
+      "md5": "cfa92b1754159430fdb6924b28709c23",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_029_2A_Ch6_6_3_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A06_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch6_6.3_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A06_SupplementaryLearningKit_E/2A_Ch6_6.3_SuppKit_E.docx",
+      "md5": "e48cb14c638054a79d42fb9a1bef1cd7",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_030_2A_Ch6_6_4_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A06_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch6_6.4_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A06_SupplementaryLearningKit_E/2A_Ch6_6.4_SuppKit_E.docx",
+      "md5": "c73a502c79ee7eb4ca99016c4cb2b488",
+      "reference_only": true
+    },
+    {
+      "key": "supp_kit_031_2A_Ch6_Rev_SuppKit_E",
+      "module": "supp_kit",
+      "module_title": "09 Supplementary Learning Kit",
+      "sub_dir": "2A06_SupplementaryLearningKit_E",
+      "role": "question",
+      "chapter": "supp_kit",
+      "label": "2A_Ch6_Rev_SuppKit_E",
+      "path": "Lesson Preparation and Teaching Resources/Supplementary Learning Kit/2A06_SupplementaryLearningKit_E/2A_Ch6_Rev_SuppKit_E.docx",
+      "md5": "ed0e860fe92126bbe39c601b1269ad42",
+      "reference_only": true
+    },
+    {
+      "key": "bridging_ex_001_BridgingExerciseS2_01_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_01_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_01_E.docx",
+      "md5": "d3e56619d00a1dc6d5ace2a06ec16d45"
+    },
+    {
+      "key": "bridging_ex_002_BridgingExerciseS2_02_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_02_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_02_E.docx",
+      "md5": "c725945fc242c9524dbac8cb69f3ad37"
+    },
+    {
+      "key": "bridging_ex_003_BridgingExerciseS2_03_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_03_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_03_E.docx",
+      "md5": "3adb9d812009578dc737d97ab162fba7"
+    },
+    {
+      "key": "bridging_ex_004_BridgingExerciseS2_04_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_04_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_04_E.docx",
+      "md5": "14152249ee06d7c6aeb1a6dcb4963d77"
+    },
+    {
+      "key": "bridging_ex_005_BridgingExerciseS2_05_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_05_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_05_E.docx",
+      "md5": "086645153820cbac4ac237e8995654ff"
+    },
+    {
+      "key": "bridging_ex_006_BridgingExerciseS2_06_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_06_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_06_E.docx",
+      "md5": "440447a27d422307fa89bd79c9d20878"
+    },
+    {
+      "key": "bridging_ex_007_BridgingExerciseS2_07_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_07_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_07_E.docx",
+      "md5": "78305470b4eb6df4c14814670457eec5"
+    },
+    {
+      "key": "bridging_ex_008_BridgingExerciseS2_08_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_08_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_08_E.docx",
+      "md5": "f9abfaafed7bf3505c09c5c32ffbb2bb"
+    },
+    {
+      "key": "bridging_ex_009_BridgingExerciseS2_09_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_09_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_09_E.docx",
+      "md5": "66f51e7a9f0cf81fb8e3be9398fd7e81"
+    },
+    {
+      "key": "bridging_ex_010_BridgingExerciseS2_10_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "question",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_10_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_10_E.docx",
+      "md5": "25280bda474c2ce2edcee2c9e5dec872"
+    },
+    {
+      "key": "bridging_ex_011_BridgingExerciseS2_Answers_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_E",
+      "role": "answer",
+      "chapter": "bridging_ex",
+      "label": "BridgingExerciseS2_Answers_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_E/BridgingExerciseS2_Answers_E.docx",
+      "md5": "61cd3edf967a533e98177b9f22a4642f"
+    },
+    {
+      "key": "bridging_ex_012_BridgingExercise_S2_01_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_01_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_01_Sol_E.docx",
+      "md5": "200ab27c0508f8fd54eeced8f1a2ff94"
+    },
+    {
+      "key": "bridging_ex_013_BridgingExercise_S2_02_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_02_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_02_Sol_E.docx",
+      "md5": "34de43369839fb564e4ed853feafe8dc"
+    },
+    {
+      "key": "bridging_ex_014_BridgingExercise_S2_03_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_03_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_03_Sol_E.docx",
+      "md5": "d5ece805fcd2905e2acf2c7175217cfe"
+    },
+    {
+      "key": "bridging_ex_015_BridgingExercise_S2_04_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_04_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_04_Sol_E.docx",
+      "md5": "b337eafd4e22004de4a77caa82bbb189"
+    },
+    {
+      "key": "bridging_ex_016_BridgingExercise_S2_05_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_05_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_05_Sol_E.docx",
+      "md5": "7340446099dec035a65504da4d43acb2"
+    },
+    {
+      "key": "bridging_ex_017_BridgingExercise_S2_06_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_06_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_06_Sol_E.docx",
+      "md5": "74eb8b3433665509cccccfe40bfecf54"
+    },
+    {
+      "key": "bridging_ex_018_BridgingExercise_S2_07_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_07_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_07_Sol_E.docx",
+      "md5": "c860cf03d2f7e9b43e22416e65d70b68"
+    },
+    {
+      "key": "bridging_ex_019_BridgingExercise_S2_08_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_08_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_08_Sol_E.docx",
+      "md5": "4d83227c0d24f3a605ead4c177ff3353"
+    },
+    {
+      "key": "bridging_ex_020_BridgingExercise_S2_09_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_09_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_09_Sol_E.docx",
+      "md5": "eb47365d514e8ccfeaac20fea22313ab"
+    },
+    {
+      "key": "bridging_ex_021_BridgingExercise_S2_10_Sol_E",
+      "module": "bridging_ex",
+      "module_title": "10 Exercises for Bridging to S2",
+      "sub_dir": "BridgingExerciseS2_Sol_E",
+      "role": "solution",
+      "chapter": "bridging_ex",
+      "label": "BridgingExercise_S2_10_Sol_E",
+      "path": "Bridging Resources/Exercises for Bridging to S2/BridgingExerciseS2_Sol_E/BridgingExercise_S2_10_Sol_E.docx",
+      "md5": "53f8450c93fc4313e1ce9154c5d8af0b"
+    }
+  ]
+}

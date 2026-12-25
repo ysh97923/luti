@@ -32,7 +32,7 @@
         <div class="fh-actions">
           <el-button @click="toggleDocPane">{{ showDocPane ? '收起左栏文档' : '展开左栏文档' }}</el-button>
           <el-button @click="batchApprovePage">本页全部通过</el-button>
-          <el-button type="primary" @click="exportMcpJson">导出 MCP JSON</el-button>
+          <el-button type="primary" @click="exportMcpJson">{{ sourceMeta.quality_gate?.ready_for_sync === false ? '导出草稿 JSON' : '导出 MCP JSON' }}</el-button>
           <el-button type="danger" plain @click="resetLocal">重置本地修改</el-button>
         </div>
       </div>
@@ -149,7 +149,7 @@
       </main>
 
       <!-- 3. Right Column: Chapter / Section Tree -->
-      <aside class="search-tree-right">
+      <aside ref="treeAsideRef" class="search-tree-right">
         <div class="tree-title">
           <div class="tree-subject">章节目录 · {{ sourceMeta.subject?.name || '必修数学' }}</div>
           <div class="tree-version">{{ sourceMeta.chapter_version || sourceMeta.chapter || '当前教材' }}</div>
@@ -202,7 +202,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import TopicCard from './components/TopicCard.vue'
 import QuestionEditor from './components/QuestionEditor.vue'
@@ -233,6 +233,7 @@ const pageSize = ref(20)
 // 3-column linkage state
 const workspaceRef = ref<HTMLElement | null>(null)
 const centerListRef = ref<HTMLElement | null>(null)
+const treeAsideRef = ref<HTMLElement | null>(null)
 const showDocPane = ref(true)
 const docPaneWidthPx = ref(480)
 const activeItemId = ref('')
@@ -247,18 +248,100 @@ watch([fChapter, fSectionKey, fType, fRisk, fStatus, fSearch], () => {
   page.value = 1
 })
 
-function readDocFromUrl(): string {
-  if (typeof window === 'undefined') return ''
-  return new URLSearchParams(window.location.search).get('doc') || ''
+function readRouteFromUrl(): { doc: string; chapter: string; section: string } {
+  if (typeof window === 'undefined') return { doc: '', chapter: '', section: '' }
+  const params = new URLSearchParams(window.location.search)
+  return {
+    doc: params.get('doc') || '',
+    chapter: params.get('chapter') || '',
+    section: params.get('section') || '',
+  }
 }
 
-function writeDocToUrl(docId: string, push = true) {
+function writeRouteToUrl(
+  next: { doc: string; chapter?: string; section?: string },
+  push = true
+) {
   if (typeof window === 'undefined') return
   const url = new URL(window.location.href)
-  if (docId) url.searchParams.set('doc', docId)
+  if (next.doc) url.searchParams.set('doc', next.doc)
   else url.searchParams.delete('doc')
-  if (push) window.history.pushState({ doc: docId }, '', url.toString())
-  else window.history.replaceState({ doc: docId }, '', url.toString())
+
+  if (next.doc && next.chapter && next.chapter !== 'all') {
+    url.searchParams.set('chapter', next.chapter)
+  } else {
+    url.searchParams.delete('chapter')
+  }
+
+  if (next.doc && next.section && next.section !== 'all') {
+    url.searchParams.set('section', next.section)
+  } else {
+    url.searchParams.delete('section')
+  }
+
+  const targetHref = url.toString()
+  if (targetHref === window.location.href) return
+  const state = {
+    doc: next.doc || '',
+    chapter: next.chapter && next.chapter !== 'all' ? next.chapter : '',
+    section: next.section && next.section !== 'all' ? next.section : '',
+  }
+  if (push) window.history.pushState(state, '', targetHref)
+  else window.history.replaceState(state, '', targetHref)
+}
+
+function scrollActiveTreeNodeIntoView() {
+  nextTick(() => {
+    const el = treeAsideRef.value?.querySelector('.tree-item.active') as HTMLElement | null
+    if (el) {
+      el.scrollIntoView({ block: 'nearest' })
+    }
+  })
+}
+
+function applyChapterSelectionFromUrl(route?: { chapter?: string; section?: string }) {
+  const { chapter, section } = route ?? readRouteFromUrl()
+  const tree = chapterTree.value
+
+  if (chapter) {
+    const ch = tree.find((c) => c.name === chapter)
+    if (ch) {
+      expandedChapters.value[ch.name] = true
+      if (section) {
+        const sec = ch.children.find((s) => s.name === section)
+        if (sec) {
+          fChapter.value = ch.name
+          fSectionKey.value = `${ch.name}::${sec.name}`
+          page.value = 1
+          scrollActiveTreeNodeIntoView()
+          return
+        }
+      }
+      fChapter.value = ch.name
+      fSectionKey.value = 'all'
+      page.value = 1
+      scrollActiveTreeNodeIntoView()
+      return
+    }
+  }
+
+  if (section) {
+    for (const ch of tree) {
+      const sec = ch.children.find((s) => s.name === section)
+      if (sec) {
+        expandedChapters.value[ch.name] = true
+        fChapter.value = ch.name
+        fSectionKey.value = `${ch.name}::${sec.name}`
+        page.value = 1
+        scrollActiveTreeNodeIntoView()
+        return
+      }
+    }
+  }
+
+  fChapter.value = 'all'
+  fSectionKey.value = 'all'
+  page.value = 1
 }
 
 async function loadManifest() {
@@ -274,11 +357,17 @@ async function loadManifest() {
 }
 
 async function syncRouteFromUrl() {
-  const docId = readDocFromUrl()
+  const route = readRouteFromUrl()
   editingItem.value = null
-  if (docId && datasets.value.some((d) => d.id === docId)) {
-    currentDatasetId.value = docId
-    await switchDataset(false)
+  if (route.doc && datasets.value.some((d) => d.id === route.doc)) {
+    const sameDataset = currentDatasetId.value === route.doc && items.value.length > 0 && !loading.value
+    currentDatasetId.value = route.doc
+    if (sameDataset) {
+      applyChapterSelectionFromUrl(route)
+      initActiveFromItems()
+    } else {
+      await switchDataset(false, true)
+    }
   } else {
     currentDatasetId.value = ''
     loading.value = false
@@ -288,14 +377,14 @@ async function syncRouteFromUrl() {
 async function openDocument(datasetId: string) {
   if (!datasets.value.some((d) => d.id === datasetId)) return
   currentDatasetId.value = datasetId
-  writeDocToUrl(datasetId, true)
-  await switchDataset(false)
+  writeRouteToUrl({ doc: datasetId }, true)
+  await switchDataset(false, false)
 }
 
 function goHome() {
   editingItem.value = null
   currentDatasetId.value = ''
-  writeDocToUrl('', true)
+  writeRouteToUrl({ doc: '' }, true)
 }
 
 onMounted(async () => {
@@ -313,9 +402,9 @@ onBeforeUnmount(() => {
   }
 })
 
-async function switchDataset(updateUrl = true) {
+async function switchDataset(updateUrl = true, preserveUrlChapter = false) {
   if (updateUrl && currentDatasetId.value) {
-    writeDocToUrl(currentDatasetId.value, false)
+    writeRouteToUrl({ doc: currentDatasetId.value }, false)
   }
   fChapter.value = 'all'
   fSectionKey.value = 'all'
@@ -324,7 +413,7 @@ async function switchDataset(updateUrl = true) {
   fStatus.value = 'all'
   fSearch.value = ''
   page.value = 1
-  await loadCurrentDataset()
+  await loadCurrentDataset(preserveUrlChapter)
 }
 
 function initActiveFromItems() {
@@ -332,14 +421,14 @@ function initActiveFromItems() {
   if (first) {
     activeItemId.value = first.id
     docMode.value = 'question'
-    docPage.value = first._meta?.page || 1
+    docPage.value = first._meta?.page || first._meta?.question_doc?.start_page || 0
   } else {
     activeItemId.value = ''
     docPage.value = 1
   }
 }
 
-async function loadCurrentDataset() {
+async function loadCurrentDataset(preserveUrlChapter = false) {
   if (!currentDataset.value) return
   loading.value = true
   const resp = await fetch(`${currentDataset.value.itemsUrl}?t=${Date.now()}`)
@@ -349,10 +438,13 @@ async function loadCurrentDataset() {
     if (saved) {
       const parsed = JSON.parse(saved)
       if (Array.isArray(parsed.items) && parsed.items.length && parsed.build_id && parsed.build_id === data.build_id) {
-        sourceMeta.value = parsed.meta || {}
+        sourceMeta.value = { ...(parsed.meta || {}), quality_gate: data.quality_gate }
         items.value = parsed.items
-        fChapter.value = 'all'
-        fSectionKey.value = 'all'
+        if (preserveUrlChapter) applyChapterSelectionFromUrl()
+        else {
+          fChapter.value = 'all'
+          fSectionKey.value = 'all'
+        }
         loading.value = false
         initActiveFromItems()
         return
@@ -371,10 +463,14 @@ async function loadCurrentDataset() {
     chapter_answer_pages: data.chapter_answer_pages,
     answer_page_index: data.answer_page_index,
     build_id: data.build_id,
+    quality_gate: data.quality_gate,
   }
   items.value = data.items || []
-  fChapter.value = 'all'
-  fSectionKey.value = 'all'
+  if (preserveUrlChapter) applyChapterSelectionFromUrl()
+  else {
+    fChapter.value = 'all'
+    fSectionKey.value = 'all'
+  }
   loading.value = false
   initActiveFromItems()
 }
@@ -396,10 +492,10 @@ async function loadFresh() {
     chapter_answer_pages: data.chapter_answer_pages,
     answer_page_index: data.answer_page_index,
     build_id: data.build_id,
+    quality_gate: data.quality_gate,
   }
   items.value = data.items || []
-  fChapter.value = 'all'
-  fSectionKey.value = 'all'
+  applyChapterSelectionFromUrl()
   loading.value = false
   initActiveFromItems()
 }
@@ -441,6 +537,7 @@ function selectAll() {
   fChapter.value = 'all'
   fSectionKey.value = 'all'
   page.value = 1
+  writeRouteToUrl({ doc: currentDatasetId.value }, true)
 }
 
 function selectChapter(name: string) {
@@ -448,12 +545,15 @@ function selectChapter(name: string) {
   fSectionKey.value = 'all'
   expandedChapters.value[name] = true
   page.value = 1
+  writeRouteToUrl({ doc: currentDatasetId.value, chapter: name }, true)
 }
 
 function selectSection(chName: string, secName: string) {
   fChapter.value = chName
   fSectionKey.value = `${chName}::${secName}`
+  expandedChapters.value[chName] = true
   page.value = 1
+  writeRouteToUrl({ doc: currentDatasetId.value, chapter: chName, section: secName }, true)
 }
 
 const stats = computed(() => {
@@ -504,7 +604,7 @@ watch(
       const first = list[0]
       activeItemId.value = first.id
       docMode.value = 'question'
-      docPage.value = first._meta?.page || 1
+      docPage.value = first._meta?.page || first._meta?.question_doc?.start_page || 0
     }
   },
   { flush: 'post' }
@@ -535,14 +635,14 @@ const activePagesBaseUrl = computed(() => {
 })
 
 const totalPages = computed(() =>
-  Number(activeItem.value?._meta?.total_pages || sourceMeta.value?.total_pages || currentDataset.value?.totalPages || 0)
+  Number(activeItem.value?._meta?.total_pages ?? sourceMeta.value?.total_pages ?? currentDataset.value?.totalPages ?? 0)
 )
 
 function focusQuestion(item: any) {
   showDocPane.value = true
   activeItemId.value = item.id
   docMode.value = 'question'
-  if (item._meta?.page) docPage.value = Number(item._meta.page)
+  docPage.value = Number(item._meta?.page || item._meta?.question_doc?.start_page || 0)
 }
 
 function focusAnswer(item: any) {
@@ -551,6 +651,7 @@ function focusAnswer(item: any) {
   const chMatch = (sourceMeta.value?.chapter_tree || []).find((c: any) => c.name === item._meta?.chapter_name)
   const fallback =
     item._meta?.chapter_answer_pages?.[0] ||
+    item._meta?.answer_doc?.start_page ||
     chMatch?.answer_pages?.[0] ||
     sourceMeta.value?.chapter_answer_pages?.[0] ||
     0
@@ -659,12 +760,20 @@ function handleSaveEdit(updated: any, goNext?: boolean) {
 function handleSetStatus(id: string, status: string) {
   const target = items.value.find((x) => x.id === id)
   if (target) {
+    if (status === 'approved' && target._meta?.source_ready === false) {
+      ElMessage.warning('原页尚未生成，不能标记为核对通过')
+      return
+    }
     target._meta.status = target._meta.status === status ? 'pending' : status
     persist()
   }
 }
 
 function batchApprovePage() {
+  if (pagedItems.value.some((it) => it._meta?.source_ready === false)) {
+    ElMessage.warning('本页含原页尚未生成的题目，不能批量通过')
+    return
+  }
   for (const it of pagedItems.value) {
     it._meta.status = 'approved'
   }
@@ -681,6 +790,7 @@ function openPageModal(item: any) {
 }
 
 function exportMcpJson() {
+  const isDraft = sourceMeta.value.quality_gate?.ready_for_sync === false
   const active = items.value.filter((i) => i._meta?.status !== 'skipped')
   const out = {
     schema_target: 'weixue-question-bank-线上 / question_import_submit',
@@ -706,9 +816,9 @@ function exportMcpJson() {
   const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json;charset=utf-8' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = `${currentDatasetId.value || 'book'}_mcp_import_reviewed.json`
+  a.download = `${currentDatasetId.value || 'book'}_mcp_import_${isDraft ? 'draft' : 'reviewed'}.json`
   a.click()
-  ElMessage.success(`已导出 ${active.length} 条严格 MCP 结构记录`)
+  ElMessage.success(isDraft ? `已导出 ${active.length} 条草稿，尚未完成验收` : `已导出 ${active.length} 条严格 MCP 结构记录`)
 }
 
 async function resetLocal() {

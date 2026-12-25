@@ -1,0 +1,380 @@
+{
+  "source_md5": {
+    "further_practice_002_FurtherPractice_Basic_2A_Ch01_1_2_S_E": "5cf6f01ae867d1b2a35804c5bb83b2f2",
+    "further_practice_007_FurtherPractice_Basic_2A_Ch01_1_2_Sol_E": "fa4347294e3e40ab70d4a0b7719c6fcc"
+  },
+  "source_keys": [
+    "further_practice_002_FurtherPractice_Basic_2A_Ch01_1_2_S_E",
+    "further_practice_007_FurtherPractice_Basic_2A_Ch01_1_2_Sol_E"
+  ],
+  "evidence": [
+    "/workspaces/2A_TR/verify_sheets/page_review_1_2_1.jpg",
+    "/workspaces/2A_TR/verify_sheets/page_review_1_2_2.jpg",
+    "/workspaces/2A_TR/verify_sheets/page_review_1_2_3.jpg",
+    "/workspaces/2A_TR/verify_sheets/page_review_1_2_4.jpg",
+    "/workspaces/2A_TR/verify_sheets/page_review_1_2_5.jpg"
+  ],
+  "note": "AI visually inspected all question pages 10–17, reflection18, short answers19 and solution pages54–62. Q30(b) analysis continues on62. These checks do not approve the rest of the book.",
+  "items": {
+    "further_practice_s002_01": {
+      "question_page": 10,
+      "answer_page": 54,
+      "analysis_page": 54,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_02": {
+      "question_page": 10,
+      "answer_page": 54,
+      "analysis_page": 54,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_03": {
+      "question_page": 10,
+      "answer_page": 54,
+      "analysis_page": 54,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_04": {
+      "question_page": 10,
+      "answer_page": 54,
+      "analysis_page": 55,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_05": {
+      "question_page": 11,
+      "answer_page": 55,
+      "analysis_page": 55,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_06": {
+      "question_page": 11,
+      "answer_page": 55,
+      "analysis_page": 55,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_07": {
+      "question_page": 11,
+      "answer_page": 55,
+      "analysis_page": 55,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_08": {
+      "question_page": 11,
+      "answer_page": 56,
+      "analysis_page": 56,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_09": {
+      "question_page": 12,
+      "answer_page": 56,
+      "analysis_page": 56,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_10": {
+      "question_page": 12,
+      "answer_page": 56,
+      "analysis_page": 56,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_11": {
+      "question_page": 12,
+      "answer_page": 56,
+      "analysis_page": 56,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_12": {
+      "question_page": 12,
+      "answer_page": 56,
+      "analysis_page": 57,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_13": {
+      "question_page": 13,
+      "answer_page": 57,
+      "analysis_page": 57,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_14": {
+      "question_page": 13,
+      "answer_page": 57,
+      "analysis_page": 57,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_15": {
+      "question_page": 13,
+      "answer_page": 57,
+      "analysis_page": 57,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_16": {
+      "question_page": 13,
+      "answer_page": 57,
+      "analysis_page": 58,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_17": {
+      "question_page": 14,
+      "answer_page": 58,
+      "analysis_page": 58,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_18": {
+      "question_page": 14,
+      "answer_page": 58,
+      "analysis_page": 58,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_19": {
+      "question_page": 14,
+      "answer_page": 58,
+      "analysis_page": 58,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_20": {
+      "question_page": 14,
+      "answer_page": 58,
+      "analysis_page": 59,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_21": {
+      "question_page": 15,
+      "answer_page": 59,
+      "analysis_page": 59,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_22": {
+      "question_page": 15,
+      "answer_page": 59,
+      "analysis_page": 59,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_23": {
+      "question_page": 15,
+      "answer_page": 59,
+      "analysis_page": 59,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_24": {
+      "question_page": 16,
+      "answer_page": 60,
+      "analysis_page": 60,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_25": {
+      "question_page": 16,
+      "answer_page": 60,
+      "analysis_page": 60,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_26": {
+      "question_page": 16,
+      "answer_page": 60,
+      "analysis_page": 60,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_27": {
+      "question_page": 17,
+      "answer_page": 60,
+      "analysis_page": 61,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_28": {
+      "question_page": 17,
+      "answer_page": 61,
+      "analysis_page": 61,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_29": {
+      "question_page": 17,
+      "answer_page": 61,
+      "analysis_page": 61,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    },
+    "further_practice_s002_30": {
+      "question_page": 17,
+      "answer_page": 61,
+      "analysis_page": 61,
+      "scope": [
+        "question_page",
+        "answer_page",
+        "analysis_start_page",
+        "stem",
+        "final_answer"
+      ]
+    }
+  }
+}

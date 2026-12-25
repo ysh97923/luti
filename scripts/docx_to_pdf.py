@@ -19,7 +19,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def convert_docx_batch_word_com(pairs: list[tuple[str, str]], force: bool = False):
+def convert_docx_batch_word_com(pairs: list[tuple[str, str]], force: bool = False, _attempt: int = 0):
     """
     Convert [(docx_abs, pdf_abs), ...] using a single headless Microsoft Word COM
     instance via PowerShell (zero extra Python dependencies required).
@@ -61,6 +61,9 @@ try {
             #   OptimizeFor=0 print, Range=0 all, From=1, To=1, Item=0 docContent, IncludeDocProps=$true,
             #   KeepIRM=$true, CreateBookmarks=1 headings, DocStructureTags=$true, BitmapMissingFonts=$true, UseISO19005_1=$false)
             $doc.ExportAsFixedFormat($dst, 17, $false, 0, 0, 1, 1, 0, $true, $true, 1, $true, $true, $false)
+            if (-not (Test-Path -LiteralPath $dst)) {
+                throw ("Word returned without creating PDF: " + $dst)
+            }
         } finally {
             $doc.Close([ref]$false)
         }
@@ -90,6 +93,13 @@ try {
                 print("  " + line)
         if proc.returncode != 0:
             raise RuntimeError(f"Word COM export failed (rc={proc.returncode}):\n{proc.stderr}")
+        missing = [(src, dst) for src, dst in todo
+                   if not (os.path.isfile(dst) and os.path.getsize(dst) > 1000)]
+        if missing:
+            if _attempt >= 2:
+                raise RuntimeError(f"Word PDF outputs missing after retries: {[dst for _, dst in missing]}")
+            print(f"[docx_to_pdf] Retrying {len(missing)} missing PDF outputs", flush=True)
+            convert_docx_batch_word_com(missing, _attempt=_attempt + 1)
     finally:
         for p in (jobs_json, ps_path):
             try:
@@ -167,7 +177,7 @@ def build_from_manifest(manifest_path: str, force_pdf: bool = False, force_rende
     if base_dir and not os.path.isabs(base_dir):
         base_dir = os.path.join(ROOT, base_dir)
 
-    ws_dir = os.path.join(ROOT, "workspaces", book_id)
+    ws_dir = os.path.join(ROOT, cfg.get("workspace_dir", os.path.join("workspaces", book_id)))
     pdf_cache_dir = os.path.join(ws_dir, "docx_pdfs")
     pages_dir = os.path.join(ws_dir, "pages_3x")
     os.makedirs(pdf_cache_dir, exist_ok=True)
@@ -179,12 +189,25 @@ def build_from_manifest(manifest_path: str, force_pdf: bool = False, force_rende
     for idx, entry in enumerate(entries, start=1):
         rel = entry["path"]
         src_abs = rel if os.path.isabs(rel) else os.path.join(base_dir or ROOT, rel)
-        if not os.path.exists(src_abs):
-            raise FileNotFoundError(f"Source DOCX not found: {src_abs}")
         safe_key = entry.get("key") or f"{idx:02d}_{os.path.splitext(os.path.basename(src_abs))[0]}"
+        src_abs_orig = src_abs
+        if not os.path.exists(src_abs):
+            # Windows MAX_PATH: Word COM rejects both plain >260 paths and \\?\ prefixes.
+            # Copy via long-path prefix to a short staging path for Word, keep original
+            # path in page_map (src_abs_orig) so downstream provenance is unchanged.
+            _lp = "\\\\?\\" + os.path.abspath(src_abs)
+            if os.path.exists(_lp):
+                staging_dir = os.path.join(ws_dir, "docx_staging")
+                os.makedirs(staging_dir, exist_ok=True)
+                staged = os.path.join(staging_dir, f"{safe_key}.docx")
+                shutil.copy2(_lp, staged)
+                print(f"[docx_to_pdf] MAX_PATH staging: {entry['key']} -> {os.path.basename(staged)}")
+                src_abs = staged
+            else:
+                raise FileNotFoundError(f"Source DOCX not found: {src_abs}")
         dst_pdf = os.path.join(pdf_cache_dir, f"{safe_key}.pdf")
         pairs.append((src_abs, dst_pdf))
-        resolved.append({**entry, "key": safe_key, "src_abs": src_abs, "pdf_abs": dst_pdf})
+        resolved.append({**entry, "key": safe_key, "src_abs": src_abs_orig, "pdf_abs": dst_pdf})
 
     # Convert DOCX -> vector PDF
     if sys.platform == "win32":
@@ -226,7 +249,7 @@ def build_from_manifest(manifest_path: str, force_pdf: bool = False, force_rende
         "book_id": book_id,
         "book_name": cfg.get("book_name", book_id),
         "merged_pdf": os.path.relpath(merged_pdf_path, ROOT).replace("\\", "/"),
-        "pages_base_url": f"/workspaces/{book_id}/pages_3x",
+        "pages_base_url": "/" + os.path.relpath(pages_dir, ROOT).replace("\\", "/"),
         "total_pages": total_pages,
         "entries": page_map_entries,
     }

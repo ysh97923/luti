@@ -120,7 +120,9 @@ def ensure_catalog(book_data: dict, subject_id: int, cv_name: str, qnum_group_id
     chapter_map = {}
     for ch in existing_tree:
         for sec in ch.get("children", []):
-            chapter_map[f"{ch['name']}::{sec['name']}"] = sec["id"]
+            # First occurrence wins: guards against accidental duplicate top-level
+            # nodes from async chapter_import_tree retries (3A_TR Workbook dup).
+            chapter_map.setdefault(f"{ch['name']}::{sec['name']}", sec["id"])
 
     for ui in book_data["items"]:
         m = ui["_meta"]
@@ -340,6 +342,10 @@ def main():
         book_data = json.load(f)
     with open(os.path.join(ws_dir, "full_book_mcp_import.json"), "r", encoding="utf-8") as f:
         mcp_data = json.load(f)
+
+    quality_gate = book_data.get("quality_gate", {})
+    if quality_gate and not quality_gate.get("ready_for_sync", False):
+        raise SystemExit("Quality gate blocked: this dataset is a review draft. Resolve quality_report.json before any online catalog or image writes.")
 
     cv_name = args.chapter_version or book_data.get("chapter_version")
     max_qnum = max(int(it["_meta"]["qnum"]) for it in book_data["items"])

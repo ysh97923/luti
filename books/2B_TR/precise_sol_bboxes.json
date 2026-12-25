@@ -1,0 +1,628 @@
+{
+  "wb_wb_03_46__sq2": {
+    "mod": "wb",
+    "page": 115,
+    "bbox": [
+      178,
+      706,
+      440,
+      815
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "wb_wb_03_47__sq2": {
+    "mod": "wb",
+    "page": 116,
+    "bbox": [
+      195,
+      430,
+      442,
+      552
+    ],
+    "extra_bboxes": [],
+    "sol_text": "",
+    "note": "Constructed together in the same diagram for (a) & (b) as shown."
+  },
+  "wb_wb_03_48__sq2": {
+    "mod": "wb",
+    "page": 117,
+    "bbox": [
+      176,
+      119,
+      412,
+      260
+    ],
+    "extra_bboxes": [],
+    "sol_text": "",
+    "note": "Constructed together in the same diagram for (a) & (b) as shown."
+  },
+  "wb_wb_03_50__sq2": {
+    "mod": "wb",
+    "page": 118,
+    "bbox": null,
+    "extra_bboxes": [],
+    "no_diagram": true,
+    "sol_text": "(a) & (b) (The constructions of specified regular polygons are obvious. Please refer to textbook.)",
+    "note": "No solution diagram exists in WB_2B_SolQAS_Ch09_E.docx (p.118) or WB_2B_Answers_E.docx; verified in raw docx XML that the publisher only printed the combined text note for (a) & (b)."
+  },
+  "wb_wb_03_51__sq2": {
+    "mod": "wb",
+    "page": 119,
+    "bbox": [
+      165,
+      117,
+      658,
+      185
+    ],
+    "extra_bboxes": [],
+    "sol_text": "",
+    "note": "Constructed together in the same 4-step diagram for (a), (b) & (c) as shown (step 1 shows (a) & (b))."
+  },
+  "wb_wb_03_51__sq3": {
+    "mod": "wb",
+    "page": 119,
+    "bbox": [
+      165,
+      117,
+      658,
+      185
+    ],
+    "extra_bboxes": [],
+    "sol_text": "",
+    "note": "Constructed together in the same 4-step diagram for (a), (b) & (c) as shown (steps 2–4 show (c))."
+  },
+  "wb_wb_06_02__sq1": {
+    "mod": "wb",
+    "page": 201,
+    "bbox": [
+      124,
+      377,
+      516,
+      553
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "wb_wb_06_03__sq1": {
+    "mod": "wb",
+    "page": 202,
+    "bbox": [
+      124,
+      149,
+      502,
+      327
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "wb_wb_06_12__sq1": {
+    "mod": "wb",
+    "page": 211,
+    "bbox": [
+      124,
+      99,
+      500,
+      277
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "wb_wb_06_16__sq2": {
+    "mod": "wb",
+    "page": 215,
+    "bbox": [
+      163,
+      576,
+      496,
+      805
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "test_paper_test_paper_24_01__sq2": {
+    "mod": "test_paper",
+    "page": 293,
+    "bbox": [
+      160,
+      469,
+      330,
+      556
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "bridging_ex_bridging_ex_04_13__sq1": {
+    "mod": "bridging_ex",
+    "page": 85,
+    "bbox": [
+      141,
+      213,
+      227,
+      328
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "bridging_ex_bridging_ex_04_14__sq1": {
+    "mod": "bridging_ex",
+    "page": 85,
+    "bbox": [
+      139,
+      476,
+      305,
+      630
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "bridging_ex_bridging_ex_06_12__sq3": {
+    "mod": "bridging_ex",
+    "page": 128,
+    "bbox": [
+      180,
+      725,
+      425,
+      900
+    ],
+    "extra_bboxes": [],
+    "sol_text": "",
+    "note": "Plotted together in the same coordinate plane for (b) & (c) as shown."
+  },
+  "bridging_ex_bridging_ex_10_21__sq1": {
+    "mod": "bridging_ex",
+    "page": 247,
+    "bbox": [
+      160,
+      104,
+      924,
+      390
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_01__sq1": {
+    "mod": "qb",
+    "page": 543,
+    "bbox": [
+      120,
+      455,
+      365,
+      510
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_02__sq1": {
+    "mod": "qb",
+    "page": 544,
+    "bbox": [
+      132,
+      100,
+      315,
+      215
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_07__sq1": {
+    "mod": "qb",
+    "page": 547,
+    "bbox": [
+      125,
+      100,
+      350,
+      250
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_08__sq1": {
+    "mod": "qb",
+    "page": 547,
+    "bbox": [
+      140,
+      576,
+      395,
+      710
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_09__sq1": {
+    "mod": "qb",
+    "page": 548,
+    "bbox": [
+      138,
+      149,
+      400,
+      242
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_10__sq1": {
+    "mod": "qb",
+    "page": 548,
+    "bbox": [
+      138,
+      568,
+      416,
+      695
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_11__sq1": {
+    "mod": "qb",
+    "page": 549,
+    "bbox": [
+      162,
+      98,
+      356,
+      192
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_25__sq1": {
+    "mod": "qb",
+    "page": 554,
+    "bbox": [
+      190,
+      100,
+      360,
+      225
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_27__sq2": {
+    "mod": "qb",
+    "page": 555,
+    "bbox": [
+      200,
+      424,
+      468,
+      618
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_35__sq1": {
+    "mod": "qb",
+    "page": 560,
+    "bbox": [
+      128,
+      542,
+      360,
+      672
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_36__sq2": {
+    "mod": "qb",
+    "page": 561,
+    "bbox": [
+      165,
+      118,
+      658,
+      183
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_37__sq2": {
+    "mod": "qb",
+    "page": 561,
+    "bbox": [
+      158,
+      517,
+      418,
+      705
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "qb_qb_17_38__sq1": {
+    "mod": "qb",
+    "page": 562,
+    "bbox": [
+      230,
+      436,
+      410,
+      660
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_12_01__sq1": {
+    "mod": "further_practice",
+    "page": 241,
+    "bbox": [
+      130,
+      466,
+      345,
+      505
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_12_03__sq1": {
+    "mod": "further_practice",
+    "page": 242,
+    "bbox": [
+      128,
+      531,
+      300,
+      652
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_12_06__sq2": {
+    "mod": "further_practice",
+    "page": 244,
+    "bbox": [
+      166,
+      568,
+      372,
+      662
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_21_01__sq1": {
+    "mod": "further_practice",
+    "page": 463,
+    "bbox": [
+      124,
+      485,
+      486,
+      646
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_21_02__sq1": {
+    "mod": "further_practice",
+    "page": 464,
+    "bbox": [
+      134,
+      561,
+      582,
+      753
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_21_03__sq2": {
+    "mod": "further_practice",
+    "page": 465,
+    "bbox": [
+      178,
+      678,
+      497,
+      846
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_21_08__sq2": {
+    "mod": "further_practice",
+    "page": 470,
+    "bbox": [
+      168,
+      117,
+      661,
+      274
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_22_02__sq1": {
+    "mod": "further_practice",
+    "page": 487,
+    "bbox": [
+      130,
+      576,
+      481,
+      771
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "further_practice_further_practice_22_06__sq3": {
+    "mod": "further_practice",
+    "page": 492,
+    "bbox": [
+      200,
+      80,
+      488,
+      264
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_12_01__sq1": {
+    "mod": "lesson_ws",
+    "page": 249,
+    "bbox": [
+      128,
+      502,
+      338,
+      540
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_12_02__sq1": {
+    "mod": "lesson_ws",
+    "page": 250,
+    "bbox": [
+      132,
+      101,
+      612,
+      248
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_12_03__sq1": {
+    "mod": "lesson_ws",
+    "page": 250,
+    "bbox": [
+      132,
+      546,
+      360,
+      678
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_12_05__sq1": {
+    "mod": "lesson_ws",
+    "page": 251,
+    "bbox": [
+      132,
+      484,
+      298,
+      612
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_12_06__sq1": {
+    "mod": "lesson_ws",
+    "page": 252,
+    "bbox": [
+      128,
+      101,
+      356,
+      248
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_12_07__sq2": {
+    "mod": "lesson_ws",
+    "page": 252,
+    "bbox": [
+      172,
+      738,
+      314,
+      830
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_21_02__sq1": {
+    "mod": "lesson_ws",
+    "page": 437,
+    "bbox": [
+      135,
+      612,
+      580,
+      808
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_22_02__sq1": {
+    "mod": "lesson_ws",
+    "page": 458,
+    "bbox": [
+      135,
+      528,
+      486,
+      722
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_35_01__sq1": {
+    "mod": "lesson_ws",
+    "page": 734,
+    "bbox": [
+      132,
+      500,
+      368,
+      548
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_35_02__sq1": {
+    "mod": "lesson_ws",
+    "page": 735,
+    "bbox": [
+      128,
+      98,
+      600,
+      244
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_35_03__sq1": {
+    "mod": "lesson_ws",
+    "page": 735,
+    "bbox": [
+      132,
+      538,
+      324,
+      658
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_35_04__sq1": {
+    "mod": "lesson_ws",
+    "page": 736,
+    "bbox": [
+      132,
+      100,
+      462,
+      228
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_35_05__sq1": {
+    "mod": "lesson_ws",
+    "page": 736,
+    "bbox": [
+      125,
+      550,
+      298,
+      695
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_35_06__sq1": {
+    "mod": "lesson_ws",
+    "page": 737,
+    "bbox": [
+      134,
+      376,
+      280,
+      528
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  },
+  "lesson_ws_lesson_ws_45_02__sq1": {
+    "mod": "lesson_ws",
+    "page": 934,
+    "bbox": [
+      134,
+      102,
+      484,
+      296
+    ],
+    "extra_bboxes": [],
+    "sol_text": ""
+  }
+}

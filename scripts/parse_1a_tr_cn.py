@@ -156,8 +156,42 @@ def normalize_cn_raw(s: str) -> str:
     return s
 
 
+HKD_TOK = "\x01HKD\x01"
+
+
+def _protect_hkd_currency(s: str) -> str:
+    """Replace HKD currency `$` with HKD_TOK BEFORE any LaTeX `$...$` pairing runs."""
+    # 1. Currency `$` directly before an inline math `$...$` (e.g. `$$5\frac{3}{5}$`, `$$\frac{p}{2}$`, `$$x+1$`)
+    #    Distinguish from real display math `$$...$$` by checking whether it closes with single `$` (not `$$`).
+    s = re.sub(r"(?<!\\)\$\$((?:\\frac|\\sqrt|\d+\\frac|[A-Za-z0-9()+\-*/., ]+?)(?<!\\))\$(?!\$)", HKD_TOK + r"$\1$", s)
+    # 2. Standalone currency unit in Chinese prose: `（以 $ 為單位）`, `以 $ 表示`, `的 $`
+    s = re.sub(r"(?<=[\u4e00-\u9fff（(\s])\$(?=[\u4e00-\u9fff）)\s，。、；：])", HKD_TOK, s)
+    # 3. Currency `$` before numbers: `$100`, `$1.15`, `$40 000`, `-$3000`, `+$50`, `$0.001`, `$5/m`
+    #    Strictly avoid matching real math like `$133\frac{1}{3}\%$`, `$30=27+b$`, `$5^{2}$`, `$2x+1$`
+    s = re.sub(
+        r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)(?=(?:/[A-Za-z]|[\u4e00-\u9fff，。、；：？！）)\]<>]|$|\s+(?!\\|=|<|>|\+|-|\*|/|\^|_|\$)))",
+        HKD_TOK + r"\1",
+        s,
+    )
+    # 4. Currency `$` before single variable in Chinese prose:
+    #    e.g. `為 $x`, `為 $y`, `= $k ÷ 12`, `付 $x`
+    s = re.sub(
+        r"(?<=[\u4e00-\u9fff=\s+\-（(])\$([A-Za-z])(?=[\u4e00-\u9fff，。、；：？！）)\s÷×+\-])",
+        HKD_TOK + r"\1",
+        s,
+    )
+    # Only treat `$(...)` as HKD currency when it does NOT contain LaTeX commands and is NOT followed by math
+    s = re.sub(
+        r"(?<=[\u4e00-\u9fff])(\s*)\$\(([A-Za-z0-9 +\-–−*/.,]{1,28})\)(?=[\u4e00-\u9fff，。、；：？！）)\s]|$)",
+        lambda m: m.group(1) + HKD_TOK + f"({m.group(2)})",
+        s,
+    )
+    return s
+
+
 def clean_text_cn(s: str) -> tuple[str, list[str], bool]:
     s = normalize_cn_raw(s)
+    s = _protect_hkd_currency(s)
     txt, imgs, has_drw = p1b.clean_text_1b(s)
     # Remove leaked page/doc header lines
     lines = []
@@ -167,41 +201,34 @@ def clean_text_cn(s: str) -> tuple[str, list[str], bool]:
             continue
         if lns in ("– 試卷完 –", "— 試卷完 —", "– 完 –", "完"):
             continue
+        # Guard: if a line still has unbalanced unescaped `$` (odd count after removing `$$` and `\$`)
+        ln_chk = re.sub(r"\$\$[\s\S]*?\$\$", "", ln.replace(r"\$", ""))
+        if ln_chk.count("$") % 2 == 1:
+            # Case A: missing opening `$` right before `\frac{...}$` (e.g. `一件禮物的價錢為 \frac{p}{2}$。` or `= \frac{800+...}{800}$`)
+            m_miss = re.search(r"(?:^|[\u4e00-\u9fff=\s（(])((?:\d+\s*)?\\frac\{[^{}]+\}\{[^{}]+\}[^$\n]*)\$", ln)
+            if m_miss:
+                start_i = m_miss.start(1)
+                ln = ln[:start_i] + "$" + ln[start_i:]
+            else:
+                ln = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)(?![\\^_])", r"\\$\1", ln)
+                ln_chk2 = re.sub(r"\$\$[\s\S]*?\$\$", "", ln.replace(r"\$", ""))
+                if ln_chk2.count("$") % 2 == 1:
+                    ln = re.sub(r"(?<!\\)\$", r"\\$", ln, count=1)
         lines.append(ln)
     txt = "\n".join(lines)
-    # Final KaTeX safety: ensure no bare `%` inside `$...$` and escape HKD currency outside `$...$`
-    def _escape_math_pct(m):
-        inner = m.group(1).strip()
-        inner = re.sub(r"(?<!\\)%", r"\\%", inner)
-        if "\\\\" in inner and "\\begin{" not in inner:
-            return f"$$\\begin{{aligned}}{inner}\\end{{aligned}}$$"
+    # Restore protected HKD currency tokens to KaTeX-safe escaped `\$`
+    txt = txt.replace(HKD_TOK, r"\$")
+    # Ensure no bare `%` inside `$...$` or `$$...$$`
+    def _fix_pct_in_math(m):
+        inner = re.sub(r"(?<!\\)%", r"\\%", m.group(1))
         return f"${inner}$"
-    # Protect $$...$$ first, then handle single $...$
     parts = re.split(r"(\$\$[\s\S]*?\$\$)", txt)
     out_parts = []
     for idx, part in enumerate(parts):
         if idx % 2 == 1:
-            inner = re.sub(r"(?<!\\)%", r"\\%", part[2:-2].strip())
-            out_parts.append(f"$${inner}$$")
+            out_parts.append("$$" + re.sub(r"(?<!\\)%", r"\\%", part[2:-2]) + "$$")
         else:
-            # Escape standalone HKD currency like `$1250`, `$18.5`, `$1 000` when not followed by math closing
-            # Do this carefully: first protect valid inline math `$...$` that contains math tokens or is balanced
-            sub_parts = re.split(r"((?<!\\)\$[^$\n]+?(?<!\\)\$)", part)
-            fixed_subs = []
-            for j, sp in enumerate(sub_parts):
-                if j % 2 == 1:
-                    inner = sp[1:-1]
-                    # Check if this accidentally paired two HKD amounts: e.g. `$18.5, $32.4`
-                    if re.match(r"^\d+(?:[ ,]\d{3})*(?:\.\d+)?\s*[,，、和及與至到\-\s]", inner):
-                        # It's currency, not math! Escape the opening $ and process inner recursively
-                        fixed_subs.append("\\$" + inner + "\\$")
-                    else:
-                        fixed_subs.append(_escape_math_pct(re.match(r"^\$(.*)\$$", sp)))
-                else:
-                    # Outside math: escape bare `$123` HKD currency
-                    sp = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)", r"\\$\1", sp)
-                    fixed_subs.append(sp)
-            out_parts.append("".join(fixed_subs))
+            out_parts.append(re.sub(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$", _fix_pct_in_math, part))
     txt = "".join(out_parts)
     txt = re.sub(r"\n{3,}", "\n\n", txt).strip()
     return txt, imgs, has_drw
@@ -321,7 +348,7 @@ def preprocess_lines(lines: list[str]) -> list[str]:
 
 
 # ---- Marker Regexes (Chinese) ----
-RE_Q_START = re.compile(r"^(\d+)\.(?:\t|\s+)(.*)$")
+RE_Q_START = re.compile(r"^(\d+)\.(?:\t|\s+)(.*)$", re.S)
 RE_ANS_HDR = re.compile(r"^答案\s*(?:[：:]\s*(.*)|$)")
 RE_SOL_HDR = re.compile(r"^(?:題解|詳解)\s*(?:[：:]\s*(.*)|$)")
 RE_WAF_HDR = re.compile(r"^(?:答錯回饋|錯誤答案回饋|Wrong Answer Feedback)\s*[：:]?", re.I)
@@ -755,6 +782,73 @@ def build_page_index(mod: str) -> tuple[dict, int, str]:
     return by_label, int(pm.get("total_pages") or 0), page_base
 
 
+def build_cn_pdf_pages(mod_key: str) -> dict[int, str]:
+    """Load raw text per 1-indexed page from merged_source.pdf for Chinese page probing."""
+    import fitz
+    pp = os.path.join(WS_DIR, mod_key, "merged_source.pdf")
+    if not os.path.exists(pp):
+        return {}
+    out = {}
+    doc = fitz.open(pp)
+    try:
+        for i, pg in enumerate(doc, 1):
+            out[i] = re.sub(r"\s+", " ", pg.get_text("text") or "")
+    finally:
+        doc.close()
+    return out
+
+
+def locate_page_cn(
+    page_idx: dict | None,
+    cn_pages: dict[int, str],
+    entry_key: str | None,
+    orig_qn: int,
+    text_hint: str,
+    fallback: int | None = None,
+) -> int | None:
+    if not page_idx or not entry_key:
+        return fallback
+    e = page_idx["by_key"].get(entry_key)
+    if not e:
+        return fallback
+    start_p, end_p = int(e["start_page"]), int(e["end_page"])
+    if start_p == end_p:
+        return start_p
+    clean_hint = re.sub(r"\$[^$]*\$", " ", text_hint or "")
+    cjk_phrases = [p for p in re.findall(r"[\u4e00-\u9fff]{3,8}", clean_hint) if p not in ("下列各數", "求下列各", "下列何者", "試解釋你")]
+    cjk_bigrams = []
+    for run in re.findall(r"[\u4e00-\u9fff]{2,}", clean_hint):
+        for i in range(len(run) - 1):
+            cjk_bigrams.append(run[i : i + 2])
+    ascii_toks = [w for w in re.findall(r"[A-Za-z0-9]{2,}", clean_hint)]
+    q_pat = re.compile(rf"(?:^|\s){orig_qn}\.(?:\s|$)")
+
+    best_p = None
+    best_score = -1.0
+    for pno in range(start_p, end_p + 1):
+        ptxt = cn_pages.get(pno, "")
+        if not ptxt:
+            continue
+        score = 0.0
+        if q_pat.search(ptxt):
+            score += 4.0
+        for ph in cjk_phrases[:6]:
+            if ph in ptxt:
+                score += 5.0
+        if cjk_bigrams:
+            hits = sum(1 for bg in cjk_bigrams[:18] if bg in ptxt)
+            score += (hits / min(18, len(cjk_bigrams))) * 6.0
+        if ascii_toks:
+            ahits = sum(1 for tk in ascii_toks[:8] if tk in ptxt)
+            score += (ahits / min(8, len(ascii_toks))) * 3.0
+        if score > best_score:
+            best_score = score
+            best_p = pno
+    if best_p is not None and best_score >= 4.0:
+        return best_p
+    return start_p
+
+
 def emit_item(
     cb: ChapterBuilder,
     mod_idx: int,
@@ -770,6 +864,7 @@ def emit_item(
     mod_total_pages: int,
     has_pdf: bool,
     page_idx: dict | None,
+    cn_pages: dict[int, str],
     q_key: str,
     a_key: str | None,
     sol_key: str | None,
@@ -837,7 +932,10 @@ def emit_item(
         flags.append("FORMULA_CHECK")
         stats["formula_check"] += 1
     if not ans_txt:
-        stats["empty_ans"] += 1
+        if "塗上顏色" in stem_txt:
+            ans_txt = "見原頁塗色答案"
+        else:
+            stats["empty_ans"] += 1
 
     # Figure list format for ChapterBuilder
     figs_arg = [
@@ -899,12 +997,12 @@ def emit_item(
         qtype = "short_answer"
         stats["qtype_short_answer"] += 1
 
-    # 3-way page linkage via merged_source.pdf
+    # 3-way page linkage via merged_source.pdf (Chinese-aware prober)
     eff_a_key = a_key or sol_key or q_key
     eff_sol_key = sol_key or (q_key if sol_txt else None)
-    q_page = base.locate_page(page_idx, q_key, orig_qn, stem_txt, fallback=1) if has_pdf else 1
-    a_page = base.locate_page(page_idx, eff_a_key, orig_qn, (ans_txt or stem_txt), fallback=None) if has_pdf else None
-    sol_page = base.locate_page(page_idx, eff_sol_key, orig_qn, (sol_txt or ans_txt or stem_txt), fallback=None) if (has_pdf and eff_sol_key) else None
+    q_page = locate_page_cn(page_idx, cn_pages, q_key, orig_qn, stem_txt, fallback=1) if has_pdf else 1
+    a_page = locate_page_cn(page_idx, cn_pages, eff_a_key, orig_qn, (ans_txt or stem_txt), fallback=None) if has_pdf else None
+    sol_page = locate_page_cn(page_idx, cn_pages, eff_sol_key, orig_qn, (sol_txt or ans_txt or stem_txt), fallback=None) if (has_pdf and eff_sol_key) else None
     if has_pdf and eff_a_key == eff_sol_key and sol_page:
         a_page = sol_page
 
@@ -1007,6 +1105,7 @@ def main():
         os.makedirs(mod_fig_dir, exist_ok=True)
         mod_page_base = f"/workspaces/{BOOK_ID}/{mod_key}/pages_3x"
         page_idx = base.build_mod_page_index(mod_key)
+        cn_pages = build_cn_pdf_pages(mod_key) if page_idx else {}
         mod_total_pages = int(page_idx["total_pages"]) if page_idx else 0
         has_pdf = bool(page_idx and mod_total_pages > 0)
 
@@ -1144,6 +1243,7 @@ def main():
                     mod_total_pages=mod_total_pages,
                     has_pdf=has_pdf,
                     page_idx=page_idx,
+                    cn_pages=cn_pages,
                     q_key=q_key,
                     a_key=a_key,
                     sol_key=sol_key,

@@ -276,8 +276,17 @@ def load_draft_lines(doc_key: str) -> tuple[list[str], dict]:
     return lines, extents
 
 
+RE_MARKER_ONLY = re.compile(r"^\[\[(?:IMG:[^\]]*|DRAWING[^\]]*)\]\]\s*$")
+RE_MARKER_QNUM = re.compile(r"^(\[\[(?:IMG:[^\]]*|DRAWING[^\]]*)\]\])\s*(\d+\.(?:\t|\s+).*|[A-D]\.(?:\t|\s+).*|\([a-z]\)(?:\t|\s+).*)$", re.S)
+RE_QNUM_LINE = re.compile(r"^\d+\.(?:\t|\s+)")
+
+
 def preprocess_lines(lines: list[str]) -> list[str]:
     """Apply DOCX preprocessor order:
+    0. Split mid-line `[[IMG:...]]N.\t...` / `[[DRAWING...]]N.\t...` so the question
+       number starts its own line (marker moved after it, attaching to that stem);
+       move standalone marker lines immediately before a question-number line to
+       after it (figure belongs to the following question, not the previous sol/stem)
     1. Move floating [[IMG:...]]/[[DRAWING...]] right before `1.\t` to after it
     2. Split two-column `1. ...\t\t2. ...` questions
     3. Fix missing dot after option letter `A\t` -> `A.\t`
@@ -285,10 +294,25 @@ def preprocess_lines(lines: list[str]) -> list[str]:
     """
     out = []
     pending_floats = []
-    for ln in lines:
+    idx = 0
+    while idx < len(lines):
+        ln = lines[idx]
+        idx += 1
         s = ln.strip()
+        # 0a. Mid-line marker glued to question number: `[[DRAWING ...]]18.\t...`
+        m_pre = RE_MARKER_QNUM.match(s)
+        if m_pre:
+            out.append(m_pre.group(2))
+            out.append(m_pre.group(1))
+            continue
+        # 0b. Standalone marker immediately before a question-number line -> after it
+        if RE_MARKER_ONLY.match(s) and idx < len(lines) and RE_QNUM_LINE.match(lines[idx].strip()):
+            out.append(lines[idx])
+            out.append(s)
+            idx += 1
+            continue
         # Check if standalone floating image/drawing before question 1
-        if not out and re.match(r"^(?:\[\[IMG:[^\]]+\]\]|\[\[DRAWING[^\]]*\]\])$", s):
+        if not out and RE_MARKER_ONLY.match(s):
             pending_floats.append(s)
             continue
         if pending_floats and re.match(r"^1\.\s+", s):
@@ -320,11 +344,11 @@ def preprocess_lines(lines: list[str]) -> list[str]:
 
 
 # ---- Marker Regexes (Chinese) ----
-RE_Q_START = re.compile(r"^(\d+)\.(?:\t|\s+)(.*)$")
-RE_ANS_HDR = re.compile(r"^答案\s*(?:[：:]\s*(.*)|$)")
-RE_SOL_HDR = re.compile(r"^(?:題解|詳解)\s*(?:[：:]\s*(.*)|$)")
+RE_Q_START = re.compile(r"^(\d+)\.(?:\t|\s+)(.*)$", re.S)
+RE_ANS_HDR = re.compile(r"^答案\s*(?:[：:]\s*(.*)|$)", re.S)
+RE_SOL_HDR = re.compile(r"^(?:題解|詳解)\s*(?:[：:]\s*(.*)|$)", re.S)
 RE_WAF_HDR = re.compile(r"^(?:答錯回饋|錯誤答案回饋|Wrong Answer Feedback)\s*[：:]?", re.I)
-RE_OPT_LINE = re.compile(r"^([A-D])\.\s*(.*)$")
+RE_OPT_LINE = re.compile(r"^([A-D])\.\s*(.*)$", re.S)
 RE_SCORE_ONLY = re.compile(r"^[（(]\s*\d+\s*分\s*[）)]$")
 RE_SUB_HDR = re.compile(r"^(?:初階|進階|熱身題|挑戰題|概念測試|小測試|強化練習|甲部|乙部|丙部|A\.\s|B\.\s|C\.\s|作業\s*2A|第\d+\.\d+章|\d+\.\d+\s+\S)")
 
@@ -371,7 +395,7 @@ def _parse_inline_lines(lines: list[str]) -> list[dict]:
                     if cur["options"] or any(RE_SCORE_ONLY.match(x.strip()) for x in cur["stem_lines"]):
                         is_new_q = True
             if is_new_q:
-                if state == "preamble" and re.match(r"^(?:新增的基本能力重點|因式分解|聯立方程|量度與誤差|量度中的誤差|率、比及比例|畢氏定理|全等三角形|利用提取公因式|利用併項法|概念重溫|綜合測驗|多項選擇題|\d+\.\d)", rest):
+                if state == "preamble" and re.match(r"^(?:新增的基本能力重點|\d+\.\d)", rest):
                     continue
                 flush()
                 is_guided = any("完成以下步驟" in x for x in preamble_buf[-3:])
@@ -401,6 +425,10 @@ def _parse_inline_lines(lines: list[str]) -> list[dict]:
 
         ma = RE_ANS_HDR.match(s)
         if ma and state in ("stem", "ans"):
+            # Duplicate `答案：` (stem fill-blank echo `答案：(a) m = ______` before the real
+            # answer block, e.g. TSAWS congruent-triangle items): reset captured blanks.
+            if state == "ans" and any("___" in l for l in cur["ans_lines"]):
+                cur["ans_lines"] = []
             state = "ans"
             if ma.group(1) and ma.group(1).strip():
                 cur["ans_lines"].append(ma.group(1).strip())
@@ -418,7 +446,27 @@ def _parse_inline_lines(lines: list[str]) -> list[dict]:
         if state == "stem":
             mo = RE_OPT_LINE.match(s)
             if mo:
-                cur["options"][mo.group(1)] = mo.group(2).strip()
+                # Unlabelled first option (publisher dropped `A.` prefix, e.g. MCQ Ch05 Q1 `±18` then `B. 18`):
+                # previous short stem line is really option A (or the missing previous letter).
+                _letter = mo.group(1)
+                _prev = chr(ord(_letter) - 1) if _letter > "A" else None
+                if (
+                    _prev
+                    and _prev not in cur["options"]
+                    and _letter not in cur["options"]
+                    and len(cur["stem_lines"]) >= 2
+                ):
+                    _cand = cur["stem_lines"][-1].strip()
+                    if (
+                        0 < len(_cand) <= 30
+                        and not _cand.startswith("(")
+                        and "?" not in _cand
+                        and "？" not in _cand
+                        and not _cand.endswith("。")
+                    ):
+                        cur["options"][_prev] = _cand
+                        cur["stem_lines"].pop()
+                cur["options"][_letter] = mo.group(2).strip()
             else:
                 cur["stem_lines"].append(ln)
         elif state == "ans":
@@ -484,14 +532,16 @@ def parse_prep_ws_doc(doc_key: str) -> tuple[list[dict], dict]:
     if cur:
         items.append(cur)
 
-    # Parse answers map
+    # Parse answers map (allow bare `N.` lines e.g. `6.` followed by a table)
     ans_map = {}
     cur_aq = None
+    RE_PREP_ANS_Q = re.compile(r"^(\d+)\.(?:\t(.*)|\s+(.*)|$)")
     for ln in a_lines:
-        mq = RE_Q_START.match(ln)
+        mq = RE_PREP_ANS_Q.match(ln)
         if mq:
+            rest_a = (mq.group(2) or mq.group(3) or "").strip()
             cur_aq = int(mq.group(1))
-            ans_map[cur_aq] = [mq.group(2).strip()] if mq.group(2).strip() else []
+            ans_map[cur_aq] = [rest_a] if rest_a else []
         elif cur_aq is not None and ln.strip():
             ans_map[cur_aq].append(ln.strip())
 
@@ -818,18 +868,77 @@ def emit_item(
     opt_letters = [L for L in ("A", "B", "C", "D") if L in opts_raw]
     is_mc = len(opt_letters) >= 2
 
+    # Figure-only MCQ options: 4 [[IMG]]/[[DRAWING]] markers in stem lines are options A-D
+    # (e.g. QB Ch02 mc Q6-8 graph-choice items; captured option texts are bare `B.`/`D.` labels).
+    opt_fig_markers = None
+    if is_mc and len(opt_letters) < 4:
+        _seq = []
+        for _ln in (raw_item.get("stem_lines") or []):
+            for _mm in re.finditer(r"\[\[(?:IMG:[^\]]+|DRAWING[^\]]*)\]\]", _ln):
+                _seq.append(_mm.group(0))
+        _opt_texts = [clean_text_cn(opts_raw[L])[0].strip() for L in opt_letters]
+        if len(_seq) >= 4 and all((t == "" or re.match(r"^[A-D]\.?$", t)) for t in _opt_texts):
+            opt_fig_markers = _seq[:4]
+            opts_raw = {L: "" for L in ("A", "B", "C", "D")}
+            opt_letters = ["A", "B", "C", "D"]
+            stem_imgs = []
+            stem_drw = False
+
     ans_raw = "\n".join(raw_item.get("ans_lines") or [])
     ans_txt, ans_imgs, _ = clean_text_cn(ans_raw)
     ans_txt = re.sub(r"\t+(?:\d+[AM](?:\s*\+\s*\d+[AM])?)\s*$", "", ans_txt, flags=re.M).strip()
 
+    # 0. Table answers with sub-labels in first cell (`| (a) | x | ...` or `| | (a) | x | ...`
+    #    -> `(a) | x | ...`) so ChapterBuilder can split (a)/(b) table answers (e.g. FP Basic 2.1 Q11-12).
+    if not is_mc and re.search(r"(?m)^\([a-z]\)\s", stem_txt):
+        ans_txt = re.sub(r"(?m)^\|\s*(?:\|\s*)?[（(]([a-z])[）)]\s*\|\s*", r"(\1) | ", ans_txt)
+    # 0b. Stem pipe-table rows keep fullwidth `（a）` cell labels (load_draft_lines guard);
+    #     restore ASCII `(a)` inside pipe rows so answer (a)/(b) alignment is detectable
+    #     (e.g. PrepWS 3.1 Q8 completion table). Lines still start with `|` -> no false split.
+    if not is_mc:
+        stem_txt = re.sub(
+            r"(?m)^\|[^\n]*",
+            lambda m: re.sub(r"（([a-z])）", r"(\1)", m.group(0), count=1),
+            stem_txt,
+        )
+    # 0c. Spurious single `(a)` answer label when stem has no sub-questions
+    #     (e.g. PrepWS 2.2 Q1 answer `(a) 聯立二元一次方程` for a plain fill-blank).
+    if not is_mc and not re.search(r"(?m)^\([a-z]\)\s", stem_txt):
+        _ans_lns = [l for l in ans_txt.split("\n") if l.strip()]
+        if len(_ans_lns) == 1 and re.match(r"^\([a-z]\)\s", _ans_lns[0]):
+            ans_txt = re.sub(r"^\([a-z]\)\s*", "", ans_txt)
+
     # Repair publisher sub-label quirks in answers so sub-questions align 1-to-1:
-    # 1. Duplicate `(b)` -> `(c)` when stem has `(a)`, `(b)`, `(c)` (e.g. QB 5.2 Q17-18)
+    # 1a. Generic sequential relabel: duplicate label -> next expected letter
+    #     (e.g. QB 5.3 Q68 `(a)(a)(c)` -> `(a)(b)(c)`; 1A case duplicate `(b)` -> `(c)`).
+    if not is_mc and re.search(r"(?m)^\(a\)\s", stem_txt):
+        ans_lns = ans_txt.split("\n")
+        seen_labels: list[str] = []
+        changed = False
+        for i, l in enumerate(ans_lns):
+            m_lab = re.match(r"^\(([a-z])\)\s", l)
+            if not m_lab:
+                continue
+            lab = m_lab.group(1)
+            if lab in seen_labels:
+                # next letter after the maximum seen so far
+                nxt_ord = max(ord(c) for c in seen_labels) + 1
+                if nxt_ord <= ord("z"):
+                    ans_lns[i] = re.sub(r"^\([a-z]\)", f"({chr(nxt_ord)})", l)
+                    lab = chr(nxt_ord)
+                    changed = True
+            seen_labels.append(lab)
+        if changed:
+            ans_txt = "\n".join(ans_lns)
+    # 1b. Duplicate `(b)` -> `(c)` when stem has `(a)`, `(b)`, `(c)` (e.g. QB 5.2 Q17-18)
     if not is_mc and re.search(r"(?m)^\(c\)\s", stem_txt) and not re.search(r"(?m)^\(c\)\s", ans_txt):
         ans_lns = ans_txt.split("\n")
         b_idxs = [i for i, l in enumerate(ans_lns) if re.match(r"^\(b\)\s", l)]
         if len(b_idxs) >= 2:
             ans_lns[b_idxs[-1]] = re.sub(r"^\(b\)", "(c)", ans_lns[b_idxs[-1]])
             ans_txt = "\n".join(ans_lns)
+    # 1c. Publisher-omitted proof answers `（答案略去。）` -> `見題解`
+    ans_txt = re.sub(r"（答案略去。?）", "見題解", ans_txt)
     # 2. Stem has `(a)` and `(b)`, ans has 2 unlabelled lines (e.g. FurtherPractice 3.4 Q25)
     if not is_mc and re.search(r"(?m)^\(a\)\s", stem_txt) and re.search(r"(?m)^\(b\)\s", stem_txt):
         if ans_txt and not re.search(r"(?m)^\([a-z]\)\s", ans_txt):
@@ -842,6 +951,8 @@ def emit_item(
 
     sol_raw = "\n".join(raw_item.get("sol_lines") or [])
     sol_txt, sol_imgs, sol_drw = clean_text_cn(sol_raw)
+    if not is_mc and re.search(r"(?m)^\([a-z]\)\s", stem_txt):
+        sol_txt = re.sub(r"(?m)^\|\s*(?:\|\s*)?[（(]([a-z])[）)]\s*\|\s*", r"(\1) | ", sol_txt)
 
     # Copy figures
     stem_fig_objs = []
@@ -885,13 +996,24 @@ def emit_item(
     if is_mc:
         opt_list = []
         opt_figs = []
-        for L in opt_letters:
+        for _oi, L in enumerate(opt_letters):
             otxt, oimgs, _ = clean_text_cn(opts_raw[L])
             ofigs = []
             for fn in oimgs:
                 fo = copy_fig_to_mod(fn, mod_fig_dir, extents.get(fn))
                 if fo:
                     ofigs.append(fo)
+            if opt_fig_markers:
+                _mk = opt_fig_markers[_oi]
+                _mimg = re.match(r"\[\[IMG:([^\]]+)\]\]", _mk)
+                if _mimg:
+                    fo = copy_fig_to_mod(_mimg.group(1), mod_fig_dir, extents.get(_mimg.group(1)))
+                    if fo:
+                        ofigs.append(fo)
+                else:
+                    stats["opt_vec_check"] += 1
+                    if "OPT_VEC_CHECK" not in flags:
+                        flags.append("OPT_VEC_CHECK")
             stats["opt_figs"] += len(ofigs)
             opt_list.append(otxt)
             if ofigs:

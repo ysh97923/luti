@@ -59,16 +59,18 @@ def _normalize_2b_raw(s: str) -> str:
     s = s.replace("\uf0d0", "∠").replace("\uf044", "△").replace("\uf05c", "∴").replace("\uf027", "'")
     s = s.replace("\uf02d", "-").replace("\uf03d", "=").replace("\uf0b4", "×").replace("\uf0b8", "÷")
     s = s.replace("\uf0bb", "≈").replace("\uf040", "≅").replace("\uf05e", "⊥").replace("\uf02f", "/")
-    # Arc notation produced by MathType MTEF: `$AB ⌢$[[CHECK]]` -> `$\overset{\frown}{AB}$`
+    # Arc notation produced by MathType MTEF: `$AB ⌢$[[CHECK]]` / `$AB⌢$` -> `$\overset{\frown}{AB}$`
     s = re.sub(
-        r"\$\s*([A-Za-z0-9'’ ]{1,8}?)\s*⌢\s*\$\s*\[\[CHECK\]\]",
+        r"\$\s*([A-Za-z0-9'’ ]{1,8}?)\s*⌢\s*\$(?:\[\[CHECK\]\])?",
         lambda m: rf"$\overset{{\frown}}{{{m.group(1).strip()}}}$",
         s,
     )
+    # arcs inside longer math segments, and bare-text arcs
+    s = re.sub(r"\$([^$\n]+)\$", _arc_in_math, s)
+    s = re.sub(r"(?<![A-Za-z\\$])([A-Z]{1,4})⌢", lambda m: rf"$\overset{{\frown}}{{{m.group(1)}}}$", s)
     # Left-brace system produced by MathType: `$eq1 \\ eq2{$[[CHECK]]` -> `$$\begin{cases} ... \end{cases}$$`
     def _sys_fix(m):
         inner = re.sub(r"(?<!\\)%", r"\\%", m.group(1).strip())
-        # Collapse dotted equation numbering cleanly
         return rf"$$\begin{{cases}} {inner} \end{{cases}}$$"
 
     s = re.sub(r"\$([^$\n]*?\\\\[^$\n]*?)\{\s*\$\s*\[\[CHECK\]\]", _sys_fix, s)
@@ -78,9 +80,115 @@ def _normalize_2b_raw(s: str) -> str:
     s = re.sub(r"([A-Za-z0-9)\]])[-–−]\$\^\{([^{}]+)\}\$", r"\1$^{-\2}$", s)
     # Also fix `y^{6}x-$^{9}` when minus sits right before `$^{`
     s = re.sub(r"(?<=[A-Za-z0-9)\]])\s*[-–−]\s*\$\^\{([^{}]+)\}\$", r"$^{-\1}$", s)
-    # HKD currency outside inline math: e.g. `$1 000`, `$125.50`
-    s = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)\b(?![A-Za-z\\^{}_])", r"\\$\1", s)
+    # Merge split MathType superscript/subscript runs ONLY when adjacent:
+    # `$400 × (1-15%)$^{4}$` -> `$400 × (1-15%)^{4}$`; standalone $^{2}$ after
+    # other text (`a$^{2}$ ≤ b$^{2}$`) must stay intact (segments not adjacent).
+    def _merge_split_runs(txt):
+        # Toggle-tokenize by unescaped '$'; merge MATH + TEXT('^{..}'/'_{..}') + MATH
+        # into one MATH segment (shared-boundary MathType runs: $BASE$^{SUP}$rest).
+        # $$...$$ block segments are kept intact as barriers (merge per segment).
+        if "$$" in txt:
+            parts = re.split(r"(\$\$[\s\S]+?\$\$)", txt)
+            return "".join(p if p.startswith("$$") else _merge_split_runs(p) for p in parts)
+        if len(re.findall(r"(?<!\\)\$", txt)) % 2 == 1:
+            return txt  # unbalanced chunk: leave pairing to builder
+        parts = []
+        buf = []
+        in_math = False
+        i = 0
+        while i < len(txt):
+            c = txt[i]
+            if c == "\\" and i + 1 < len(txt) and txt[i + 1] == "$":
+                buf.append(txt[i:i + 2]); i += 2; continue
+            if c == "$":
+                parts.append((in_math, "".join(buf))); buf = []; in_math = not in_math; i += 1; continue
+            buf.append(c); i += 1
+        parts.append((in_math, "".join(buf)))
+        changed = True
+        while changed:
+            changed = False
+            for idx in range(len(parts) - 2):
+                if parts[idx][0] and not parts[idx + 1][0] and parts[idx + 2][0]:
+                    t = parts[idx + 1][1]
+                    if t.startswith("^") or t.startswith("_"):
+                        parts[idx] = (True, parts[idx][1] + t)
+                        parts[idx + 1] = (False, parts[idx + 2][1])
+                        del parts[idx + 2]
+                        changed = True
+                        break
+        out = []
+        for is_math, t in parts:
+            out.append(("$" + t + "$") if is_math else t)
+        return "".join(out)
+
+    # Shared-boundary runs: `$BASE$^{4}$` (single $ between base and sup).
+    # Guard: base must not start with whitespace/^/_ so a preceding segment's
+    # closing $ (e.g. in `a$^{2}$ ≤ b$^{2}$`) can never be taken as the opener.
+    s = re.sub(r"\$((?![\s\^_])[^$\n]+)\$\^(\{[^}]+\})", r"$\1^\2", s)
+    s = re.sub(r"\$((?![\s\^_])[^$\n]+)\$_(\{[^}]+\})", r"$\1_\2", s)
+    # Lone-$ variable markers from extraction: `Let $y be...` -> `Let $y$ be...`
+    # Guard: only on lines whose unescaped-$ count is odd (a closing $ is missing)
+    def _fix_lone_dollar_line(ln):
+        cnt = len(re.findall(r"(?<!\\)\$", ln))
+        if cnt % 2 == 1:
+            ln = re.sub(r"\$([A-Za-z])(\s)", r"$\1$\2", ln, count=1)
+        return ln
+
+    s = "\n".join(_fix_lone_dollar_line(ln) for ln in s.split("\n"))
+    # HKD currency escaping that preserves math openers ($7-...$, $30=...$, $2x+1$)
+    s = _escape_currency(s)
     return s
+
+
+def _arc_in_math(m):
+    inner = re.sub(r"([A-Za-z]{1,4})\s*⌢", r"\\overset{\\frown}{\1}", m.group(1))
+    return "$" + inner + "$"
+
+
+def _escape_currency(s: str) -> str:
+    """Escape HKD currency `$` as `\\$` WITHOUT breaking math segments.
+
+    A `$` starts currency only when an amount follows AND it is not a math
+    opener: closing `$` right after amount, or operator/backslash/letter
+    continuation (`$7-\\frac{m}{2}$`, `$30=27+b$`, `$2x+1$`) means math.
+    """
+    out = []
+    i = 0
+    n = len(s)
+    while i < n:
+        c = s[i]
+        if c == "\\" and i + 1 < n and s[i + 1] == "$":
+            out.append(s[i:i + 2]); i += 2; continue
+        if c != "$":
+            out.append(c); i += 1; continue
+        m = re.match(r"\d+(?:[ ,]\d{3})*(?:\.\d+)?", s[i + 1:])
+        if not m:
+            out.append(c); i += 1; continue
+        amount_end = i + 1 + m.end()
+        rest = s[amount_end:]
+        unit = re.match(r"(cm|mm|km|kg|g|m)(?![A-Za-z])", rest)
+        after = amount_end + (unit.end() if unit else 0)
+        nxt = s[after] if after < n else ""
+        if nxt == "$":
+            out.append(c); i += 1; continue  # $amount$ math segment
+        # closing $ later whose segment contains math indicators -> math opener
+        # (e.g. $3 × 4 ÷ 2$, $180 on 1 May...$x$ stays currency: prose segment)
+        j = s.find("$", amount_end)
+        if j != -1:
+            seg = s[i + 1:j]
+            if re.search(r"[×÷=<>^_\\+*/°]", seg) or re.search(r"\\[A-Za-z]", seg):
+                out.append(c); i += 1; continue
+            if re.fullmatch(r"[\d,.\s]+(cm|mm|km|kg|g|m|%)?\s*", seg):
+                out.append(c); i += 1; continue
+        if unit:
+            # currency with unit, e.g. $6cm and... / $180cm.
+            if nxt == "" or not (nxt.isalpha() or nxt in "=<>+-×÷*/%^_\\"):
+                out.append("\\"); out.append(c); i += 1; continue
+            out.append(c); i += 1; continue
+        if nxt and (nxt.isalpha() or nxt in "=<>+-×÷*/%^_\\"):
+            out.append(c); i += 1; continue  # math opener like $7-..., $30=...
+        out.append("\\"); out.append(c); i += 1; continue
+    return "".join(out)
 
 
 def strip_mark_tokens(text: str, is_analysis: bool = False) -> str:

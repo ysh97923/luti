@@ -1,0 +1,682 @@
+{
+  "further_practice_further_practice_13_33": {
+    "2": {
+      "answer": "(b) Sketch a right-angled triangle △ABC with right angle at B (∠B = 90°), perpendicular legs AB = 15 and BC = 36, and hypotenuse AC = 39.",
+      "analysis": "(b) From (a), ∠B = 90°, so △ABC is a right-angled triangle with right angle at B.\n1. Draw two perpendicular line segments AB and BC meeting at vertex B, with AB = 15 (shorter leg) and BC = 36 (longer leg).\n2. Mark the right-angle symbol at ∠B.\n3. Join A to C to form the hypotenuse AC = 39, and label all three vertices A, B, C and side lengths 15, 36, 39."
+    }
+  },
+  "further_practice_further_practice_25_06": {
+    "1": {
+      "answer": "See proof in solution (△ABC ∼ △XYZ, AAA).",
+      "analysis": "In △ABC,\n∠A + ∠B + ∠C = 180° (∠ sum of △)\n59° + 58° + ∠C = 180°\n∠C = 63°\n\nIn △XYZ,\n∠X + ∠Y + ∠Z = 180° (∠ sum of △)\n59° + ∠Y + 63° = 180°\n∠Y = 58°\n\nIn △ABC and △XYZ,\n∠A = ∠X = 59° (given)\n∠B = ∠Y = 58° (proved)\n∠C = ∠Z = 63° (proved)\n∴ △ABC ∼ △XYZ (AAA)"
+    }
+  },
+  "further_practice_further_practice_25_07": {
+    "1": {
+      "answer": "See proof in solution (△AFD ∼ △BCD, AAA).",
+      "analysis": "∵ ABDE is a straight line (given),\n∠ADF + ∠FDE = 180° (adj. ∠s on st. line)\n∠ADF = 180° - ∠FDE\nSimilarly, ∠BDC = 180° - ∠CDE (adj. ∠s on st. line).\n∵ ∠CDE = ∠FDE (given),\n∴ ∠ADF = ∠BDC.\n\nIn △AFD and △BCD,\n∠AFD = ∠BCD (given)\n∠ADF = ∠BDC (proved)\n∠FAD = 180° - ∠AFD - ∠ADF = 180° - ∠BCD - ∠BDC = ∠CBD (∠ sum of △)\n∴ △AFD ∼ △BCD (AAA)"
+    }
+  },
+  "further_practice_further_practice_25_08": {
+    "1": {
+      "answer": "See proof in solution (△ABC ∼ △FDE, 3 sides proportional).",
+      "analysis": "In △ABC and △FDE,\n$\\frac{AB}{FD} = \\frac{6.4}{7.6} = \\frac{16}{19}$\n$\\frac{BC}{DE} = \\frac{3.2}{3.8} = \\frac{16}{19}$\n$\\frac{AC}{FE} = \\frac{4.8}{5.7} = \\frac{16}{19}$\n∴ $\\frac{AB}{FD} = \\frac{BC}{DE} = \\frac{AC}{FE}$\n∴ △ABC ∼ △FDE (3 sides proportional)"
+    }
+  },
+  "further_practice_further_practice_25_09": {
+    "1": {
+      "answer": "See proof in solution (△ABC ∼ △AED, 3 sides proportional).",
+      "analysis": "In △ABC and △AED,\n$\\frac{AB}{AE} = \\frac{18}{24} = \\frac{3}{4}$\n$\\frac{BC}{ED} = \\frac{6}{8} = \\frac{3}{4}$\n$\\frac{AC}{AD} = \\frac{3}{4}$ (given)\n∴ $\\frac{AB}{AE} = \\frac{BC}{ED} = \\frac{AC}{AD}$\n∴ △ABC ∼ △AED (3 sides proportional)"
+    }
+  },
+  "further_practice_further_practice_25_10": {
+    "1": {
+      "answer": "See proof in solution (△PQR ∼ △SUT, ratio of 2 sides, inc. ∠).",
+      "analysis": "In △PQR and △SUT,\n∵ PQ = RQ (given) and SU = TU (given),\n$\\frac{PQ}{SU} = \\frac{RQ}{TU}$\n∠PQR = ∠SUT (given)\n∴ △PQR ∼ △SUT (ratio of 2 sides, inc. ∠)"
+    }
+  },
+  "further_practice_further_practice_25_11": {
+    "1": {
+      "answer": "See proof in solution (△ABC ∼ △ZXY, 3 sides proportional).",
+      "analysis": "In △ABC, ∠B = 90° (given).\nBy Pythagoras' theorem,\n$AB^2 + BC^2 = AC^2$\n$20^2 + BC^2 = 25^2$\n$BC = \\sqrt{625 - 400} = \\sqrt{225} = 15$\n\nIn △ZXY, ∠X = 90° (given).\nBy Pythagoras' theorem,\n$ZX^2 + XY^2 = ZY^2$\n$ZX^2 + 6^2 = 10^2$\n$ZX = \\sqrt{100 - 36} = \\sqrt{64} = 8$\n\nIn △ABC and △ZXY,\n$\\frac{AB}{ZX} = \\frac{20}{8} = \\frac{5}{2}$\n$\\frac{BC}{XY} = \\frac{15}{6} = \\frac{5}{2}$\n$\\frac{AC}{ZY} = \\frac{25}{10} = \\frac{5}{2}$\n∴ $\\frac{AB}{ZX} = \\frac{BC}{XY} = \\frac{AC}{ZY}$\n∴ △ABC ∼ △ZXY (3 sides proportional)"
+    }
+  },
+  "further_practice_further_practice_25_12": {
+    "1": {
+      "answer": "See proof in solution (△PQT ∼ △SRT, AAA).",
+      "analysis": "In △PQT and △SRT,\n∠QPT = ∠RST (alt. ∠s, PQ // RS)\n∠PQT = ∠SRT (alt. ∠s, PQ // RS)\n∠PTQ = ∠STR (vert. opp. ∠s)\n∴ △PQT ∼ △SRT (AAA)"
+    }
+  },
+  "further_practice_further_practice_25_13": {
+    "2": {
+      "answer": "(b) See proof in solution (△ABC ∼ △DAC, AAA).",
+      "analysis": "(b) In △ABC and △DAC,\n∠ABC = ∠DAC = k (from (a))\n∠ACB = ∠DCA (common angle)\n∠BAC = 180° - ∠ABC - ∠ACB = 180° - ∠DAC - ∠DCA = ∠ADC (∠ sum of △)\n∴ △ABC ∼ △DAC (AAA)"
+    }
+  },
+  "further_practice_further_practice_25_14": {
+    "1": {
+      "answer": "See proof in solution (△ABC ∼ △CDE, AAA).",
+      "analysis": "∵ BCD is a straight line and AC ⊥ CE (given),\n∠ACB + ∠ACE + ∠DCE = 180° (adj. ∠s on st. line)\n∠ACB + 90° + ∠DCE = 180°\n∠DCE = 90° - ∠ACB\n\nIn △ABC, ∠ABC = 90° (given).\n∠BAC + ∠ABC + ∠ACB = 180° (∠ sum of △)\n∠BAC + 90° + ∠ACB = 180°\n∠BAC = 90° - ∠ACB\n∴ ∠BAC = ∠DCE\n\nIn △ABC and △CDE,\n∠ABC = ∠CDE = 90° (given)\n∠BAC = ∠DCE (proved)\n∠ACB = 180° - ∠ABC - ∠BAC = 180° - ∠CDE - ∠DCE = ∠CED (∠ sum of △)\n∴ △ABC ∼ △CDE (AAA)"
+    }
+  },
+  "further_practice_further_practice_25_15": {
+    "1": {
+      "answer": "See proof in solution (△ABC ∼ △FDE, 3 sides proportional).",
+      "analysis": "∵ AE = ED = DC = 8 (given),\nDE = 8 and AC = AE + ED + DC = 8 + 8 + 8 = 24.\n\nIn △ABC and △FDE,\n$\\frac{AB}{FD} = \\frac{10}{4} = \\frac{5}{2}$\n$\\frac{BC}{DE} = \\frac{20}{8} = \\frac{5}{2}$\n$\\frac{AC}{FE} = \\frac{24}{9.6} = \\frac{5}{2}$\n∴ $\\frac{AB}{FD} = \\frac{BC}{DE} = \\frac{AC}{FE}$\n∴ △ABC ∼ △FDE (3 sides proportional)"
+    }
+  },
+  "further_practice_further_practice_25_16": {
+    "1": {
+      "answer": "See proof in solution (△ABC ∼ △DBE, ratio of 2 sides, inc. ∠).",
+      "analysis": "∵ AB : BC = 1 : 2 (given),\nlet AB = k and BC = 2k, where $k > 0$.\nSince ABD and CBE are straight lines,\nDB = AD - AB = 4 - k\nBE = CE - BC = 8 - 2k = 2(4 - k)\n\nIn △ABC and △DBE,\n$\\frac{AB}{DB} = \\frac{k}{4 - k}$\n$\\frac{BC}{BE} = \\frac{2k}{2(4 - k)} = \\frac{k}{4 - k}$\n∴ $\\frac{AB}{DB} = \\frac{BC}{BE}$\n∠ABC = ∠DBE (vert. opp. ∠s)\n∴ △ABC ∼ △DBE (ratio of 2 sides, inc. ∠)"
+    }
+  },
+  "further_practice_further_practice_25_17": {
+    "1": {
+      "answer": "(a) See proof in solution (△ABC ∼ △ADE, ratio of 2 sides, inc. ∠).",
+      "analysis": "(a) ∵ D and E are the mid-points of AB and AC respectively (given),\nAB = 2AD and AC = 2AE.\n\nIn △ABC and △ADE,\n$\\frac{AB}{AD} = \\frac{2AD}{AD} = 2$\n$\\frac{AC}{AE} = \\frac{2AE}{AE} = 2$\n∴ $\\frac{AB}{AD} = \\frac{AC}{AE}$\n∠BAC = ∠DAE (common angle)\n∴ △ABC ∼ △ADE (ratio of 2 sides, inc. ∠)"
+    }
+  },
+  "further_practice_further_practice_25_18": {
+    "1": {
+      "answer": "(a) See proof in solution (△ABE ∼ △ADC, AAA).",
+      "analysis": "(a) In △ABE and △ADC,\n∠BAE = ∠DAC (common angle)\n∠AEB = ∠ACD (given)\n∠ABE = 180° - ∠BAE - ∠AEB = 180° - ∠DAC - ∠ACD = ∠ADC (∠ sum of △)\n∴ △ABE ∼ △ADC (AAA)"
+    }
+  },
+  "further_practice_further_practice_25_19": {
+    "1": {
+      "answer": "See proof in solution (△AEC ∼ △BDC ∼ △AFB, AAA).",
+      "analysis": "∵ BDEF is a rectangle (given),\nBD // FE (i.e. BD // AE) and BF // DE (i.e. BF // CE) (property of rectangle).\n\nIn △AEC and △BDC,\n∠EAC = ∠DBC (corr. ∠s, AE // BD)\n∠AEC = ∠BDC (corr. ∠s, AE // BD)\n∠ACE = ∠BCD (common angle)\n∴ △AEC ∼ △BDC (AAA)\n\nIn △AEC and △AFB,\n∠EAC = ∠FAB (common angle)\n∠ECA = ∠FBA (corr. ∠s, CE // BF)\n∠AEC = ∠AFB (corr. ∠s, CE // BF)\n∴ △AEC ∼ △AFB (AAA)\n\n∴ △AEC ∼ △BDC ∼ △AFB"
+    }
+  },
+  "further_practice_further_practice_25_20": {
+    "1": {
+      "answer": "(a) See proof in solution (△ACD ∼ △DCB, 3 sides proportional).",
+      "analysis": "(a) ∵ ABC is a straight line (given),\nAC = AB + BC = 3.45 + 5 = 8.45 cm.\n\nIn △ACD and △DCB,\n$\\frac{AC}{DC} = \\frac{8.45}{6.5} = \\frac{13}{10}$\n$\\frac{CD}{CB} = \\frac{6.5}{5} = \\frac{13}{10}$\n$\\frac{AD}{DB} = \\frac{6.5}{5} = \\frac{13}{10}$\n∴ $\\frac{AC}{DC} = \\frac{CD}{CB} = \\frac{AD}{DB}$\n∴ △ACD ∼ △DCB (3 sides proportional)"
+    }
+  },
+  "further_practice_further_practice_25_21": {
+    "1": {
+      "answer": "(a) See proof in solution (△PRS ∼ △PSQ, AAA).",
+      "analysis": "(a) In △PRS and △PSQ,\n∠RPS = ∠SPQ (common angle)\n∠PRS = ∠PSQ (given)\n∠PSR = 180° - ∠RPS - ∠PRS = 180° - ∠SPQ - ∠PSQ = ∠PQS (∠ sum of △)\n∴ △PRS ∼ △PSQ (AAA)"
+    }
+  },
+  "further_practice_further_practice_25_22": {
+    "1": {
+      "answer": "(a) See proof in solution (△AFG ∼ △DEC, AAA).",
+      "analysis": "(a) ∵ △ABF ∼ △ACE (given),\n∠AFB = ∠AEC (corr. ∠s, ∼ △s).\n∵ BFG and AFED are straight lines (given),\n∠AFG = 180° - ∠AFB (adj. ∠s on st. line)\n∠DEC = 180° - ∠AEC (adj. ∠s on st. line)\n∴ ∠AFG = ∠DEC.\n\nIn △AFG and △DEC,\n∠FAG = ∠EDC (alt. ∠s, AG // CD)\n∠AFG = ∠DEC (proved)\n∠AGF = 180° - ∠FAG - ∠AFG = 180° - ∠EDC - ∠DEC = ∠DCE (∠ sum of △)\n∴ △AFG ∼ △DEC (AAA)"
+    }
+  },
+  "further_practice_further_practice_26_01": {
+    "1": {
+      "answer": "(a) See proof in solution (△ABC ∼ △ADE, AAA).",
+      "analysis": "(a) In △ABC and △ADE,\n∠BAC = ∠DAE (common angle)\n∠ABC = ∠ADE (corr. ∠s, BC // DE)\n∠ACB = ∠AED (corr. ∠s, BC // DE)\n∴ △ABC ∼ △ADE (AAA)"
+    },
+    "2": {
+      "answer": "(b) See proof in solution (from △ABC ∼ △ADE, corr. sides, ∼ △s).",
+      "analysis": "(b) ∵ △ABC ∼ △ADE (proved in (a)),\n$\\frac{AB}{AD} = \\frac{AC}{AE}$ (corr. sides, ∼ △s)\n∴ $AB \\times AE = AC \\times AD$"
+    }
+  },
+  "further_practice_further_practice_26_02": {
+    "1": {
+      "answer": "(a) See proof in solution (△ABD ∼ △AEC, AAA).",
+      "analysis": "(a) In △ABD and △AEC,\n∠BAD = ∠EAC (common angle)\n∠ABD = ∠AEC (given)\n∠ADB = 180° - ∠BAD - ∠ABD = 180° - ∠EAC - ∠AEC = ∠ACE (∠ sum of △)\n∴ △ABD ∼ △AEC (AAA)"
+    },
+    "2": {
+      "answer": "(b) See proof in solution (from $\\frac{AB}{AE} = \\frac{BD}{EC}$).",
+      "analysis": "(b) ∵ ABC is a straight line,\nAB = AC - BC = 12 - k.\n∵ △ABD ∼ △AEC (proved in (a)),\n$\\frac{AB}{AE} = \\frac{BD}{EC}$ (corr. sides, ∼ △s)\n$\\frac{12 - k}{20} = \\frac{k}{x}$\n$x(12 - k) = 20k$\n$12x - kx = 20k$\n$12x = k(x + 20)$\n∴ $k = \\frac{12x}{x + 20}$"
+    }
+  },
+  "further_practice_further_practice_26_03": {
+    "1": {
+      "answer": "(a) See proof in solution (△ABC ∼ △DEC, ratio of 2 sides, inc. ∠).",
+      "analysis": "(a) In △ABC and △DEC,\n$\\frac{AB}{DE} = \\frac{13}{3.25} = 4$\n$\\frac{BC}{EC} = \\frac{12}{3} = 4$\n∴ $\\frac{AB}{DE} = \\frac{BC}{EC}$\n∠ABC = ∠DEC (given)\n∴ △ABC ∼ △DEC (ratio of 2 sides, inc. ∠)"
+    },
+    "2": {
+      "answer": "(b) See proof in solution (∠ACB = ∠DCE = 90°, hence AC ⊥ BD).",
+      "analysis": "(b) ∵ △ABC ∼ △DEC (proved in (a)),\n∠ACB = ∠DCE (corr. ∠s, ∼ △s).\n∵ BCD is a straight line (given),\n∠ACB + ∠DCE = 180° (adj. ∠s on st. line)\n$2\\angle ACB = 180°$\n∠ACB = 90°\n∴ AC ⊥ BD"
+    }
+  },
+  "further_practice_further_practice_26_04": {
+    "1": {
+      "answer": "(a) See proof in solution (△ABC ∼ △DAC, ratio of 2 sides, inc. ∠).",
+      "analysis": "(a) ∵ BC : AC : CD = 2 : 4 : 8 (given),\nlet BC = 2k, AC = 4k and CD = 8k, where $k > 0$.\n\nIn △ABC and △DAC,\n$\\frac{BC}{AC} = \\frac{2k}{4k} = \\frac{1}{2}$\n$\\frac{AC}{DC} = \\frac{4k}{8k} = \\frac{1}{2}$\n∴ $\\frac{BC}{AC} = \\frac{AC}{DC}$\n∠BCA = ∠ACD (given)\n∴ △ABC ∼ △DAC (ratio of 2 sides, inc. ∠)"
+    }
+  },
+  "further_practice_further_practice_26_05": {
+    "1": {
+      "answer": "(a) See proof in solution (△ABE ∼ △DCF, 3 sides proportional).",
+      "analysis": "(a) ∵ BFEC is a straight line (given),\nBE = BF + FE = 20 + 20 = 40\nCF = FE + EC = 20 + 10 = 30\n\nIn △ABE and △DCF,\n$\\frac{AB}{DC} = \\frac{32}{24} = \\frac{4}{3}$\n$\\frac{BE}{CF} = \\frac{40}{30} = \\frac{4}{3}$\n$\\frac{AE}{DF} = \\frac{60}{45} = \\frac{4}{3}$\n∴ $\\frac{AB}{DC} = \\frac{BE}{CF} = \\frac{AE}{DF}$\n∴ △ABE ∼ △DCF (3 sides proportional)"
+    }
+  },
+  "further_practice_further_practice_26_06": {
+    "1": {
+      "answer": "(a) See proof in solution (△OAB ∼ △OCD, ratio of 2 sides, inc. ∠).",
+      "analysis": "(a) ∵ OAC and OBD are straight lines (given),\nOC = OA + AC = 4 + 2 = 6\nOD = OB + BD = 5 + 2.5 = 7.5\n\nIn △OAB and △OCD,\n$\\frac{OA}{OC} = \\frac{4}{6} = \\frac{2}{3}$\n$\\frac{OB}{OD} = \\frac{5}{7.5} = \\frac{2}{3}$\n∴ $\\frac{OA}{OC} = \\frac{OB}{OD}$\n∠AOB = ∠COD (common angle)\n∴ △OAB ∼ △OCD (ratio of 2 sides, inc. ∠)"
+    },
+    "2": {
+      "answer": "(b) See proof in solution (∠OAB = ∠OCD, corr. ∠s equal, hence AB // CD).",
+      "analysis": "(b) ∵ △OAB ∼ △OCD (proved in (a)),\n∠OAB = ∠OCD (corr. ∠s, ∼ △s)\n∴ AB // CD (corr. ∠s equal)"
+    }
+  },
+  "further_practice_further_practice_26_07": {
+    "1": {
+      "answer": "(a) See proof in solution (△PQR ∼ △BCR, AAA).",
+      "analysis": "(a) ∵ ABCD is a parallelogram (given),\nAD // BC (property of parallelogram), i.e. QP // BC.\n\nIn △PQR and △BCR,\n∠QPR = ∠CBR (alt. ∠s, QP // BC)\n∠PQR = ∠BCR (alt. ∠s, QP // BC)\n∠PRQ = ∠BRC (vert. opp. ∠s)\n∴ △PQR ∼ △BCR (AAA)"
+    },
+    "2": {
+      "answer": "(b) See proof in solution (from △PQR ∼ △BCR, CR = 3QR, hence QC = 4QR).",
+      "analysis": "(b) ∵ ABCD is a parallelogram (given),\nBC = AD (opp. sides of //gram).\n∵ AQ = QP = PD (given),\nAD = AQ + QP + PD = 3QP, so BC = 3QP.\n\n∵ △PQR ∼ △BCR (proved in (a)),\n$\\frac{CR}{QR} = \\frac{BC}{QP}$ (corr. sides, ∼ △s)\n$\\frac{CR}{QR} = \\frac{3QP}{QP} = 3$\nCR = 3QR\n\n∵ QRC is a straight line,\nQC = QR + CR = QR + 3QR = 4QR"
+    }
+  },
+  "further_practice_further_practice_26_08": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle ABC \\sim \\triangle CDE$ (AAA), using $\\angle ABC = \\angle EDC = 90^\\circ$ (from $AB \\perp BC$ and $AB \\parallel ED$) and $\\angle BAC = \\angle DCE$ (given).",
+      "analysis": "In $\\triangle ABC$ and $\\triangle CDE$:\nSince $AB \\perp BC$, $\\angle ABC = 90^\\circ$ (given).\nSince $AB \\parallel ED$ and $BCD$ is a straight line,\n$\\angle ABC + \\angle EDC = 180^\\circ$ (int. $\\angle$s, $AB \\parallel ED$)\n$90^\\circ + \\angle EDC = 180^\\circ$\n$\\angle EDC = 90^\\circ = \\angle ABC$.\n$\\angle BAC = \\angle DCE$ (given).\n$\\angle ACB = 180^\\circ - \\angle ABC - \\angle BAC$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle EDC - \\angle DCE$\n$= \\angle CED$ ($\\angle$ sum of $\\triangle$).\n$\\therefore \\triangle ABC \\sim \\triangle CDE$ (AAA)."
+    },
+    "2": {
+      "answer": "(b) Proof: $AC \\perp CE$, since $\\angle ACB + \\angle DCE = \\angle ACB + \\angle BAC = 90^\\circ$, giving $\\angle ACE = 90^\\circ$ (adj. $\\angle$s on st. line).",
+      "analysis": "In $\\triangle ABC$:\n$\\angle BAC + \\angle ACB + \\angle ABC = 180^\\circ$ ($\\angle$ sum of $\\triangle$)\n$\\angle BAC + \\angle ACB + 90^\\circ = 180^\\circ$\n$\\angle BAC + \\angle ACB = 90^\\circ$.\nSince $\\angle BAC = \\angle DCE$ (given),\n$\\angle DCE + \\angle ACB = 90^\\circ$.\nSince $BCD$ is a straight line,\n$\\angle ACB + \\angle ACE + \\angle DCE = 180^\\circ$ (adj. $\\angle$s on st. line)\n$\\angle ACE + 90^\\circ = 180^\\circ$\n$\\angle ACE = 90^\\circ$.\n$\\therefore AC \\perp CE$."
+    }
+  },
+  "further_practice_further_practice_26_09": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle ABD \\sim \\triangle CFD$ (AAA), by first showing $\\angle CFD = 90^\\circ = \\angle ABD$ and using common angle $\\angle ADB = \\angle CDF$.",
+      "analysis": "In $\\triangle CDE$:\n$\\angle CED + \\angle ECD + \\angle CDE = 180^\\circ$ ($\\angle$ sum of $\\triangle$)\n$\\angle CED + \\angle ECD + 90^\\circ = 180^\\circ$\n$\\angle CED + \\angle ECD = 90^\\circ$.\nSince $\\angle ADB = \\angle CED$ (given), we have $\\angle FDC = \\angle CED$.\nIn $\\triangle CFD$:\n$\\angle CFD + \\angle FDC + \\angle FCD = 180^\\circ$ ($\\angle$ sum of $\\triangle$)\n$\\angle CFD + \\angle CED + \\angle ECD = 180^\\circ$\n$\\angle CFD + 90^\\circ = 180^\\circ$\n$\\angle CFD = 90^\\circ$.\nNow, in $\\triangle ABD$ and $\\triangle CFD$:\n$\\angle ABD = \\angle CFD = 90^\\circ$ (given and proved)\n$\\angle ADB = \\angle CDF$ (common angle)\n$\\angle BAD = 180^\\circ - \\angle ABD - \\angle ADB$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle CFD - \\angle CDF$\n$= \\angle FCD$ ($\\angle$ sum of $\\triangle$).\n$\\therefore \\triangle ABD \\sim \\triangle CFD$ (AAA)."
+    }
+  },
+  "further_practice_further_practice_26_10": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle ABE \\sim \\triangle CBD$ (AAA), using $\\angle EAB = \\angle DCB = 90^\\circ$ (given) and $\\angle ABE = \\angle CBD$ (vert. opp. $\\angle$s).",
+      "analysis": "In $\\triangle ABE$ and $\\triangle CBD$:\n$\\angle EAB = \\angle DCB = 90^\\circ$ (given)\n$\\angle ABE = \\angle CBD$ (vert. opp. $\\angle$s)\n$\\angle AEB = 180^\\circ - \\angle EAB - \\angle ABE$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle DCB - \\angle CBD$\n$= \\angle CDB$ ($\\angle$ sum of $\\triangle$).\n$\\therefore \\triangle ABE \\sim \\triangle CBD$ (AAA)."
+    },
+    "2": {
+      "answer": "(b) Proof: $\\triangle BPE \\sim \\triangle BQD$ (ratio of 2 sides, inc. $\\angle$), using $\\frac{PE}{QD} = \\frac{AE}{CD} = \\frac{BE}{BD}$ and $\\angle BEP = \\angle BDQ$ from (a).",
+      "analysis": "Since $\\triangle ABE \\sim \\triangle CBD$ (proved in (a)),\n$\\angle BEP = \\angle BDQ$ (corr. $\\angle$s, $\\sim\\triangle$s)\nand $\\frac{BE}{BD} = \\frac{AE}{CD}$ (corr. sides, $\\sim\\triangle$s).\nSince $AE = 3PE$ and $CD = 3QD$ (given),\n$\\frac{PE}{QD} = \\frac{\\frac{1}{3}AE}{\\frac{1}{3}CD} = \\frac{AE}{CD} = \\frac{BE}{BD}$.\nIn $\\triangle BPE$ and $\\triangle BQD$:\n$\\frac{BE}{BD} = \\frac{PE}{QD}$ (proved)\n$\\angle BEP = \\angle BDQ$ (proved)\n$\\therefore \\triangle BPE \\sim \\triangle BQD$ (ratio of 2 sides, inc. $\\angle$)."
+    }
+  },
+  "further_practice_further_practice_26_11": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle ABE \\sim \\triangle CDE$ (AAA), using corresponding angles from $AB \\parallel CD$ and common angle $\\angle AEB = \\angle CED$.",
+      "analysis": "In $\\triangle ABE$ and $\\triangle CDE$:\n$\\angle BAE = \\angle DCE$ (corr. $\\angle$s, $AB \\parallel CD$)\n$\\angle ABE = \\angle CDE$ (corr. $\\angle$s, $AB \\parallel CD$)\n$\\angle AEB = \\angle CED$ (common angle)\n$\\therefore \\triangle ABE \\sim \\triangle CDE$ (AAA)."
+    },
+    "2": {
+      "answer": "(b) Proof: $\\triangle ACD \\sim \\triangle AEF$ (AAA), using common angle $\\angle CAD = \\angle EAF$ and corresponding angles from $CD \\parallel EF$.",
+      "analysis": "In $\\triangle ACD$ and $\\triangle AEF$:\n$\\angle CAD = \\angle EAF$ (common angle)\n$\\angle ACD = \\angle AEF$ (corr. $\\angle$s, $CD \\parallel EF$)\n$\\angle ADC = \\angle AFE$ (corr. $\\angle$s, $CD \\parallel EF$)\n$\\therefore \\triangle ACD \\sim \\triangle AEF$ (AAA)."
+    }
+  },
+  "further_practice_further_practice_26_12": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle AEB \\sim \\triangle CBD$ (ratio of 2 sides, inc. $\\angle$), using $\\frac{AB}{CD} = \\frac{EB}{BD} = \\frac{1}{2}$ and $\\angle ABE = \\angle CDB$ (alt. $\\angle$s, $AB \\parallel DC$).",
+      "analysis": "Since $E$ is the mid-point of $BD$ (given),\n$EB = \\frac{1}{2}BD$, so $\\frac{EB}{BD} = \\frac{1}{2}$.\nAlso, $\\frac{AB}{CD} = \\frac{18}{36} = \\frac{1}{2}$.\nIn $\\triangle AEB$ and $\\triangle CBD$:\n$\\frac{AB}{CD} = \\frac{EB}{BD} = \\frac{1}{2}$ (proved)\n$\\angle ABE = \\angle CDB$ (alt. $\\angle$s, $AB \\parallel DC$)\n$\\therefore \\triangle AEB \\sim \\triangle CBD$ (ratio of 2 sides, inc. $\\angle$)."
+    },
+    "2": {
+      "answer": "(b) Proof: $\\frac{BE}{DB} = \\frac{EF}{BG}$, since $\\frac{BE}{DB} = \\frac{AE}{CB}$ from (a) and $EF = \\frac{1}{2}AE$, $BG = \\frac{1}{2}CB$.",
+      "analysis": "Since $\\triangle AEB \\sim \\triangle CBD$ (proved in (a)),\n$\\frac{BE}{DB} = \\frac{AE}{CB}$ (corr. sides, $\\sim\\triangle$s).\nSince $F$ and $G$ are the mid-points of $AE$ and $CB$ respectively (given),\n$EF = \\frac{1}{2}AE$ and $BG = \\frac{1}{2}CB$.\n$\\therefore \\frac{EF}{BG} = \\frac{\\frac{1}{2}AE}{\\frac{1}{2}CB} = \\frac{AE}{CB} = \\frac{BE}{DB}$.\nHence, $\\frac{BE}{DB} = \\frac{EF}{BG}$."
+    },
+    "3": {
+      "answer": "(c) Proof: $FB \\parallel DG$ (alt. $\\angle$s equal), by proving $\\triangle EFB \\sim \\triangle BGD$ (ratio of 2 sides, inc. $\\angle$) to get $\\angle FBE = \\angle GDB$.",
+      "analysis": "Since $\\triangle AEB \\sim \\triangle CBD$ (proved in (a)),\n$\\angle FEB = \\angle GBD$ (corr. $\\angle$s, $\\sim\\triangle$s).\nIn $\\triangle EFB$ and $\\triangle BGD$:\n$\\frac{BE}{DB} = \\frac{EF}{BG}$ (proved in (b))\n$\\angle FEB = \\angle GBD$ (proved)\n$\\therefore \\triangle EFB \\sim \\triangle BGD$ (ratio of 2 sides, inc. $\\angle$).\nHence, $\\angle FBE = \\angle GDB$ (corr. $\\angle$s, $\\sim\\triangle$s).\n$\\therefore FB \\parallel DG$ (alt. $\\angle$s equal)."
+    }
+  },
+  "further_practice_further_practice_26_13": {
+    "1": {
+      "answer": "(a) Proof: $\\angle AFC = 90^\\circ$, by showing $\\angle AFB = 90^\\circ - x$ and $\\angle BFC = x$ so $\\angle AFC = \\angle AFB + \\angle BFC = 90^\\circ$.",
+      "analysis": "Since $BCDE$ is a rectangle,\n$\\angle CBF = \\angle BCD = 90^\\circ$ (property of rectangle).\nSince $ABC$ is a straight line,\n$\\angle ABF + \\angle CBF = 180^\\circ$ (adj. $\\angle$s on st. line)\n$\\angle ABF = 180^\\circ - 90^\\circ = 90^\\circ$.\nIn $\\triangle ABF$:\n$\\angle AFB = 180^\\circ - \\angle ABF - \\angle BAF$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - 90^\\circ - x = 90^\\circ - x$.\nAlso, $\\angle BCF + \\angle GCD = \\angle BCD = 90^\\circ$, so\n$\\angle BCF = 90^\\circ - x$.\nIn $\\triangle BCF$:\n$\\angle BFC = 180^\\circ - \\angle CBF - \\angle BCF$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - 90^\\circ - (90^\\circ - x) = x$.\n$\\therefore \\angle AFC = \\angle AFB + \\angle BFC = (90^\\circ - x) + x = 90^\\circ$."
+    },
+    "2": {
+      "answer": "(b) Proof: $\\triangle BCF \\sim \\triangle GDC$ (AAA), using $\\angle CBF = \\angle DGC = 90^\\circ$ (from $AF \\parallel GD$) and $\\angle BFC = \\angle GCD = x$.",
+      "analysis": "Since $AF \\parallel GD$ (given),\n$\\angle FGD = \\angle AFC = 90^\\circ$ (alt. $\\angle$s, $AF \\parallel GD$).\nSince $CGF$ is a straight line,\n$\\angle DGC + \\angle FGD = 180^\\circ$ (adj. $\\angle$s on st. line)\n$\\angle DGC = 180^\\circ - 90^\\circ = 90^\\circ$.\nIn $\\triangle BCF$ and $\\triangle GDC$:\n$\\angle CBF = \\angle DGC = 90^\\circ$ (property of rectangle and proved)\n$\\angle BFC = \\angle GCD = x$ (proved in (a) and given)\n$\\angle BCF = 180^\\circ - \\angle CBF - \\angle BFC$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle DGC - \\angle GCD$\n$= \\angle GDC$ ($\\angle$ sum of $\\triangle$).\n$\\therefore \\triangle BCF \\sim \\triangle GDC$ (AAA)."
+    }
+  },
+  "further_practice_further_practice_27_10": {
+    "1": {
+      "answer": "(a) Proof: $BC \\parallel ED$ (alt. $\\angle$s equal), since $ABFG \\sim DEBC$ gives $\\angle ABE = \\angle DEB$ and $ABC$ is a straight line.",
+      "analysis": "Since $ABFG \\sim DEBC$ (given),\n$\\angle ABF = \\angle DEB$ (corr. $\\angle$s, similar polygons).\nSince $BEF$ is a straight line, $\\angle ABE = \\angle ABF = \\angle DEB$.\n$\\therefore AB \\parallel ED$ (alt. $\\angle$s equal).\nSince $ABC$ is a straight line,\n$BC \\parallel ED$."
+    }
+  },
+  "further_practice_further_practice_27_13": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle APQ \\sim \\triangle QRC$ (AAA), using corresponding angles from $BA \\parallel RQ$ and $PQ \\parallel BC$.",
+      "analysis": "In $\\triangle APQ$ and $\\triangle QRC$:\n$\\angle PAQ = \\angle RQC$ (corr. $\\angle$s, $BA \\parallel RQ$)\n$\\angle AQP = \\angle QCR$ (corr. $\\angle$s, $PQ \\parallel BC$)\n$\\angle APQ = 180^\\circ - \\angle PAQ - \\angle AQP$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle RQC - \\angle QCR$\n$= \\angle QRC$ ($\\angle$ sum of $\\triangle$).\n$\\therefore \\triangle APQ \\sim \\triangle QRC$ (AAA)."
+    }
+  },
+  "further_practice_further_practice_28_49": {
+    "2": {
+      "answer": "(b) $625$",
+      "analysis": "$\\left(\\frac{1}{a^2}\\right)^n = \\frac{1}{a^{2n}} = \\frac{1}{(a^n)^2} = \\frac{1}{\\left(\\frac{1}{25}\\right)^2} = 25^2 = 625$."
+    }
+  },
+  "further_practice_further_practice_28_50": {
+    "2": {
+      "answer": "(b) $\\frac{1}{\\sqrt{k}}$",
+      "analysis": "Since $9^n = k$, we have $(3^2)^n = k$, i.e. $(3^n)^2 = k$.\nSince $3^n > 0$ and $k > 0$, $3^n = \\sqrt{k}$.\n$\\therefore 3^{-n} = \\frac{1}{3^n} = \\frac{1}{\\sqrt{k}}$."
+    }
+  },
+  "further_practice_further_practice_32_01": {
+    "1": {
+      "answer": "Proof: $x + 2y = 360^\\circ$, using $\\angle CBD = \\angle BCD = 180^\\circ - y$ (adj. $\\angle$s on st. line; base $\\angle$s, isos. $\\triangle$) and $x = \\angle CBD + \\angle BCD$ (ext. $\\angle$ of $\\triangle$).",
+      "analysis": "Since $ABC$ is a straight line,\n$\\angle CBD + y = 180^\\circ$ (adj. $\\angle$s on st. line)\n$\\angle CBD = 180^\\circ - y$.\nIn $\\triangle BCD$, since $BD = CD$ (given),\n$\\angle BCD = \\angle CBD = 180^\\circ - y$ (base $\\angle$s, isos. $\\triangle$).\nSince $CDE$ is a straight line, in $\\triangle BCD$:\n$x = \\angle CBD + \\angle BCD$ (ext. $\\angle$ of $\\triangle$)\n$x = (180^\\circ - y) + (180^\\circ - y)$\n$x = 360^\\circ - 2y$\n$\\therefore x + 2y = 360^\\circ$."
+    }
+  },
+  "further_practice_further_practice_32_02": {
+    "1": {
+      "answer": "Proof: $BE \\parallel CD$ (alt. $\\angle$s equal), since $BE = BC$ gives $\\angle ABE = 2\\angle BEC$ (ext. $\\angle$ of $\\triangle$), so $\\angle BEC = \\angle DCE$.",
+      "analysis": "In $\\triangle BCE$, since $BE = BC$ (given),\n$\\angle BEC = \\angle BCE$ (base $\\angle$s, isos. $\\triangle$).\nSince $ABC$ is a straight line, in $\\triangle BCE$:\n$\\angle ABE = \\angle BEC + \\angle BCE$ (ext. $\\angle$ of $\\triangle$)\n$= \\angle BEC + \\angle BEC = 2\\angle BEC$.\nSince $\\angle ABE = 2\\angle DCE$ (given),\n$2\\angle BEC = 2\\angle DCE$\n$\\angle BEC = \\angle DCE$.\n$\\therefore BE \\parallel CD$ (alt. $\\angle$s equal)."
+    }
+  },
+  "further_practice_further_practice_32_03": {
+    "1": {
+      "answer": "Proof: $\\triangle AQC$ is an isosceles triangle ($AQ = CQ$, sides opp. equal $\\angle$s), by showing $\\angle QAC = \\angle ACQ = \\angle PBQ$.",
+      "analysis": "Let $\\angle PBQ = \\angle PQB = \\angle PQA = x$.\nIn $\\triangle ABC$, since $AB = AC$ (given),\n$\\angle ACB = \\angle ABC = x$ (base $\\angle$s, isos. $\\triangle$).\nIn $\\triangle AQC$, since $BQC$ is a straight line,\n$\\angle AQB = \\angle QAC + \\angle ACQ$ (ext. $\\angle$ of $\\triangle$)\n$\\angle PQB + \\angle PQA = \\angle QAC + \\angle ACB$\n$x + x = \\angle QAC + x$\n$\\angle QAC = x$.\nThus, $\\angle QAC = \\angle ACQ = x$.\n$\\therefore AQ = CQ$ (sides opp. equal $\\angle$s), so $\\triangle AQC$ is an isosceles triangle."
+    }
+  },
+  "further_practice_further_practice_32_04": {
+    "1": {
+      "answer": "Proof: $3a = b + 180^\\circ$, using $\\angle ADB = 180^\\circ - 2a$ (base $\\angle$s, isos. $\\triangle$; $\\angle$ sum of $\\triangle$) and $\\angle ADC = a = \\angle ADB + b$.",
+      "analysis": "In $\\triangle ABD$, since $AD = BD$ (given),\n$\\angle ABD = \\angle BAD = a$ (base $\\angle$s, isos. $\\triangle$).\n$\\angle ADB + \\angle BAD + \\angle ABD = 180^\\circ$ ($\\angle$ sum of $\\triangle$)\n$\\angle ADB = 180^\\circ - a - a = 180^\\circ - 2a$.\nIn $\\triangle ACD$, since $AC = CD$ (given),\n$\\angle ADC = \\angle CAD = a$ (base $\\angle$s, isos. $\\triangle$).\nSince $\\angle ADC = \\angle ADB + \\angle BDC$,\n$a = (180^\\circ - 2a) + b$\n$\\therefore 3a = b + 180^\\circ$."
+    }
+  },
+  "further_practice_further_practice_32_05": {
+    "1": {
+      "answer": "Proof: $BD = BE$ (sides opp. equal $\\angle$s), by showing $\\angle DBE = 62^\\circ$, $\\angle BDE = 59^\\circ$, and $\\angle BED = 59^\\circ$.",
+      "analysis": "Since $ABC$ is a straight line,\n$\\angle ABD + \\angle DBE + \\angle CBE = 180^\\circ$ (adj. $\\angle$s on st. line)\n$25^\\circ + \\angle DBE + 93^\\circ = 180^\\circ$\n$\\angle DBE = 62^\\circ$.\nSince $AC \\parallel DF$ (given),\n$\\angle BDF = \\angle ABD = 25^\\circ$ (alt. $\\angle$s, $AC \\parallel DF$).\n$\\therefore \\angle BDE = \\angle BDF + \\angle FDE = 25^\\circ + 34^\\circ = 59^\\circ$.\nIn $\\triangle BDE$:\n$\\angle BED + \\angle BDE + \\angle DBE = 180^\\circ$ ($\\angle$ sum of $\\triangle$)\n$\\angle BED + 59^\\circ + 62^\\circ = 180^\\circ$\n$\\angle BED = 59^\\circ$.\nSince $\\angle BDE = \\angle BED = 59^\\circ$,\n$BD = BE$ (sides opp. equal $\\angle$s)."
+    }
+  },
+  "further_practice_further_practice_32_06": {
+    "1": {
+      "answer": "Proof: $\\triangle ADB \\cong \\triangle ADC$ (SAS), by first proving $\\angle ABC = \\angle ACB$ from $BD = CD$ so that $AB = AC$.",
+      "analysis": "In $\\triangle BCD$, since $BD = CD$ (given),\n$\\angle DBC = \\angle DCB$ (base $\\angle$s, isos. $\\triangle$).\nSince $\\angle ABD = \\angle ACD$ (given),\n$\\angle ABC = \\angle ABD + \\angle DBC = \\angle ACD + \\angle DCB = \\angle ACB$.\nIn $\\triangle ABC$, since $\\angle ABC = \\angle ACB$,\n$AB = AC$ (sides opp. equal $\\angle$s).\nNow, in $\\triangle ADB$ and $\\triangle ADC$:\n$AB = AC$ (proved)\n$\\angle ABD = \\angle ACD$ (given)\n$BD = CD$ (given)\n$\\therefore \\triangle ADB \\cong \\triangle ADC$ (SAS)."
+    }
+  },
+  "further_practice_further_practice_32_07": {
+    "1": {
+      "answer": "Proof: $\\triangle ABD \\cong \\triangle CBD$ (SSS), by first proving $\\angle CAD = \\angle ACD$ from $AB = CB$ and $\\angle BAD = \\angle BCD$ so that $AD = CD$.",
+      "analysis": "In $\\triangle ABC$, since $AB = CB$ (given),\n$\\angle BAC = \\angle BCA$ (base $\\angle$s, isos. $\\triangle$).\nSince $\\angle BAD = \\angle BCD$ (given),\n$\\angle CAD = \\angle BAD - \\angle BAC = \\angle BCD - \\angle BCA = \\angle ACD$.\nIn $\\triangle ACD$, since $\\angle CAD = \\angle ACD$,\n$AD = CD$ (sides opp. equal $\\angle$s).\nNow, in $\\triangle ABD$ and $\\triangle CBD$:\n$AB = CB$ (given)\n$AD = CD$ (proved)\n$BD = BD$ (common side)\n$\\therefore \\triangle ABD \\cong \\triangle CBD$ (SSS)."
+    }
+  },
+  "further_practice_further_practice_32_08": {
+    "2": {
+      "answer": "(b) Proof: $\\triangle BDE$ is an isosceles triangle ($BD = DE$, sides opp. equal $\\angle$s), since $\\angle BED = 2x = \\angle DBE$.",
+      "analysis": "In $\\triangle ABE$, since $AE = BE$ (given),\n$\\angle ABE = \\angle BAE = x$ (base $\\angle$s, isos. $\\triangle$).\nSince $AED$ is a straight line, in $\\triangle ABE$:\n$\\angle BED = \\angle BAE + \\angle ABE$ (ext. $\\angle$ of $\\triangle$)\n$= x + x = 2x$.\nFrom (a), $\\angle DBE = 2x$.\nThus, $\\angle BED = \\angle DBE = 2x$.\n$\\therefore BD = DE$ (sides opp. equal $\\angle$s), so $\\triangle BDE$ is an isosceles triangle."
+    }
+  },
+  "further_practice_further_practice_32_09": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle ABC$ is an isosceles triangle ($AB = AC$, sides opp. equal $\\angle$s), since $\\angle ABC = \\angle ABD + \\angle CBD = \\angle BCE + \\angle ACE = \\angle ACB$.",
+      "analysis": "Since $\\angle ABD = \\angle BCE$ (given) and $\\angle CBD = \\angle ACE$ (given),\n$\\angle ABC = \\angle ABD + \\angle CBD = \\angle BCE + \\angle ACE = \\angle ACB$.\nIn $\\triangle ABC$, since $\\angle ABC = \\angle ACB$,\n$AB = AC$ (sides opp. equal $\\angle$s).\n$\\therefore \\triangle ABC$ is an isosceles triangle."
+    },
+    "2": {
+      "answer": "(b) Proof: $\\angle BAC = \\angle BCE$, since both equal $180^\\circ - 2\\angle ABC$ ($\\angle$ sum of $\\triangle$; base $\\angle$s, isos. $\\triangle$).",
+      "analysis": "In $\\triangle BCE$, since $CB = CE$ (given),\n$\\angle CEB = \\angle CBE$ (base $\\angle$s, isos. $\\triangle$).\nNote that $\\angle CBE = \\angle ABC$.\nIn $\\triangle BCE$:\n$\\angle BCE = 180^\\circ - \\angle CBE - \\angle CEB$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - 2\\angle ABC$.\nFrom (a), $\\angle ACB = \\angle ABC$.\nIn $\\triangle ABC$:\n$\\angle BAC = 180^\\circ - \\angle ABC - \\angle ACB$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - 2\\angle ABC$.\n$\\therefore \\angle BAC = \\angle BCE$."
+    }
+  },
+  "further_practice_further_practice_32_10": {
+    "1": {
+      "answer": "(a) Proof: $AC = BC$ (sides opp. equal $\\angle$s), since $BA \\parallel CE$ and $\\angle ACE = \\angle DCE$ give $\\angle BAC = \\angle ABC$.",
+      "analysis": "Since $BA \\parallel CE$ (given),\n$\\angle BAC = \\angle ACE$ (alt. $\\angle$s, $BA \\parallel CE$)\nand $\\angle ABC = \\angle DCE$ (corr. $\\angle$s, $BA \\parallel CE$).\nSince $\\angle ACE = \\angle DCE$ (given),\n$\\angle BAC = \\angle ABC$.\n$\\therefore AC = BC$ (sides opp. equal $\\angle$s)."
+    },
+    "2": {
+      "answer": "(b) Proof: $AB \\perp AD$, since $\\angle CAD = 60^\\circ$ and $\\angle BAC = \\angle ACE = 30^\\circ$, giving $\\angle BAD = 90^\\circ$.",
+      "analysis": "Since $\\triangle ACD$ is an equilateral triangle (given),\n$\\angle CAD = \\angle ACD = 60^\\circ$ (property of equil. $\\triangle$).\nSince $\\angle ACE = \\angle DCE$ (given) and $\\angle ACE + \\angle DCE = \\angle ACD = 60^\\circ$,\n$\\angle ACE = \\frac{60^\\circ}{2} = 30^\\circ$.\nFrom (a), $\\angle BAC = \\angle ACE = 30^\\circ$.\n$\\therefore \\angle BAD = \\angle BAC + \\angle CAD = 30^\\circ + 60^\\circ = 90^\\circ$.\nHence, $AB \\perp AD$."
+    }
+  },
+  "further_practice_further_practice_32_11": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle ABD \\cong \\triangle ECB$ (ASA), using $\\angle ABD = \\angle BDC = \\angle ECB$, $BD = CB$ (given), and $\\angle ADB = \\angle EBC$ (given).",
+      "analysis": "In $\\triangle BCD$, since $BC = BD$ (given),\n$\\angle BDC = \\angle BCD$ (base $\\angle$s, isos. $\\triangle$).\nSince $BA \\parallel CE$ (given),\n$\\angle ABD = \\angle BDC$ (alt. $\\angle$s, $BA \\parallel CE$).\nThus, $\\angle ABD = \\angle BCD = \\angle ECB$.\nIn $\\triangle ABD$ and $\\triangle ECB$:\n$\\angle ABD = \\angle ECB$ (proved)\n$BD = CB$ (given)\n$\\angle ADB = \\angle EBC$ (given)\n$\\therefore \\triangle ABD \\cong \\triangle ECB$ (ASA)."
+    }
+  },
+  "further_practice_further_practice_32_12": {
+    "1": {
+      "answer": "(a) Proof: $\\triangle AED \\sim \\triangle CBD$ (AAA), using $\\angle DAE = \\angle BCD$ (given) and $\\angle AED = 180^\\circ - \\angle AEB = \\angle CBD$.",
+      "analysis": "Since $BED$ is a straight line,\n$\\angle AEB + \\angle AED = 180^\\circ$ (adj. $\\angle$s on st. line).\nSince $\\angle AEB + \\angle CBD = 180^\\circ$ (given),\n$\\angle AED = 180^\\circ - \\angle AEB = \\angle CBD$.\nIn $\\triangle AED$ and $\\triangle CBD$:\n$\\angle DAE = \\angle BCD$ (given)\n$\\angle AED = \\angle CBD$ (proved)\n$\\angle ADE = 180^\\circ - \\angle DAE - \\angle AED$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle BCD - \\angle CBD$\n$= \\angle CDB$ ($\\angle$ sum of $\\triangle$).\n$\\therefore \\triangle AED \\sim \\triangle CBD$ (AAA)."
+    }
+  },
+  "further_practice_further_practice_32_13": {
+    "1": {
+      "answer": "Proof: $\\angle BAD = 3\\angle DCE$, by proving $\\triangle ABD \\cong \\triangle DEC$ (AAS) to get $\\angle BAD = \\angle EDC = \\angle EDF + \\angle FDC = 3\\angle DCE$.",
+      "analysis": "In $\\triangle CDF$, since $CF = DF$ (given),\n$\\angle FDC = \\angle FCD$ (base $\\angle$s, isos. $\\triangle$).\nSince $AFD$, $BCD$ and $CFE$ are straight lines, $\\angle ADB = \\angle FDC = \\angle FCD = \\angle DCE$.\nIn $\\triangle ABD$ and $\\triangle DEC$:\n$\\angle ABD = \\angle DEC$ (given)\n$\\angle ADB = \\angle DCE$ (proved)\n$AB = DE$ (given)\n$\\therefore \\triangle ABD \\cong \\triangle DEC$ (AAS).\nHence, $\\angle BAD = \\angle EDC$ (corr. $\\angle$s, $\\cong\\triangle$s).\nSince $\\angle EDF = 2\\angle DCE$ (given),\n$\\angle BAD = \\angle EDC = \\angle EDF + \\angle FDC = 2\\angle DCE + \\angle DCE = 3\\angle DCE$."
+    }
+  },
+  "further_practice_further_practice_32_14": {
+    "1": {
+      "answer": "(a) Proof: $AE = BE$ (corr. sides, $\\cong\\triangle$s), by proving $\\triangle ACE \\cong \\triangle BDE$ (AAS).",
+      "analysis": "In $\\triangle ACE$ and $\\triangle BDE$:\n$\\angle ACE = \\angle BDE$ (given)\n$\\angle AEC = \\angle BED$ (vert. opp. $\\angle$s)\n$AC = BD$ (given)\n$\\therefore \\triangle ACE \\cong \\triangle BDE$ (AAS).\nHence, $AE = BE$ (corr. sides, $\\cong\\triangle$s)."
+    },
+    "2": {
+      "answer": "(b) Proof: $\\angle CAB = \\angle ABD$, by adding $\\angle CAE = \\angle DBE$ (from $\\triangle ACE \\cong \\triangle BDE$) and $\\angle EAB = \\angle EBA$ (base $\\angle$s, isos. $\\triangle$).",
+      "analysis": "Since $\\triangle ACE \\cong \\triangle BDE$ (proved in (a)),\n$\\angle CAE = \\angle DBE$ (corr. $\\angle$s, $\\cong\\triangle$s).\nIn $\\triangle ABE$, since $AE = BE$ (proved in (a)),\n$\\angle EAB = \\angle EBA$ (base $\\angle$s, isos. $\\triangle$).\n$\\therefore \\angle CAB = \\angle CAE + \\angle EAB = \\angle DBE + \\angle EBA = \\angle ABD$."
+    }
+  },
+  "further_practice_further_practice_32_15": {
+    "1": {
+      "answer": "Proof: $\\triangle ABG \\sim \\triangle CBD \\sim \\triangle FGE$ (AAA), proving $\\triangle ABG \\sim \\triangle CBD$ via vert. opp. $\\angle$s and $\\triangle CBD \\sim \\triangle FGE$ via $\\angle CDB = 180^\\circ - \\angle ADE = 180^\\circ - \\angle AED = \\angle FEG$.",
+      "analysis": "In $\\triangle ABG$ and $\\triangle CBD$:\n$\\angle BAG = \\angle BCD$ (given)\n$\\angle ABG = \\angle CBD$ (vert. opp. $\\angle$s)\n$\\angle AGB = 180^\\circ - \\angle BAG - \\angle ABG$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle BCD - \\angle CBD$\n$= \\angle CDB$ ($\\angle$ sum of $\\triangle$).\n$\\therefore \\triangle ABG \\sim \\triangle CBD$ (AAA).\n\nIn $\\triangle ADE$, since $AD = AE$ (given),\n$\\angle ADE = \\angle AED$ (base $\\angle$s, isos. $\\triangle$).\nSince $CDEF$ is a straight line,\n$\\angle CDB + \\angle ADE = 180^\\circ$ (adj. $\\angle$s on st. line)\nand $\\angle FEG + \\angle AED = 180^\\circ$ (adj. $\\angle$s on st. line).\nThus, $\\angle CDB = 180^\\circ - \\angle ADE = 180^\\circ - \\angle AED = \\angle FEG$.\nIn $\\triangle CBD$ and $\\triangle FGE$:\n$\\angle BCD = \\angle GFE$ (given)\n$\\angle CDB = \\angle FEG$ (proved)\n$\\angle CBD = 180^\\circ - \\angle BCD - \\angle CDB$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle GFE - \\angle FEG$\n$= \\angle FGE$ ($\\angle$ sum of $\\triangle$).\n$\\therefore \\triangle CBD \\sim \\triangle FGE$ (AAA).\n\nCombining the results, $\\triangle ABG \\sim \\triangle CBD \\sim \\triangle FGE$."
+    }
+  },
+  "further_practice_further_practice_32_16": {
+    "1": {
+      "answer": "Join $EC$. Prove $\\triangle ABC \\cong \\triangle AEC$ (SAS) to get $EC = BC = DE$ and $\\angle ACE = y$; then use isosceles $\\triangle ECD$ and angle sum of triangles to obtain $\\angle ABC = 180^\\circ + x - 2y$.",
+      "analysis": "Join $EC$.\n\nIn $\\triangle ABC$ and $\\triangle AEC$:\n- $AB = AE$ (given)\n- $\\angle BAC = \\angle EAC$ (given, since $ACD$ is a straight line and $\\angle BAD = \\angle DAE$)\n- $AC = AC$ (common side)\n\n$\\therefore \\triangle ABC \\cong \\triangle AEC$ (SAS).\n\nHence,\n- $EC = BC$ (corr. sides, $\\cong \\triangle\\text{s}$)\n- $\\angle ACE = \\angle ACB = y$ (corr. $\\angle\\text{s}$, $\\cong \\triangle\\text{s}$)\n\nSince $BC = DE$ (given), we have $EC = DE$.\n\nSince $ACD$ is a straight line,\n$$\\angle ECD + \\angle ACE = 180^\\circ \\quad (\\text{adj. } \\angle\\text{s on st. line})$$\n$$\\angle ECD = 180^\\circ - y$$\n\nIn $\\triangle ECD$, since $EC = DE$,\n$$\\angle EDC = \\angle ECD = 180^\\circ - y \\quad (\\text{base } \\angle\\text{s, isos. } \\triangle)$$\n\nIn $\\triangle AED$,\n$$\\angle EAD + \\angle AED + \\angle ADE = 180^\\circ \\quad (\\angle \\text{ sum of } \\triangle)$$\n$$\\angle EAD + x + (180^\\circ - y) = 180^\\circ$$\n$$\\angle EAD = y - x$$\n\nSince $\\angle BAC = \\angle EAD$, we have $\\angle BAC = y - x$.\n\nIn $\\triangle ABC$,\n$$\\angle ABC + \\angle BAC + \\angle ACB = 180^\\circ \\quad (\\angle \\text{ sum of } \\triangle)$$\n$$\\angle ABC + (y - x) + y = 180^\\circ$$\n$$\\angle ABC = 180^\\circ + x - 2y$$"
+    }
+  },
+  "further_practice_further_practice_33_23": {
+    "1": {
+      "answer": "Using $BC \\parallel ED$, we get $\\angle CBE = 95^\\circ$, $\\angle ABC = 135^\\circ$, and $\\angle BCD = 45^\\circ$. Since $\\angle ABC + \\angle BCD = 180^\\circ$, $AB \\parallel DC$ (int. $\\angle\\text{s}$ supp.).",
+      "analysis": "From the figure, $BC \\parallel ED$.\n\n$$\\angle CBE + \\angle BED = 180^\\circ \\quad (\\text{int. } \\angle\\text{s, } BC \\parallel ED)$$\n$$\\angle CBE + 85^\\circ = 180^\\circ$$\n$$\\angle CBE = 95^\\circ$$\n\nTherefore,\n$$\\angle ABC = \\angle ABE + \\angle CBE = 40^\\circ + 95^\\circ = 135^\\circ$$\n\nAlso,\n$$\\angle BCD + \\angle EDC = 180^\\circ \\quad (\\text{int. } \\angle\\text{s, } BC \\parallel ED)$$\n$$\\angle BCD + 135^\\circ = 180^\\circ$$\n$$\\angle BCD = 45^\\circ$$\n\nNow,\n$$\\angle ABC + \\angle BCD = 135^\\circ + 45^\\circ = 180^\\circ$$\n\n$\\therefore AB \\parallel DC$ (int. $\\angle\\text{s}$ supp.)."
+    }
+  },
+  "further_practice_further_practice_34_25": {
+    "2": {
+      "answer": "(b) Since $\\angle GHI = 85^\\circ = \\angle JKG$, $GH = JK$, and $HI = KG$, we have $\\triangle GHI \\cong \\triangle JKG$ (SAS).",
+      "analysis": "Since $BHGF$ is a straight line,\n$$\\angle GHI + 95^\\circ = 180^\\circ \\quad (\\text{adj. } \\angle\\text{s on st. line})$$\n$$\\angle GHI = 85^\\circ$$\n\nFrom (a), $x = 45^\\circ$. Since $EKG$ is a straight line,\n$$\\angle JKG + (2x + 5^\\circ) = 180^\\circ \\quad (\\text{adj. } \\angle\\text{s on st. line})$$\n$$\\angle JKG = 180^\\circ - [2(45^\\circ) + 5^\\circ] = 180^\\circ - 95^\\circ = 85^\\circ$$\n\nThus, $\\angle GHI = \\angle JKG$.\n\nIn $\\triangle GHI$ and $\\triangle JKG$:\n- $GH = JK$ (given)\n- $\\angle GHI = \\angle JKG$ (proved)\n- $HI = KG$ (given)\n\n$\\therefore \\triangle GHI \\cong \\triangle JKG$ (SAS)."
+    }
+  },
+  "further_practice_further_practice_35_01": {
+    "1": {
+      "answer": "Construct the angle bisector $YA$ of $\\angle XYZ$, then construct the angle bisectors $YB$ of $\\angle XYA$ and $YC$ of $\\angle AYZ$. The three rays $YB, YA, YC$ divide $\\angle XYZ$ into 4 equal angles.",
+      "analysis": "1. **Bisect $\\angle XYZ$**:\n   - With $Y$ as centre and a suitable radius, draw an arc cutting $YX$ at $P$ and $YZ$ at $Q$.\n   - With $P$ and $Q$ as centres and the same radius (greater than $\\frac{1}{2}PQ$), draw two arcs intersecting at $A$.\n   - Draw the ray $YA$. Then $\\angle XYA = \\angle AYZ = \\frac{1}{2}\\angle XYZ$.\n2. **Bisect $\\angle XYA$**:\n   - Let the arc $PQ$ cut $YA$ at $R$.\n   - With $P$ and $R$ as centres and the same radius (greater than $\\frac{1}{2}PR$), draw two arcs intersecting at $B$.\n   - Draw the ray $YB$. Then $\\angle XYB = \\angle BYA = \\frac{1}{4}\\angle XYZ$.\n3. **Bisect $\\angle AYZ$**:\n   - With $R$ and $Q$ as centres and the same radius (greater than $\\frac{1}{2}RQ$), draw two arcs intersecting at $C$.\n   - Draw the ray $YC$. Then $\\angle AYC = \\angle CYZ = \\frac{1}{4}\\angle XYZ$.\n\nThus, rays $YB$, $YA$ and $YC$ divide $\\angle XYZ$ into 4 equal angles."
+    }
+  },
+  "further_practice_further_practice_35_02": {
+    "1": {
+      "answer": "Construct the perpendicular bisectors of $AB$ and $CD$ using equal-radius intersecting arcs from each pair of endpoints, mark their intersections with $AB$ and $CD$ as $M$ and $N$ respectively, and mark the intersection of the two perpendicular bisectors as $X$.",
+      "analysis": "1. **Perpendicular bisector of $AB$**:\n   - With $A$ as centre and a radius greater than $\\frac{1}{2}AB$, draw arcs on both sides of $AB$.\n   - With $B$ as centre and the same radius, draw arcs to intersect the previous arcs at $P$ and $Q$.\n   - Draw the straight line $PQ$ using a straightedge. It is the perpendicular bisector of $AB$. Mark the intersection of $PQ$ and $AB$ as $M$ (the mid-point of $AB$).\n2. **Perpendicular bisector of $CD$**:\n   - With $C$ as centre and a radius greater than $\\frac{1}{2}CD$, draw arcs on both sides of $CD$.\n   - With $D$ as centre and the same radius, draw arcs to intersect the previous arcs at $R$ and $S$.\n   - Draw the straight line $RS$ using a straightedge. It is the perpendicular bisector of $CD$. Mark the intersection of $RS$ and $CD$ as $N$ (the mid-point of $CD$).\n3. **Intersection point $X$**:\n   - Extend lines $PQ$ and $RS$ if necessary until they meet, and label their point of intersection as $X$."
+    }
+  },
+  "further_practice_further_practice_35_03": {
+    "1": {
+      "answer": "Construct $\\angle AOC = 60^\\circ$ on a ray $OA$, construct $OE \\perp OC$ ($\\angle COE = 90^\\circ$) on the side away from $OA$, and bisect $\\angle COE$ to get ray $OF$ ($\\angle COF = 45^\\circ$). Then $\\angle AOF = 60^\\circ + 45^\\circ = 105^\\circ$.",
+      "analysis": "1. Draw a ray $OA$ with a straightedge.\n2. **Construct $60^\\circ$**:\n   - With $O$ as centre and any convenient radius $r$, draw a large arc cutting $OA$ at $P$.\n   - With $P$ as centre and the same radius $r$, draw an arc cutting the first arc at $C$.\n   - Draw the ray $OC$. Since $\\triangle OPC$ is equilateral, $\\angle AOC = 60^\\circ$.\n3. **Construct $90^\\circ$ on $OC$**:\n   - Extend $CO$ backwards past $O$ (or mark two points equidistant from $O$ on line $OC$ and construct the perpendicular to $OC$ at $O$): draw an arc centred at $O$ cutting line $OC$ at $C$ and $C'$ on opposite sides of $O$.\n   - With $C$ and $C'$ as centres and a radius greater than $OC$, draw two arcs intersecting at $E$ (on the side of $OC$ away from $OA$).\n   - Draw the ray $OE$. Then $\\angle COE = 90^\\circ$.\n4. **Bisect $\\angle COE$ to get $45^\\circ$**:\n   - Let the arc of radius $r$ centred at $O$ cut $OE$ at $Q$.\n   - With $C$ and $Q$ as centres and the same radius (greater than $\\frac{1}{2}CQ$), draw two arcs intersecting at $F$.\n   - Draw the ray $OF$. Then $\\angle COF = \\frac{1}{2}\\angle COE = 45^\\circ$.\n\nTherefore, $\\angle AOF = \\angle AOC + \\angle COF = 60^\\circ + 45^\\circ = 105^\\circ$."
+    }
+  },
+  "further_practice_further_practice_35_04": {
+    "1": {
+      "answer": "(a) Construct the angle bisector of each interior angle ($\\angle BAC$, $\\angle ABC$, and $\\angle ACB$) using compasses and a straightedge; all three bisectors are concurrent at the incentre of $\\triangle ABC$.",
+      "analysis": "For each interior angle of $\\triangle ABC$, perform the standard angle-bisector construction:\n1. **Angle bisector of $\\angle BAC$**: With $A$ as centre and a suitable radius, draw an arc cutting $AB$ at $P_1$ and $AC$ at $Q_1$. With $P_1$ and $Q_1$ as centres and the same radius ($> \\frac{1}{2}P_1Q_1$), draw two arcs intersecting at $R_1$. Join $AR_1$.\n2. **Angle bisector of $\\angle ABC$**: With $B$ as centre, draw an arc cutting $BA$ at $P_2$ and $BC$ at $Q_2$. With $P_2$ and $Q_2$ as centres and the same radius ($> \\frac{1}{2}P_2Q_2$), draw two arcs intersecting at $R_2$. Join $BR_2$.\n3. **Angle bisector of $\\angle ACB$**: With $C$ as centre, draw an arc cutting $CA$ at $P_3$ and $CB$ at $Q_3$. With $P_3$ and $Q_3$ as centres and the same radius ($> \\frac{1}{2}P_3Q_3$), draw two arcs intersecting at $R_3$. Join $CR_3$.\n\nThe three angle bisectors $AR_1$, $BR_2$ and $CR_3$ all pass through a single point (the incentre of $\\triangle ABC$)."
+    }
+  },
+  "further_practice_further_practice_35_05": {
+    "1": {
+      "answer": "(a) Construct the perpendicular bisector of each side ($AB$, $BC$, and $CA$) using equal-radius intersecting arcs from each pair of endpoints; all three perpendicular bisectors are concurrent at the circumcentre of $\\triangle ABC$ (which lies outside the obtuse-angled $\\triangle ABC$).",
+      "analysis": "For each side of $\\triangle ABC$, perform the standard perpendicular-bisector construction:\n1. **Perpendicular bisector of $AB$**: With $A$ and $B$ as centres and the same radius ($> \\frac{1}{2}AB$), draw arcs intersecting on both sides of $AB$ at $P_1$ and $Q_1$, and draw line $P_1Q_1$.\n2. **Perpendicular bisector of $BC$**: With $B$ and $C$ as centres and the same radius ($> \\frac{1}{2}BC$), draw arcs intersecting on both sides of $BC$ at $P_2$ and $Q_2$, and draw line $P_2Q_2$.\n3. **Perpendicular bisector of $CA$**: With $C$ and $A$ as centres and the same radius ($> \\frac{1}{2}CA$), draw arcs intersecting on both sides of $CA$ at $P_3$ and $Q_3$, and draw line $P_3Q_3$.\n\nExtend the three perpendicular bisectors so they meet; they intersect at one common point (the circumcentre of $\\triangle ABC$, located outside the triangle since $\\angle BAC$ is obtuse)."
+    }
+  },
+  "further_practice_further_practice_35_06": {
+    "1": {
+      "answer": "Draw a straight line $AOB$ ($180^\\circ$), construct $\\angle BOC = 60^\\circ$, bisect $\\angle BOC$ to obtain $\\angle BOD = 30^\\circ$, and bisect $\\angle BOD$ to obtain $\\angle BOE = 15^\\circ$. Then $\\angle AOE = 180^\\circ - 15^\\circ = 165^\\circ$.",
+      "analysis": "1. Draw a straight line $AOB$ with a straightedge and mark point $O$ on it ($\\angle AOB = 180^\\circ$).\n2. **Construct $60^\\circ$**:\n   - With $O$ as centre and a suitable radius $r$, draw an arc cutting $OB$ at $P$.\n   - With $P$ as centre and the same radius $r$, draw an arc cutting the first arc at $C$.\n   - Draw the ray $OC$. Then $\\angle BOC = 60^\\circ$.\n3. **Bisect $\\angle BOC$ to get $30^\\circ$**:\n   - With $P$ and $C$ as centres and the same radius ($> \\frac{1}{2}PC$), draw two arcs intersecting at $D$.\n   - Draw the ray $OD$, cutting the arc $PC$ at $Q$. Then $\\angle BOD = \\frac{1}{2}\\angle BOC = 30^\\circ$.\n4. **Bisect $\\angle BOD$ to get $15^\\circ$**:\n   - With $P$ and $Q$ as centres and the same radius ($> \\frac{1}{2}PQ$), draw two arcs intersecting at $E$.\n   - Draw the ray $OE$. Then $\\angle BOE = \\frac{1}{2}\\angle BOD = 15^\\circ$.\n\nSince $AOB$ is a straight line,\n$$\\angle AOE = \\angle AOB - \\angle BOE = 180^\\circ - 15^\\circ = 165^\\circ$$"
+    }
+  },
+  "further_practice_further_practice_35_07": {
+    "1": {
+      "answer": "(a) Draw a circle of radius $r$ with centre $O$, mark a point $A$ on the circumference, step off chords of length $r$ around the circle to mark $B, C, D, E, F$, and join $AB, BC, CD, DE, EF, FA$ to form the regular hexagon $ABCDEF$.",
+      "analysis": "1. Mark a point $O$ and draw a circle of any convenient radius $r$ with centre $O$ using compasses.\n2. Mark any point $A$ on the circumference of the circle.\n3. Keeping the compass width fixed at $r$, place the needle at $A$ and draw an arc cutting the circle at $B$.\n4. Repeat successively from $B$ to mark $C$, from $C$ to mark $D$, from $D$ to mark $E$, and from $E$ to mark $F$ on the circumference. (As a check, an arc of radius $r$ from $F$ returns to $A$, since each chord of length $r$ subtends $60^\\circ$ at $O$ and $6 \\times 60^\\circ = 360^\\circ$.)\n5. Using a straightedge, join $AB$, $BC$, $CD$, $DE$, $EF$ and $FA$ to complete the regular hexagon $ABCDEF$."
+    },
+    "2": {
+      "answer": "(b) Construct the perpendicular bisector of each of the six sides $AB, BC, CD, DE, EF, FA$ using equal-radius intersecting arcs from each pair of endpoints. Opposite sides share the same perpendicular bisector, giving 3 distinct lines all passing through the centre $O$.",
+      "analysis": "For each side $AB, BC, CD, DE, EF, FA$ of the regular hexagon $ABCDEF$ constructed in (a):\n1. Place the compass needle at the two endpoints of the side and, using the same radius (greater than half the side length), draw arcs intersecting on both sides of the side.\n2. Use a straightedge to join the two points of intersection to form the perpendicular bisector of that side.\n3. Repeat for all six sides.\n\nSince each vertex is equidistant from the centre $O$ ($OA = OB = OC = OD = OE = OF = r$), every perpendicular bisector passes through $O$, and each pair of opposite sides ($AB$ & $DE$, $BC$ & $EF$, $CD$ & $FA$) shares the same perpendicular bisector."
+    }
+  },
+  "further_practice_further_practice_39_01": {
+    "2": {
+      "answer": "(b) Plot and join the points $(19.5, 0), (21.5, 4), (23.5, 14), (25.5, 9), (27.5, 6), (29.5, 3), (31.5, 0)$ with straight line segments (horizontal axis: Foot length (cm); vertical axis: Frequency).",
+      "analysis": "From (a), $x = 23.5$, $y = 29.5$, and $z = 6$, so the frequency of the first class ($21\\text{--}22\\text{ cm}$) is $z - 2 = 4$. The class width is $2\\text{ cm}$.\n\nAdd two extra classes of frequency $0$ at both ends with class marks $21.5 - 2 = 19.5\\text{ cm}$ and $29.5 + 2 = 31.5\\text{ cm}$:\n- $(19.5, 0)$\n- $(21.5, 4)$\n- $(23.5, 14)$\n- $(25.5, 9)$\n- $(27.5, 6)$\n- $(29.5, 3)$\n- $(31.5, 0)$\n\nOn the grid, label the horizontal axis \"Foot length (cm)\" (with a broken-axis symbol before $19.5$) and the vertical axis \"Frequency\" (starting from $0$), plot the 7 points above, join adjacent points with straight line segments, and give the chart a title such as \"Foot lengths of 36 athletes\"."
+    }
+  },
+  "further_practice_further_practice_39_05": {
+    "3": {
+      "answer": "(c) Plot and join the points $(75, 0), (125, 3), (175, 6), (225, 10), (275, 12), (325, 5), (375, 0)$ with straight line segments (horizontal axis: Electricity consumption (units); vertical axis: Frequency).",
+      "analysis": "From the histogram, the class boundaries are $100, 150, 200, 250, 300, 350$ (class width $= 50\\text{ units}$), giving the following class marks and frequencies:\n- $100\\text{--}150$: class mark $125$, frequency $3$\n- $150\\text{--}200$: class mark $175$, frequency $6$\n- $200\\text{--}250$: class mark $225$, frequency $10$\n- $250\\text{--}300$: class mark $275$, frequency $12$\n- $300\\text{--}350$: class mark $325$, frequency $5$\n\nAdd two extra zero-frequency classes at both ends with class marks $125 - 50 = 75$ and $325 + 50 = 375$.\n\nPlot the points $(75, 0), (125, 3), (175, 6), (225, 10), (275, 12), (325, 5), (375, 0)$ on the grid (horizontal axis: \"Electricity consumption (units)\"; vertical axis: \"Frequency\") and join adjacent points with straight line segments."
+    },
+    "4": {
+      "answer": "(d) Sketch a smooth curve on the same chart starting from $(75, 0)$ and ending at $(375, 0)$ that smooths out the corners of the frequency polygon while following its shape and preserving the approximate area underneath.",
+      "analysis": "Using the frequency polygon constructed in (c) as a guide:\n1. Start the curve at $(75, 0)$ and end it at $(375, 0)$ on the horizontal axis.\n2. Draw a smooth, continuous freehand curve (without sharp corners) following the rise through $(125, 3), (175, 6), (225, 10)$ to a single smooth peak near $(275, 12)$, and falling smoothly through $(325, 5)$ to $(375, 0)$.\n3. Ensure that the area cut off above the curve at the corners is roughly balanced by the area added below the curve so that the total area under the frequency curve approximates that under the frequency polygon."
+    }
+  },
+  "further_practice_further_practice_39_08": {
+    "2": {
+      "answer": "(b) Plot and join the points $(14.5, 0), (24.5, 5), (34.5, 8), (44.5, 5), (54.5, 4), (64.5, 2), (74.5, 0)$ with straight line segments (horizontal axis: Area ($\\text{m}^2$); vertical axis: Frequency).",
+      "analysis": "From the frequency distribution table in (a), the class width is $10\\text{ m}^2$. Add two extra classes with frequency $0$ at both ends, having class marks $24.5 - 10 = 14.5\\text{ m}^2$ and $64.5 + 10 = 74.5\\text{ m}^2$.\n\nThe vertices of the frequency polygon are:\n- $(14.5, 0)$\n- $(24.5, 5)$\n- $(34.5, 8)$\n- $(44.5, 5)$\n- $(54.5, 4)$\n- $(64.5, 2)$\n- $(74.5, 0)$\n\nLabel the horizontal axis \"Area ($\\text{m}^2$)\" and the vertical axis \"Frequency\", plot these 7 points on the grid, join adjacent points with straight line segments, and add the title \"Areas of some public lavatories\"."
+    }
+  },
+  "further_practice_further_practice_39_09": {
+    "2": {
+      "answer": "(b) On the same chart (horizontal axis: Time (h); vertical axis: Frequency), plot and join:\n- Group 1: $(4, 0), (7, 6), (10, 3), (13, 3), (16, 2), (19, 1), (22, 0)$\n- Group 2: $(4, 0), (7, 1), (10, 4), (13, 4), (16, 4), (19, 2), (22, 0)$",
+      "analysis": "From the completed table in (a), the class width is $3\\text{ h}$, and the class marks are $7, 10, 13, 16, 19$. Add two extra zero-frequency classes with class marks $7 - 3 = 4\\text{ h}$ and $19 + 3 = 22\\text{ h}$.\n\n1. **Group 1 vertices**: $(4, 0), (7, 6), (10, 3), (13, 3), (16, 2), (19, 1), (22, 0)$.\n2. **Group 2 vertices**: $(4, 0), (7, 1), (10, 4), (13, 4), (16, 4), (19, 2), (22, 0)$.\n\nOn the grid, label the horizontal axis \"Time (h)\" and the vertical axis \"Frequency\", plot both sets of points, join adjacent points of each group with distinct line styles (e.g., solid line for Group 1 and dashed line for Group 2), include a legend, and add an appropriate title."
+    }
+  },
+  "further_practice_further_practice_40_05": {
+    "1": {
+      "answer": "(a) Lower quartile $= \\$40$, median $= \\$50$, upper quartile $= \\$55$",
+      "analysis": "From the cumulative frequency polygon, the total number of workers is $40$.\n\n- **Lower quartile ($Q_1$)**: corresponds to a cumulative frequency of $40 \\times 25\\% = 10$. Reading from the graph at cumulative frequency $10$, the hourly wage is $\\$40$.\n- **Median ($Q_2$)**: corresponds to a cumulative frequency of $40 \\times 50\\% = 20$. Reading from the graph at cumulative frequency $20$, the hourly wage is $\\$50$.\n- **Upper quartile ($Q_3$)**: corresponds to a cumulative frequency of $40 \\times 75\\% = 30$. Reading from the graph at cumulative frequency $30$, the hourly wage is $\\$55$."
+    },
+    "2": {
+      "answer": "(b) $\\$9$",
+      "analysis": "The total number of workers is $40$.\n\n- **40th percentile ($P_{40}$)**: corresponds to a cumulative frequency of $40 \\times 40\\% = 16$. From the graph, at cumulative frequency $16$, $P_{40} = \\$45$.\n- **70th percentile ($P_{70}$)**: corresponds to a cumulative frequency of $40 \\times 70\\% = 28$. From the graph (on the segment joining $(50, 20)$ and $(55, 30)$), at cumulative frequency $28$, $P_{70} = \\$54$.\n\nTherefore, the difference between the 40th percentile and the 70th percentile is\n$$\\$54 - \\$45 = \\$9$$"
+    }
+  },
+  "further_practice_further_practice_40_06": {
+    "1": {
+      "answer": "Plot and join the points $(199.5, 0), (299.5, 7), (399.5, 12), (499.5, 22), (599.5, 28), (699.5, 36), (799.5, 40)$ with straight line segments (horizontal axis: Airtime (min); vertical axis: Cumulative frequency).",
+      "analysis": "Count the frequencies from the stem-and-leaf diagram for each class interval (total $= 40$) and construct the cumulative frequency table:\n\n| Airtime less than (min) | Cumulative frequency |\n| :---: | :---: |\n| $199.5$ | $0$ |\n| $299.5$ | $7$ |\n| $399.5$ | $7 + 5 = 12$ |\n| $499.5$ | $12 + 10 = 22$ |\n| $599.5$ | $22 + 6 = 28$ |\n| $699.5$ | $28 + 8 = 36$ |\n| $799.5$ | $36 + 4 = 40$ |\n\nOn the grid, label the horizontal axis \"Airtime (min)\" (with a broken-axis symbol before $199.5$) and the vertical axis \"Cumulative frequency\" (from $0$ to $40$). Plot the points $(199.5, 0), (299.5, 7), (399.5, 12), (499.5, 22), (599.5, 28), (699.5, 36), (799.5, 40)$, join adjacent points with straight line segments, and add the title \"Airtime used by teenagers on mobile phones in a certain month\"."
+    }
+  },
+  "further_practice_further_practice_40_08": {
+    "1": {
+      "answer": "(a) Lower quartile $= 54\\text{ min}$, median $= 90\\text{ min}$, upper quartile $= 97.5\\text{ min}$",
+      "analysis": "From the cumulative frequency polygon, the total number of meetings is $80$ (with vertices $(15, 0), (30, 8), (45, 14), (75, 34), (90, 40), (105, 80)$).\n\n- **Lower quartile ($Q_1$)**: corresponds to a cumulative frequency of $80 \\times 25\\% = 20$. On the straight segment joining $(45, 14)$ and $(75, 34)$, reading at cumulative frequency $20$ gives\n  $$Q_1 = 45 + \\frac{20 - 14}{34 - 14} \\times (75 - 45) = 45 + 9 = 54\\text{ min}$$\n- **Median ($Q_2$)**: corresponds to a cumulative frequency of $80 \\times 50\\% = 40$. Reading directly from the graph at cumulative frequency $40$ gives $Q_2 = 90\\text{ min}$.\n- **Upper quartile ($Q_3$)**: corresponds to a cumulative frequency of $80 \\times 75\\% = 60$. On the straight segment joining $(90, 40)$ and $(105, 80)$, reading at cumulative frequency $60$ gives\n  $$Q_3 = 90 + \\frac{60 - 40}{80 - 40} \\times (105 - 90) = 90 + 7.5 = 97.5\\text{ min}$$"
+    },
+    "2": {
+      "answer": "(b) Yes, I agree. The 30th percentile is $60\\text{ min}$ and the 35th percentile is $66\\text{ min}$, and $60\\text{ min} < 65\\text{ min} < 66\\text{ min}$.",
+      "analysis": "From the cumulative frequency polygon (total $= 80$):\n\n- **30th percentile ($P_{30}$)**: corresponds to a cumulative frequency of $80 \\times 30\\% = 24$. On the segment joining $(45, 14)$ and $(75, 34)$, this gives\n  $$P_{30} = 45 + \\frac{24 - 14}{34 - 14} \\times (75 - 45) = 45 + 15 = 60\\text{ min}$$\n- **35th percentile ($P_{35}$)**: corresponds to a cumulative frequency of $80 \\times 35\\% = 28$. On the same segment, this gives\n  $$P_{35} = 45 + \\frac{28 - 14}{34 - 14} \\times (75 - 45) = 45 + 21 = 66\\text{ min}$$\n\nSince $60\\text{ min} < 65\\text{ min} < 66\\text{ min}$, the duration of $65\\text{ minutes}$ lies between the 30th percentile and the 35th percentile. Therefore, I agree with the manager's claim."
+    }
+  },
+  "further_practice_further_practice_40_09": {
+    "1": {
+      "answer": "(a) Plot and join the points $(3.5, 0), (5.5, 4), (7.5, 6), (9.5, 22), (11.5, 38), (13.5, 40)$ with straight line segments (horizontal axis: Radius (mm); vertical axis: Cumulative frequency).",
+      "analysis": "From the histogram, the class marks are $4.5, 6.5, 8.5, 10.5, 12.5\\text{ mm}$ (class width $= 2\\text{ mm}$), so the class boundaries are $3.5, 5.5, 7.5, 9.5, 11.5, 13.5\\text{ mm}$ with frequencies $4, 2, 16, 16, 2$ respectively (total $= 40$).\n\nConstruct the cumulative frequency table:\n\n| Radius less than (mm) | Cumulative frequency |\n| :---: | :---: |\n| $3.5$ | $0$ |\n| $5.5$ | $4$ |\n| $7.5$ | $4 + 2 = 6$ |\n| $9.5$ | $6 + 16 = 22$ |\n| $11.5$ | $22 + 16 = 38$ |\n| $13.5$ | $38 + 2 = 40$ |\n\nOn the grid, label the horizontal axis \"Radius (mm)\" and the vertical axis \"Cumulative frequency\" (from $0$ to $40$), plot $(3.5, 0), (5.5, 4), (7.5, 6), (9.5, 22), (11.5, 38), (13.5, 40)$, join adjacent points with straight line segments, and add the title \"Radii of some rings\"."
+    }
+  },
+  "further_practice_further_practice_40_10": {
+    "1": {
+      "answer": "(a) On the same chart (horizontal axis: Time (min); vertical axis: Cumulative frequency), plot and join:\n- Class A: $(50, 0), (70, 5), (90, 11), (110, 21), (130, 36), (150, 40)$\n- Class B: $(50, 0), (70, 15), (90, 32), (110, 37), (130, 39), (150, 40)$",
+      "analysis": "From the frequency polygons, the class width is $20\\text{ min}$ and the non-zero class marks are $60, 80, 100, 120, 140\\text{ min}$, so the class boundaries are $50, 70, 90, 110, 130, 150\\text{ min}$.\n\nReading the frequencies from the chart:\n- **Class A (dashed line)**: $5, 6, 10, 15, 4$ (total $= 40$)\n- **Class B (solid line)**: $15, 17, 5, 2, 1$ (total $= 40$)\n\nConstruct the cumulative frequency table:\n\n| Time less than (min) | Class A (CF) | Class B (CF) |\n| :---: | :---: | :---: |\n| $50$ | $0$ | $0$ |\n| $70$ | $5$ | $15$ |\n| $90$ | $11$ | $32$ |\n| $110$ | $21$ | $37$ |\n| $130$ | $36$ | $39$ |\n| $150$ | $40$ | $40$ |\n\nPlot both cumulative frequency polygons on the same grid (horizontal axis: \"Time (min)\"; vertical axis: \"Cumulative frequency\" from $0$ to $40$), using distinct line styles with a legend and title."
+    }
+  },
+  "further_practice_further_practice_41_02": {
+    "1": {
+      "answer": "(a) The chart uses similar 2-dimensional bed graphics whose heights and widths are both scaled in proportion to the areas ($2 : 1$), making the area of John's graphic $4$ times that of Ken's and misleading readers into thinking John's bedroom is $4$ times as large as Ken's (when it is only $2$ times as large: $20\\text{ m}^2$ vs. $10\\text{ m}^2$).",
+      "analysis": "From the vertical axis, the area of John's bedroom is $20\\text{ m}^2$ and that of Ken's bedroom is $10\\text{ m}^2$, so the actual ratio is $20 : 10 = 2 : 1$.\n\nHowever, the chart represents the data using two similar 2-dimensional bed pictures whose heights AND widths are both scaled in the ratio $2 : 1$. Consequently, the visual area of the graphic for John is $2^2 : 1^2 = 4 : 1$ times that for Ken, which exaggerates the difference and misleads readers into thinking that John's bedroom is $4$ times as large as Ken's."
+    },
+    "2": {
+      "answer": "(b) Redraw the chart as a standard bar chart with two bars of equal width, vertical axis \"Area ($\\text{m}^2$)\" starting from $0$ with a uniform scale ($0, 5, 10, 15, 20$), and bar heights $20$ for John and $10$ for Ken.",
+      "analysis": "To present the data appropriately:\n1. Keep the vertical axis \"Area ($\\text{m}^2$)\" starting from $0$ with a uniform scale ($0, 5, 10, 15, 20$).\n2. Draw two rectangular bars of **equal width** labelled \"John\" and \"Ken\" along the horizontal axis.\n3. Set the height of John's bar to $20$ and the height of Ken's bar to $10$, so that both the heights and areas of the bars are strictly in the true ratio $2 : 1$."
+    }
+  },
+  "further_practice_further_practice_41_03": {
+    "1": {
+      "answer": "(a) The statement is misleading / not necessarily true because the total numbers of students surveyed in S.1 and S.2 are not given (and may be different).",
+      "analysis": "From the pie charts, the angle at the centre of the sector representing History is $72^\\circ$ ($20\\%$) for S.1 and $36^\\circ$ ($10\\%$) for S.2. While the proportion (percentage) of S.1 students who like History most is twice that of S.2 students, pie charts only show relative proportions rather than actual counts.\n\nSince the total numbers of students in S.1 and S.2 are unknown and may not be equal, we cannot conclude that the actual number of S.1 students who like History most is twice that of S.2 students."
+    }
+  },
+  "further_practice_further_practice_41_04": {
+    "1": {
+      "answer": "(a) The vertical axis (Profit) does not start from $0$ (it starts from $300$, i.e. $\\$300\\,000$), which exaggerates the upward trend and makes the increase in profit from July to September appear much steeper than it actually is.",
+      "analysis": "From the broken line graph, the company's profits in July, August and September are $\\$350\\,000$, $\\$400\\,000$ and $\\$450\\,000$ respectively (an increase of $\\frac{450 - 350}{350} \\approx 28.6\\%$ from July to September).\n\nBecause the vertical axis starts at $300$ instead of $0$, the vertical height of September's point above the horizontal axis appears to be $3$ times that of July's ($150 : 50 = 3 : 1$), exaggerating the rate of profit growth and misleading readers."
+    },
+    "2": {
+      "answer": "(b) Redraw the broken line graph with the vertical axis \"Profit ($\\$1000$)\" starting from $0$ using a uniform scale (e.g., $0, 100, 200, 300, 400, 500$), and plot and join $(\\text{Jul}, 350)$, $(\\text{Aug}, 400)$, and $(\\text{Sep}, 450)$ with straight line segments.",
+      "analysis": "To present the data appropriately:\n1. Draw the horizontal axis labelled \"Month\" with evenly spaced ticks for \"Jul\", \"Aug\" and \"Sep\".\n2. Draw the vertical axis labelled \"Profit ($\\$1000$)\" **starting from $0$** with a uniform scale (e.g., $0, 100, 200, 300, 400, 500$).\n3. Plot the points $(\\text{Jul}, 350)$, $(\\text{Aug}, 400)$ and $(\\text{Sep}, 450)$ and join consecutive points with straight line segments.\n4. Add the title \"Profits of a company\"."
+    }
+  },
+  "further_practice_further_practice_41_05": {
+    "3": {
+      "answer": "(c) The vertical axis (Frequency) does not start from $0$ (it starts from $10$), which exaggerates the differences in frequencies between classes — for example, the leftmost bar looks $3 : 2$ ($1.5$ times) as tall as the rightmost bar, whereas the actual ratio of athletes is only $5 : 4$ ($1.25$ times).",
+      "analysis": "From (a) and (b), the leftmost bar (frequency $25$) has a visual height above the horizontal axis of $25 - 10 = 15$ units, while the rightmost bar (frequency $20$) has a visual height of $20 - 10 = 10$ units, giving a visual height ratio of $3 : 2$.\n\nHowever, the actual ratio of the numbers of athletes is $25 : 20 = 5 : 4$. Because the vertical axis starts from $10$ instead of $0$, the chart exaggerates the differences in frequencies among the distance intervals and misleads readers."
+    },
+    "4": {
+      "answer": "(d) Redraw the histogram with the vertical axis \"Frequency\" starting from $0$ (uniform scale $0, 10, 20, 30, 40$), plotting 4 adjacent bars of equal width at class marks $305.5, 315.5, 325.5, 335.5\\text{ m}$ (boundaries $300.5\\text{--}340.5\\text{ m}$) with heights $25, 35, 40, 20$ respectively.",
+      "analysis": "To present the data appropriately:\n1. Draw the vertical axis labelled \"Frequency\" **starting from $0$** with a uniform scale ($0, 10, 20, 30, 40$).\n2. Draw the horizontal axis labelled \"Distance (m)\" with a broken-axis symbol between $0$ and $300.5$, and mark the class marks $305.5, 315.5, 325.5, 335.5$ evenly.\n3. Draw 4 adjacent rectangular bars of equal width with heights $25$ (for $300.5\\text{--}310.5\\text{ m}$), $35$ (for $310.5\\text{--}320.5\\text{ m}$), $40$ (for $320.5\\text{--}330.5\\text{ m}$), and $20$ (for $330.5\\text{--}340.5\\text{ m}$).\n4. Add the title \"Distances that some athletes run in 1 minute\"."
+    }
+  },
+  "further_practice_further_practice_41_06": {
+    "1": {
+      "answer": "(a) The chart uses similar 2-dimensional scroll graphics whose heights and widths are both scaled in the ratio $3 : 2 : 1$, making their areas in the ratio $9 : 4 : 1$ and exaggerating the differences in the numbers of students entering university (actual ratio $30 : 20 : 10 = 3 : 2 : 1$).",
+      "analysis": "From the vertical axis, the numbers of students entering a university from School A, School B and School C are $30$, $20$ and $10$ respectively, so the actual ratio is $30 : 20 : 10 = 3 : 2 : 1$.\n\nHowever, the chart scales both the heights AND widths of the 2-dimensional graphics in the ratio $3 : 2 : 1$, so their visual areas are in the ratio $3^2 : 2^2 : 1^2 = 9 : 4 : 1$. This misleads readers into thinking that School A has $9$ times (and School B has $4$ times) as many students entering university as School C."
+    },
+    "2": {
+      "answer": "(b) Redraw the chart as a standard bar chart with vertical axis \"Number of students\" starting from $0$ (uniform scale $0, 10, 20, 30$) and three bars of equal width with heights $30$ (School A), $20$ (School B), and $10$ (School C).",
+      "analysis": "To present the data appropriately:\n1. Draw the vertical axis labelled \"Number of students\" starting from $0$ with a uniform scale ($0, 10, 20, 30$).\n2. Draw three rectangular bars of **equal width** along the horizontal axis labelled \"School A\", \"School B\" and \"School C\".\n3. Set their heights to $30$, $20$ and $10$ respectively so that both bar heights and bar areas accurately reflect the true ratio $3 : 2 : 1$.\n4. Add the title \"Numbers of students entering a university\"."
+    }
+  },
+  "further_practice_further_practice_41_07": {
+    "1": {
+      "answer": "(a) The statement is misleading / not necessarily true because the total numbers of marbles in box X and box Y are not given (and may be different).",
+      "analysis": "From the pie charts, the angle at the centre of the sector representing red marbles in box X ($110^\\circ$) is smaller than that in box Y ($150^\\circ$), which only means that red marbles make up a smaller proportion of box X ($\\frac{110}{360}$) than of box Y ($\\frac{150}{360}$).\n\nSince the total numbers of marbles in box X and box Y are unknown, we cannot determine or compare the actual numbers of red marbles in the two boxes. (For instance, if box X has many more marbles in total than box Y, box X could contain more red marbles than box Y.)"
+    }
+  },
+  "further_practice_further_practice_41_09": {
+    "2": {
+      "answer": "(b) Draw two pie charts of the same radius:\n• Fruit store $A$ (Proportions of fruits in fruit store $A$): Apple $54^\\circ$ ($15\\%$), Orange $108^\\circ$ ($30\\%$), Banana $36^\\circ$ ($10\\%$), Pear $126^\\circ$ ($35\\%$), Watermelon $36^\\circ$ ($10\\%$).\n• Fruit store $B$ (Proportions of fruits in fruit store $B$): Apple $108^\\circ$ ($30\\%$), Orange $144^\\circ$ ($40\\%$), Banana $18^\\circ$ ($5\\%$), Pear $18^\\circ$ ($5\\%$), Watermelon $72^\\circ$ ($20\\%$).",
+      "analysis": "(b) Calculate the angle at the centre for each sector using $\\text{Angle at the centre} = \\text{Percentage} \\times 360^\\circ$:\n\nFor Fruit store $A$:\n• Apple: $360^\\circ \\times 15\\% = 54^\\circ$\n• Orange: $360^\\circ \\times 30\\% = 108^\\circ$\n• Banana: $360^\\circ \\times 10\\% = 36^\\circ$\n• Pear: $360^\\circ \\times 35\\% = 126^\\circ$\n• Watermelon: $360^\\circ \\times 10\\% = 36^\\circ$\n(Check: $54^\\circ + 108^\\circ + 36^\\circ + 126^\\circ + 36^\\circ = 360^\\circ$.)\n\nFor Fruit store $B$:\n• Apple: $360^\\circ \\times 30\\% = 108^\\circ$\n• Orange: $360^\\circ \\times 40\\% = 144^\\circ$\n• Banana: $360^\\circ \\times 5\\% = 18^\\circ$\n• Pear: $360^\\circ \\times 5\\% = 18^\\circ$\n• Watermelon: $360^\\circ \\times 20\\% = 72^\\circ$\n(Check: $108^\\circ + 144^\\circ + 18^\\circ + 18^\\circ + 72^\\circ = 360^\\circ$.)\n\nConstruction steps:\n1. Draw two circles of the same radius in the space provided.\n2. Use a protractor to divide each circle into sectors according to the calculated angles at the centre.\n3. Label each sector with the name of the fruit and its percentage, and give each pie chart a clear title (\"Proportions of fruits in fruit store $A$\" and \"Proportions of fruits in fruit store $B$\")."
+    }
+  },
+  "prep_ws_prep_ws_02_03": {
+    "1": {
+      "answer": "$\\triangle ABC \\sim \\triangle FDE$ (AAA), since $\\angle A = \\angle F = 108^\\circ$, $\\angle B = \\angle D = 41^\\circ$ and $\\angle C = \\angle E = 31^\\circ$.",
+      "analysis": "In $\\triangle ABC$ and $\\triangle FDE$,\n$\\angle A = \\angle F = 108^\\circ$ (given)\n$\\angle B = \\angle D = 41^\\circ$ (given)\n$\\angle C = \\angle E = 31^\\circ$ (given)\n$\\therefore \\triangle ABC \\sim \\triangle FDE$ (AAA)"
+    }
+  },
+  "prep_ws_prep_ws_02_04": {
+    "1": {
+      "answer": "$\\triangle ABC \\sim \\triangle EBD$ (AAA), since $\\angle ABC = \\angle EBD$ (common angle), $\\angle ACB = \\angle EDB$ (given), and $\\angle BAC = \\angle BED$ ($\\angle$ sum of $\\triangle$).",
+      "analysis": "In $\\triangle ABC$ and $\\triangle EBD$,\n$\\angle ABC = \\angle EBD$ (common angle)\n$\\angle ACB = \\angle EDB$ (given)\n$\\angle BAC = 180^\\circ - \\angle ABC - \\angle ACB$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle EBD - \\angle EDB$\n$= \\angle BED$ ($\\angle$ sum of $\\triangle$)\n$\\therefore \\triangle ABC \\sim \\triangle EBD$ (AAA)"
+    }
+  },
+  "prep_ws_prep_ws_02_05": {
+    "1": {
+      "answer": "$\\triangle ABC \\sim \\triangle EDF$ (3 sides proportional), since $\\frac{AB}{ED} = \\frac{BC}{DF} = \\frac{CA}{FE} = \\frac{3}{2}$.",
+      "analysis": "In $\\triangle ABC$ and $\\triangle EDF$,\n$\\frac{AB}{ED} = \\frac{36}{24} = \\frac{3}{2}$\n$\\frac{BC}{DF} = \\frac{18}{12} = \\frac{3}{2}$\n$\\frac{CA}{FE} = \\frac{27}{18} = \\frac{3}{2}$\n$\\because \\frac{AB}{ED} = \\frac{BC}{DF} = \\frac{CA}{FE}$\n$\\therefore \\triangle ABC \\sim \\triangle EDF$ (3 sides proportional)"
+    }
+  },
+  "prep_ws_prep_ws_03_01": {
+    "1": {
+      "answer": "(a) $\\triangle BFC \\sim \\triangle BED$ (AAA), since $\\angle BFC = \\angle ABE = \\angle BED$ (alt. $\\angle$s, $CF \\parallel BA$), $\\angle FBC = \\angle EBD$ (common angle), and $\\angle BCF = \\angle BDE$ ($\\angle$ sum of $\\triangle$).",
+      "analysis": "(a) In $\\triangle BFC$ and $\\triangle BED$,\n$\\angle BFC = \\angle ABE$ (alt. $\\angle$s, $CF \\parallel BA$)\n$\\because \\angle ABE = \\angle BED$ (given)\n$\\therefore \\angle BFC = \\angle BED$\n$\\angle FBC = \\angle EBD$ (common angle)\n$\\angle BCF = 180^\\circ - \\angle FBC - \\angle BFC$ ($\\angle$ sum of $\\triangle$)\n$= 180^\\circ - \\angle EBD - \\angle BED$\n$= \\angle BDE$ ($\\angle$ sum of $\\triangle$)\n$\\therefore \\triangle BFC \\sim \\triangle BED$ (AAA)"
+    }
+  },
+  "prep_ws_prep_ws_06_05": {
+    "1": {
+      "answer": "$1.3 \\times 10^{-6}\\text{ m}$",
+      "analysis": "Actual length of the cell\n$= \\frac{3.2 \\times 10^{-3}}{2400}\\text{ m}$\n$= \\frac{3.2 \\times 10^{-3}}{2.4 \\times 10^{3}}\\text{ m}$\n$= \\frac{4}{3} \\times 10^{-6}\\text{ m}$\n$= 1.3 \\times 10^{-6}\\text{ m}$ (cor. to 2 sig. fig.)"
+    }
+  },
+  "prep_ws_prep_ws_09_01": {
+    "1": {
+      "answer": "$\\triangle CDE \\sim \\triangle ADB$ (ratio of 2 sides, inc. $\\angle$), since $BD = AB = 15$ (sides opp. eq. $\\angle$s), $CD = 8$, $AD = 20$, $\\frac{CD}{AD} = \\frac{DE}{DB} = \\frac{2}{5}$, and $\\angle CDE = \\angle ADB$ (common angle).",
+      "analysis": "In $\\triangle ABD$,\n$\\because \\angle BAD = \\angle BDA$ (given)\n$\\therefore BD = AB = 15$ (sides opp. eq. $\\angle$s)\nSince $BCD$ and $AED$ are straight lines,\n$CD = BD - BC = 15 - 7 = 8$\n$AD = AE + ED = 14 + 6 = 20$\n\nIn $\\triangle CDE$ and $\\triangle ADB$,\n$\\frac{CD}{AD} = \\frac{8}{20} = \\frac{2}{5}$\n$\\frac{DE}{DB} = \\frac{6}{15} = \\frac{2}{5}$\n$\\therefore \\frac{CD}{AD} = \\frac{DE}{DB}$\n$\\angle CDE = \\angle ADB$ (common angle)\n$\\therefore \\triangle CDE \\sim \\triangle ADB$ (ratio of 2 sides, inc. $\\angle$)"
+    }
+  },
+  "prep_ws_prep_ws_12_01": {
+    "1": {
+      "answer": "Draw a ray in the box with endpoint $A'$, set the compass width to $AB$, and draw an arc centred at $A'$ intersecting the ray at $B'$ so that $A'B' = AB$.",
+      "analysis": "1. Use a straightedge to draw a straight line segment (ray) longer than $AB$ in the space provided, and mark one endpoint as $A'$.\n2. Place the compass needle at $A$ and adjust the compass width so that the pencil tip touches $B$ (radius $= AB$).\n3. Keeping the same compass width, place the compass needle at $A'$ and draw an arc intersecting the ray at $B'$.\n4. The line segment $A'B'$ is a copy of $AB$."
+    }
+  },
+  "prep_ws_prep_ws_12_02": {
+    "1": {
+      "answer": "Draw a ray $O'B'$ in the box, copy an arc of equal radius from $O$ to $O'$ cutting $OA, OB$ at $P, Q$ and $O'B'$ at $Q'$, transfer the chord length $PQ$ from $Q'$ to locate $P'$, and draw ray $O'A'$ through $P'$ so that $\\angle A'O'B' = \\angle AOB$.",
+      "analysis": "1. Use a straightedge to draw a ray $O'B'$ in the space provided.\n2. With $O$ as centre and a suitable radius, draw an arc intersecting $OA$ at $P$ and $OB$ at $Q$.\n3. Keeping the same radius, with $O'$ as centre, draw an arc intersecting $O'B'$ at $Q'$.\n4. Set the compass width equal to the distance $PQ$. With $Q'$ as centre and radius $PQ$, draw an arc intersecting the arc from step 3 at $P'$.\n5. Use a straightedge to draw the ray $O'A'$ passing through $P'$. Then $\\angle A'O'B'$ is a copy of $\\angle AOB$."
+    }
+  },
+  "prep_ws_prep_ws_12_03": {
+    "1": {
+      "answer": "Draw a transversal through $P$ cutting $AB$ at $Q$ and extending past $P$; copy the corresponding angle $\\angle BQP$ at $P$ using compasses and a straightedge to draw the line $PF$ parallel to $AB$.",
+      "analysis": "1. Use a straightedge to draw a straight line passing through $P$ that intersects $AB$ at $Q$ and extends beyond $P$.\n2. With $Q$ as centre and a suitable radius, draw an arc cutting $QP$ at $C$ and $QB$ at $D$.\n3. Keeping the same radius, with $P$ as centre, draw an arc cutting the extension of $QP$ beyond $P$ at $E$.\n4. Set the compass width to the distance $CD$. With $E$ as centre and radius $CD$, draw an arc intersecting the arc from step 3 at $F$ (on the same side of line $QP$ as $B$).\n5. Use a straightedge to draw the straight line $PF$. Since the corresponding angles $\\angle EPF = \\angle CQD$, the line $PF$ is parallel to $AB$ and passes through $P$."
+    }
+  },
+  "prep_ws_prep_ws_12_04": {
+    "1": {
+      "answer": "Draw an arc centred at $O$ cutting $OA$ at $P$ and $OB$ at $Q$, draw two arcs of equal radius centred at $P$ and $Q$ intersecting at $R$, and draw the ray $OR$ as the angle bisector of $\\angle AOB$.",
+      "analysis": "1. With $O$ as centre and a suitable radius, draw an arc intersecting $OA$ at $P$ and $OB$ at $Q$.\n2. With $P$ and $Q$ as centres respectively and the same radius (greater than $\\frac{1}{2}PQ$), draw two arcs inside $\\angle AOB$ intersecting at $R$.\n3. Use a straightedge to draw the ray $OR$. Then $OR$ is the angle bisector of $\\angle AOB$."
+    }
+  },
+  "prep_ws_prep_ws_12_05": {
+    "1": {
+      "answer": "Draw two pairs of equal-radius arcs centred at $A$ and $B$ (radius $> \\frac{1}{2}AB$) intersecting at $P$ above $AB$ and $Q$ below $AB$; draw line $PQ$ as the perpendicular bisector and mark its intersection with $AB$ as $M$.",
+      "analysis": "1. Open the compasses to a radius greater than $\\frac{1}{2}AB$.\n2. With $A$ and $B$ as centres respectively and the same radius, draw two arcs above $AB$ intersecting at $P$, and two arcs below $AB$ intersecting at $Q$.\n3. Use a straightedge to draw the straight line $PQ$. Then $PQ$ is the perpendicular bisector of $AB$.\n4. Mark the point of intersection of $PQ$ and $AB$ as $M$; $M$ is the mid-point of $AB$."
+    }
+  },
+  "prep_ws_prep_ws_12_06": {
+    "1": {
+      "answer": "Draw an arc centred at $P$ cutting $AB$ at $C$ and $D$, draw two arcs of equal radius centred at $C$ and $D$ intersecting at $Q$, and draw the straight line $PQ$ perpendicular to $AB$.",
+      "analysis": "1. With $P$ as centre and a sufficiently large radius, draw an arc intersecting the line $AB$ at two points $C$ and $D$.\n2. With $C$ and $D$ as centres respectively and the same radius (greater than $\\frac{1}{2}CD$), draw two arcs intersecting at a point $Q$ (below $AB$).\n3. Use a straightedge to draw the straight line $PQ$. Then $PQ$ is perpendicular to $AB$ and passes through $P$."
+    }
+  },
+  "prep_ws_prep_ws_12_07": {
+    "1": {
+      "answer": "Construct a $90^\\circ$ angle $\\angle COB$ on a straight line $AB$ at $O$, then construct the angle bisector $OD$ of $\\angle COB$ to obtain $\\angle DOB = 45^\\circ$.",
+      "analysis": "1. Use a straightedge to draw a straight line $AB$ in the space provided and mark a point $O$ on it.\n2. Construct a perpendicular $OC$ to $AB$ at $O$:\n   • With $O$ as centre and a suitable radius, draw an arc cutting $AB$ at $P$ and $Q$.\n   • With $P$ and $Q$ as centres respectively and the same radius (greater than $OP$), draw two arcs intersecting at $C$.\n   • Draw the ray $OC$. Then $\\angle COB = 90^\\circ$.\n3. Bisect $\\angle COB$:\n   • With $O$ as centre and a suitable radius, draw an arc cutting $OC$ at $R$ and $OB$ at $S$.\n   • With $R$ and $S$ as centres respectively and the same radius (greater than $\\frac{1}{2}RS$), draw two arcs intersecting at $D$.\n   • Draw the ray $OD$. Then $\\angle DOB = \\frac{1}{2} \\times 90^\\circ = 45^\\circ$."
+    }
+  },
+  "prep_ws_prep_ws_12_08": {
+    "1": {
+      "answer": "Construct the perpendicular bisector of diameter $AB$ (passing through $O$) to intersect the circle at $C$ and $D$, then join $AC$, $CB$, $BD$, and $DA$ to form the square $ACBD$.",
+      "analysis": "1. With $A$ and $B$ as centres respectively and the same radius (greater than $OA$), draw two pairs of arcs on opposite sides of $AB$ intersecting at $P$ and $Q$.\n2. Use a straightedge to draw the straight line $PQ$ (the perpendicular bisector of $AB$, passing through $O$) to intersect the circle at $C$ and $D$.\n3. Join $AC$, $CB$, $BD$, and $DA$ with a straightedge.\n4. Since $AB$ and $CD$ are equal diameters that bisect each other perpendicularly at $O$, $ACBD$ is the required square."
+    }
+  },
+  "prep_ws_prep_ws_12_09": {
+    "1": {
+      "answer": "Set the compass width to the radius $OA$; draw an arc centred at $A$ cutting the circle at $C$ and $F$, and an arc centred at $B$ cutting the circle at $D$ (same side as $C$) and $E$ (same side as $F$); then join $AC$, $CD$, $DB$, $BE$, $EF$, and $FA$.",
+      "analysis": "1. Set the compass width equal to the radius of the circle, $OA$.\n2. With $A$ as centre and radius $OA$, draw an arc intersecting the circle at two points on opposite sides of $AB$; label them $C$ and $F$.\n3. Keeping the same compass width ($OB = OA$), with $B$ as centre, draw an arc intersecting the circle at two points on opposite sides of $AB$; label the point on the same side of $AB$ as $C$ as $D$, and the point on the same side of $AB$ as $F$ as $E$.\n4. Use a straightedge to join $AC$, $CD$, $DB$, $BE$, $EF$, and $FA$.\n5. Since each chord equals the radius and subtends $60^\\circ$ at the centre $O$, $ACDBEF$ is the required regular hexagon."
+    }
+  },
+  "prep_ws_prep_ws_21_02": {
+    "2": {
+      "answer": "(b) Label the horizontal axis ticks as $115.5$, $125.5$, $135.5$, $145.5$, $155.5$, $165.5$, plot $(115.5, 0)$, $(125.5, 5)$, $(135.5, 14)$, $(145.5, 9)$, $(155.5, 7)$, and $(165.5, 0)$, and join adjacent points with straight line segments.",
+      "analysis": "(b) 1. Add two extra classes of frequency $0$ at both ends of the distribution:\n   • $111 - 120\\text{ g}$ with class mark $115.5\\text{ g}$ and frequency $0$\n   • $161 - 170\\text{ g}$ with class mark $165.5\\text{ g}$ and frequency $0$\n2. Label the ticks along the horizontal axis (Weight (g)) as $115.5$, $125.5$ (given), $135.5$, $145.5$, $155.5$, and $165.5$.\n3. Plot the 6 points on the grid: $(115.5, 0)$, $(125.5, 5)$, $(135.5, 14)$, $(145.5, 9)$, $(155.5, 7)$, and $(165.5, 0)$.\n4. Use a ruler to join adjacent points in order with straight line segments to complete the frequency polygon."
+    }
+  },
+  "prep_ws_prep_ws_21_04": {
+    "1": {
+      "answer": "Plot $(32, 0)$, $(37, 25)$, $(42, 28)$, $(47, 22)$, $(52, 9)$, $(57, 4)$, and $(62, 0)$ on the given histogram and join adjacent points with straight line segments.",
+      "analysis": "1. Mark the mid-point of the top horizontal edge of each bar in the histogram:\n   • $(37, 25)$\n   • $(42, 28)$\n   • $(47, 22)$\n   • $(52, 9)$\n   • $(57, 4)$\n2. Add two endpoints on the horizontal axis (frequency $0$) at the adjacent class marks: $(32, 0)$ and $(62, 0)$.\n3. Use a ruler to join the points $(32, 0)$, $(37, 25)$, $(42, 28)$, $(47, 22)$, $(52, 9)$, $(57, 4)$, and $(62, 0)$ in order with straight line segments to form the frequency polygon."
+    }
+  },
+  "prep_ws_prep_ws_21_06": {
+    "1": {
+      "answer": "Draw a smooth freehand curve following the frequency polygon from $(0.3, 0)$ through the regions of $(0.6, 6)$, $(0.9, 9)$, peaking near $(1.2, 11)$, dipping near $(1.5, 4)$, rising to a second smaller peak near $(1.8, 6)$, and ending at $(2.1, 0)$.",
+      "analysis": "1. Observe the vertices of the given frequency polygon: $(0.3, 0)$, $(0.6, 6)$, $(0.9, 9)$, $(1.2, 11)$, $(1.5, 4)$, $(1.8, 6)$, and $(2.1, 0)$.\n2. Sketch a smooth curve (without sharp corners) on the same chart that starts at $(0.3, 0)$, follows the trend of the polygon smoothly up to a main peak near $(1.2, 11)$, dips smoothly near $(1.5, 4)$, rises to a secondary peak near $(1.8, 6)$, and returns smoothly to $(2.1, 0)$."
+    }
+  },
+  "prep_ws_prep_ws_22_03": {
+    "1": {
+      "answer": "Label the vertical axis ticks as $10, 20, 30, 40$ and the horizontal axis ticks as $299.5, 349.5, 399.5, 449.5, 499.5, 549.5$; plot $(299.5, 0)$, $(349.5, 7)$, $(399.5, 12)$, $(449.5, 26)$, $(499.5, 38)$, and $(549.5, 40)$, and join adjacent points with straight line segments.",
+      "analysis": "1. Label the 4 tick marks on the vertical axis (Cumulative frequency) as $10$, $20$, $30$, and $40$ (so each small grid division represents $1$ unit).\n2. Label the 6 tick marks on the horizontal axis (Capacity (mL)) as $299.5$, $349.5$, $399.5$, $449.5$, $499.5$, and $549.5$.\n3. Plot the 6 points from the table: $(299.5, 0)$, $(349.5, 7)$, $(399.5, 12)$, $(449.5, 26)$, $(499.5, 38)$, and $(549.5, 40)$.\n4. Use a ruler to join adjacent points in order with straight line segments to complete the cumulative frequency polygon."
+    }
+  },
+  "prep_ws_prep_ws_22_05": {
+    "1": {
+      "answer": "Draw a smooth, non-decreasing curve passing through $(200.5, 0)$, $(250.5, 9)$, $(300.5, 10)$, $(350.5, 12)$, $(400.5, 16)$, $(450.5, 19)$, and $(500.5, 20)$ on the same chart.",
+      "analysis": "1. Identify the plotted points of the cumulative frequency polygon: $(200.5, 0)$, $(250.5, 9)$, $(300.5, 10)$, $(350.5, 12)$, $(400.5, 16)$, $(450.5, 19)$, and $(500.5, 20)$.\n2. Sketch a smooth, continuous, non-decreasing curve passing through these points on the same chart so that the sharp corners of the polygon are smoothed out."
+    }
+  },
+  "prep_ws_prep_ws_23_06": {
+    "1": {
+      "answer": "(a) The graphics for Mary and Tom have different widths, making the area of Tom's graphic $6$ times that of Mary's even though Tom only completed $3$ times as many laps as Mary, which exaggerates the difference between them.",
+      "analysis": "(a) From the vertical axis, Mary completed $6$ laps and Tom completed $18$ laps, so the actual ratio of Tom's laps to Mary's laps is $18 : 6 = 3 : 1$. However, the shoe graphic for Tom is drawn both $3$ times as tall and $2$ times as wide as Mary's graphic, so its area is $3 \\times 2 = 6$ times that of Mary's graphic. This misleads readers into thinking that Tom completed far more than $3$ times as many laps as Mary."
+    },
+    "2": {
+      "answer": "(b) Draw a vertical bar chart titled \"Numbers of laps completed by Mary and Tom\" with vertical axis \"Number of laps\" starting from $0$ and two bars of equal width: Mary with height $6$ and Tom with height $18$.",
+      "analysis": "(b) 1. Draw a vertical axis labelled \"Number of laps\" starting from $0$ with a uniform scale (e.g. $0, 5, 10, 15, 20$) and a horizontal axis with categories \"Mary\" and \"Tom\".\n2. Draw two rectangular bars of equal width: one for Mary with height $6$ and one for Tom with height $18$.\n3. Include the title \"Numbers of laps completed by Mary and Tom\" so that the heights and areas of the bars are both in the true ratio $6 : 18 = 1 : 3$."
+    }
+  },
+  "bridging_ex_bridging_ex_04_15": {
+    "2": {
+      "answer": "(b) Sketch an isosceles triangle with apex $V$ at the top and a horizontal base (e.g. $\\triangle VCF$ or $\\triangle VAD$).",
+      "analysis": "(b) Since $VABCDEF$ is a right regular hexagonal pyramid, the line joining the vertex $V$ to the centre $O$ of the regular hexagonal base $ABCDEF$ is perpendicular to the base. Any plane perpendicular to the base and passing through $V$ must contain $VO$ and therefore intersects the regular hexagonal base along a line segment $PQ$ passing through $O$ with $OP = OQ$ (for instance, a diagonal such as $CF$ or $AD$). Since $VO \\perp PQ$ and $OP = OQ$, we have $VP = VQ$. Therefore, the cross-section is an isosceles triangle with apex $V$ at the top and a horizontal base."
+    }
+  }
+}

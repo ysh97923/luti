@@ -28,7 +28,14 @@ def regenerate_verified_crops(specifications):
   directory=WS/spec['module']
   set_source(str(directory/'merged_source.pdf'),str(directory/'pages_3x'))
   for part in spec.get('parts',[spec]):
-   smart_crop_3x(part.get('page',spec.get('page')),part['bbox_norm'],str(directory/'figures'/part['file']),pad=18,auto_expand=False)
+   target=directory/'figures'/part['file']
+   # Crop the verified full-page render. MuPDF's clipped renderer can omit
+   # zero-height vector paths (e.g. triangle F's horizontal base on p526).
+   smart_crop_3x(part.get('page',spec.get('page')),part['bbox_norm'],str(target),pad=18,auto_expand=False,use_lanczos_refine=False)
+   if part.get('white_border'):
+    from PIL import Image,ImageOps
+    with Image.open(target) as source:
+     ImageOps.expand(source,border=part['white_border'],fill='white').save(target)
 def blocks(s):return load(DRAFT/(s['key']+'.json'))['blocks']
 def raw(b):
  if b['type']=='p':return b['text']
@@ -182,8 +189,10 @@ def resolve_source_omissions(item,q,mod,extents):
  for i,sq in enumerate(item['exercise']['item_list']):
   if 'skipped' not in portable_plain(sq.get('answer',[])).lower() and not (omitted_whole and not sq.get('answer')):continue
   original_stem=parts[i][1] if parts and len(parts)==len(item['exercise']['item_list']) else q['stem']
-  proof=re.search(r'\b(?:prove|show)\s+(?:that\s+)?(.+)',original_stem,re.I|re.S)
-  if not proof:proof=re.search(r'\b(?:prove|show)\s+(?:that\s+)?(.+)',prefix,re.I|re.S)
+  # Declarative "the data show ..." is not an instruction to prove anything.
+  proof_pattern=r'(?:\bprove\s+(?:that\s+)?|\bshow\s+that\s+|(?:^|[.!?]\s+|\n)\s*(?:\([a-f]\)\s*)?show\s+)(.+)'
+  proof=re.search(proof_pattern,original_stem,re.I|re.S)
+  if not proof:proof=re.search(proof_pattern,prefix,re.I|re.S)
   if proof:
    target=re.split(r'\.\s|\n(?:Find|Calculate)',proof[1],1)[0].strip().rstrip('.')
    sq['answer']=render_source(target,mod,extents,f"{item['id']}_proof_target{i}")
@@ -321,23 +330,28 @@ def main():
     crop=manual_crops.get(it['id'])
     if crop and crop['source_key']==canonical['key'] and (WS/mod/'figures'/crop['file']).exists():
      # Replace only the shared illustration; preserve all subquestion/answer assets.
-     if crop.get('placement')=='subquestion_figures':
+     if crop.get('placement')=='subquestion_panel':
+      part=it['exercise']['item_list'][crop['sub_index']]
+      part['text']=[block for block in part['text'] if not any(child.get('_type')=='image' for child in block.get('children',[]))]
+      part['text'].extend(text_to_pt('',it['id']+'_verified_panel',figure={'file':crop['file'],'width':crop['width']},fig_url_prefix=f'/workspaces/{BOOK}/{mod}/figures'))
+     elif crop.get('placement')=='subquestion_figures':
       for part in crop['parts']:
        it['exercise']['item_list'][part['sub_index']]['text'].extend(text_to_pt('',it['id']+'_verified_part'+str(part['sub_index']),figure={'file':part['file'],'width':part['width']},fig_url_prefix=f'/workspaces/{BOOK}/{mod}/figures'))
      elif crop.get('placement')=='replace_image':
-      original=hashlib.md5(crop['replaces'].encode('utf-8')).hexdigest()[:12]+Path(crop['replaces']).suffix
-      replacements=[0]
-      def replace_image(node):
-       if isinstance(node,dict):
-        if node.get('_type')=='image' and node.get('src','').endswith('/'+original):
-         node['src']=f'/workspaces/{BOOK}/{mod}/figures/'+crop['file']
-         node['_local_file']=crop['file'];node['caption']=crop['file']
-         node['width']=crop['width'];node.setdefault('styles',{})['width']=crop['width'];replacements[0]+=1
-        for value in node.values():replace_image(value)
-       elif isinstance(node,list):
-        for value in node:replace_image(value)
-      replace_image(it)
-      if not replacements[0]:raise ValueError('Verified replacement image was not found: '+it['id'])
+      for part in crop.get('parts',[crop]):
+       original=hashlib.md5(part['replaces'].encode('utf-8')).hexdigest()[:12]+Path(part['replaces']).suffix
+       replacements=[0]
+       def replace_image(node):
+        if isinstance(node,dict):
+         if node.get('_type')=='image' and node.get('src','').endswith('/'+original):
+          node['src']=f'/workspaces/{BOOK}/{mod}/figures/'+part['file']
+          node['_local_file']=part['file'];node['caption']=part['file']
+          node['width']=part['width'];node.setdefault('styles',{})['width']=part['width'];replacements[0]+=1
+         for value in node.values():replace_image(value)
+        elif isinstance(node,list):
+         for value in node:replace_image(value)
+       replace_image(it)
+       if not replacements[0]:raise ValueError('Verified replacement image was not found: '+it['id']+' / '+part['replaces'])
      elif crop.get('placement')=='stem':
       if len(it['exercise']['item_list'])!=1:raise ValueError('Whole-stem crop requires one subquestion: '+it['id'])
       it['content']=[]
@@ -382,5 +396,7 @@ def main():
  ds={**datasets[0],'id':BOOK+'_full','label':name+' · 全套草稿','itemsUrl':f'/workspaces/{BOOK}/full_book_items.json','count':len(allitems),'shortLabel':'全套草稿'}
  register_book_manifest(book_id=BOOK,title=name,source_pdf_rel=cfg['base_dir'],subject_name='必修数学',default_dataset=ds,chapter_datasets=datasets,total_pages=sum(x['totalPages'] for x in datasets),question_count=len(allitems),subquestion_count=total_sub,figure_count=len(list(WS.glob('*/figures/*'))),chapter_count=len(tree),build_id=build,series=cfg['series'],category='教师资源')
  print('Review draft:',len(allitems),'questions,',total_sub,'parts. Gates:',dict(counts),'Parse errors:',len(issues))
-if __name__=='__main__':main()
+if __name__=='__main__':
+ if '--crops-only' in sys.argv:regenerate_verified_crops(load(ROOT/'books/2A_TR/figure_crops.json'))
+ else:main()
 

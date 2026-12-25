@@ -113,6 +113,138 @@
         "after": "(b)\tIn △BCD and △EDC,",
         "provenance": "AI compared original p105: object is the vertical rule separating proof statements and reasons, not an illustration. Removing the layout-only divider restores the leading (b) subpart marker."
       }
+    ],
+    "dse_ws_008_2A_Ch04_DSEWS_Sol_E": [
+      {
+        "index": 269,
+        "before": "[[IMG:vector_b47cef9939a7a89e5a.png]]\t(c)\t\tThe average speed of Ken\t=$\\frac{10-4}{1.5}$km/h\t1M",
+        "after": "(c)\t\tThe average speed of Ken\t=$\\frac{10-4}{1.5}$km/h\t1M",
+        "provenance": "AI inspected original DSE worksheet p76: this is the right-hand scoring bracket linking two alternative average-speed marking points, not a mathematical illustration. Removing its prefix also restores the original (c) analysis boundary; either one is scoring guidance."
+      },
+      {
+        "index": 270,
+        "before": "= 4 km/h\teither one",
+        "after": "= 4 km/h",
+        "provenance": "AI inspected original DSE worksheet p76: this is the right-hand scoring bracket linking two alternative average-speed marking points, not a mathematical illustration. Removing its prefix also restores the original (c) analysis boundary; either one is scoring guidance."
+      }
+    ],
+    "lesson_ws_036_LessonWS_Boosting_2A_Ch02_2_1_Sol_E": [
+      {
+        "index": 196,
+        "before": "Find the values of c and k.",
+        "after": "(a)\tFind the values of c and k.",
+        "provenance": "AI viewed original Lesson Worksheets p458: this line has the auto-numbered (a) label absent in the extracted XML text. Restoring it separates original parts (a) and (b). The (b)(i) table on p459 is preserved as labels followed by its data table."
+      }
+    ],
+    "qb_032_QB_2A_Ch06_6_1_E": [
+      {
+        "index": 285,
+        "before": "x =[[IMG:QB_2A_Ch06_6.1_E__image57.wmf.png]]\t\t\t\t\t\t1A",
+        "after": "x =$9$\t\t\t\t\t\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 287,
+        "before": "y =[[IMG:QB_2A_Ch06_6.1_E__image58.wmf.png]]\t\t\t\t\t1A",
+        "after": "y =$72^\\circ$\t\t\t\t\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 428,
+        "before": "a =[[IMG:QB_2A_Ch06_6.1_E__image108.wmf.png]]\t\t\t\t\t1A",
+        "after": "a =$15$\t\t\t\t\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 433,
+        "before": "c\t=[[IMG:QB_2A_Ch06_6.1_E__image109.wmf.png]]\t1A",
+        "after": "c\t=$41^\\circ$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 442,
+        "before": "a\t=[[IMG:QB_2A_Ch06_6.1_E__image112.wmf.png]]\t1A",
+        "after": "a\t=$6$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 447,
+        "before": "b\t=[[IMG:QB_2A_Ch06_6.1_E__image113.wmf.png]]\t1A",
+        "after": "b\t=$25^\\circ$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 458,
+        "before": "∠C\t=[[IMG:QB_2A_Ch06_6.1_E__image116.wmf.png]]\t1A",
+        "after": "∠C\t=$38^\\circ$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 460,
+        "before": "DF =[[IMG:QB_2A_Ch06_6.1_E__image117.wmf.png]]\t\t\t\t\t1A",
+        "after": "DF =$15$\t\t\t\t\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 661,
+        "before": "m\t=[[IMG:QB_2A_Ch06_6.1_E__image158.wmf.png]]\t1A",
+        "after": "m\t=$6$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 666,
+        "before": "n\t=[[IMG:QB_2A_Ch06_6.1_E__image159.wmf.png]]\t1A",
+        "after": "n\t=$45^\\circ$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 677,
+        "before": "r\t=[[IMG:QB_2A_Ch06_6.1_E__image162.wmf.png]]\t1A",
+        "after": "r\t=$2$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 683,
+        "before": "s\t=[[IMG:QB_2A_Ch06_6.1_E__image163.wmf.png]]\t1A",
+        "after": "s\t=$39^\\circ$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 733,
+        "before": "∠SQR\t=[[IMG:QB_2A_Ch06_6.1_E__image168.wmf.png]]\t1A",
+        "after": "∠SQR\t=$28^\\circ$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      },
+      {
+        "index": 737,
+        "before": "∠QTR\t=[[IMG:QB_2A_Ch06_6.1_E__image169.wmf.png]]\t1A",
+        "after": "∠QTR\t=$124^\\circ$\t1A",
+        "provenance": "AI opened individual original WMF preview and original PDF solution pages 1267, 1273-1274, 1281, 1283: exact underlined numeric result restored as inline math; scoring underline excluded."
+      }
+    ],
+    "further_practice_049_FurtherPractice_Basic_2A_Ch06_6_3_Sol_E": [
+      {
+        "index": 19,
+        "before": "2.\tThe figure shows two triangles [[IMG:FurtherPractice_Basic_2A_Ch06_6.3_Sol_E__image4.png]]△ABC and [[IMG:FurtherPractice_Basic_2A_Ch06_6.3_Sol_E__image4.png]]△DEF.",
+        "after": "2.\tThe figure shows two triangles △ABC and △DEF.",
+        "provenance": "AI opened the tiny triangle bitmap and original solution p519-520: redundant triangle-symbol image preceding an existing triangle character, not a figure. Retain the original △ABC/△DEF notation."
+      }
+    ],
+    "lesson_ws_089_LessonWS_Basic_2A_Ch06_6_1_Sol_E": [
+      {
+        "index": 48,
+        "before": "[[IMG:LessonWS_Basic_2A_Ch06_6.1_Sol_E__image13.png]][[IMG:LessonWS_Basic_2A_Ch06_6.1_Sol_E__image13.png]]",
+        "after": "[[IMG:LessonWS_Basic_2A_Ch06_6.1_Sol_E__image13.png]]",
+        "provenance": "AI opened original question p978 and solution p1029 (one combined triangle panel), or original Further Practice p471 (printed congruence ≅); remove duplicate panel / restore exact original symbol."
+      }
+    ],
+    "further_practice_047_FurtherPractice_Basic_2A_Ch06_6_1_Sol_E": [
+      {
+        "index": 175,
+        "before": "15.\tIn the figure, △ABC @ △ADC.",
+        "after": "15.\tIn the figure, △ABC ≅ △ADC.",
+        "provenance": "AI opened original question p978 and solution p1029 (one combined triangle panel), or original Further Practice p471 (printed congruence ≅); remove duplicate panel / restore exact original symbol."
+      }
     ]
   },
   "items": {

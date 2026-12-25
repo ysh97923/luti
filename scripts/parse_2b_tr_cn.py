@@ -66,6 +66,7 @@ DECORATIVE_MD5_BLACKLIST = {
     "ac7d6d53bf71", "76cceb29d661",  # orange exclamation badge
     "750dd028b06c", "4fb2244dce81",  # black pushpin
     "7c3d7a383646", "1f4b7618e757",  # QR video player frame
+    "9515edae7470",  # "NF" publisher badge (visual QA 2B_TR_CN exam_01 #19)
 }
 
 PUA_MAP = {

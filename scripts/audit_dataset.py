@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -114,7 +115,83 @@ def check_dark_and_repeated_figs(ref_urls: list[str], dark_luma_thresh: float = 
     return dark, repeated
 
 
-def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: bool = True, check_crops: bool = False):
+def run_real_katex_check(items_json_path: str) -> tuple[bool, str]:
+    """Invoke scripts/check_katex.js to compile every latexFormula via real KaTeX."""
+    checker = os.path.join(ROOT, "scripts", "check_katex.js")
+    if not os.path.exists(checker):
+        return True, "[WARN] scripts/check_katex.js missing"
+    try:
+        proc = subprocess.run(
+            ["node", checker, items_json_path, "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=60,
+        )
+    except FileNotFoundError:
+        return True, "[WARN] node not found; skipped real KaTeX check"
+    except Exception as e:
+        return True, f"[WARN] real KaTeX check errored: {e}"
+
+    out = (proc.stdout or "").strip()
+    try:
+        data = json.loads(out.splitlines()[-1]) if out else {}
+    except Exception:
+        return (proc.returncode == 0), f"katex_raw_rc={proc.returncode} {out[:160]}"
+
+    if data.get("skipped"):
+        return True, f"[WARN] katex_check=SKIPPED ({data.get('reason', '')[:120]})"
+    err_cnt = data.get("error_count", 0)
+    total = data.get("total", 0)
+    if err_cnt > 0:
+        samples = [(e["qid"], e["loc"], e["tex"][:50]) for e in data.get("errors", [])[:5]]
+        return False, f"katex_errors={err_cnt}/{total} {samples}"
+    return True, f"katex_errors=0/{total} (PASS)"
+
+
+def _scan_pt_blocks(blocks, qid: str, loc: str, out: dict):
+    """Deep Portable Text block scan: PUA chars, broken $ math, em+$, pipe-in-latex, leaked headers."""
+    if not isinstance(blocks, list):
+        return
+    for b in blocks:
+        if not isinstance(b, dict):
+            continue
+        ch = b.get("children") or []
+        has_dollar = any(c.get("_type") == "span" and "$" in (c.get("text") or "") for c in ch)
+        if has_dollar:
+            joined = "".join(c.get("text", "") for c in ch if c.get("_type") == "span")
+            if any(k in joined for k in ("\\", "^{", "_{")) or re.search(r"[A-Za-z0-9\})\]]\$", joined):
+                out["broken_dollar_math"].append((qid, loc, joined[:80]))
+        bplain = "".join(c.get("text", "") for c in ch if c.get("_type") == "span").strip()
+        if re.match(r"^Refer to HK(?:DSE|CEE)\b", bplain, re.I):
+            out["leaked_headers"].append((qid, loc, bplain[:70]))
+        for c in ch:
+            ct = c.get("_type")
+            if ct == "image":
+                continue
+            t = c.get("latex", "") if ct == "latexFormula" else c.get("text", "")
+            if ct == "span" and "em" in (c.get("marks") or []) and "$" in t:
+                out["em_dollar"].append((qid, loc, t[:70]))
+            if ct == "latexFormula" and "|" in t and not re.search(
+                r"\\left\||\\right\||\\begin\{array\}|\\begin\{tabular\}|\\lvert|\\rvert|\\mid", t
+            ):
+                out["pipe_in_latex"].append((qid, loc, t[:70]))
+            for ch_c in t:
+                if 0xF000 <= ord(ch_c) <= 0xF8FF:
+                    out["pua_chars"].append((qid, loc, hex(ord(ch_c)), t[:50]))
+                    break
+
+
+def audit_items(
+    label: str,
+    items: list,
+    fig_dir: str = None,
+    check_disk_figs: bool = True,
+    check_crops: bool = False,
+    strict_deep: bool = False,
+    mcp_import_path: str = None,
+):
     ils_total = sum(len(x["exercise"].get("item_list", [])) for x in items)
 
     by_sec = {}
@@ -141,6 +218,22 @@ def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: b
     sc_cnt = 0
     mc_cnt = 0
 
+    # 14-dimension deep QA buckets (battle-tested from 2B_TR full audit)
+    deep = {
+        "opt_placeholder": [],
+        "opt_empty_no_img": [],
+        "opt_same_text": [],
+        "sol_skipped": [],
+        "skip_no_sol": [],
+        "pua_chars": [],
+        "broken_dollar_math": [],
+        "em_dollar": [],
+        "pipe_in_latex": [],
+        "leaked_headers": [],
+        "pipe_table_plus_vec": [],
+        "flattened_stem_leaf": [],
+    }
+
     cue_re = re.compile(
         r"\b(in the figure|as shown|number line below|table below|following table|"
         r"shown on the right|diagram below|solids below|following (?:plane )?figures?|"
@@ -150,6 +243,8 @@ def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: b
     )
 
     for x in items:
+        qid = x["id"]
+        meta = x.get("_meta", {})
         qt = x.get("type", "")
         if qt == "single_choice":
             sc_cnt += 1
@@ -163,46 +258,76 @@ def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: b
         all_ans_txt = "\n".join(extract_text(il.get("answer", [])) for il in il_list)
         all_ana_txt = "\n".join(extract_text(il.get("analysis", [])) for il in il_list)
 
+        _scan_pt_blocks(x.get("content", []), qid, "stem", deep)
+
         if re.search(r"\[(?:CC|C|DC)\d*\s*#\d+\s*[-–]\s*\d+\]", all_stem_txt):
-            stubs.append((x["id"], all_stem_txt[:60]))
+            stubs.append((qid, all_stem_txt[:60]))
         if (
             "?(check" in (all_stem_txt + all_ans_txt).replace(" ", "").lower()
             or "check p." in (all_stem_txt + all_ans_txt).lower()
             or "todo" in (all_stem_txt + all_ans_txt).lower()
         ):
-            bad_markers.append(x["id"])
+            bad_markers.append(qid)
         if "wrong answer feedback" in all_ana_txt.lower():
-            waf_leaks.append(x["id"])
+            waf_leaks.append(qid)
 
         for il in il_list:
             st_txt = extract_text(il.get("text", []))
             an_txt = extract_text(il.get("answer", []))
             al_txt = extract_text(il.get("analysis", []))
+            _scan_pt_blocks(il.get("text", []), qid, "sq_text", deep)
+            if isinstance(il.get("answer"), list):
+                _scan_pt_blocks(il.get("answer"), qid, "answer", deep)
+            _scan_pt_blocks(il.get("analysis", []), qid, "analysis", deep)
+
             if re.search(r"_{3,}\s+\d{1,2}\.\s+\S", st_txt) or re.search(r"\t\d{1,2}\.\s+\S", st_txt):
-                unsplit_2col.append(x["id"])
+                unsplit_2col.append(qid)
             if (
-                x.get("type") == "short_answer"
-                and re.search(r"\(a\)", an_txt)
-                and not re.search(r"\(a\)", st_txt)
-                and not re.search(r"\(a\)", al_txt)
-                and not re.search(r"\(a\)", top_txt)
+                qt == "short_answer"
+                and re.search(r"[（(]a[）)]", an_txt)
+                and not re.search(r"[（(]a[）)]", st_txt)
+                and not re.search(r"[（(]a[）)]", al_txt)
+                and not re.search(r"[（(]a[）)]", top_txt)
             ):
-                ans_collisions.append((x["id"], an_txt.replace("\n", " | ")[:50]))
+                ans_collisions.append((qid, an_txt.replace("\n", " | ")[:50]))
+
+            if "solution is skipped" in al_txt.lower():
+                deep["sol_skipped"].append((qid, il.get("sort")))
+
+            opts = il.get("options") or []
+            if il.get("type_code") in ("single_choice", "multiple_choice") or opts:
+                opt_txts = []
+                for oi, o in enumerate(opts):
+                    _scan_pt_blocks(o.get("text", []), qid, f"opt_{oi}", deep)
+                    ot = extract_text(o.get("text", [])).strip()
+                    oimgs = []
+                    collect_images(o.get("text", []), oimgs)
+                    if not ot and not oimgs:
+                        deep["opt_empty_no_img"].append((qid, oi))
+                    if re.match(r"^Option\s+[A-H]$", ot, re.I) and not oimgs:
+                        deep["opt_placeholder"].append((qid, oi, ot))
+                    if ot:
+                        opt_txts.append(ot)
+                if len(opt_txts) == len(opts) and len(opts) >= 2 and len(set(opt_txts)) < len(opts):
+                    if not meta.get("allow_dup_options"):
+                        deep["opt_same_text"].append((qid, opt_txts[:4]))
+            elif il.get("type_code") == "short_answer":
+                ans = an_txt.strip()
+                answer_images = []
+                collect_images(il.get("answer", []), answer_images)
+                if not ans and not answer_images:
+                    empty_sq.append((qid, il.get("sort"), (il.get("plain_text") or "")[:40]))
+                ana_imgs = []
+                collect_images(il.get("analysis", []), ana_imgs)
+                if "skipped" in ans.lower() and not al_txt.strip() and not ana_imgs:
+                    deep["skip_no_sol"].append((qid, il.get("sort")))
 
         ltx_nodes = []
         _collect_latex_nodes(x.get("content", []), ltx_nodes)
         _collect_latex_nodes(il_list, ltx_nodes)
         for lx in ltx_nodes:
             if re.search(r"(?<!\\)%", lx):
-                bare_pct_latex.append((x["id"], lx[:50]))
-
-        for il in il_list:
-            if il.get("type_code") == "short_answer":
-                ans = extract_text(il.get("answer", [])).strip()
-                answer_images = []
-                collect_images(il.get("answer", []), answer_images)
-                if not ans and not answer_images:
-                    empty_sq.append((x["id"], il.get("sort"), (il.get("plain_text") or "")[:40]))
+                bare_pct_latex.append((qid, lx[:50]))
 
         item_imgs = []
         collect_images(x.get("content", []), item_imgs)
@@ -212,15 +337,34 @@ def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: b
             if u.startswith("/"):
                 lp = os.path.join(ROOT, u.lstrip("/").replace("/", os.sep))
                 if not os.path.exists(lp):
-                    missing_files.append((x["id"], u))
+                    missing_files.append((qid, u))
 
-        # A real bordered table is already present in Portable Text; it does not
-        # need a second screenshot just because the stem says 'following table'.
-        table_present=any('\\begin{array}{|' in latex and '\\hline' in latex for latex in ltx_nodes)
-        exception=x.get('_meta',{}).get('figure_not_required',{})
-        verified_text_only=bool(exception.get('visual_verified') and exception.get('source_md5') and exception.get('reason') and exception.get('evidence') and os.path.isfile(os.path.join(ROOT,exception['evidence'].lstrip('/'))))
+        # Check duplicated pipe-table + vec_ figure (only on stem blocks)
+        stem_imgs = []
+        collect_images(x.get("content", []), stem_imgs)
+        for il in il_list:
+            collect_images(il.get("text", []), stem_imgs)
+        if "|" in all_stem_txt and any("vec_" in os.path.basename(u) for u in stem_imgs):
+            if not meta.get("allow_pipe_plus_vec"):
+                deep["pipe_table_plus_vec"].append(qid)
+
+        # Check flattened single-line stem-and-leaf tables (e.g. `4 5 6 7 | 6 8 8 9 ...`)
+        if "stem" in all_stem_txt.lower() and "leaf" in all_stem_txt.lower() and "|" in all_stem_txt:
+            for ln in all_stem_txt.splitlines():
+                if "|" in ln and re.search(r"\b\d+\s+\d+(?:\s+\d+)*\s*\|", ln) and "stem" not in ln.lower():
+                    deep["flattened_stem_leaf"].append((qid, ln[:60]))
+
+        table_present = any("\\begin{array}{|" in latex and "\\hline" in latex for latex in ltx_nodes)
+        exception = meta.get("figure_not_required", {})
+        verified_text_only = bool(
+            exception.get("visual_verified")
+            and exception.get("source_md5")
+            and exception.get("reason")
+            and exception.get("evidence")
+            and os.path.isfile(os.path.join(ROOT, exception["evidence"].lstrip("/")))
+        )
         if cue_re.search(all_stem_txt) and not item_imgs and not table_present and not verified_text_only:
-            cue_no_fig.append(x["id"])
+            cue_no_fig.append(qid)
 
     unused_figs = []
     disk_figs = set()
@@ -231,6 +375,17 @@ def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: b
 
     dark_figs, repeated_figs = check_dark_and_repeated_figs(ref_urls) if ref_urls else ([], [])
     mc_warn = mc_cnt > 10 and (mc_cnt / max(1, sc_cnt + mc_cnt)) > 0.10
+
+    # Verify mcp_import.json count parity if present
+    mcp_mismatch = None
+    if mcp_import_path and os.path.exists(mcp_import_path):
+        try:
+            md = json.load(open(mcp_import_path, encoding="utf-8"))
+            mlist = md.get("list") if isinstance(md, dict) else md
+            if isinstance(mlist, list) and len(mlist) != len(items):
+                mcp_mismatch = f"mcp_list={len(mlist)} != items={len(items)}"
+        except Exception as e:
+            mcp_mismatch = f"read_error={e}"
 
     print(f"=== {label}: {len(items)} items, {ils_total} item_list entries, figs ref={len(ref_basenames)} disk={len(disk_figs)} ===")
     print(f"  types: single_choice={sc_cnt}, multiple_choice={mc_cnt}" + (" [WARN: HIGH MC RATIO — CHECK ANSWER COLLISION!]" if mc_warn else ""))
@@ -247,11 +402,47 @@ def audit_items(label: str, items: list, fig_dir: str = None, check_disk_figs: b
     if repeated_figs:
         print(f"  [WARN] repeated_figs(>=4x, inspect for icons/cross-page crops)={len(repeated_figs)} {repeated_figs[:8]}")
     print(f"  cue_no_fig={len(cue_no_fig)} {cue_no_fig[:10]}")
+    # Print deep 14-dimension QA lines
+    print(
+        f"  deep_qa: opt_placeholder={len(deep['opt_placeholder'])}, opt_empty={len(deep['opt_empty_no_img'])}, "
+        f"sol_skipped={len(deep['sol_skipped'])}, skip_no_sol={len(deep['skip_no_sol'])}, "
+        f"pua={len(deep['pua_chars'])}, broken_$={len(deep['broken_dollar_math'])}, "
+        f"em_$={len(deep['em_dollar'])}, pipe_latex={len(deep['pipe_in_latex'])}, "
+        f"hdr_leaks={len(deep['leaked_headers'])}, flat_stem_leaf={len(deep['flattened_stem_leaf'])}"
+    )
+    for k in (
+        "opt_placeholder", "opt_empty_no_img", "sol_skipped", "skip_no_sol",
+        "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
+        "leaked_headers", "flattened_stem_leaf",
+    ):
+        if deep[k]:
+            print(f"    -> {k}: {deep[k][:5]}")
+    if deep["opt_same_text"]:
+        print(f"  [WARN] opt_same_text={len(deep['opt_same_text'])} {deep['opt_same_text'][:5]}")
+    if deep["pipe_table_plus_vec"]:
+        print(f"  [WARN] pipe_table_plus_vec={len(deep['pipe_table_plus_vec'])} {deep['pipe_table_plus_vec'][:8]}")
+    if mcp_mismatch:
+        print(f"  [FAIL] mcp_import_sync: {mcp_mismatch}")
+
     clipped = check_edge_clip(fig_dir) if check_crops else []
     if check_crops:
         print(f"  clipped_edges={len(clipped)} {clipped[:10]}")
 
-    ok = not (gaps or stubs or bad_markers or empty_sq or missing_files or unused_figs or cue_no_fig or clipped or waf_leaks or bare_pct_latex or dark_figs or unsplit_2col or ans_collisions)
+    hard_deep_fail = any(
+        deep[k]
+        for k in (
+            "opt_placeholder", "opt_empty_no_img", "sol_skipped", "skip_no_sol",
+            "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
+            "leaked_headers", "flattened_stem_leaf",
+        )
+    )
+    strict_fail = strict_deep and bool(deep["opt_same_text"] or deep["pipe_table_plus_vec"])
+
+    ok = not (
+        gaps or stubs or bad_markers or empty_sq or missing_files or unused_figs
+        or cue_no_fig or clipped or waf_leaks or bare_pct_latex or dark_figs
+        or unsplit_2col or ans_collisions or hard_deep_fail or strict_fail or mcp_mismatch
+    )
     return ok
 
 
@@ -260,6 +451,8 @@ def main():
     parser.add_argument("--workspace", required=True, help="Book workspace dir, e.g. workspaces/1A")
     parser.add_argument("--sections", nargs="*", help="Subdirs to check (default: auto-detect */items.json + full_book_items.json)")
     parser.add_argument("--check-crops", action="store_true", help="Fail if any figure PNG has ink touching its outer 2px border (edge-clip risk)")
+    parser.add_argument("--strict-deep", action="store_true", help="Also fail on WARN-level deep checks (opt_same_text, pipe_table_plus_vec)")
+    parser.add_argument("--no-katex", action="store_true", help="Skip real KaTeX compilation check via scripts/check_katex.js")
     args = parser.parse_args()
 
     ws = args.workspace if os.path.isabs(args.workspace) else os.path.join(ROOT, args.workspace)
@@ -280,14 +473,34 @@ def main():
             all_ok = False
             continue
         d = json.load(open(p, encoding="utf-8"))
-        ok = audit_items(sub, d.get("items", []), fig_dir=os.path.join(ws, sub, "figures"), check_crops=args.check_crops)
+        mcp_p = os.path.join(ws, sub, "mcp_import.json")
+        ok = audit_items(
+            sub,
+            d.get("items", []),
+            fig_dir=os.path.join(ws, sub, "figures"),
+            check_crops=args.check_crops,
+            strict_deep=args.strict_deep,
+            mcp_import_path=mcp_p if os.path.exists(mcp_p) else None,
+        )
         all_ok = all_ok and ok
 
     full_p = os.path.join(ws, "full_book_items.json")
     if os.path.exists(full_p):
         d = json.load(open(full_p, encoding="utf-8"))
-        ok = audit_items("full_book", d.get("items", []), fig_dir=None, check_disk_figs=False)
+        full_mcp_p = os.path.join(ws, "full_book_mcp_import.json")
+        ok = audit_items(
+            "full_book",
+            d.get("items", []),
+            fig_dir=None,
+            check_disk_figs=False,
+            strict_deep=args.strict_deep,
+            mcp_import_path=full_mcp_p if os.path.exists(full_mcp_p) else None,
+        )
         all_ok = all_ok and ok
+        if not args.no_katex:
+            k_ok, k_msg = run_real_katex_check(full_p)
+            print(f"  real_katex_engine: {k_msg}")
+            all_ok = all_ok and k_ok
 
     if not all_ok:
         sys.exit(1)

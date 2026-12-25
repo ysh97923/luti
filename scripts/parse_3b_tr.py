@@ -84,7 +84,7 @@ def _normalize_3b_raw(s: str) -> str:
     # Also fix `y^{6}x-$^{9}` when minus sits right before `$^{`
     s = re.sub(r"(?<=[A-Za-z0-9)\]])\s*[-–−]\s*\$\^\{([^{}]+)\}\$", r"$^{-\1}$", s)
     # HKD currency outside inline math: e.g. `$1 000`, `$125.50`
-    s = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)\b(?![A-Za-z\\^{}_])", r"\\$\1", s)
+    s = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)(?!\d)(?!\.\d)(?=(?:\s|$|[,.;:!?)\]]|[×÷]))", r"\\$\1", s)
     return s
 
 

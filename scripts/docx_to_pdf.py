@@ -9,33 +9,21 @@ import argparse
 import concurrent.futures
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
+import zipfile
 import fitz
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def convert_docx_batch_word_com(pairs: list[tuple[str, str]], force: bool = False, _attempt: int = 0):
-    """
-    Convert [(docx_abs, pdf_abs), ...] using a single headless Microsoft Word COM
-    instance via PowerShell (zero extra Python dependencies required).
-    """
-    todo = [
-        (src, dst)
-        for src, dst in pairs
-        if force or not (os.path.exists(dst) and os.path.getsize(dst) > 1000)
-    ]
-    if not todo:
-        print(f"[docx_to_pdf] All {len(pairs)} PDFs already up-to-date.")
-        return
-
-    for _, dst in todo:
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-
+def _run_word_com_jobs(todo: list[tuple[str, str]], timeout_sec: int = 360) -> tuple[int, str, str]:
+    """Run a single headless Microsoft Word COM PowerShell batch with a timeout guard."""
     with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
         json.dump([{"src": s, "dst": d} for s, d in todo], tf, ensure_ascii=False)
         jobs_json = tf.name
@@ -54,12 +42,8 @@ try {
         $src = $j.src
         $dst = $j.dst
         Write-Output ("CONVERT: " + [System.IO.Path]::GetFileName($src))
-        # Open(FileName, ConfirmConversions, ReadOnly)
         $doc = $word.Documents.Open($src, $false, $true)
         try {
-            # ExportAsFixedFormat(OutputFileName, ExportFormat=17 wdExportFormatPDF, OpenAfterExport=$false,
-            #   OptimizeFor=0 print, Range=0 all, From=1, To=1, Item=0 docContent, IncludeDocProps=$true,
-            #   KeepIRM=$true, CreateBookmarks=1 headings, DocStructureTags=$true, BitmapMissingFonts=$true, UseISO19005_1=$false)
             $doc.ExportAsFixedFormat($dst, 17, $false, 0, 0, 1, 1, 0, $true, $true, 1, $true, $true, $false)
             if (-not (Test-Path -LiteralPath $dst)) {
                 throw ("Word returned without creating PDF: " + $dst)
@@ -80,32 +64,155 @@ try {
         ps_path = pf.name
 
     try:
-        print(f"[docx_to_pdf] Exporting {len(todo)} .docx files via Microsoft Word COM...")
         proc = subprocess.run(
             ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_path, jobs_json],
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
+            timeout=timeout_sec,
         )
-        if proc.stdout.strip():
-            for line in proc.stdout.strip().splitlines():
-                print("  " + line)
-        if proc.returncode != 0:
-            raise RuntimeError(f"Word COM export failed (rc={proc.returncode}):\n{proc.stderr}")
-        missing = [(src, dst) for src, dst in todo
-                   if not (os.path.isfile(dst) and os.path.getsize(dst) > 1000)]
-        if missing:
-            if _attempt >= 2:
-                raise RuntimeError(f"Word PDF outputs missing after retries: {[dst for _, dst in missing]}")
-            print(f"[docx_to_pdf] Retrying {len(missing)} missing PDF outputs", flush=True)
-            convert_docx_batch_word_com(missing, _attempt=_attempt + 1)
+        return proc.returncode, proc.stdout or "", proc.stderr or ""
+    except subprocess.TimeoutExpired as e:
+        return -1, (e.stdout.decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")), f"Word COM timed out after {timeout_sec}s"
     finally:
         for p in (jobs_json, ps_path):
             try:
                 os.remove(p)
             except OSError:
                 pass
+
+
+def export_docx_chunked_word_com(src_docx: str, dst_pdf: str, chunk_size: int = 80, per_chunk_timeout: int = 180):
+    """
+    Lossless fallback for massive vector-heavy `.docx` files (e.g. >1000 v:shape elements)
+    that crash or hang Word COM when exported in one shot. Splits `<w:body>` top-level
+    elements into clean XML chunks preserving `<w:sectPr>` and all media/styles/rels,
+    exports each chunk via Word COM, and merges the chunk PDFs losslessly via PyMuPDF.
+    """
+    print(f"[docx_to_pdf] Falling back to XML chunk-export for heavy DOCX: {os.path.basename(src_docx)}", flush=True)
+    with zipfile.ZipFile(src_docx, "r") as zin:
+        raw_xml = zin.read("word/document.xml").decode("utf-8")
+        other_entries = [(info, zin.read(info.filename)) for info in zin.infolist() if info.filename != "word/document.xml"]
+
+    # Register every original xmlns prefix so ElementTree serializes 100% Word-compatible XML
+    for prefix, uri in re.findall(r'xmlns:([A-Za-z0-9_.-]+)="([^"]+)"', raw_xml[:8000]):
+        try:
+            ET.register_namespace(prefix, uri)
+        except Exception:
+            pass
+    m_def = re.search(r'\sxmlns="([^"]+)"', raw_xml[:4000])
+    if m_def:
+        ET.register_namespace("", m_def.group(1))
+
+    root = ET.fromstring(raw_xml.encode("utf-8"))
+    w_ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    body = root.find(f"{w_ns}body")
+    if body is None:
+        raise RuntimeError(f"No <w:body> found in {src_docx}")
+
+    children = list(body)
+    sect_pr = None
+    if children and children[-1].tag == f"{w_ns}sectPr":
+        sect_pr = children.pop()
+
+    if not children:
+        raise RuntimeError(f"Empty <w:body> in {src_docx}")
+
+    tmp_dir = tempfile.mkdtemp(prefix="docx_chunk_")
+    chunk_pdfs = []
+    try:
+        chunks = [children[i : i + chunk_size] for i in range(0, len(children), chunk_size)]
+        print(f"  Splitting {len(children)} body elements into {len(chunks)} chunks (size={chunk_size})...", flush=True)
+        for ci, elem_slice in enumerate(chunks, start=1):
+            # Rebuild <w:body> with only this slice + original <w:sectPr>
+            for child in list(body):
+                body.remove(child)
+            for el in elem_slice:
+                body.append(el)
+            if sect_pr is not None:
+                body.append(sect_pr)
+
+            chunk_xml = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+            c_docx = os.path.join(tmp_dir, f"chunk_{ci:03d}.docx")
+            c_pdf = os.path.join(tmp_dir, f"chunk_{ci:03d}.pdf")
+            with zipfile.ZipFile(c_docx, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+                for info, payload in other_entries:
+                    zout.writestr(info, payload)
+                zout.writestr("word/document.xml", chunk_xml)
+
+            rc, out, err = _run_word_com_jobs([(c_docx, c_pdf)], timeout_sec=per_chunk_timeout)
+            if rc != 0 or not (os.path.isfile(c_pdf) and os.path.getsize(c_pdf) > 500):
+                # Bisect once more if a single chunk is still too dense
+                if len(elem_slice) > 12:
+                    sub_pdf = os.path.join(tmp_dir, f"chunk_{ci:03d}_bisect.pdf")
+                    export_docx_chunked_word_com(c_docx, sub_pdf, chunk_size=max(10, len(elem_slice) // 2), per_chunk_timeout=per_chunk_timeout)
+                    chunk_pdfs.append(sub_pdf)
+                else:
+                    raise RuntimeError(f"Chunk {ci}/{len(chunks)} failed for {src_docx} (rc={rc}): {err}")
+            else:
+                chunk_pdfs.append(c_pdf)
+
+        os.makedirs(os.path.dirname(dst_pdf), exist_ok=True)
+        merged = fitz.open()
+        for cp in chunk_pdfs:
+            sd = fitz.open(cp)
+            merged.insert_pdf(sd)
+            sd.close()
+        total_p = len(merged)
+        merged.save(dst_pdf, garbage=3, deflate=True)
+        merged.close()
+        print(f"  [chunk-export OK] {os.path.basename(src_docx)} -> {total_p} pages merged into {os.path.basename(dst_pdf)}", flush=True)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def convert_docx_batch_word_com(pairs: list[tuple[str, str]], force: bool = False, _attempt: int = 0):
+    """
+    Convert [(docx_abs, pdf_abs), ...] using a single headless Microsoft Word COM
+    instance via PowerShell, with automatic single-file isolation and lossless XML
+    chunk-export fallback when a vector-heavy `.docx` crashes or hangs Word COM.
+    """
+    todo = [
+        (src, dst)
+        for src, dst in pairs
+        if force or not (os.path.exists(dst) and os.path.getsize(dst) > 1000)
+    ]
+    if not todo:
+        print(f"[docx_to_pdf] All {len(pairs)} PDFs already up-to-date.")
+        return
+
+    for _, dst in todo:
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+
+    print(f"[docx_to_pdf] Exporting {len(todo)} .docx files via Microsoft Word COM...")
+    batch_timeout = max(240, len(todo) * 60)
+    rc, stdout, stderr = _run_word_com_jobs(todo, timeout_sec=batch_timeout)
+    if stdout.strip():
+        for line in stdout.strip().splitlines():
+            print("  " + line)
+
+    missing = [
+        (src, dst)
+        for src, dst in todo
+        if not (os.path.isfile(dst) and os.path.getsize(dst) > 1000)
+    ]
+
+    if rc != 0 or missing:
+        if len(missing) > 1 and _attempt < 2:
+            print(f"[docx_to_pdf] Batch had {len(missing)} missing/failed outputs (rc={rc}); isolating per file...", flush=True)
+            for s, d in missing:
+                convert_docx_batch_word_com([(s, d)], force=True, _attempt=_attempt + 1)
+            return
+        if len(missing) == 1:
+            s, d = missing[0]
+            if _attempt < 1:
+                print(f"[docx_to_pdf] Retrying single file once before chunk-export: {os.path.basename(s)}", flush=True)
+                convert_docx_batch_word_com([(s, d)], force=True, _attempt=_attempt + 1)
+                return
+            export_docx_chunked_word_com(s, d)
+            return
+        raise RuntimeError(f"Word COM export failed (rc={rc}):\n{stderr}")
 
 
 def convert_docx_batch_libreoffice(pairs: list[tuple[str, str]], soffice: str, force: bool = False):

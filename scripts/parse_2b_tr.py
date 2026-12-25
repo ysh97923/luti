@@ -59,12 +59,19 @@ def _normalize_2b_raw(s: str) -> str:
     """Fix 2B-specific Symbol glyphs, arc [[CHECK]] tokens, and left-brace systems."""
     if not s:
         return ""
-    # Private-use / Symbol glyphs
+    # Private-use / Symbol / Wingdings glyphs
     s = s.replace("\uf07e", "∼").replace("\uf0a2", "'").replace("\u2032", "'").replace("\u2033", "''")
     s = s.replace("\uf0ae", "→").replace("\uf0e8", "⇒").replace("\uf0b0", "°")
     s = s.replace("\uf0d0", "∠").replace("\uf044", "△").replace("\uf05c", "∴").replace("\uf027", "'")
     s = s.replace("\uf02d", "-").replace("\uf03d", "=").replace("\uf0b4", "×").replace("\uf0b8", "÷")
     s = s.replace("\uf0bb", "≈").replace("\uf040", "≅").replace("\uf05e", "⊥").replace("\uf02f", "/")
+    s = s.replace("\uf031\uf04d", "")  # PUA `1M` marking scheme token
+    s = s.replace("\uf034\uf035", "45")
+    s = s.replace("\uf0d7", "×").replace("\uf066", "φ").replace("\uf0b7", "•")
+    s = s.replace("\uf0fc", "✓").replace("\uf0ba", "≡").replace("\uf0fb", "✗")
+    s = s.replace("\uf029", ")").replace("\uf051", "∵").replace("\uf02e", ".").replace("\uf05d", "]")
+    for _i, _ch in enumerate("①②③④⑤⑥⑦"):
+        s = s.replace(chr(0xF08C + _i), _ch)
     # Arc notation inside fractions or standalone: `$AB ⌢$[[CHECK]]` and `BC ⌢`
     s = re.sub(
         r"\$\s*([A-Za-z0-9'’ ]{1,8}?)\s*⌢\s*\$\s*\[\[CHECK\]\]",
@@ -94,8 +101,19 @@ def _normalize_2b_raw(s: str) -> str:
     # - LessonWS Basic 11.1 Sol Q14 (p350): empty spacing / arrow right before `∠POQ = 50°`
     s = s.replace("[[EQ_CHECK:oleObject1.bin]]", "________")
     s = s.replace("[[EQ_CHECK:oleObject45.bin]]", "")
-    # HKD currency outside inline math: e.g. `$1 000`, `$125.50`
-    s = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)\b(?![A-Za-z\\^{}_])", r"\\$\1", s)
+    # HKD currency outside inline math: e.g. `$1 000`, `$125.50`, `($)`
+    # Never break valid inline math like `$9.3\times 10^{7}$` or `$5(2^{k})+...$`!
+    s = re.sub(r"\(\$\)", r"(\\$)", s)
+    def _esc_currency(m):
+        # Peek ahead on the same line: if there's an unescaped closing `$` and math syntax between, keep as math!
+        rest = m.string[m.start() + 1:].split("\n", 1)[0]
+        nxt = rest.find("$")
+        if nxt != -1:
+            inner = rest[:nxt]
+            if any(tok in inner for tok in ("\\", "^{", "_{", "(", ")", "+", "=", "^", "_")):
+                return m.group(0)
+        return r"\$" + m.group(1)
+    s = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)(?![A-Za-z\\^{}_(0-9.])", _esc_currency, s)
     return s
 
 
@@ -142,10 +160,14 @@ def clean_text_2b(s: str, strip_underline: bool = False) -> tuple[str, list[str]
     # Wrap multi-word phrases inside \frac{...} cleanly so KaTeX keeps spaces
     txt = txt.replace("Area of \\Delta", "\\text{Area of }\\triangle ")
     txt = txt.replace("Area of ", "\\text{Area of }") if "\\frac{Area of " in txt else txt
-    # Remove any leaked trailing workbook/lesson headers
+    txt = re.sub(r"\\circ(?=[A-Za-z])", r"\\circ ", txt)
+    txt = txt.replace("\u2012", "-")
+    # Remove any leaked trailing workbook/lesson headers or public exam reference banners
     lines = []
     for ln in txt.split("\n"):
         if re.match(r"^(?:Workbook|Lesson Worksheets|Further Practice|Preparation Worksheet)\s+2B\b", ln, re.I):
+            continue
+        if re.match(r"^\s*Refer to HK(?:DSE|CEE)\b", ln, re.I):
             continue
         lines.append(ln)
     txt = "\n".join(lines)
@@ -358,10 +380,11 @@ def parse_marked_blocks_2b(blocks: list[dict]) -> list[dict]:
 
 
 def _split_labeled_parts(text: str) -> dict[str, str]:
-    """Extract explicit `(a) ...`, `(b) ...` sections even if some letters are omitted or out of order."""
+    """Extract explicit `(a) ...`, `(b) ...` sections even if some letters are omitted,
+    out of order, or inside a leading-empty-cell Word table row (`| (a) | ...`)."""
     if not text:
         return {}
-    matches = list(re.finditer(r"(?:^|\n)\s*\(([a-f])\)\s*", text))
+    matches = list(re.finditer(r"(?:^|\n)\s*(?:\|\s*)?\(([a-f])\)\s*", text))
     if not matches:
         return {}
     out = {}
@@ -369,6 +392,8 @@ def _split_labeled_parts(text: str) -> dict[str, str]:
         lbl = m.group(1)
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         body = text[m.start():end].strip()
+        # Strip leading `| ` left over from empty first column of Word answer table
+        body = re.sub(r"^\|\s*", "", body)
         if lbl in out:
             out[lbl] = (out[lbl] + "\n" + body).strip()
         else:

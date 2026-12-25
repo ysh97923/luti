@@ -70,7 +70,7 @@ def _fix_latex_spans_1b(line: str) -> str:
     # while NEVER touching `$133\frac{1}{3}\%$` (`\` after digits), `$30=27+b$` (`=` tight after digits),
     # or `$12x^\circ...$` (`x` after digits).
     line = re.sub(
-        r"(?<!\\)\$(\d+(?:[, ]\d{3})*(?:\.\d+)?)(?=(?:\s|$|[,.;:!?)\]]|[×÷]))",
+        r"(?<!\\)\$(\d+(?:[, ]\d{3})*(?:\.\d+)?)(?!\d)(?!\.\d)(?=(?:\s|$|[,.;:!?)\]]|[×÷]|[\u3000-\u9FFF\uFF00-\uFF5E]))",
         r"\\$\1",
         line,
     )
@@ -86,7 +86,7 @@ def _fix_latex_spans_1b(line: str) -> str:
         out.append(before)
         inner = m.group(1)
         inner_s = inner.strip()
-        if re.match(r"^\d+(?:[ ,]\d{3})*(?:\.\d+)?(?:\s*[,.;:]|\s+(?:and|or|to|with|for|is|was|are|less|more|than|each|per|in|at|of|by)\b)", inner_s, re.I):
+        if re.match(r"^\d+(?:[ ,]\d{3})*(?:\.\d+)?(?!\d)(?!\.\d)(?:\s*[,.;:\uFF0C\u3001]|\s+(?:and|or|to|with|for|is|was|are|less|more|than|each|per|in|at|of|by)\b)", inner_s, re.I):
             out.append("\\$" + inner + "\\$")
         elif re.match(r"^\d+(?:[ ,]\d{3})*(?:\.\d+)?$", inner_s):
             out.append("\\$" + inner_s + "\\$")
@@ -99,7 +99,7 @@ def _fix_latex_spans_1b(line: str) -> str:
                 out.append(f"${inner_s}$")
         pos = m.end()
     tail = line[pos:]
-    tail = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)(?![A-Za-z\\^{}_])", r"\\$\1", tail)
+    tail = re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)(?!\d)(?!\.\d)(?![A-Za-z\\^{}_])", r"\\$\1", tail)
     out.append(tail)
     res = "".join(out)
     for i, blk in enumerate(saved):

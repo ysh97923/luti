@@ -33,7 +33,11 @@ def table_text(source_rows):
  if not keep:return array([[''] for _ in rows])
  labels=[row[0].strip() for row in rows]
  if LABEL.fullmatch(labels[0]) and all(not label for label in labels[1:]):
-  return labels[0]+'\n'+array([row[1:] for row in rows])
+  prefix=[]
+  # Word uses separate layout columns for (b) and (i); neither is table data.
+  while rows[0] and re.fullmatch(r'\((?:[a-f]|i{1,3}|iv|v|vi{1,3}|ix)\)',rows[0][0].strip()) and all(not row[0].strip() for row in rows[1:]):
+   prefix.append(rows[0][0].strip());rows=[row[1:] for row in rows]
+  return '\t'.join(prefix)+'\n'+array(rows)
  if not labels[0] and len(rows)>1 and all(LABEL.fullmatch(label) for label in labels[1:]):
   return '\n'.join(label+'\n'+array([rows[0][1:],row[1:]]) for label,row in zip(labels[1:],rows[1:]))
  return array(rows)

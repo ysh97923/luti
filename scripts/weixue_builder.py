@@ -4,18 +4,127 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOKEN_RE = re.compile(r"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\])+\$|\\\$|\*[^*\n]+\*)")
+# Note: italic `*...*` excludes `$` so `*Perpendicular bisector of $AB$*` never swallows inline math!
+TOKEN_RE = re.compile(r"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\])+\$|\\\$|\*[^*$\n]+\*)")
 PART_RE = re.compile(r"(?:^|(?<=\s))\(([a-f])\)\s*(?=\S)")
 LINE_PART_RE = re.compile(r"^\(([a-f])\)\s+(?=\S)", re.MULTILINE)
+
+# Visually verified Symbol / Wingdings Private-Use-Area (U+F000..F8FF) glyphs across HK textbook DOCX packs
+PUA_CHAR_MAP = {
+    "\uf07e": "∼", "\uf0a2": "'", "\uf0ae": "→", "\uf0e8": "⇒", "\uf0b0": "°",
+    "\uf0d0": "∠", "\uf044": "△", "\uf05c": "∴", "\uf027": "'", "\uf02d": "-",
+    "\uf03d": "=", "\uf0b4": "×", "\uf0b8": "÷", "\uf0bb": "≈", "\uf040": "≅",
+    "\uf05e": "⊥", "\uf02f": "/", "\uf0d7": "×", "\uf066": "φ", "\uf0b7": "•",
+    "\uf0fc": "✓", "\uf0ba": "≡", "\uf0fb": "✗", "\uf029": ")", "\uf051": "∵",
+    "\uf02e": ".", "\uf05d": "]",
+    "\uf08c": "①", "\uf08d": "②", "\uf08e": "③", "\uf08f": "④",
+    "\uf090": "⑤", "\uf091": "⑥", "\uf092": "⑦",
+}
+
+
+def clean_pua_chars(s: str) -> str:
+    """Decode Symbol/Wingdings PUA characters cleanly and strip PUA `1M` marking-scheme tokens."""
+    if not s:
+        return s
+    if "\uf031\uf04d" in s:
+        s = re.sub(r"\s*\uf031\uf04d\s*", " ", s).rstrip()
+    if "\uf034\uf035" in s:
+        s = s.replace("\uf034\uf035", "45")
+    for src, dst in PUA_CHAR_MAP.items():
+        if src in s:
+            s = s.replace(src, dst)
+    return s
+
+
+def escape_hkd_currency_safe(s: str) -> str:
+    """
+    Escape HKD currency (`($)`, `$1 000`, `$125.50`, `$2x`) outside balanced LaTeX math spans.
+    Never breaks valid inline math starting with digits such as `$9.3\\times 10^{7}$`,
+    `$5(2^{k})+\\frac{1}{2}(2^{k})$`, or `$133\\frac{1}{3}\\%$`.
+    """
+    if not s or "$" not in s:
+        return s
+    s = re.sub(r"\(\$\)", r"(\\$)", s)
+
+    def _esc(m):
+        rest = m.string[m.start() + 1:].split("\n", 1)[0]
+        nxt = rest.find("$")
+        if nxt != -1:
+            inner = rest[:nxt]
+            # If the matching `$` on the same line encloses real math syntax, keep it as math!
+            if any(tok in inner for tok in ("\\", "^{", "_{", "(", ")", "+", "=", "^", "_")):
+                if not re.match(r"^\d[\d ,.]*\s*(?:\(<|to\b|and\b|or\b|in\b)", inner.strip(), re.I):
+                    return m.group(0)
+        return r"\$" + m.group(1)
+
+    return re.sub(r"(?<!\\)\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)(?![A-Za-z\\^{}_(0-9.])", _esc, s)
+
+
+def strip_leaked_exam_headers(text: str) -> str:
+    """Remove leaked workbook/worksheet page banners and `Refer to HKDSE/HKCEE ...` reference lines."""
+    if not text:
+        return text
+    lines = []
+    for ln in text.split("\n"):
+        if re.match(r"^(?:Workbook|Lesson Worksheets|Further Practice|Preparation Worksheet)\s+[1-6][AB]\b", ln, re.I):
+            continue
+        if re.match(r"^\s*Refer to HK(?:DSE|CEE)\b", ln, re.I):
+            continue
+        lines.append(ln)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def make_key(seed: str) -> str:
     return hashlib.md5(seed.encode("utf-8")).hexdigest()[:10]
 
 
+_LATEX_UNI = [
+    ("×", r"\times "), ("÷", r"\div "), ("≤", r"\le "), ("≥", r"\ge "),
+    ("≠", r"\neq "), ("π", r"\pi "), ("△", r"\triangle "), ("∠", r"\angle "),
+    ("∞", r"\infty "), ("·", r"\cdot "), ("−", "-"), ("–", "-"),
+    ("≈", r"\approx "), ("≅", r"\cong "), ("⊥", r"\perp "),
+    ("∴", r"\therefore "), ("∵", r"\because "), ("→", r"\to "),
+]
+
+
+def _fix_latex_symbols(latex: str) -> str:
+    if not latex:
+        return latex
+    latex = clean_pua_chars(latex)
+    latex = latex.replace("\u2012", "-")
+    latex = re.sub(r"([A-Za-z]{1,4})\s*⌢", r"\\overset{\\frown}{\1}", latex)
+    latex = re.sub(r"√\s*(\([^)]*\)|\{[^}]*\}|[A-Za-z0-9]+)",
+                   lambda m: "\\sqrt{" + m.group(1).strip("()") + "}", latex)
+    for src, dst in _LATEX_UNI:
+        latex = latex.replace(src, dst)
+    latex = latex.replace("°", r"^\circ")
+    if "|" in latex and not re.search(r"\\left\||\\right\||\\begin\{array\}|\\begin\{tabular\}|\\lvert|\\rvert|\\mid", latex):
+        latex = latex.replace("|", r"\mid ")
+    # Prevent `\circ` from fusing into following letters (e.g. `\circtan`, `\circn`, `\circC`)
+    latex = re.sub(r"\\circ(?=[A-Za-z])", r"\\circ ", latex)
+    # Prevent fill-in-the-blank runs of underscores from triggering KaTeX subscript errors
+    latex = re.sub(r"_{3,}", r"\\underline{\\qquad}", latex)
+    latex = re.sub(r"(?<!\\)%", r"\\%", latex)
+    while re.search(r"\^\{([^{}]+)\}\^\{([^{}]+)\}", latex):
+        latex = re.sub(r"\^\{([^{}]+)\}\^\{([^{}]+)\}", r"^{\1\2}", latex)
+    while re.search(r"_\{([^{}]+)\}_\{([^{}]+)\}", latex):
+        latex = re.sub(r"_\{([^{}]+)\}_\{([^{}]+)\}", r"_{\1\2}", latex)
+    latex = re.sub(r"(?<![A-Za-z0-9}\]\)])([_^]\{)", r"{}\1", latex)
+    latex = re.sub(r"(?<![A-Za-z0-9}\]\)])([_^])(?=[A-Za-z0-9])", r"{}\1", latex)
+    if "\\\\" in latex and "\\begin{" not in latex:
+        latex = f"\\begin{{aligned}} {latex} \\end{{aligned}}"
+    return latex
+
+
 def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = ""):
     blocks = []
     if text:
+        # bare-text arc refs (outside math): AB<arc> -> $\overset{\frown}{AB}$
+        if "⌢" in text:
+            text = re.sub(r"(?<![A-Za-z\\$])([A-Z]{1,4})⌢", lambda m: rf"$\overset{{\frown}}{{{m.group(1)}}}$", text)
+        # Per-line tokenization (proven pairing behavior; whole-text pairing
+        # cascades when source lines have odd $ counts across paragraphs).
+        text = clean_pua_chars(text)
         for li, line in enumerate(text.split("\n")):
             bkey = make_key(f"{seed_prefix}_b{li}")
             children = []
@@ -28,9 +137,9 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
                 if tok == r"\$":
                     children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": "$", "marks": []})
                 elif tok.startswith("$$"):
-                    children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": tok[2:-2].strip(), "displayMode": "block", "subject": "math", "title": "", "source": "markdown", "styles": {}})
+                    children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[2:-2].strip()), "displayMode": "block", "subject": "math", "title": "", "source": "markdown", "styles": {}})
                 elif tok.startswith("$"):
-                    children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": tok[1:-1].strip(), "displayMode": "inline", "subject": "math", "title": "", "source": "markdown", "styles": {}})
+                    children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[1:-1].strip()), "displayMode": "inline", "subject": "math", "title": "", "source": "markdown", "styles": {}})
                 elif tok.startswith("*"):
                     children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": tok[1:-1], "marks": ["em"]})
                 ci += 1
@@ -79,6 +188,15 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
 
 def to_plain(text: str) -> str:
     return text.replace(r"\$", "$").replace("$", "").strip()
+
+
+def _flatten_figs(figs):
+    if isinstance(figs, dict):
+        out = []
+        for v in figs.values():
+            out.extend(v if isinstance(v, (list, tuple)) else [v])
+        return [f for f in out if f] or None
+    return figs
 
 
 def split_parts(text: str):
@@ -158,6 +276,10 @@ class ChapterBuilder:
         analysis_figure=None,
         answer_figure=None,
     ):
+        ans_parts_in = None
+        if isinstance(answer, dict):
+            ans_parts_in = {str(k).strip("() "): v for k, v in answer.items() if v}
+            answer = "\n".join(f"({k}) {v}" for k, v in ans_parts_in.items())
         seq = f"{qnum:02d}"
         qid = f"{self.ws_sub}_{section_key}_{seq}"
         t_suffix = title_num if title_num is not None else f"#{seq}"
@@ -168,7 +290,7 @@ class ChapterBuilder:
             fl.append("HAS_FIGURE")
         if any(s in stem for s in ["♠", "♣", "♥", "♦", "△", "☆", "▽", "●", "◇"]):
             fl.append("SPECIAL_SYMBOL_CHECK")
-        if not answer and qtype == "short_answer":
+        if not answer and not answer_figure and qtype == "short_answer":
             fl.append("MISSING_ANSWER")
 
         content = []
@@ -216,6 +338,8 @@ class ChapterBuilder:
             if stem_parts:
                 _, ans_parts = split_parts(answer)
                 ans_map = {lbl: seg for lbl, seg in ans_parts}
+                if ans_parts_in is not None:
+                    ans_map = ans_parts_in
                 ana_map = {}
                 if isinstance(analysis, dict):
                     ana_map = {k.strip("() "): v for k, v in analysis.items()}
@@ -232,7 +356,7 @@ class ChapterBuilder:
                     a_text = ans_map.get(lbl, "")
                     if a_text.startswith(f"({lbl})"):
                         a_text = a_text[len(f"({lbl})"):].strip()
-                    elif not a_text and idx == 1 and answer:
+                    elif not a_text and idx == 1 and answer and ans_parts_in is None:
                         a_text = answer
                     ana_text = ana_map.get(lbl, "")
                     if ana_text.startswith(f"({lbl})"):
@@ -247,7 +371,9 @@ class ChapterBuilder:
                     # Distribute a multi-image answer_figure across sub-questions when
                     # counts match (e.g. graphical (a)-(d) answers, one image per part);
                     # otherwise attach all answer figures to the first sub-question.
-                    if isinstance(answer_figure, list) and len(answer_figure) == len(stem_parts):
+                    if isinstance(answer_figure, dict):
+                        _ans_fig = answer_figure.get(lbl)
+                    elif isinstance(answer_figure, list) and len(answer_figure) == len(stem_parts):
                         _ans_fig = [answer_figure[idx - 1]]
                     elif idx == 1:
                         _ans_fig = answer_figure
@@ -268,9 +394,12 @@ class ChapterBuilder:
             else:
                 plain = to_plain(stem)
                 ana_str = analysis if isinstance(analysis, str) else ""
+                if isinstance(analysis, dict):
+                    ana_str = "\n".join(f"({k}) {v}" for k, v in analysis.items() if v)
+                ana_fig_flat = _flatten_figs(analysis_figure)
                 ana_pt = (
-                    text_to_pt(ana_str, f"{qid}_ana", figure=analysis_figure, fig_url_prefix=self.fig_url_prefix)
-                    if (ana_str or analysis_figure)
+                    text_to_pt(ana_str, f"{qid}_ana", figure=ana_fig_flat, fig_url_prefix=self.fig_url_prefix)
+                    if (ana_str or ana_fig_flat)
                     else []
                 )
                 item_list.append({
@@ -278,7 +407,7 @@ class ChapterBuilder:
                     "type_code": "short_answer",
                     "sort": 1,
                     "text": text_to_pt(stem, f"{qid}_stem", figure=figure, fig_url_prefix=self.fig_url_prefix),
-                    "answer": text_to_pt(answer, f"{qid}_ans", figure=answer_figure, fig_url_prefix=self.fig_url_prefix),
+                    "answer": text_to_pt(answer, f"{qid}_ans", figure=_flatten_figs(answer_figure), fig_url_prefix=self.fig_url_prefix),
                     "analysis": ana_pt,
                     "plain_text": plain,
                     "search_text": plain,
@@ -464,3 +593,88 @@ def register_book_manifest(
     with open(m_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     return m_path
+
+
+def _to_mcp_record(it: dict) -> dict:
+    return {
+        "type": it["type"],
+        "content": it["content"],
+        "exercise": {
+            **it["exercise"],
+            "item_list": [
+                {k: v for k, v in sq.items() if k != "relationTags"}
+                for sq in it["exercise"]["item_list"]
+            ],
+        },
+    }
+
+
+def sync_book_outputs(ws_dir: str, raw_full: dict) -> dict:
+    """
+    Atomically sync `full_book_items.json`, `full_book_mcp_import.json` (`list` key),
+    and every per-module `items.json` + `mcp_import.json` so review-app and online MCP
+    imports never drift out of sync after post-processing or visual repairs.
+    """
+    ws_abs = ws_dir if os.path.isabs(ws_dir) else os.path.join(ROOT, ws_dir)
+    items = raw_full["items"] if isinstance(raw_full, dict) else raw_full
+
+    full_items_path = os.path.join(ws_abs, "full_book_items.json")
+    with open(full_items_path, "w", encoding="utf-8") as f:
+        json.dump(raw_full, f, ensure_ascii=False, indent=2)
+
+    stats = {"full_items": len(items), "full_mcp": 0, "modules": {}}
+
+    full_mcp_path = os.path.join(ws_abs, "full_book_mcp_import.json")
+    if os.path.exists(full_mcp_path):
+        with open(full_mcp_path, "r", encoding="utf-8") as f:
+            mcp_raw = json.load(f)
+        mcp_list = [_to_mcp_record(it) for it in items]
+        if isinstance(mcp_raw, dict) and "list" in mcp_raw:
+            mcp_raw["list"] = mcp_list
+            with open(full_mcp_path, "w", encoding="utf-8") as f:
+                json.dump(mcp_raw, f, ensure_ascii=False, indent=2)
+            stats["full_mcp"] = len(mcp_list)
+        elif isinstance(mcp_raw, list):
+            with open(full_mcp_path, "w", encoding="utf-8") as f:
+                json.dump(mcp_list, f, ensure_ascii=False, indent=2)
+            stats["full_mcp"] = len(mcp_list)
+
+    by_id = {it["id"]: it for it in items}
+    for sub in sorted(os.listdir(ws_abs)):
+        sub_dir = os.path.join(ws_abs, sub)
+        mod_items_p = os.path.join(sub_dir, "items.json")
+        if not (os.path.isdir(sub_dir) and os.path.exists(mod_items_p)):
+            continue
+        with open(mod_items_p, "r", encoding="utf-8") as f:
+            mod_raw = json.load(f)
+        mod_list = mod_raw["items"] if isinstance(mod_raw, dict) else mod_raw
+        updated = 0
+        for idx, mit in enumerate(mod_list):
+            if mit["id"] in by_id:
+                mod_list[idx] = by_id[mit["id"]]
+                updated += 1
+            else:
+                pref = f"{sub}_{mit['id']}"
+                if pref in by_id:
+                    copied = json.loads(json.dumps(by_id[pref]))
+                    copied["id"] = mit["id"]
+                    mod_list[idx] = copied
+                    updated += 1
+        if isinstance(mod_raw, dict):
+            mod_raw["items"] = mod_list
+            with open(mod_items_p, "w", encoding="utf-8") as f:
+                json.dump(mod_raw, f, ensure_ascii=False, indent=2)
+        else:
+            with open(mod_items_p, "w", encoding="utf-8") as f:
+                json.dump(mod_list, f, ensure_ascii=False, indent=2)
+
+        mod_mcp_p = os.path.join(sub_dir, "mcp_import.json")
+        if os.path.exists(mod_mcp_p):
+            with open(mod_mcp_p, "r", encoding="utf-8") as f:
+                mm_raw = json.load(f)
+            if isinstance(mm_raw, dict) and "list" in mm_raw:
+                mm_raw["list"] = [_to_mcp_record(mit) for mit in mod_list]
+                with open(mod_mcp_p, "w", encoding="utf-8") as f:
+                    json.dump(mm_raw, f, ensure_ascii=False, indent=2)
+        stats["modules"][sub] = (updated, len(mod_list))
+    return stats

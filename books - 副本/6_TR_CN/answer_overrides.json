@@ -1,0 +1,126 @@
+{
+  "remedial_remedial_01_09": {
+    "match": "8m",
+    "parts": {
+      "a": { "answer": "$-\\frac{3}{p^{3}}$" },
+      "b": { "answer": "$\\frac{2}{m^{4}}$" }
+    },
+    "note": "Verified from RemedialWS_24 TE docx (drawing box order swapped between (a) and (b))"
+  },
+  "remedial_remedial_01_10": {
+    "match": "4q",
+    "parts": {
+      "a": { "answer": "$r^{2}$" },
+      "b": { "answer": "$\\frac{2}{q^{2}}$" }
+    },
+    "note": "Verified from RemedialWS_24 TE docx (drawing box order swapped between (a) and (b))"
+  },
+  "remedial_remedial_11_09": {
+    "match": "3n",
+    "whole": { "answer": "$T(n) = 6n - 4$" },
+    "note": "Verified from KS4_139 TE docx"
+  },
+  "remedial_remedial_11_10": {
+    "match": "4n + 5",
+    "whole": { "answer": "$T(n) = 8n + 1$" },
+    "note": "Verified from KS4_139 TE docx"
+  },
+  "remedial_remedial_14_01": {
+    "match": "x^{2}+4x+4=4",
+    "whole": { "answer": "$x = -4.0$ 或 $0.0$" },
+    "note": "Visually verified from remedial/pages_3x/p032.png"
+  },
+  "remedial_remedial_14_02": {
+    "match": "2x^{3}+3x^{2}-x+4=2",
+    "whole": { "answer": "$x = -2.0$" },
+    "note": "Visually verified from remedial/pages_3x/p032.png"
+  },
+  "remedial_remedial_14_03": {
+    "match": "g(x)=7",
+    "whole": { "answer": "$x = 3.0$" },
+    "note": "Visually verified from remedial/pages_3x/p033.png"
+  },
+  "remedial_remedial_14_04": {
+    "match": "f(x)=1",
+    "whole": { "answer": "$x = -0.60, 0.00$ 或 $0.65$" },
+    "note": "Visually verified from remedial/pages_3x/p032.png"
+  },
+  "remedial_remedial_14_05": {
+    "match": "4x^{2}+4x-8=-5",
+    "whole": { "answer": "$x = -1.5$ 或 $0.5$" },
+    "note": "Visually verified from remedial/pages_3x/p034.png"
+  },
+  "remedial_remedial_14_06": {
+    "match": "f(x)=2.5",
+    "whole": { "answer": "$x = -0.3, 1.7$ 或 $2.7$" },
+    "note": "Visually verified from remedial/pages_3x/p034.png"
+  },
+  "remedial_remedial_14_07": {
+    "match": "10",
+    "whole": { "answer": "$x = -3.3$" },
+    "note": "Visually verified from remedial/pages_3x/p034.png"
+  },
+  "remedial_remedial_14_08": {
+    "match": "0.75",
+    "whole": { "answer": "$x = 25^\\circ, 65^\\circ, 205^\\circ$ 或 $245^\\circ$" },
+    "note": "Visually verified from remedial/pages_3x/p034.png"
+  },
+  "remedial_remedial_15_04": {
+    "match": "8-x^{2}",
+    "whole": { "answer": "$-3.0 \\le x \\le 3.0$" },
+    "note": "Verified from KS4_143 TE docx"
+  },
+  "remedial_remedial_15_06": {
+    "match": "logx<-0.5",
+    "whole": { "answer": "$0 < x < 0.3$" },
+    "note": "Verified from KS4_143 TE docx"
+  },
+  "remedial_remedial_16_13": {
+    "match": "cos 2x",
+    "whole": { "answer": "$g(x) = -\\cos 2x$" },
+    "note": "Verified from KS4_144 TE docx"
+  },
+  "remedial_remedial_18_02": {
+    "match": "普查還是抽樣調查",
+    "parts": {
+      "a": { "answer": "普查" },
+      "b": { "answer": "抽樣調查" },
+      "c": { "answer": "普查" }
+    },
+    "note": "Visually verified from remedial/pages_3x/p050.png"
+  },
+  "remedial_remedial_18_03": {
+    "match": "非概率抽樣還是概率抽樣",
+    "parts": {
+      "a": { "answer": "非概率抽樣" },
+      "b": { "answer": "概率抽樣" },
+      "c": { "answer": "非概率抽樣" },
+      "d": { "answer": "概率抽樣" }
+    },
+    "note": "Visually verified from remedial/pages_3x/p050.png"
+  },
+  "remedial_remedial_18_04": {
+    "match": "適當的方法收集數據",
+    "whole": {
+      "answer": "(a) 訪問／問卷\n(b) 觀察\n(c) 實驗\n(d) 統計刊物／互聯網"
+    },
+    "note": "Verified from KS4_198 TE docx"
+  },
+  "remedial_remedial_18_05": {
+    "match": "品質監控員",
+    "whole": {
+      "answer": "(a) 當天所生產的所有電子零件\n(b) 實驗"
+    },
+    "note": "Verified from KS4_198 TE docx"
+  },
+  "remedial_remedial_18_06": {
+    "match": "快餐店的經理",
+    "whole": { "answer": "樣本數目太小。／並非隨機抽出顧客。" },
+    "note": "Verified from KS4_198 TE docx"
+  },
+  "remedial_remedial_18_07": {
+    "match": "800 名學生",
+    "whole": { "answer": "樣本數目太小。／並非所有該校學生都有相同機會被選出。" },
+    "note": "Verified from KS4_198 TE docx"
+  }
+}

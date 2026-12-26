@@ -7,10 +7,10 @@
           <el-tag
             v-if="activeItem"
             size="small"
-            :type="mode === 'answer' ? 'success' : 'primary'"
+            :type="modeTagType"
             effect="dark"
           >
-            {{ mode === 'answer' ? `看答案 · p.${currentPage}` : `看原题 · p.${currentPage}` }}
+            {{ modeBadgeText }}
           </el-tag>
         </div>
         <div class="doc-mode-switch" v-if="activeItem">
@@ -20,7 +20,7 @@
             :class="{ active: mode === 'question' }"
             @click="emit('setMode', 'question')"
           >
-            原题页 (p.{{ questionPage || '-' }})
+            题目文档 ({{ questionPage ? `p.${questionPage}` : sourceReady ? '待定位' : '未就绪' }})
           </button>
           <button
             type="button"
@@ -29,19 +29,31 @@
             :disabled="!hasAnswerPage"
             @click="emit('setMode', 'answer')"
           >
-            答案页 ({{ answerPageLabel }})
+            答案文档 ({{ answerPageLabel }})
+          </button>
+          <button
+            type="button"
+            class="mode-btn ana"
+            :class="{ active: mode === 'analysis' }"
+            :disabled="!hasAnalysisPage"
+            @click="emit('setMode', 'analysis')"
+          >
+            解析文档 ({{ analysisPageLabel }})
           </button>
         </div>
       </div>
 
-      <div v-if="activeItem" class="doc-linked-item" :title="activeTitle">
-        <span class="linked-badge" :class="mode === 'answer' ? 'is-ans' : 'is-q'">
-          {{ mode === 'answer' ? '已联动答案' : '已联动题目' }}
+      <div v-if="activeItem" class="doc-linked-item" :title="activeDocBanner">
+        <span class="linked-badge" :class="modeBadgeClass">
+          {{ modeLinkedLabel }}
         </span>
-        <span class="linked-title">{{ activeTitle }}</span>
+        <span class="linked-title">{{ activeDocBanner }}</span>
+        <span v-if="activeDocRange" class="doc-range-chip">
+          共 {{ docPageCount }} 页
+        </span>
       </div>
 
-      <div v-if="mode === 'answer' && answerPages.length > 1" class="ans-page-pills">
+      <div v-if="mode === 'answer' && answerPages.length > 1 && !activeDocRange" class="ans-page-pills">
         <span class="ans-pills-label">本章答案页：</span>
         <button
           v-for="ap in answerPages"
@@ -55,23 +67,24 @@
         </button>
       </div>
 
-      <div class="doc-toolbar">
+      <div class="doc-toolbar" v-if="sourceReady">
         <div class="nav-group">
-          <el-button size="small" :disabled="currentPage <= 1" @click="stepPage(-1)">◀ 上页</el-button>
+          <el-button size="small" :disabled="currentPage <= minNavPage" @click="stepPage(-1)">◀ 上页</el-button>
           <span class="page-jump">
             p.
             <input
               v-model.number="pageInput"
               type="number"
-              min="1"
-              :max="totalPages || 999"
+              :min="minNavPage"
+              :max="maxNavPage || 999"
               class="page-input"
               @keyup.enter="commitPageInput"
               @blur="commitPageInput"
             />
-            <span v-if="totalPages" class="total-p">/ {{ totalPages }}</span>
+            <span v-if="activeDocRange" class="total-p">({{ activeDocRange.start_page }}–{{ activeDocRange.end_page }})</span>
+            <span v-else-if="totalPages" class="total-p">/ {{ totalPages }}</span>
           </span>
-          <el-button size="small" :disabled="totalPages > 0 && currentPage >= totalPages" @click="stepPage(1)">
+          <el-button size="small" :disabled="maxNavPage > 0 && currentPage >= maxNavPage" @click="stepPage(1)">
             下页 ▶
           </el-button>
         </div>
@@ -88,8 +101,11 @@
     </div>
 
     <div ref="scrollBodyRef" class="doc-pane-body">
-      <div v-if="!pageImgSrc" class="doc-empty">
-        <el-empty description="请选择右侧章节或点击中间题目 / 答案以对照原书页面" />
+      <div v-if="!sourceReady" class="doc-empty">
+        <el-empty description="该模块的原页尚未生成，暂不能核对。导出完成后重新加载数据。" />
+      </div>
+      <div v-else-if="!pageImgSrc" class="doc-empty">
+        <el-empty description="请选择右侧章节或点击中间题目 / 答案 / 解析以对照原文档" />
       </div>
       <div v-else class="doc-canvas">
         <div v-if="imgLoading && !imgError" class="doc-loading-bar">正在载入第 {{ currentPage }} 页...</div>
@@ -111,9 +127,17 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
+export type DocMode = 'question' | 'answer' | 'analysis'
+
+interface DocRange {
+  label: string
+  start_page: number
+  end_page: number
+}
+
 const props = defineProps<{
   activeItem: any | null
-  mode: 'question' | 'answer'
+  mode: DocMode
   currentPage: number
   pagesBaseUrl: string
   totalPages: number
@@ -121,7 +145,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'setMode', mode: 'question' | 'answer'): void
+  (e: 'setMode', mode: DocMode): void
   (e: 'setPage', page: number): void
   (e: 'openModal'): void
 }>()
@@ -130,18 +154,100 @@ const scrollBodyRef = ref<HTMLElement | null>(null)
 const zoomMode = ref<'fit' | 'custom'>('fit')
 const zoom = ref(100)
 const pageInput = ref<number>(props.currentPage || 1)
-const imgError = ref(false)
 const imgLoading = ref(false)
+const imgError = ref(false)
+const sourceReady = computed(() => props.activeItem?._meta?.source_ready !== false)
+
+const activeDocRange = computed<DocRange | null>(() => {
+  const m = props.activeItem?._meta
+  if (!m) return null
+  let doc: DocRange | undefined
+  if (props.mode === 'question') doc = m.question_doc
+  else if (props.mode === 'answer') doc = m.answer_doc || m.analysis_doc || m.question_doc
+  else if (props.mode === 'analysis') doc = m.analysis_doc || m.answer_doc
+  if (doc && Number(doc.start_page) > 0 && Number(doc.end_page) >= Number(doc.start_page)) {
+    return doc
+  }
+  return null
+})
+
+const minNavPage = computed(() => (activeDocRange.value ? Number(activeDocRange.value.start_page) : 1))
+const maxNavPage = computed(() => {
+  if (activeDocRange.value) return Number(activeDocRange.value.end_page)
+  if (props.totalPages > 0) return props.totalPages
+  return Math.max(props.currentPage || 0, 1)
+})
+
+const docPageCount = computed(() => {
+  if (!activeDocRange.value) return props.totalPages || 0
+  return Math.max(0, Number(activeDocRange.value.end_page) - Number(activeDocRange.value.start_page) + 1)
+})
+
+const questionPage = computed(() => props.activeItem?._meta?.page || 0)
+const hasAnswerPage = computed(() => sourceReady.value && Boolean(props.activeItem?._meta?.answer_page || props.answerPages.length || props.activeItem?._meta?.answer_doc))
+const hasAnalysisPage = computed(() =>
+  sourceReady.value && Boolean(props.activeItem?._meta?.analysis_page || props.activeItem?._meta?.analysis_doc)
+)
+
+const answerPageLabel = computed(() => {
+  const ap = props.activeItem?._meta?.answer_page || props.answerPages[0]
+  return ap ? `p.${ap}` : props.activeItem?._meta?.answer_doc ? '待定位' : '无'
+})
+const analysisPageLabel = computed(() => {
+  const sp = props.activeItem?._meta?.analysis_page
+  return sp ? `p.${sp}` : props.activeItem?._meta?.analysis_doc ? '待定位' : '无'
+})
+
+const modeTagType = computed(() => {
+  if (props.mode === 'answer') return 'success'
+  if (props.mode === 'analysis') return 'warning'
+  return 'primary'
+})
+const modeBadgeClass = computed(() => {
+  if (props.mode === 'answer') return 'is-ans'
+  if (props.mode === 'analysis') return 'is-ana'
+  return 'is-q'
+})
+const modeBadgeText = computed(() => {
+  if (!sourceReady.value) return '原页未就绪'
+  const key = props.mode === 'answer' ? 'answer_page' : props.mode === 'analysis' ? 'analysis_page' : 'page'
+  if (!props.activeItem?._meta?.[key]) return `文档 p.${props.currentPage} · 题目位置待核对`
+  if (props.mode === 'answer') return `答案文档 · p.${props.currentPage}`
+  if (props.mode === 'analysis') return `解析文档 · p.${props.currentPage}`
+  return `题目文档 · p.${props.currentPage}`
+})
+const modeLinkedLabel = computed(() => {
+  if (props.mode === 'answer') return '已联动答案'
+  if (props.mode === 'analysis') return '已联动解析'
+  return '已联动题目'
+})
+const activeDocBanner = computed(() => {
+  if (activeDocRange.value?.label) return activeDocRange.value.label
+  return props.activeItem?.exercise?.title || props.activeItem?.id || ''
+})
+
+const pageImgSrc = computed(() => {
+  if (!sourceReady.value || !props.currentPage || !props.pagesBaseUrl) return ''
+  return `${props.pagesBaseUrl}/p${String(props.currentPage).padStart(3, '0')}.png`
+})
+
+const imgStyle = computed(() => {
+  if (zoomMode.value === 'fit') return { width: '100%', height: 'auto' }
+  return { width: `${zoom.value}%`, maxWidth: 'none', height: 'auto' }
+})
 
 watch(
   () => props.currentPage,
   (val) => {
-    pageInput.value = val || 1
-    imgError.value = false
-    imgLoading.value = Boolean(val)
-    if (scrollBodyRef.value) scrollBodyRef.value.scrollTop = 0
+    pageInput.value = val || minNavPage.value
   }
 )
+
+watch(pageImgSrc, (src) => {
+  imgError.value = false
+  imgLoading.value = Boolean(src)
+  if (scrollBodyRef.value) scrollBodyRef.value.scrollTop = 0
+})
 
 function onImgLoad() {
   imgLoading.value = false
@@ -153,44 +259,19 @@ function onImgError() {
   imgError.value = true
 }
 
-watch(
-  () => [props.activeItem?.id, props.mode],
-  () => {
-    if (scrollBodyRef.value) scrollBodyRef.value.scrollTop = 0
-  }
-)
-
-const questionPage = computed(() => props.activeItem?._meta?.page || 0)
-const hasAnswerPage = computed(() => Boolean(props.activeItem?._meta?.answer_page || props.answerPages.length))
-const answerPageLabel = computed(() => {
-  const ap = props.activeItem?._meta?.answer_page || props.answerPages[0]
-  return ap ? `p.${ap}` : '无'
-})
-const activeTitle = computed(() => props.activeItem?.exercise?.title || props.activeItem?.id || '')
-
-const pageImgSrc = computed(() => {
-  if (!props.currentPage || !props.pagesBaseUrl) return ''
-  return `${props.pagesBaseUrl}/p${String(props.currentPage).padStart(3, '0')}.png`
-})
-
-const imgStyle = computed(() => {
-  if (zoomMode.value === 'fit') return { width: '100%', height: 'auto' }
-  return { width: `${zoom.value}%`, maxWidth: 'none', height: 'auto' }
-})
-
 function stepPage(delta: number) {
-  const next = Math.max(1, props.currentPage + delta)
-  const clamped = props.totalPages > 0 ? Math.min(props.totalPages, next) : next
+  const next = Math.max(minNavPage.value, props.currentPage + delta)
+  const clamped = maxNavPage.value > 0 ? Math.min(maxNavPage.value, next) : next
   emit('setPage', clamped)
 }
 
 function commitPageInput() {
   const n = Number(pageInput.value)
-  if (!Number.isFinite(n) || n < 1) {
+  if (!Number.isFinite(n) || n < minNavPage.value) {
     pageInput.value = props.currentPage
     return
   }
-  const clamped = props.totalPages > 0 ? Math.min(props.totalPages, Math.round(n)) : Math.round(n)
+  const clamped = maxNavPage.value > 0 ? Math.min(maxNavPage.value, Math.round(n)) : Math.round(n)
   emit('setPage', clamped)
 }
 
@@ -247,13 +328,14 @@ function resetFit() {
   border-radius: 6px;
   border: 1px solid #e2e8f0;
   gap: 2px;
+  flex-wrap: wrap;
 }
 .mode-btn {
   border: none;
   background: transparent;
-  padding: 4px 10px;
+  padding: 4px 8px;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: #475569;
   cursor: pointer;
@@ -263,7 +345,7 @@ function resetFit() {
   color: #1e293b;
 }
 .mode-btn:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 .mode-btn.active {
@@ -274,6 +356,10 @@ function resetFit() {
 .mode-btn.ans.active {
   background: #16a34a;
   box-shadow: 0 1px 2px rgba(22, 163, 74, 0.25);
+}
+.mode-btn.ana.active {
+  background: #7c3aed;
+  box-shadow: 0 1px 2px rgba(124, 58, 237, 0.25);
 }
 .doc-linked-item {
   display: flex;
@@ -301,11 +387,25 @@ function resetFit() {
   background: #dcfce7;
   color: #15803d;
 }
+.linked-badge.is-ana {
+  background: #ede9fe;
+  color: #6d28d9;
+}
 .linked-title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: #334155;
+  font-weight: 600;
+  flex: 1;
+}
+.doc-range-chip {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #4f46e5;
+  background: #eef2ff;
+  padding: 1px 7px;
+  border-radius: 999px;
   font-weight: 600;
 }
 .ans-page-pills {
@@ -366,6 +466,7 @@ function resetFit() {
 }
 .total-p {
   color: #94a3b8;
+  font-size: 11.5px;
 }
 .zoom-val {
   min-width: 36px;

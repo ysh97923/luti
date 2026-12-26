@@ -1,0 +1,201 @@
+# 培生 高中數學與生活【教师资源 英文版】 6（6_TR）解析后目录（待用户确认）
+
+学科：DSE > 必修数学（`subject_id=9`）
+状态：REVIEW_DRAFT，未通过质量门禁，**尚未同步线上**。入库前需用户确认下列目录。
+
+合计：3085 题 / 10 个一级模块 / 176 个末级节点
+
+## 目录
+
+- 01 Continuous Assessment Kit（107 题）
+  - Section Quiz 1.1 Review on Sequences（4）
+  - Section Quiz 1.2 Arithmetic Sequences（5）
+  - Section Quiz 1.3 Geometric Sequences（5）
+  - Section Quiz 1.4（5）
+  - Chapter 1 Test（10）
+  - Section Quiz 2.1&2.2 Summation of a Sequence（5）
+  - Section Quiz 2.3A（4）
+  - Section Quiz 2.3B Sum to Infinity of a Geometric Sequence（3）
+  - Section Quiz 2.4（4）
+  - Chapter 2 Test（10）
+  - Section Quiz 3.1 Graphs of Some Functions（6）
+  - Section Quiz 3.2（6）
+  - Section Quiz 3.3（3）
+  - Section Quiz 3.4 Transformations of Functions（8）
+  - Chapter 3 Test（10）
+  - Section Quiz 4.1&4.2 Uses of Statistics & Sampling Methods（5）
+  - Section Quiz 4.3&4.4（5）
+  - Chapter 4 Test（9）
+- 02 Exam Focus Plus（39 题）
+  - Chapter 1 Arithmetic and Geometric Sequences（13）
+  - Chapter 2 Summation of Arithmetic and Geometric Sequences（13）
+  - Chapter 3 More about Graphs of Functions（13）
+- 03 Additional Revision Exercises（120 题）
+  - Chapter 1 Arithmetic and Geometric Sequences（50）
+  - Chapter 3 More about Graphs of Functions（44）
+  - Chapter 4 Uses and Abuses of Statistics（26）
+- 04 Basic and Enhanced Worksheets（224 题）
+  - Basic · 1.1 Review on Sequences（11）
+  - Basic · 1.2 Arithmetic Sequences（3）
+  - Basic · 1.3 Geometric Sequences（11）
+  - Basic · 1.4（5）
+  - Enhanced · 1.1 Review on Sequences（9）
+  - Enhanced · 1.2 Arithmetic Sequences（8）
+  - Enhanced · 1.3 Geometric Sequences（8）
+  - Enhanced · 1.4（5）
+  - Basic · 2.1&2.2 Summation of a Sequence（9）
+  - Basic · 2.3A（8）
+  - Basic · 2.3B Sum to Infinity of a Geometric Sequence（5）
+  - Basic · 2.4（7）
+  - Enhanced · 2.1&2.2 Summation of a Sequence（11）
+  - Enhanced · 2.3A（9）
+  - Enhanced · 2.3B Sum to Infinity of a Geometric Sequence（6）
+  - Enhanced · 2.4（7）
+  - Basic · 3.1 Graphs of Some Functions（8）
+  - Basic · 3.2 Solving Equations Using the Graphical Method（11）
+  - Basic · 3.3 Solving Inequalities Using the Graphical Method（10）
+  - Basic · 3.4 Transformations of Functions（12）
+  - Enhanced · 3.1 Graphs of Some Functions（8）
+  - Enhanced · 3.2 Solving Equations Using the Graphical Method（9）
+  - Enhanced · 3.3（8）
+  - Enhanced · 3.4 Transformations of Functions（10）
+  - Basic · 4.1&4.2 Uses of Statistics & Sampling Methods（5）
+  - Basic · 4.3&4.4（9）
+  - Enhanced · 4.1&4.2 Uses of Statistics & Sampling Methods（5）
+  - Enhanced · 4.3&4.4（7）
+- 05 Lesson Worksheets（84 题）
+  - Worksheet 1.1 Review on Sequences（3）
+  - Worksheet 1.2 Arithmetic Sequences（11）
+  - Worksheet 1.3 Geometric Sequences（12）
+  - Worksheet 1.4（4）
+  - Worksheet 2.1&2.2 Summation of a Sequence（6）
+  - Worksheet 2.3A（4）
+  - Worksheet 2.3B Sum to Infinity of a Geometric Sequence（5）
+  - Worksheet 2.4（3）
+  - Worksheet 3.1 Graphs of Some Functions（9）
+  - Worksheet 3.2 Solving Equations Using the Graphical Method（2）
+  - Worksheet 3.3（3）
+  - Worksheet 3.4 Transformations of Functions（15）
+  - Worksheet 4.2（5）
+  - Worksheet 4.4（2）
+- 06 Remedial Worksheets（193 题）
+  - 24 Laws of Integral Indices (I)（12）
+  - 25 Laws of Integral Indices (II)（3）
+  - 26 Laws of Integral Indices (III)（6）
+  - 27 Zero and Negative Integral Indices（11）
+  - 62 Introduction to Coordinates (IV)（6）
+  - 105 Values of Functions（8）
+  - 106 Graphs of Quadratic Functions（8）
+  - 116 Exponential Equations（16）
+  - 137 Arithmetic Sequences（16）
+  - 138 Geometric Sequences（16）
+  - 139 Summation of Arithmetic Sequences（12）
+  - 140 Summation of Geometric Sequences (I)（14）
+  - 141 Summation of Geometric Sequences (II)（11）
+  - 142 Solving the Equation f(x)=k Using the Graph of y=f(x)（8）
+  - 143 Solving the Inequalities Using the Graph of y=f(x)（6）
+  - 144 Transformations of Functions（25）
+  - 149 Features of Straight Lines（8）
+  - 198 Uses and Abuses of Statistics（7）
+- 07 Getting Pass Tutorial for DSE（747 题）
+  - Tutorial 1 Laws of Integral Indices（29）
+  - Quiz 1 Laws of Integral Indices（12）
+  - Tutorial 2 Polynomials, Identities and Factorization（27）
+  - Quiz 2 Polynomials, Identities and Factorization（12）
+  - Tutorial 3 Algebraic Fractions and Formulas（34）
+  - Quiz 3 Algebraic Fractions and Formulas（14）
+  - Tutorial 4 Percentages（30）
+  - Quiz 4 Percentages（12）
+  - Tutorial 5 Errors and Estimations（29）
+  - Quiz 5 Errors and Estimations（12）
+  - Tutorial 6 Coordinate Geometry（22）
+  - Quiz 6 Coordinate Geometry（9）
+  - Tutorial 7 Linear Equations in Two Unknowns（24）
+  - Quiz 7 Linear Equations in Two Unknowns（10）
+  - Tutorial 8 Plane Geometry（32）
+  - Quiz 8 Plane Geometry（8）
+  - Tutorial 9 Basic Probability and Statistics（42）
+  - Quiz 9 Basic Probability and Statistics（9）
+  - Tutorial 10 Mensuration（37）
+  - Quiz 10 Mensuration（9）
+  - Tutorial 11 Linear Inequalities（29）
+  - Quiz 11 Linear Inequalities（10）
+  - Tutorial 12 More about Polynomials（33）
+  - Quiz 12 More about Polynomials（9）
+  - Tutorial 13 Rate, Ratio and Variation（38）
+  - Quiz 13 Rate, Ratio and Variation（10）
+  - Tutorial 14 Quadratic Equations and Quadratic Functions（39）
+  - Quiz 14 Quadratic Equations and Quadratic Functions（15）
+  - Tutorial 15 Basic Properties of Circles（30）
+  - Quiz 15 Basic Properties of Circles（10）
+  - Mini DSE Set 1 Paper 1（13）
+  - Mini DSE Set 1 Paper 2（24）
+  - Mini DSE Set 2 Paper 1（13）
+  - Mini DSE Set 2 Paper 2（24）
+  - Mini DSE Set 3 Paper 1（13）
+  - Mini DSE Set 3 Paper 2（24）
+- 08 Star Lesson for DSE（453 题）
+  - Lesson 1 Quadratic Equations and Quadratic Functions（28）
+  - Quiz 1 Quadratic Equations and Quadratic Functions（22）
+  - Lesson 2 Exponential and Logarithmic Functions（23）
+  - Quiz 2 Exponential and Logarithmic Functions（14）
+  - Lesson 3 Tangents to Circles（30）
+  - Quiz 3 Tangents to Circles（13）
+  - Lesson 4 Linear Programming（21）
+  - Quiz 4 Linear Programming（13）
+  - Lesson 5 Trigonometry and its Applications（36）
+  - Quiz 5 Trigonometry and its Applications（14）
+  - Lesson 6 Coordinate Geometry（26）
+  - Quiz 6 Coordinate Geometry（9）
+  - Lesson 7 Measures of Dispersion（37）
+  - Quiz 7 Measures of Dispersion（16）
+  - Lesson 8 Permutation, Combination and More about Probability（43）
+  - Quiz 8 Permutation, Combination and More about Probability（18）
+  - Lesson 9 Arithmetic and Geometric Sequences & Summation（35）
+  - Quiz 9 Arithmetic and Geometric Sequences & Summation（13）
+  - Lesson 10 More about Graphs of Functions（31）
+  - Quiz 10 More about Graphs of Functions（11）
+- 09 Training Pack for HKDSE Questions（30 题）
+  - Illustrative Examples（14）
+  - Exercise（16）
+- 10 Mock Papers（1088 题）
+  - 2019 Mock Paper 1（19）
+  - 2019 Mock Paper 2（45）
+  - 2020 Mock Paper 1（19）
+  - 2020 Mock Paper 2（45）
+  - 2021 Mock Paper 1（19）
+  - 2021 Mock Paper 2（45）
+  - 2022 Mock Paper 1（19）
+  - 2022 Mock Paper 2（45）
+  - 2023 Mock Paper 1（19）
+  - 2023 Mock Paper 2（45）
+  - 2024 Mock Paper 1（19）
+  - 2024 Mock Paper 2（45）
+  - 2025 Mock Paper 1（19）
+  - 2025 Mock Paper 2（45）
+  - 2026 Mock 1 Paper 1（19）
+  - 2026 Mock 1 Paper 2（45）
+  - 2026 Mock 2 Paper 1（19）
+  - 2026 Mock 2 Paper 2（45）
+  - 2026 Mock 3 Paper 1（19）
+  - 2026 Mock 3 Paper 2（45）
+  - 2026 Mock 4 Paper 1（19）
+  - 2026 Mock 4 Paper 2（45）
+  - 2026 Mock 5 Paper 1（19）
+  - 2026 Mock 5 Paper 2（45）
+  - 2026 Mock 6 Paper 1（19）
+  - 2026 Mock 6 Paper 2（45）
+  - 2026 Mock 7 Paper 1（19）
+  - 2026 Mock 7 Paper 2（45）
+  - 2026 Mock 8 Paper 1（19）
+  - 2026 Mock 8 Paper 2（45）
+  - 2026 Mock 9 Paper 1（19）
+  - 2026 Mock 9 Paper 2（45）
+  - 2026 Mock 10 Paper 1（19）
+  - 2026 Mock 10 Paper 2（45）
+
+## 未纳入本次 DOCX 解析的源文件
+
+已排除：dup_folder_identical 10、info_pdf_not_question 4、lesson_guided_duplicate 14、lesson_student_duplicate 14、pdf_twin_attached 407、remedial_student_duplicate 18、training_front_matter 1、zip_already_extracted 2
+待 PDF 分支或 Word 转换：chapter_practice_pdf 36、legacy_doc_needs_word_conversion 41、past_paper_pdf 48、pdf_counterpart_of_pending_doc 39、pdf_only_needs_pdf_branch 1
+

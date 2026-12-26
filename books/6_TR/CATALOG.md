@@ -1,0 +1,199 @@
+# 培生 高中數學與生活【教师资源 英文版】 6
+
+学科：DSE > 必修数学（`subject_id=9`）
+
+顶层版本含册次与语言，下级章节不重复 `6`/`_E`/`_ENG` 或文件夹套娃名；章节与小节标题均直接从真实 docx 题头核实。
+
+已排除（skipped=470）：dup_folder_identical 10、info_pdf_not_question 4、lesson_guided_duplicate 14、lesson_student_duplicate 14、pdf_twin_attached 407、remedial_student_duplicate 18、training_front_matter 1、zip_already_extracted 2
+待处理（pending=165）：chapter_practice_pdf 36、legacy_doc_needs_word_conversion 41、past_paper_pdf 48、pdf_counterpart_of_pending_doc 39、pdf_only_needs_pdf_branch 1
+
+- 01 Continuous Assessment Kit
+  - 01.01 Section Quiz 1.1 Review on Sequences
+  - 01.02 Section Quiz 1.2 Arithmetic Sequences
+  - 01.03 Section Quiz 1.3 Geometric Sequences
+  - 01.04 Section Quiz 1.4
+  - 01.05 Chapter 1 Test
+  - 01.06 Section Quiz 2.1&2.2 Summation of a Sequence
+  - 01.07 Section Quiz 2.3A
+  - 01.08 Section Quiz 2.3B Sum to Infinity of a Geometric Sequence
+  - 01.09 Section Quiz 2.4
+  - 01.10 Chapter 2 Test
+  - 01.11 Section Quiz 3.1 Graphs of Some Functions
+  - 01.12 Section Quiz 3.2
+  - 01.13 Section Quiz 3.3
+  - 01.14 Section Quiz 3.4 Transformations of Functions
+  - 01.15 Chapter 3 Test
+  - 01.16 Section Quiz 4.1&4.2 Uses of Statistics & Sampling Methods
+  - 01.17 Section Quiz 4.3&4.4
+  - 01.18 Chapter 4 Test
+- 02 Exam Focus Plus
+  - 02.01 Chapter 1 Arithmetic and Geometric Sequences
+  - 02.02 Chapter 2 Summation of Arithmetic and Geometric Sequences
+  - 02.03 Chapter 3 More about Graphs of Functions
+- 03 Additional Revision Exercises
+  - 03.01 Chapter 1 Arithmetic and Geometric Sequences
+  - 03.02 Chapter 3 More about Graphs of Functions
+  - 03.03 Chapter 4 Uses and Abuses of Statistics
+- 04 Basic and Enhanced Worksheets
+  - 04.01 Basic · 1.1 Review on Sequences
+  - 04.02 Basic · 1.2 Arithmetic Sequences
+  - 04.03 Basic · 1.3 Geometric Sequences
+  - 04.04 Basic · 1.4
+  - 04.05 Enhanced · 1.1 Review on Sequences
+  - 04.06 Enhanced · 1.2 Arithmetic Sequences
+  - 04.07 Enhanced · 1.3 Geometric Sequences
+  - 04.08 Enhanced · 1.4
+  - 04.09 Basic · 2.1&2.2 Summation of a Sequence
+  - 04.10 Basic · 2.3A
+  - 04.11 Basic · 2.3B Sum to Infinity of a Geometric Sequence
+  - 04.12 Basic · 2.4
+  - 04.13 Enhanced · 2.1&2.2 Summation of a Sequence
+  - 04.14 Enhanced · 2.3A
+  - 04.15 Enhanced · 2.3B Sum to Infinity of a Geometric Sequence
+  - 04.16 Enhanced · 2.4
+  - 04.17 Basic · 3.1 Graphs of Some Functions
+  - 04.18 Basic · 3.2 Solving Equations Using the Graphical Method
+  - 04.19 Basic · 3.3 Solving Inequalities Using the Graphical Method
+  - 04.20 Basic · 3.4 Transformations of Functions
+  - 04.21 Enhanced · 3.1 Graphs of Some Functions
+  - 04.22 Enhanced · 3.2 Solving Equations Using the Graphical Method
+  - 04.23 Enhanced · 3.3
+  - 04.24 Enhanced · 3.4 Transformations of Functions
+  - 04.25 Basic · 4.1&4.2 Uses of Statistics & Sampling Methods
+  - 04.26 Basic · 4.3&4.4
+  - 04.27 Enhanced · 4.1&4.2 Uses of Statistics & Sampling Methods
+  - 04.28 Enhanced · 4.3&4.4
+- 05 Lesson Worksheets
+  - 05.01 Worksheet 1.1 Review on Sequences
+  - 05.02 Worksheet 1.2 Arithmetic Sequences
+  - 05.03 Worksheet 1.3 Geometric Sequences
+  - 05.04 Worksheet 1.4
+  - 05.05 Worksheet 2.1&2.2 Summation of a Sequence
+  - 05.06 Worksheet 2.3A
+  - 05.07 Worksheet 2.3B Sum to Infinity of a Geometric Sequence
+  - 05.08 Worksheet 2.4
+  - 05.09 Worksheet 3.1 Graphs of Some Functions
+  - 05.10 Worksheet 3.2 Solving Equations Using the Graphical Method
+  - 05.11 Worksheet 3.3
+  - 05.12 Worksheet 3.4 Transformations of Functions
+  - 05.13 Worksheet 4.2
+  - 05.14 Worksheet 4.4
+- 06 Remedial Worksheets
+  - 06.01 24 Laws of Integral Indices (I)
+  - 06.02 25 Laws of Integral Indices (II)
+  - 06.03 26 Laws of Integral Indices (III)
+  - 06.04 27 Zero and Negative Integral Indices
+  - 06.05 62 Introduction to Coordinates (IV)
+  - 06.06 105 Values of Functions
+  - 06.07 106 Graphs of Quadratic Functions
+  - 06.08 116 Exponential Equations
+  - 06.09 137 Arithmetic Sequences
+  - 06.10 138 Geometric Sequences
+  - 06.11 139 Summation of Arithmetic Sequences
+  - 06.12 140 Summation of Geometric Sequences (I)
+  - 06.13 141 Summation of Geometric Sequences (II)
+  - 06.14 142 Solving the Equation f(x)=k Using the Graph of y=f(x)
+  - 06.15 143 Solving the Inequalities Using the Graph of y=f(x)
+  - 06.16 144 Transformations of Functions
+  - 06.17 149 Features of Straight Lines
+  - 06.18 198 Uses and Abuses of Statistics
+- 07 Getting Pass Tutorial for DSE
+  - 07.01 Tutorial 1 Laws of Integral Indices
+  - 07.02 Quiz 1 Laws of Integral Indices
+  - 07.03 Tutorial 2 Polynomials, Identities and Factorization
+  - 07.04 Quiz 2 Polynomials, Identities and Factorization
+  - 07.05 Tutorial 3 Algebraic Fractions and Formulas
+  - 07.06 Quiz 3 Algebraic Fractions and Formulas
+  - 07.07 Tutorial 4 Percentages
+  - 07.08 Quiz 4 Percentages
+  - 07.09 Tutorial 5 Errors and Estimations
+  - 07.10 Quiz 5 Errors and Estimations
+  - 07.11 Tutorial 6 Coordinate Geometry
+  - 07.12 Quiz 6 Coordinate Geometry
+  - 07.13 Tutorial 7 Linear Equations in Two Unknowns
+  - 07.14 Quiz 7 Linear Equations in Two Unknowns
+  - 07.15 Tutorial 8 Plane Geometry
+  - 07.16 Quiz 8 Plane Geometry
+  - 07.17 Tutorial 9 Basic Probability and Statistics
+  - 07.18 Quiz 9 Basic Probability and Statistics
+  - 07.19 Tutorial 10 Mensuration
+  - 07.20 Quiz 10 Mensuration
+  - 07.21 Tutorial 11 Linear Inequalities
+  - 07.22 Quiz 11 Linear Inequalities
+  - 07.23 Tutorial 12 More about Polynomials
+  - 07.24 Quiz 12 More about Polynomials
+  - 07.25 Tutorial 13 Rate, Ratio and Variation
+  - 07.26 Quiz 13 Rate, Ratio and Variation
+  - 07.27 Tutorial 14 Quadratic Equations and Quadratic Functions
+  - 07.28 Quiz 14 Quadratic Equations and Quadratic Functions
+  - 07.29 Tutorial 15 Basic Properties of Circles
+  - 07.30 Quiz 15 Basic Properties of Circles
+  - 07.31 Mini DSE Set 1 Paper 1
+  - 07.32 Mini DSE Set 1 Paper 2
+  - 07.33 Mini DSE Set 2 Paper 1
+  - 07.34 Mini DSE Set 2 Paper 2
+  - 07.35 Mini DSE Set 3 Paper 1
+  - 07.36 Mini DSE Set 3 Paper 2
+- 08 Star Lesson for DSE
+  - 08.01 Lesson 1 Quadratic Equations and Quadratic Functions
+  - 08.02 Quiz 1 Quadratic Equations and Quadratic Functions
+  - 08.03 Lesson 2 Exponential and Logarithmic Functions
+  - 08.04 Quiz 2 Exponential and Logarithmic Functions
+  - 08.05 Lesson 3 Tangents to Circles
+  - 08.06 Quiz 3 Tangents to Circles
+  - 08.07 Lesson 4 Linear Programming
+  - 08.08 Quiz 4 Linear Programming
+  - 08.09 Lesson 5 Trigonometry and its Applications
+  - 08.10 Quiz 5 Trigonometry and its Applications
+  - 08.11 Lesson 6 Coordinate Geometry
+  - 08.12 Quiz 6 Coordinate Geometry
+  - 08.13 Lesson 7 Measures of Dispersion
+  - 08.14 Quiz 7 Measures of Dispersion
+  - 08.15 Lesson 8 Permutation, Combination and More about Probability
+  - 08.16 Quiz 8 Permutation, Combination and More about Probability
+  - 08.17 Lesson 9 Arithmetic and Geometric Sequences & Summation
+  - 08.18 Quiz 9 Arithmetic and Geometric Sequences & Summation
+  - 08.19 Lesson 10 More about Graphs of Functions
+  - 08.20 Quiz 10 More about Graphs of Functions
+- 09 Training Pack for HKDSE Questions
+  - 09.01 Illustrative Examples
+  - 09.02 Exercise
+- 10 Mock Papers
+  - 10.01 2019 Mock Paper 1
+  - 10.02 2019 Mock Paper 2
+  - 10.03 2020 Mock Paper 1
+  - 10.04 2020 Mock Paper 2
+  - 10.05 2021 Mock Paper 1
+  - 10.06 2021 Mock Paper 2
+  - 10.07 2022 Mock Paper 1
+  - 10.08 2022 Mock Paper 2
+  - 10.09 2023 Mock Paper 1
+  - 10.10 2023 Mock Paper 2
+  - 10.11 2024 Mock Paper 1
+  - 10.12 2024 Mock Paper 2
+  - 10.13 2025 Mock Paper 1
+  - 10.14 2025 Mock Paper 2
+  - 10.15 2026 Mock 1 Paper 1
+  - 10.16 2026 Mock 1 Paper 2
+  - 10.17 2026 Mock 2 Paper 1
+  - 10.18 2026 Mock 2 Paper 2
+  - 10.19 2026 Mock 3 Paper 1
+  - 10.20 2026 Mock 3 Paper 2
+  - 10.21 2026 Mock 4 Paper 1
+  - 10.22 2026 Mock 4 Paper 2
+  - 10.23 2026 Mock 5 Paper 1
+  - 10.24 2026 Mock 5 Paper 2
+  - 10.25 2026 Mock 6 Paper 1
+  - 10.26 2026 Mock 6 Paper 2
+  - 10.27 2026 Mock 7 Paper 1
+  - 10.28 2026 Mock 7 Paper 2
+  - 10.29 2026 Mock 8 Paper 1
+  - 10.30 2026 Mock 8 Paper 2
+  - 10.31 2026 Mock 9 Paper 1
+  - 10.32 2026 Mock 9 Paper 2
+  - 10.33 2026 Mock 10 Paper 1
+  - 10.34 2026 Mock 10 Paper 2
+
+合计：**10 个一级模块，176 个 question 源文档**（末级节点以 parse 输出的 chapter_tree 为准）。
+
+待 PDF 分支（不在本次 DOCX 清单内）：分章练习 `28-`（PDF）、历年真题 `29-`（PDF 与 1 份中文答案 docx）、2012–2018 模拟卷 `.doc`（需 Word 转换）、模拟卷中仅有 PDF 的文件。

@@ -8,8 +8,9 @@ __pycache__/
 *.pyo
 *.pyd
 
-# 原始输入文档及其随书附件（禁止提交原件）
-docs/
+# 原始输入文档及其随书附件（禁止提交原件，仅保留目录占位说明）
+docs/*
+!docs/README.md
 *.pdf
 *.doc
 *.docx
@@ -27,8 +28,18 @@ docs/
 *.mov
 *.wmv
 
-# 解析中间图、分析图片、工作区生成物与归档
-workspaces/
+# 具体教材解析脚本与目录产物（仅保留目录占位说明）
+books/*
+!books/README.md
+
+# 单本教材专用解析脚本与一次性修补脚本（仅保留 scripts/parse_1a_tr.py 作为 DOCX 解析参考模板）
+scripts/parse_*.py
+!scripts/parse_1a_tr.py
+scripts/repair_formulas*.py
+
+# 解析中间图、分析图片、工作区生成物与归档（workspaces 仅保留目录占位说明）
+workspaces/*
+!workspaces/README.md
 _archive/
 *.png
 *.jpg

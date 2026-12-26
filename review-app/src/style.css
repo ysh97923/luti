@@ -31,12 +31,11 @@ body,
   margin: 0 2px;
 }
 
-/* Keep cropped textbook figures crisp instead of stretching full card width */
+/* Keep cropped figures crisp while respecting explicit inline logical widths from Portable Text */
 .WXE-image-block img,
 .WXE-render img,
 .topic-card img,
 .problem-container .ProseMirror img {
-  max-width: min(100%, 420px) !important;
-  width: auto !important;
+  max-width: min(100%, 460px);
   height: auto !important;
 }

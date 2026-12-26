@@ -1,0 +1,2615 @@
+{
+  "remedial_remedial_16_01": {
+    "file": "vec_remedial_remedial_16_01.png",
+    "role": "stem",
+    "page": 37,
+    "bbox_norm": [
+      132,
+      448,
+      710,
+      721
+    ],
+    "width": "360px",
+    "evidence": "grid_p037.png visual read: Q1 coordinate grid with curves y=g(x), y=sin x - 1, y=h(x) (0° to 360°), excluding prose above and part (a) below"
+  },
+  "remedial_remedial_16_06": {
+    "file": "vec_remedial_remedial_16_06.png",
+    "role": "stem",
+    "page": 40,
+    "bbox_norm": [
+      135,
+      108,
+      660,
+      360
+    ],
+    "width": "340px",
+    "evidence": "grid_p040.png visual read: Q6 coordinate grid with parabolas y=g(x), y=x^2+x-2, y=h(x), excluding prose above and red teacher answer circle below"
+  },
+  "remedial_remedial_16_11": {
+    "file": "vec_remedial_remedial_16_11.png",
+    "role": "stem",
+    "page": 41,
+    "bbox_norm": [
+      543,
+      574,
+      933,
+      886
+    ],
+    "width": "280px",
+    "evidence": "grid_p041.png visual read: Q11 right-side coordinate grid with lines y=h(x), y=2x-3, y=g(x), cleanly excluding red circle on left"
+  },
+  "remedial_remedial_16_16": {
+    "file": "vec_remedial_remedial_16_16.png",
+    "role": "stem",
+    "page": 43,
+    "bbox_norm": [
+      537,
+      83,
+      948,
+      350
+    ],
+    "width": "320px",
+    "evidence": "grid_p043.png visual read: Q16 right-side coordinate grid with cosine curves y=g(x), y=cos x, y=h(x) including right-side labels"
+  },
+  "remedial_remedial_16_21": [
+    {
+      "file": "vec_remedial_remedial_16_21_1.png",
+      "role": "stem",
+      "page": 45,
+      "bbox_norm": [
+        175,
+        108,
+        892,
+        247
+      ],
+      "width": "420px",
+      "evidence": "grid_p045.png visual read: Q21(a) coordinate grid with y=sin x and y=g(x) (0° to 720°), excluding prose and red answer below"
+    },
+    {
+      "file": "vec_remedial_remedial_16_21_2.png",
+      "role": "stem",
+      "page": 45,
+      "bbox_norm": [
+        175,
+        408,
+        892,
+        542
+      ],
+      "width": "420px",
+      "evidence": "grid_p045.png visual read: Q21(b) coordinate grid with y=sin x and y=h(x) (0° to 720°), strictly excluding red fraction 1/2 starting at y=544"
+    }
+  ],
+  "training_pack_training_pack_01_02": {
+    "file": "vec_training_pack_training_pack_01_02.png",
+    "role": "stem",
+    "page": 2,
+    "bbox_norm": [
+      738,
+      103,
+      933,
+      303
+    ],
+    "width": "180px",
+    "evidence": "grid_p002.png visual read: Example 2 rhombus ABCD with point E on AD and angle labels a"
+  },
+  "training_pack_training_pack_01_03": {
+    "file": "vec_training_pack_training_pack_01_03.png",
+    "role": "stem",
+    "page": 3,
+    "bbox_norm": [
+      575,
+      95,
+      947,
+      281
+    ],
+    "width": "280px",
+    "evidence": "grid_p003.png visual read: Example 3 triangles ABE and DCE intersecting at E with vertices A, B, C, D, E"
+  },
+  "training_pack_training_pack_01_13": [
+    {
+      "file": "vec_training_pack_training_pack_01_13_1.png",
+      "role": "stem",
+      "page": 16,
+      "bbox_norm": [
+        334,
+        147,
+        642,
+        382
+      ],
+      "width": "240px",
+      "evidence": "grid_p016.png visual read: Example 13 Fig 1 (圖 1) kite ABCD with diagonals AC, BD intersecting at E"
+    },
+    {
+      "file": "vec_training_pack_training_pack_01_13_2.png",
+      "role": "stem",
+      "page": 16,
+      "bbox_norm": [
+        254,
+        465,
+        734,
+        682
+      ],
+      "width": "320px",
+      "evidence": "grid_p016.png visual read: Example 13 Fig 2 (圖 2) 3D folded quadrilateral card on horizontal plane with vertices A, B, C, D, E"
+    }
+  ],
+  "training_pack_training_pack_02_15": [
+    {
+      "file": "vec_training_pack_training_pack_02_15_1.png",
+      "role": "stem",
+      "page": 25,
+      "bbox_norm": [
+        309,
+        113,
+        669,
+        318
+      ],
+      "width": "280px",
+      "evidence": "grid_p025.png visual read: Q15 Fig (a) (圖 (a)) rhombus ABCD with midpoint E on CD"
+    },
+    {
+      "file": "vec_training_pack_training_pack_02_15_2.png",
+      "role": "stem",
+      "page": 25,
+      "bbox_norm": [
+        222,
+        444,
+        756,
+        639
+      ],
+      "width": "340px",
+      "evidence": "grid_p025.png visual read: Q15 Fig (b) (圖 (b)) 3D folded sheet ABED on horizontal plane"
+    }
+  ],
+  "mock_paper_mock_paper_01_10": {
+    "file": "vec_mock_paper_mock_paper_01_10.png",
+    "role": "stem",
+    "page": 8,
+    "bbox_norm": [
+      306,
+      152,
+      545,
+      304
+    ],
+    "width": "240px",
+    "evidence": "p8 Q10 Fig 1: circle ABCD with vertices B, C, D and angle theta; excludes caption '圖 1' (y=308..321) already in stem text."
+  },
+  "mock_paper_mock_paper_01_11": {
+    "file": "vec_mock_paper_mock_paper_01_11.png",
+    "role": "stem",
+    "page": 10,
+    "bbox_norm": [
+      267,
+      123,
+      526,
+      270
+    ],
+    "width": "260px",
+    "evidence": "p10 Q11 Fig 2: square ABCD with P on AD, Q on AB produced, R on BC; excludes caption '圖 2' (y=274..287) already in stem text."
+  },
+  "mock_paper_mock_paper_01_17": {
+    "file": "vec_mock_paper_mock_paper_01_17.png",
+    "role": "stem",
+    "page": 20,
+    "bbox_norm": [
+      350,
+      166,
+      642,
+      286
+    ],
+    "width": "280px",
+    "evidence": "p20 Q17(b): right triangle ABC with shaded rectangle BDEF and label 'x cm', vertices A, B, C, D, E, F."
+  },
+  "mock_paper_mock_paper_01_18": [
+    {
+      "file": "vec_mock_paper_mock_paper_01_18_1.png",
+      "role": "stem",
+      "page": 22,
+      "bbox_norm": [
+        352,
+        123,
+        706,
+        253
+      ],
+      "width": "300px",
+      "evidence": "p22 Q18 Fig 3(a): triangle ABC with altitude AD perpendicular to BC, includes caption '圖 3(a)' to distinguish from Fig 3(b)."
+    },
+    {
+      "file": "vec_mock_paper_mock_paper_01_18_2.png",
+      "role": "stem",
+      "page": 22,
+      "bbox_norm": [
+        386,
+        345,
+        708,
+        508
+      ],
+      "width": "280px",
+      "evidence": "p22 Q18 Fig 3(b): folded 3D paper card ABCD on dashed horizontal plane, includes caption '圖 3(b)'."
+    }
+  ],
+  "mock_paper_mock_paper_03_19": [
+    {
+      "file": "vec_mock_paper_mock_paper_03_19_1.png",
+      "role": "stem",
+      "page": 88,
+      "bbox_norm": [
+        312,
+        803,
+        656,
+        1000
+      ],
+      "width": "280px",
+      "evidence": "p88 Q19 Fig 2(a): quadrilateral paper card ABCD with dashed AC; note in Word-to-PDF export the lower part of Fig 2(a) overflows the bottom page border (y=925) and touches copyright text near B/A (y=970..980)."
+    },
+    {
+      "file": "vec_mock_paper_mock_paper_03_19_2.png",
+      "role": "stem",
+      "page": 89,
+      "bbox_norm": [
+        401,
+        314,
+        655,
+        544
+      ],
+      "width": "260px",
+      "evidence": "p89 Q19 Fig 2(b): folded 3D paper card ABCD along AC, includes caption '圖 2(b)'."
+    }
+  ],
+  "mock_paper_mock_paper_06_17": {
+    "file": "vec_mock_paper_mock_paper_06_17.png",
+    "role": "stem",
+    "page": 167,
+    "bbox_norm": [
+      639,
+      277,
+      854,
+      400
+    ],
+    "width": "240px",
+    "evidence": "p167 Q17: trapezium ABCD with E on BC and F at intersection of AE and BD."
+  },
+  "mock_paper_mock_paper_08_14": [
+    {
+      "file": "opt_mock_paper_mock_paper_08_14_A.png",
+      "role": "opt:A",
+      "page": 228,
+      "bbox_norm": [
+        264,
+        142,
+        456,
+        261
+      ],
+      "width": "160px",
+      "evidence": "p228 Q14 Option A: upward parabola with vertex in Q4, excludes 'A.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_08_14_B.png",
+      "role": "opt:B",
+      "page": 228,
+      "bbox_norm": [
+        264,
+        291,
+        456,
+        410
+      ],
+      "width": "160px",
+      "evidence": "p228 Q14 Option B: upward parabola with vertex in Q3, excludes 'B.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_08_14_C.png",
+      "role": "opt:C",
+      "page": 228,
+      "bbox_norm": [
+        264,
+        436,
+        456,
+        556
+      ],
+      "width": "160px",
+      "evidence": "p228 Q14 Option C: downward parabola with vertex in Q2, excludes 'C.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_08_14_D.png",
+      "role": "opt:D",
+      "page": 228,
+      "bbox_norm": [
+        264,
+        582,
+        456,
+        703
+      ],
+      "width": "160px",
+      "evidence": "p228 Q14 Option D: downward parabola with vertex in Q1, excludes 'D.'."
+    }
+  ],
+  "mock_paper_mock_paper_09_08": {
+    "file": "vec_mock_paper_mock_paper_09_08.png",
+    "role": "stem",
+    "page": 250,
+    "bbox_norm": [
+      382,
+      111,
+      617,
+      280
+    ],
+    "width": "240px",
+    "evidence": "p250 Q8: pie chart showing 0, 1, 2, 3 siblings with 80 deg, 70 deg, and right-angle symbol; excludes title text (y=296..308) already in stem."
+  },
+  "mock_paper_mock_paper_09_15": {
+    "file": "vec_mock_paper_mock_paper_09_15.png",
+    "role": "stem",
+    "page": 260,
+    "bbox_norm": [
+      179,
+      177,
+      855,
+      316
+    ],
+    "width": "400px",
+    "evidence": "p260 Q15: box-and-whisker diagram with dashed gridlines, axis ticks 180..250, and label '時間 (分鐘)'."
+  },
+  "mock_paper_mock_paper_09_18": {
+    "file": "vec_mock_paper_mock_paper_09_18.png",
+    "role": "stem",
+    "page": 264,
+    "bbox_norm": [
+      282,
+      190,
+      775,
+      379
+    ],
+    "width": "320px",
+    "evidence": "p264 Q18 Fig 2: suspended green triangular metal sheet ABC supported by rod AD on dashed horizontal ground; single figure (p265 starts Q19)."
+  },
+  "mock_paper_mock_paper_10_10": {
+    "file": "vec_mock_paper_mock_paper_10_10.png",
+    "role": "stem",
+    "page": 286,
+    "bbox_norm": [
+      594,
+      258,
+      820,
+      423
+    ],
+    "width": "240px",
+    "evidence": "p286 Q10: parabola y = mx^2 + x + n with axes x, y, O."
+  },
+  "mock_paper_mock_paper_10_32": [
+    {
+      "file": "vec_mock_paper_mock_paper_10_32.png",
+      "role": "stem",
+      "page": 293,
+      "bbox_norm": [
+        425,
+        280,
+        634,
+        426
+      ],
+      "width": "260px",
+      "evidence": "p293 Q32 stem graph: linear graph of log_5 y against x with vertical intercept 1."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_10_32_A.png",
+      "role": "opt:A",
+      "page": 293,
+      "bbox_norm": [
+        224,
+        472,
+        432,
+        619
+      ],
+      "width": "160px",
+      "evidence": "p293 Q32 Option A: decaying curve passing through y=5, excludes 'A.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_10_32_B.png",
+      "role": "opt:B",
+      "page": 293,
+      "bbox_norm": [
+        547,
+        472,
+        754,
+        619
+      ],
+      "width": "160px",
+      "evidence": "p293 Q32 Option B: decaying curve passing below y=5, excludes 'B.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_10_32_C.png",
+      "role": "opt:C",
+      "page": 293,
+      "bbox_norm": [
+        224,
+        642,
+        432,
+        789
+      ],
+      "width": "160px",
+      "evidence": "p293 Q32 Option C: increasing curve passing above y=5, excludes 'C.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_10_32_D.png",
+      "role": "opt:D",
+      "page": 293,
+      "bbox_norm": [
+        547,
+        642,
+        754,
+        789
+      ],
+      "width": "160px",
+      "evidence": "p293 Q32 Option D: increasing curve passing below y=5, excludes 'D.'."
+    }
+  ],
+  "mock_paper_mock_paper_10_40": {
+    "file": "vec_mock_paper_mock_paper_10_40.png",
+    "role": "stem",
+    "page": 296,
+    "bbox_norm": [
+      505,
+      180,
+      874,
+      308
+    ],
+    "width": "300px",
+    "evidence": "p296 Q40: right prism ABCDEF with vertices A, B, C, D, E, F."
+  },
+  "mock_paper_mock_paper_11_07": {
+    "file": "vec_mock_paper_mock_paper_11_07.png",
+    "role": "stem",
+    "page": 309,
+    "bbox_norm": [
+      276,
+      121,
+      714,
+      303
+    ],
+    "width": "320px",
+    "evidence": "p309 Q7 Fig 1: semicircle PQR with diameter PR and S on PR; includes '圖 1' (y=284..297) because it vertically overlaps labels P and S (y=278..289)."
+  },
+  "mock_paper_mock_paper_11_08": {
+    "file": "vec_mock_paper_mock_paper_11_08.png",
+    "role": "stem",
+    "page": 310,
+    "bbox_norm": [
+      367,
+      124,
+      610,
+      355
+    ],
+    "width": "240px",
+    "evidence": "p310 Q8 Fig 2: right trapezium ABCD with E on BC; excludes caption '圖 2' (y=368..381) already in stem text."
+  },
+  "mock_paper_mock_paper_11_18": {
+    "file": "vec_mock_paper_mock_paper_11_18.png",
+    "role": "stem",
+    "page": 324,
+    "bbox_norm": [
+      286,
+      171,
+      672,
+      429
+    ],
+    "width": "300px",
+    "evidence": "p324 Q18 Fig 3: 3D folded quadrilateral paper card ABCD along AC with green shaded face ACD; single figure."
+  },
+  "mock_paper_mock_paper_12_40": {
+    "file": "vec_mock_paper_mock_paper_12_40.png",
+    "role": "stem",
+    "page": 350,
+    "bbox_norm": [
+      588,
+      622,
+      847,
+      861
+    ],
+    "width": "240px",
+    "evidence": "p350 Q40: cuboid ABCDEFGH with internal triangle ACG."
+  },
+  "mock_paper_mock_paper_13_08": {
+    "file": "vec_mock_paper_mock_paper_13_08.png",
+    "role": "stem",
+    "page": 364,
+    "bbox_norm": [
+      272,
+      741,
+      771,
+      885
+    ],
+    "width": "320px",
+    "evidence": "p364 Q8 Fig 1: intersecting lines AC and BD at E with AB // DC; includes '圖 1' (y=866..879) closely below B and C."
+  },
+  "mock_paper_mock_paper_13_18": {
+    "file": "vec_mock_paper_mock_paper_13_18.png",
+    "role": "stem",
+    "page": 379,
+    "bbox_norm": [
+      420,
+      216,
+      724,
+      412
+    ],
+    "width": "280px",
+    "evidence": "CORRECTED PAGE 379 (manifest listed p381 which is Q19): p379 Q18 Fig 2 tetrahedron ABCD; includes '圖 2' (y=397..409) which vertically overlaps vertex C (y=387..399); single figure."
+  },
+  "mock_paper_mock_paper_14_22": {
+    "file": "vec_mock_paper_mock_paper_14_22.png",
+    "role": "stem",
+    "page": 401,
+    "bbox_norm": [
+      540,
+      449,
+      833,
+      662
+    ],
+    "width": "240px",
+    "evidence": "p401 Q22: circle ABCD with diameter AB, vertices A, B, C, D and angle arc at C."
+  },
+  "mock_paper_mock_paper_14_23": {
+    "file": "vec_mock_paper_mock_paper_14_23.png",
+    "role": "stem",
+    "page": 401,
+    "bbox_norm": [
+      480,
+      718,
+      860,
+      858
+    ],
+    "width": "280px",
+    "evidence": "p401 Q23: trapezium ABCD with diagonal BD and angle alpha at C."
+  },
+  "mock_paper_mock_paper_23_12": {
+    "file": "vec_mock_paper_mock_paper_23_12.png",
+    "role": "stem",
+    "page": 677,
+    "bbox_norm": [
+      332,
+      120,
+      662,
+      308
+    ],
+    "width": "280px",
+    "evidence": "p677 Q12 Fig 1: rectangle ABCD with parallelogram AECF and diagonal BD meeting AF, EC at G, H; excludes caption '圖 1' already in stem."
+  },
+  "mock_paper_mock_paper_23_18": {
+    "file": "vec_mock_paper_mock_paper_23_18.png",
+    "role": "stem",
+    "page": 686,
+    "bbox_norm": [
+      357,
+      660,
+      671,
+      823
+    ],
+    "width": "280px",
+    "evidence": "p686 Q18 Fig 2: rectangular-base pyramid VABCD; single figure (p687 part b has no figure); excludes caption '圖 2' already in stem."
+  },
+  "mock_paper_mock_paper_24_40": {
+    "file": "vec_mock_paper_mock_paper_24_40.png",
+    "role": "stem",
+    "page": 718,
+    "bbox_norm": [
+      504,
+      545,
+      845,
+      787
+    ],
+    "width": "260px",
+    "evidence": "p718 Q40: cube ABCDEFGH with midpoint M on BC and dotted triangle AEM."
+  },
+  "mock_paper_mock_paper_25_19": {
+    "file": "vec_mock_paper_mock_paper_25_19.png",
+    "role": "stem",
+    "page": 750,
+    "bbox_norm": [
+      233,
+      639,
+      763,
+      767
+    ],
+    "width": "360px",
+    "evidence": "p750 Q19 Fig 3: suspended green triangle ABC over horizontal ground with projections D, E and intersection F; excludes caption '圖 3' (y=779..792)."
+  },
+  "mock_paper_mock_paper_26_16": {
+    "file": "vec_mock_paper_mock_paper_26_16.png",
+    "role": "stem",
+    "page": 772,
+    "bbox_norm": [
+      529,
+      321,
+      845,
+      494
+    ],
+    "width": "260px",
+    "evidence": "p772 Q16: semicircle ABC with diameter AC, perpendicular BD, and shaded region BCD."
+  },
+  "mock_paper_mock_paper_26_20": {
+    "file": "vec_mock_paper_mock_paper_26_20.png",
+    "role": "stem",
+    "page": 773,
+    "bbox_norm": [
+      474,
+      767,
+      836,
+      956
+    ],
+    "width": "280px",
+    "evidence": "p773 Q20: square ABCD, rhombus ABFE, and point G; note in Word-to-PDF export the page footer '© 聯合培進教育出版 (香港) 有限公司 2025' overlaps the lower square at y=900..912."
+  },
+  "mock_paper_mock_paper_32_12": {
+    "file": "vec_mock_paper_mock_paper_32_12.png",
+    "role": "stem",
+    "page": 958,
+    "bbox_norm": [
+      224,
+      127,
+      686,
+      193
+    ],
+    "width": "360px",
+    "evidence": "p958 Q12: sequence of three dot patterns connected by right arrows and trailing ellipsis."
+  },
+  "mock_paper_mock_paper_32_32": [
+    {
+      "file": "vec_mock_paper_mock_paper_32_32.png",
+      "role": "stem",
+      "page": 964,
+      "bbox_norm": [
+        381,
+        391,
+        618,
+        528
+      ],
+      "width": "260px",
+      "evidence": "p964 Q32 stem graph: parabola y = f(x) with x-intercepts -15, 9 and y-intercept -12."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_32_32_A.png",
+      "role": "opt:A",
+      "page": 964,
+      "bbox_norm": [
+        265,
+        591,
+        502,
+        728
+      ],
+      "width": "160px",
+      "evidence": "p964 Q32 Option A: parabola y = g(x) with intercepts -5, 3, -4, excludes 'A.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_32_32_B.png",
+      "role": "opt:B",
+      "page": 964,
+      "bbox_norm": [
+        589,
+        591,
+        826,
+        728
+      ],
+      "width": "160px",
+      "evidence": "p964 Q32 Option B: parabola y = g(x) with intercepts -5, 3, -12, excludes 'B.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_32_32_C.png",
+      "role": "opt:C",
+      "page": 964,
+      "bbox_norm": [
+        265,
+        740,
+        502,
+        877
+      ],
+      "width": "160px",
+      "evidence": "p964 Q32 Option C: parabola y = g(x) with intercepts -45, 27, -4, excludes 'C.'."
+    },
+    {
+      "file": "opt_mock_paper_mock_paper_32_32_D.png",
+      "role": "opt:D",
+      "page": 964,
+      "bbox_norm": [
+        589,
+        740,
+        826,
+        877
+      ],
+      "width": "160px",
+      "evidence": "p964 Q32 Option D: parabola y = g(x) with intercepts -45, 27, -12, excludes 'D.'."
+    }
+  ],
+  "star_lesson_star_lesson_05_02": {
+    "file": "vec_star_lesson_star_lesson_05_02.png",
+    "role": "stem",
+    "page": 107,
+    "bbox_norm": [
+      652,
+      466,
+      892,
+      600
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p107.png (Q2 tangents PA, PB to circle ABC with point D on AC)"
+  },
+  "star_lesson_star_lesson_05_04": {
+    "file": "vec_star_lesson_star_lesson_05_04.png",
+    "role": "stem",
+    "page": 108,
+    "bbox_norm": [
+      602,
+      449,
+      858,
+      588
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p108.png (Q4 circle PQRS with diameter PR and line RST, TP)"
+  },
+  "star_lesson_star_lesson_05_06": {
+    "file": "vec_star_lesson_star_lesson_05_06.png",
+    "role": "stem",
+    "page": 109,
+    "bbox_norm": [
+      623,
+      428,
+      916,
+      578
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p109.png (Q6 circle PQRS inscribed in isosceles trapezium ABCD)"
+  },
+  "star_lesson_star_lesson_05_07": {
+    "file": "vec_star_lesson_star_lesson_05_07.png",
+    "role": "stem",
+    "page": 110,
+    "bbox_norm": [
+      304,
+      117,
+      580,
+      257
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p110.png (Q7 circle ABC with tangent AE and chord BE intersecting AC at D)"
+  },
+  "star_lesson_star_lesson_05_08": {
+    "file": "vec_star_lesson_star_lesson_05_08.png",
+    "role": "stem",
+    "page": 111,
+    "bbox_norm": [
+      336,
+      113,
+      613,
+      273
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p111.png (Q8 circle centre O, tangents AC, BC at P, Q with line AOB)"
+  },
+  "star_lesson_star_lesson_05_09": {
+    "file": "vec_star_lesson_star_lesson_05_09.png",
+    "role": "stem",
+    "page": 112,
+    "bbox_norm": [
+      282,
+      131,
+      656,
+      268
+    ],
+    "width": "300px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p112.png (Q9 circle PQR with tangent TQ and line PRT)"
+  },
+  "star_lesson_star_lesson_05_12": {
+    "file": "vec_star_lesson_star_lesson_05_12.png",
+    "role": "stem",
+    "page": 113,
+    "bbox_norm": [
+      585,
+      600,
+      912,
+      739
+    ],
+    "width": "280px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p113.png (MCQ Q3 circle PQR with tangents TS, TQ, SR)"
+  },
+  "star_lesson_star_lesson_05_13": {
+    "file": "vec_star_lesson_star_lesson_05_13.png",
+    "role": "stem",
+    "page": 114,
+    "bbox_norm": [
+      659,
+      73,
+      871,
+      225
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p114.png (MCQ Q4 circle ABCD with tangent PB and AC // BP)"
+  },
+  "star_lesson_star_lesson_05_22": {
+    "file": "vec_star_lesson_star_lesson_05_22.png",
+    "role": "stem",
+    "page": 117,
+    "bbox_norm": [
+      563,
+      88,
+      925,
+      216
+    ],
+    "width": "280px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p117.png (MCQ Q13 circle ABCD with tangents PA, QB and line PDCQ)"
+  },
+  "star_lesson_star_lesson_05_21": {
+    "file": "vec_star_lesson_star_lesson_05_21.png",
+    "role": "stem",
+    "page": 116,
+    "bbox_norm": [
+      673,
+      617,
+      862,
+      755
+    ],
+    "width": "200px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p116.png (MCQ Q12 circle ABCD with diameter BC, tangent TA, line CDT; corrected from p119)"
+  },
+  "star_lesson_star_lesson_06_01": {
+    "file": "vec_star_lesson_star_lesson_06_01.png",
+    "role": "stem",
+    "page": 135,
+    "bbox_norm": [
+      760,
+      246,
+      949,
+      396
+    ],
+    "width": "200px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p135.png (Q1 two concentric circles centre O with shaded annulus and chord BC tangent at D)"
+  },
+  "star_lesson_star_lesson_06_02": {
+    "file": "vec_star_lesson_star_lesson_06_02.png",
+    "role": "stem",
+    "page": 136,
+    "bbox_norm": [
+      730,
+      77,
+      929,
+      227
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p136.png (Q2 circle PQR with tangent TQ, PRT line, RS perpendicular to PQ)"
+  },
+  "star_lesson_star_lesson_06_03": {
+    "file": "vec_star_lesson_star_lesson_06_03.png",
+    "role": "stem",
+    "page": 137,
+    "bbox_norm": [
+      272,
+      117,
+      553,
+      277
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p137.png (Q3 two circles tangent at R with diameter PQ and tangent SQ)"
+  },
+  "star_lesson_star_lesson_06_04": {
+    "file": "vec_star_lesson_star_lesson_06_04.png",
+    "role": "stem",
+    "page": 138,
+    "bbox_norm": [
+      319,
+      116,
+      636,
+      250
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p138.png (Q4 two circles ABC and CDE externally tangent at C with lines ABD, ACE)"
+  },
+  "star_lesson_star_lesson_06_11": {
+    "file": "vec_star_lesson_star_lesson_06_11.png",
+    "role": "stem",
+    "page": 141,
+    "bbox_norm": [
+      656,
+      82,
+      891,
+      230
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p141.png (MCQ Q11 circle ABCD with diameter AC extended to P, tangent PB)"
+  },
+  "star_lesson_star_lesson_07_02": {
+    "file": "vec_star_lesson_star_lesson_07_02.png",
+    "role": "stem",
+    "page": 150,
+    "bbox_norm": [
+      606,
+      542,
+      921,
+      731
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p150.png (Q2 shaded linear programming region PQRS on xy-plane)"
+  },
+  "star_lesson_star_lesson_07_09": [
+    {
+      "file": "opt_star_lesson_star_lesson_07_09_A.png",
+      "role": "opt:A",
+      "page": 154,
+      "bbox_norm": [
+        186,
+        400,
+        448,
+        587
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p154.png (MCQ Q2 Opt A shaded half-plane)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_07_09_B.png",
+      "role": "opt:B",
+      "page": 154,
+      "bbox_norm": [
+        520,
+        400,
+        783,
+        586
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p154.png (MCQ Q2 Opt B shaded half-plane)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_07_09_C.png",
+      "role": "opt:C",
+      "page": 154,
+      "bbox_norm": [
+        186,
+        599,
+        448,
+        787
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p154.png (MCQ Q2 Opt C shaded half-plane)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_07_09_D.png",
+      "role": "opt:D",
+      "page": 154,
+      "bbox_norm": [
+        520,
+        586,
+        783,
+        772
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p154.png (MCQ Q2 Opt D shaded half-plane)"
+    }
+  ],
+  "star_lesson_star_lesson_07_10": [
+    {
+      "file": "opt_star_lesson_star_lesson_07_10_A.png",
+      "role": "opt:A",
+      "page": 155,
+      "bbox_norm": [
+        162,
+        116,
+        426,
+        305
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p155.png (MCQ Q3 Opt A shaded region; corrected from p154)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_07_10_B.png",
+      "role": "opt:B",
+      "page": 155,
+      "bbox_norm": [
+        523,
+        116,
+        787,
+        305
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p155.png (MCQ Q3 Opt B shaded region; corrected from p154)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_07_10_C.png",
+      "role": "opt:C",
+      "page": 155,
+      "bbox_norm": [
+        162,
+        314,
+        426,
+        502
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p155.png (MCQ Q3 Opt C shaded region; corrected from p154)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_07_10_D.png",
+      "role": "opt:D",
+      "page": 155,
+      "bbox_norm": [
+        525,
+        314,
+        788,
+        502
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p155.png (MCQ Q3 Opt D shaded region; corrected from p154)"
+    }
+  ],
+  "star_lesson_star_lesson_07_11": {
+    "file": "vec_star_lesson_star_lesson_07_11.png",
+    "role": "stem",
+    "page": 155,
+    "bbox_norm": [
+      488,
+      601,
+      801,
+      797
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p155.png (MCQ Q4 shaded triangle bounded by 2x+y=14, y=x, x-axis)"
+  },
+  "star_lesson_star_lesson_07_07": {
+    "file": "vec_star_lesson_star_lesson_07_07.png",
+    "role": "stem",
+    "page": 153,
+    "bbox_norm": [
+      170,
+      159,
+      482,
+      363
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p153.png (Traditional Q7 shaded region bounded by L1, L2 and axes; corrected from p156)"
+  },
+  "star_lesson_star_lesson_07_14": {
+    "file": "vec_star_lesson_star_lesson_07_14.png",
+    "role": "stem",
+    "page": 156,
+    "bbox_norm": [
+      467,
+      720,
+      778,
+      909
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p156.png (MCQ Q7 shaded region OPQR)"
+  },
+  "star_lesson_star_lesson_08_04": {
+    "file": "vec_star_lesson_star_lesson_08_04.png",
+    "role": "stem",
+    "page": 177,
+    "bbox_norm": [
+      170,
+      133,
+      487,
+      343
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p177.png (Q4 shaded region bounded by L1, L2, L3 and x-axis)"
+  },
+  "star_lesson_star_lesson_08_06": [
+    {
+      "file": "opt_star_lesson_star_lesson_08_06_A.png",
+      "role": "opt:A",
+      "page": 178,
+      "bbox_norm": [
+        160,
+        416,
+        425,
+        610
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p178.png (MCQ Q6 Opt A shaded region)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_08_06_B.png",
+      "role": "opt:B",
+      "page": 178,
+      "bbox_norm": [
+        532,
+        416,
+        798,
+        610
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p178.png (MCQ Q6 Opt B shaded region)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_08_06_C.png",
+      "role": "opt:C",
+      "page": 178,
+      "bbox_norm": [
+        161,
+        634,
+        426,
+        829
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p178.png (MCQ Q6 Opt C shaded region)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_08_06_D.png",
+      "role": "opt:D",
+      "page": 178,
+      "bbox_norm": [
+        532,
+        634,
+        798,
+        829
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p178.png (MCQ Q6 Opt D shaded region)"
+    }
+  ],
+  "star_lesson_star_lesson_08_01": {
+    "file": "vec_star_lesson_star_lesson_08_01.png",
+    "role": "stem",
+    "page": 174,
+    "bbox_norm": [
+      246,
+      342,
+      581,
+      543
+    ],
+    "width": "280px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p174.png (Traditional Q1 shaded triangle ABC bounded by L1, L2, L3; corrected from p179)"
+  },
+  "star_lesson_star_lesson_08_09": {
+    "file": "vec_star_lesson_star_lesson_08_09.png",
+    "role": "stem",
+    "page": 180,
+    "bbox_norm": [
+      518,
+      117,
+      819,
+      319
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p180.png (MCQ Q9 shaded region PQRS with intercepts -6, 3, 4, 12)"
+  },
+  "star_lesson_star_lesson_09_02": {
+    "file": "vec_star_lesson_star_lesson_09_02.png",
+    "role": "stem",
+    "page": 193,
+    "bbox_norm": [
+      654,
+      480,
+      916,
+      613
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p193.png (Q2 triangle ABC with dashed segment AM)"
+  },
+  "star_lesson_star_lesson_13_04": {
+    "file": "vec_star_lesson_star_lesson_13_04.png",
+    "role": "stem",
+    "page": 363,
+    "bbox_norm": [
+      175,
+      451,
+      552,
+      651
+    ],
+    "width": "280px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p363.png (Q4 ballet class age bar chart)"
+  },
+  "star_lesson_star_lesson_13_06": {
+    "file": "vec_star_lesson_star_lesson_13_06.png",
+    "role": "stem",
+    "page": 365,
+    "bbox_norm": [
+      204,
+      134,
+      581,
+      336
+    ],
+    "width": "280px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p365.png (Q6 40 students shirts bar chart; page corrected from 363 to 365)"
+  },
+  "star_lesson_star_lesson_13_11": {
+    "file": "vec_star_lesson_star_lesson_13_11.png",
+    "role": "stem",
+    "page": 369,
+    "bbox_norm": [
+      129,
+      140,
+      648,
+      215
+    ],
+    "width": "320px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p369.png (Q11 parcel weight box-and-whisker diagram)"
+  },
+  "star_lesson_star_lesson_13_12": {
+    "file": "vec_star_lesson_star_lesson_13_12.png",
+    "role": "stem",
+    "page": 369,
+    "bbox_norm": [
+      129,
+      482,
+      665,
+      556
+    ],
+    "width": "320px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p369.png (Q12 laptop price box-and-whisker diagram)"
+  },
+  "star_lesson_star_lesson_13_10": {
+    "file": "vec_star_lesson_star_lesson_13_10.png",
+    "role": "stem",
+    "page": 368,
+    "bbox_norm": [
+      166,
+      319,
+      688,
+      393
+    ],
+    "width": "320px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p368.png (Q10(b) post-training bowling scores box-and-whisker diagram; page corrected from 370 to 368)"
+  },
+  "star_lesson_star_lesson_13_13": {
+    "file": "vec_star_lesson_star_lesson_13_13.png",
+    "role": "stem",
+    "page": 370,
+    "bbox_norm": [
+      133,
+      139,
+      633,
+      236
+    ],
+    "width": "320px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p370.png (Q13 test scores box-and-whisker diagram)"
+  },
+  "star_lesson_star_lesson_13_05": {
+    "file": "vec_star_lesson_star_lesson_13_05.png",
+    "role": "stem",
+    "page": 364,
+    "bbox_norm": [
+      204,
+      121,
+      646,
+      340
+    ],
+    "width": "280px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p364.png (Q5 cruise stay days bar chart; page corrected from 372 to 364)"
+  },
+  "star_lesson_star_lesson_13_18": {
+    "file": "vec_star_lesson_star_lesson_13_18.png",
+    "role": "stem",
+    "page": 372,
+    "bbox_norm": [
+      457,
+      771,
+      818,
+      929
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p372.png (MCQ Q3 keychains bar chart, excluding right checkbox and footer)"
+  },
+  "star_lesson_star_lesson_14_03": {
+    "file": "vec_star_lesson_star_lesson_14_03.png",
+    "role": "stem",
+    "page": 397,
+    "bbox_norm": [
+      131,
+      118,
+      706,
+      192
+    ],
+    "width": "320px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p397.png (Q3 fish length box-and-whisker diagram)"
+  },
+  "star_lesson_star_lesson_14_04": {
+    "file": "vec_star_lesson_star_lesson_14_04.png",
+    "role": "stem",
+    "page": 398,
+    "bbox_norm": [
+      237,
+      112,
+      675,
+      305
+    ],
+    "width": "280px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p398.png (Q4 drama troupe children age bar chart)"
+  },
+  "star_lesson_star_lesson_14_07": [
+    {
+      "file": "opt_star_lesson_star_lesson_14_07_A.png",
+      "role": "opt:A",
+      "page": 400,
+      "bbox_norm": [
+        176,
+        690,
+        502,
+        729
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p400.png (MCQ Q7 Opt A box-and-whisker)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_14_07_B.png",
+      "role": "opt:B",
+      "page": 400,
+      "bbox_norm": [
+        176,
+        740,
+        502,
+        782
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p400.png (MCQ Q7 Opt B box-and-whisker)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_14_07_C.png",
+      "role": "opt:C",
+      "page": 400,
+      "bbox_norm": [
+        176,
+        791,
+        502,
+        832
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p400.png (MCQ Q7 Opt C box-and-whisker)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_14_07_D.png",
+      "role": "opt:D",
+      "page": 400,
+      "bbox_norm": [
+        176,
+        845,
+        502,
+        886
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p400.png (MCQ Q7 Opt D box-and-whisker)"
+    }
+  ],
+  "star_lesson_star_lesson_19_19": {
+    "file": "vec_star_lesson_star_lesson_19_19.png",
+    "role": "stem",
+    "page": 526,
+    "bbox_norm": [
+      500,
+      675,
+      836,
+      861
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p526.png (MCQ Q3 symmetric parabolas at x=-5, 5)"
+  },
+  "star_lesson_star_lesson_19_20": [
+    {
+      "file": "vec_star_lesson_star_lesson_19_20.png",
+      "role": "stem",
+      "page": 527,
+      "bbox_norm": [
+        332,
+        132,
+        620,
+        299
+      ],
+      "width": "240px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p527.png (MCQ Q4 stem graph y=f(x))"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_20_A.png",
+      "role": "opt:A",
+      "page": 527,
+      "bbox_norm": [
+        165,
+        301,
+        453,
+        469
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p527.png (MCQ Q4 Opt A y=g(x))"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_20_B.png",
+      "role": "opt:B",
+      "page": 527,
+      "bbox_norm": [
+        540,
+        301,
+        828,
+        469
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p527.png (MCQ Q4 Opt B y=g(x))"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_20_C.png",
+      "role": "opt:C",
+      "page": 527,
+      "bbox_norm": [
+        165,
+        496,
+        453,
+        664
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p527.png (MCQ Q4 Opt C y=g(x))"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_20_D.png",
+      "role": "opt:D",
+      "page": 527,
+      "bbox_norm": [
+        543,
+        496,
+        830,
+        664
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p527.png (MCQ Q4 Opt D y=g(x))"
+    }
+  ],
+  "star_lesson_star_lesson_19_21": [
+    {
+      "file": "opt_star_lesson_star_lesson_19_21_A.png",
+      "role": "opt:A",
+      "page": 528,
+      "bbox_norm": [
+        175,
+        132,
+        468,
+        317
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p528.png (MCQ Q5 Opt A)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_21_B.png",
+      "role": "opt:B",
+      "page": 528,
+      "bbox_norm": [
+        519,
+        133,
+        832,
+        317
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p528.png (MCQ Q5 Opt B)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_21_C.png",
+      "role": "opt:C",
+      "page": 528,
+      "bbox_norm": [
+        165,
+        318,
+        471,
+        502
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p528.png (MCQ Q5 Opt C)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_21_D.png",
+      "role": "opt:D",
+      "page": 528,
+      "bbox_norm": [
+        526,
+        318,
+        870,
+        494
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p528.png (MCQ Q5 Opt D, y2=494 to exclude checkbox top edge at y=496)"
+    }
+  ],
+  "star_lesson_star_lesson_19_22": {
+    "file": "vec_star_lesson_star_lesson_19_22.png",
+    "role": "stem",
+    "page": 528,
+    "bbox_norm": [
+      538,
+      579,
+      847,
+      787
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p528.png (MCQ Q6 y=f(x) and y=g(x) parabolas, excluding checkbox at x>=850)"
+  },
+  "star_lesson_star_lesson_19_23": [
+    {
+      "file": "opt_star_lesson_star_lesson_19_23_A.png",
+      "role": "opt:A",
+      "page": 529,
+      "bbox_norm": [
+        176,
+        137,
+        494,
+        328
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p529.png (MCQ Q7 Opt A)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_23_B.png",
+      "role": "opt:B",
+      "page": 529,
+      "bbox_norm": [
+        542,
+        137,
+        860,
+        328
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p529.png (MCQ Q7 Opt B)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_23_C.png",
+      "role": "opt:C",
+      "page": 529,
+      "bbox_norm": [
+        183,
+        336,
+        476,
+        627
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p529.png (MCQ Q7 Opt C)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_19_23_D.png",
+      "role": "opt:D",
+      "page": 529,
+      "bbox_norm": [
+        544,
+        336,
+        845,
+        627
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p529.png (MCQ Q7 Opt D, excluding checkbox at x>=850)"
+    }
+  ],
+  "star_lesson_star_lesson_19_24": {
+    "file": "vec_star_lesson_star_lesson_19_24.png",
+    "role": "stem",
+    "page": 529,
+    "bbox_norm": [
+      461,
+      687,
+      832,
+      879
+    ],
+    "width": "270px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p529.png (MCQ Q8 two parabolas with intercepts -3, 1, 3, 7)"
+  },
+  "star_lesson_star_lesson_19_29": {
+    "file": "vec_star_lesson_star_lesson_19_29.png",
+    "role": "stem",
+    "page": 531,
+    "bbox_norm": [
+      497,
+      386,
+      808,
+      553
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p531.png (MCQ Q13 y=cos(kx+theta) graph)"
+  },
+  "star_lesson_star_lesson_19_30": {
+    "file": "vec_star_lesson_star_lesson_19_30.png",
+    "role": "stem",
+    "page": 531,
+    "bbox_norm": [
+      525,
+      674,
+      828,
+      850
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p531.png (MCQ Q14 y=tan(x+theta)+c graph)"
+  },
+  "star_lesson_star_lesson_20_07": [
+    {
+      "file": "opt_star_lesson_star_lesson_20_07_A.png",
+      "role": "opt:A",
+      "page": 551,
+      "bbox_norm": [
+        151,
+        453,
+        458,
+        639
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p551.png (MCQ Q7 Opt A)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_20_07_B.png",
+      "role": "opt:B",
+      "page": 551,
+      "bbox_norm": [
+        510,
+        453,
+        818,
+        639
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p551.png (MCQ Q7 Opt B)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_20_07_C.png",
+      "role": "opt:C",
+      "page": 551,
+      "bbox_norm": [
+        157,
+        641,
+        458,
+        825
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p551.png (MCQ Q7 Opt C)"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_20_07_D.png",
+      "role": "opt:D",
+      "page": 551,
+      "bbox_norm": [
+        525,
+        641,
+        821,
+        825
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p551.png (MCQ Q7 Opt D)"
+    }
+  ],
+  "star_lesson_star_lesson_20_08": [
+    {
+      "file": "vec_star_lesson_star_lesson_20_08.png",
+      "role": "stem",
+      "page": 552,
+      "bbox_norm": [
+        348,
+        113,
+        588,
+        292
+      ],
+      "width": "240px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p552.png (MCQ Q8 stem graph y=f(x))"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_20_08_A.png",
+      "role": "opt:A",
+      "page": 552,
+      "bbox_norm": [
+        180,
+        297,
+        421,
+        478
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p552.png (MCQ Q8 Opt A y=g(x))"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_20_08_B.png",
+      "role": "opt:B",
+      "page": 552,
+      "bbox_norm": [
+        538,
+        296,
+        776,
+        475
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p552.png (MCQ Q8 Opt B y=g(x))"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_20_08_C.png",
+      "role": "opt:C",
+      "page": 552,
+      "bbox_norm": [
+        180,
+        489,
+        421,
+        667
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p552.png (MCQ Q8 Opt C y=g(x))"
+    },
+    {
+      "file": "opt_star_lesson_star_lesson_20_08_D.png",
+      "role": "opt:D",
+      "page": 552,
+      "bbox_norm": [
+        538,
+        489,
+        776,
+        667
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p552.png (MCQ Q8 Opt D y=g(x))"
+    }
+  ],
+  "star_lesson_star_lesson_20_09": {
+    "file": "vec_star_lesson_star_lesson_20_09.png",
+    "role": "stem",
+    "page": 552,
+    "bbox_norm": [
+      511,
+      718,
+      822,
+      882
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on star_lesson/grid_pages/grid_p552.png (MCQ Q9 y=a cos kx graph)"
+  },
+  "getting_pass_getting_pass_09_13": {
+    "file": "vec_getting_pass_getting_pass_09_13.png",
+    "role": "stem",
+    "page": 112,
+    "bbox_norm": [
+      636,
+      482,
+      917,
+      615
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p112.png (Q13 pentagon with dimensions 4 cm, 2 cm, 9 cm and right-angle marks)"
+  },
+  "getting_pass_getting_pass_09_28": {
+    "file": "vec_getting_pass_getting_pass_09_28.png",
+    "role": "stem",
+    "page": 115,
+    "bbox_norm": [
+      608,
+      393,
+      914,
+      543
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p115.png (MC Q15 pentagon ABCDE with dimensions 6 cm, 8 cm, 3 cm, 4 cm, excluding right-margin checkbox below y=559)"
+  },
+  "getting_pass_getting_pass_11_01": {
+    "file": "vec_getting_pass_getting_pass_11_01.png",
+    "role": "stem",
+    "page": 134,
+    "bbox_norm": [
+      652,
+      633,
+      901,
+      807
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p134.png (Q1 rectangle ABCD on coordinate plane with A(-5,0) and C(3,-6))"
+  },
+  "getting_pass_getting_pass_11_03": {
+    "file": "vec_getting_pass_getting_pass_11_03.png",
+    "role": "stem",
+    "page": 135,
+    "bbox_norm": [
+      704,
+      491,
+      904,
+      633
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p135.png (Q3 line L through A(-4,3) meeting x-axis at B)"
+  },
+  "getting_pass_getting_pass_11_07": {
+    "file": "vec_getting_pass_getting_pass_11_07.png",
+    "role": "stem",
+    "page": 137,
+    "bbox_norm": [
+      657,
+      443,
+      904,
+      589
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p137.png (Q7 points A(-5,3) and B(4,2) on coordinate plane)"
+  },
+  "getting_pass_getting_pass_11_10": {
+    "file": "vec_getting_pass_getting_pass_11_10.png",
+    "role": "stem",
+    "page": 139,
+    "bbox_norm": [
+      679,
+      69,
+      906,
+      207
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p139.png (Q10 triangle ABC on coordinate plane, strictly below page header)"
+  },
+  "getting_pass_getting_pass_11_11": {
+    "file": "vec_getting_pass_getting_pass_11_11.png",
+    "role": "stem",
+    "page": 140,
+    "bbox_norm": [
+      643,
+      97,
+      900,
+      287
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p140.png (Q11 rhombus ABCD with diagonals intersecting at E on coordinate plane)"
+  },
+  "getting_pass_getting_pass_11_15": {
+    "file": "vec_getting_pass_getting_pass_11_15.png",
+    "role": "stem",
+    "page": 142,
+    "bbox_norm": [
+      550,
+      382,
+      832,
+      552
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p142.png (MC Q3 four lines L1, L2, L3, L4 on coordinate plane, excluding right-margin checkbox at x>=851)"
+  },
+  "getting_pass_getting_pass_12_01": {
+    "file": "vec_getting_pass_getting_pass_12_01.png",
+    "role": "stem",
+    "page": 157,
+    "bbox_norm": [
+      682,
+      274,
+      914,
+      422
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p157.png (Quiz 6 Q1 trapezium OCAB on coordinate plane)"
+  },
+  "getting_pass_getting_pass_13_02": {
+    "file": "vec_getting_pass_getting_pass_13_02.png",
+    "role": "stem",
+    "page": 169,
+    "bbox_norm": [
+      687,
+      68,
+      907,
+      181
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p169.png (Q2 green square with side labels (x+9y) cm and (3x-y) cm, strictly below page header)"
+  },
+  "getting_pass_getting_pass_17_20": {
+    "file": "vec_getting_pass_getting_pass_17_20.png",
+    "role": "stem",
+    "page": 261,
+    "bbox_norm": [
+      548,
+      342,
+      815,
+      495
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p261.png (MC Q2 scatter diagram of x vs y, excluding stem above y=339 and checkbox at x>=851)"
+  },
+  "getting_pass_getting_pass_17_08": {
+    "file": "vec_getting_pass_getting_pass_17_08.png",
+    "role": "stem",
+    "page": 250,
+    "bbox_norm": [
+      188,
+      118,
+      821,
+      195
+    ],
+    "width": "380px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p250.png (Q8 sit-ups box plot with values 34, x, 53, 77, y; corrected from misassigned page 263 to actual page 250)"
+  },
+  "getting_pass_getting_pass_17_30": [
+    {
+      "file": "vec_getting_pass_getting_pass_17_30.png",
+      "role": "stem",
+      "page": 264,
+      "bbox_norm": [
+        136,
+        95,
+        480,
+        228
+      ],
+      "width": "260px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p264.png (MC Q12 stem frequency curve of kindergarten students' weights)"
+    },
+    {
+      "file": "opt_getting_pass_getting_pass_17_30_A.png",
+      "role": "opt:A",
+      "page": 264,
+      "bbox_norm": [
+        200,
+        264,
+        439,
+        304
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p264.png (MC Q12 Option A box plot, excluding 'A.')"
+    },
+    {
+      "file": "opt_getting_pass_getting_pass_17_30_B.png",
+      "role": "opt:B",
+      "page": 264,
+      "bbox_norm": [
+        200,
+        314,
+        439,
+        354
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p264.png (MC Q12 Option B box plot, excluding 'B.')"
+    },
+    {
+      "file": "opt_getting_pass_getting_pass_17_30_C.png",
+      "role": "opt:C",
+      "page": 264,
+      "bbox_norm": [
+        200,
+        363,
+        439,
+        403
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p264.png (MC Q12 Option C box plot, excluding 'C.')"
+    },
+    {
+      "file": "opt_getting_pass_getting_pass_17_30_D.png",
+      "role": "opt:D",
+      "page": 264,
+      "bbox_norm": [
+        200,
+        413,
+        439,
+        453
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p264.png (MC Q12 Option D box plot, excluding 'D.')"
+    }
+  ],
+  "getting_pass_getting_pass_18_03": {
+    "file": "vec_getting_pass_getting_pass_18_03.png",
+    "role": "stem",
+    "page": 288,
+    "bbox_norm": [
+      188,
+      118,
+      681,
+      193
+    ],
+    "width": "340px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p288.png (Quiz 9 Q3 swim team heights box plot with 158, a, 169, 179, b)"
+  },
+  "getting_pass_getting_pass_19_07": {
+    "file": "vec_getting_pass_getting_pass_19_07.png",
+    "role": "stem",
+    "page": 304,
+    "bbox_norm": [
+      768,
+      466,
+      922,
+      619
+    ],
+    "whiteout_norm": [
+      [
+        768,
+        466,
+        792,
+        518
+      ]
+    ],
+    "width": "180px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p304.png (Q7 composite solid: right circular cone on hemisphere; whiteout_norm removes overlapping stem characters '徑' and '體' in top-left corner)"
+  },
+  "getting_pass_getting_pass_19_09": {
+    "file": "vec_getting_pass_getting_pass_19_09.png",
+    "role": "stem",
+    "page": 305,
+    "bbox_norm": [
+      716,
+      486,
+      928,
+      648
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p305.png (Q9 right trapezoidal prism ABCDHEFG)"
+  },
+  "getting_pass_getting_pass_19_19": {
+    "file": "vec_getting_pass_getting_pass_19_19.png",
+    "role": "stem",
+    "page": 314,
+    "bbox_norm": [
+      280,
+      164,
+      784,
+      388
+    ],
+    "width": "340px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p314.png (Q19 inverted frustum vessel with water, dimensions 24 cm, 20 cm, 4 cm, 32 cm)"
+  },
+  "getting_pass_getting_pass_27_10": {
+    "file": "vec_getting_pass_getting_pass_27_10.png",
+    "role": "stem",
+    "page": 482,
+    "bbox_norm": [
+      611,
+      98,
+      902,
+      304
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p482.png (Q10 downward parabola y=-x^2-8x-16 touching x-axis at P(p,0) and y-axis at Q(0,q))"
+  },
+  "getting_pass_getting_pass_27_11": {
+    "file": "vec_getting_pass_getting_pass_27_11.png",
+    "role": "stem",
+    "page": 483,
+    "bbox_norm": [
+      636,
+      68,
+      912,
+      279
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p483.png (Q11 upward parabola y=3(x+4)^2-17 with vertex A, strictly below page header)"
+  },
+  "getting_pass_getting_pass_27_16": {
+    "file": "vec_getting_pass_getting_pass_27_16.png",
+    "role": "stem",
+    "page": 487,
+    "bbox_norm": [
+      208,
+      179,
+      575,
+      398
+    ],
+    "width": "300px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p487.png (Q16 two downward parabolas y=-2x^2-5x and y=-8(x+m)^2+25/8 with trapezium ABCD)"
+  },
+  "getting_pass_getting_pass_27_35": {
+    "file": "vec_getting_pass_getting_pass_27_35.png",
+    "role": "stem",
+    "page": 492,
+    "bbox_norm": [
+      530,
+      105,
+      787,
+      307
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p492.png (MC Q19 downward parabola y=s-(x/r+3)^2, excluding stem above and checkbox on right)"
+  },
+  "getting_pass_getting_pass_27_36": [
+    {
+      "file": "opt_getting_pass_getting_pass_27_36_A.png",
+      "role": "opt:A",
+      "page": 492,
+      "bbox_norm": [
+        171,
+        367,
+        356,
+        521
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p492.png (MC Q20 Option A upward parabola, excluding 'A.')"
+    },
+    {
+      "file": "opt_getting_pass_getting_pass_27_36_B.png",
+      "role": "opt:B",
+      "page": 492,
+      "bbox_norm": [
+        490,
+        367,
+        680,
+        521
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p492.png (MC Q20 Option B upward parabola, excluding 'B.')"
+    },
+    {
+      "file": "opt_getting_pass_getting_pass_27_36_C.png",
+      "role": "opt:C",
+      "page": 492,
+      "bbox_norm": [
+        168,
+        528,
+        357,
+        695
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p492.png (MC Q20 Option C downward parabola, excluding 'C.')"
+    },
+    {
+      "file": "opt_getting_pass_getting_pass_27_36_D.png",
+      "role": "opt:D",
+      "page": 492,
+      "bbox_norm": [
+        490,
+        537,
+        680,
+        695
+      ],
+      "width": "160px",
+      "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p492.png (MC Q20 Option D downward parabola, excluding 'D.')"
+    }
+  ],
+  "getting_pass_getting_pass_27_37": {
+    "file": "vec_getting_pass_getting_pass_27_37.png",
+    "role": "stem",
+    "page": 493,
+    "bbox_norm": [
+      529,
+      127,
+      766,
+      333
+    ],
+    "width": "230px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p493.png (MC Q21 upward parabola y=5x^2-mx+n with x-intercept 2 and y-intercept -10)"
+  },
+  "getting_pass_getting_pass_27_38": {
+    "file": "vec_getting_pass_getting_pass_27_38.png",
+    "role": "stem",
+    "page": 493,
+    "bbox_norm": [
+      510,
+      386,
+      758,
+      585
+    ],
+    "width": "230px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p493.png (MC Q22 downward parabola y=f(x) with horizontal line y=5 and x-values a, b, c, d)"
+  },
+  "getting_pass_getting_pass_28_05": {
+    "file": "vec_getting_pass_getting_pass_28_05.png",
+    "role": "stem",
+    "page": 511,
+    "bbox_norm": [
+      646,
+      456,
+      936,
+      682
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p511.png (Quiz 14 Q5 downward parabola y=-(x-3)^2+14 with vertex V)"
+  },
+  "getting_pass_getting_pass_28_12": {
+    "file": "vec_getting_pass_getting_pass_28_12.png",
+    "role": "stem",
+    "page": 513,
+    "bbox_norm": [
+      570,
+      409,
+      862,
+      622
+    ],
+    "whiteout_norm": [
+      [
+        846,
+        596,
+        862,
+        622
+      ]
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p513.png (Quiz 14 MC Q12 upward parabola labeled y=3(x-p)^2+q; whiteout_norm removes left edge of right-margin checkbox at x>=850, y>=600)"
+  },
+  "getting_pass_getting_pass_28_13": {
+    "file": "vec_getting_pass_getting_pass_28_13.png",
+    "role": "stem",
+    "page": 513,
+    "bbox_norm": [
+      604,
+      690,
+      916,
+      891
+    ],
+    "whiteout_norm": [
+      [
+        844,
+        832,
+        897,
+        872
+      ]
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p513.png (Q13 downward parabola y=m(x+h)^2-5; note right-margin checkbox at [844,832,897,872] lies inside empty bottom-right of bbox)"
+  },
+  "getting_pass_getting_pass_29_03": {
+    "file": "vec_getting_pass_getting_pass_29_03.png",
+    "role": "stem",
+    "page": 525,
+    "bbox_norm": [
+      670,
+      616,
+      920,
+      780
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p525.png (Q3 circle ABC with diameter AC)"
+  },
+  "getting_pass_getting_pass_29_06": {
+    "file": "vec_getting_pass_getting_pass_29_06.png",
+    "role": "stem",
+    "page": 526,
+    "bbox_norm": [
+      676,
+      632,
+      908,
+      811
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p526.png (Q6 circle ABCD with diameter BD)"
+  },
+  "getting_pass_getting_pass_29_07": {
+    "file": "vec_getting_pass_getting_pass_29_07.png",
+    "role": "stem",
+    "page": 527,
+    "bbox_norm": [
+      662,
+      102,
+      926,
+      293
+    ],
+    "width": "230px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p527.png (Q7 circle ABCD with diameter BC, AC & BD intersecting at E, angle theta)"
+  },
+  "getting_pass_getting_pass_29_09": {
+    "file": "vec_getting_pass_getting_pass_29_09.png",
+    "role": "stem",
+    "page": 527,
+    "bbox_norm": [
+      692,
+      622,
+      947,
+      803
+    ],
+    "width": "230px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p527.png (Q9 cyclic quadrilateral ABDF with extensions meeting at C and E)"
+  },
+  "getting_pass_getting_pass_29_12": {
+    "file": "vec_getting_pass_getting_pass_29_12.png",
+    "role": "stem",
+    "page": 529,
+    "bbox_norm": [
+      618,
+      70,
+      924,
+      185
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p529.png (Q12 semicircle ABCD with AC and BD intersecting at E)"
+  },
+  "getting_pass_getting_pass_29_13": {
+    "file": "vec_getting_pass_getting_pass_29_13.png",
+    "role": "stem",
+    "page": 529,
+    "bbox_norm": [
+      685,
+      448,
+      898,
+      612
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p529.png (Q13 circle ABCDE with centre O and point F)"
+  },
+  "getting_pass_getting_pass_29_14": {
+    "file": "vec_getting_pass_getting_pass_29_14.png",
+    "role": "stem",
+    "page": 530,
+    "bbox_norm": [
+      590,
+      112,
+      828,
+      294
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p530.png (MCQ Q1 / orig_qnum 14 circle with O, A, B, C, D)"
+  },
+  "getting_pass_getting_pass_29_16": {
+    "file": "vec_getting_pass_getting_pass_29_16.png",
+    "role": "stem",
+    "page": 530,
+    "bbox_norm": [
+      595,
+      628,
+      834,
+      811
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p530.png (MCQ Q3 / orig_qnum 16 circle ABC with centre O)"
+  },
+  "getting_pass_getting_pass_29_17": {
+    "file": "vec_getting_pass_getting_pass_29_17.png",
+    "role": "stem",
+    "page": 531,
+    "bbox_norm": [
+      600,
+      91,
+      863,
+      255
+    ],
+    "width": "230px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p531.png (MCQ Q4 / orig_qnum 17 circle ABC with diameter AC)"
+  },
+  "getting_pass_getting_pass_29_19": {
+    "file": "vec_getting_pass_getting_pass_29_19.png",
+    "role": "stem",
+    "page": 531,
+    "bbox_norm": [
+      530,
+      650,
+      860,
+      797
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p531.png (MCQ Q6 / orig_qnum 19 circle ABCD with diameter AD extended to E)"
+  },
+  "getting_pass_getting_pass_29_20": {
+    "file": "vec_getting_pass_getting_pass_29_20.png",
+    "role": "stem",
+    "page": 532,
+    "bbox_norm": [
+      550,
+      114,
+      858,
+      222
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p532.png (MCQ Q7 / orig_qnum 20 semicircle ABCD with AC and BD intersecting at E)"
+  },
+  "getting_pass_getting_pass_29_22": {
+    "file": "vec_getting_pass_getting_pass_29_22.png",
+    "role": "stem",
+    "page": 532,
+    "bbox_norm": [
+      602,
+      613,
+      850,
+      782
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p532.png (MCQ Q9 / orig_qnum 22 circle ABCD with centre O)"
+  },
+  "getting_pass_getting_pass_29_23": {
+    "file": "vec_getting_pass_getting_pass_29_23.png",
+    "role": "stem",
+    "page": 533,
+    "bbox_norm": [
+      608,
+      110,
+      842,
+      284
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p533.png (MCQ Q10 / orig_qnum 23 cyclic quadrilateral ABCD)"
+  },
+  "getting_pass_getting_pass_29_24": {
+    "file": "vec_getting_pass_getting_pass_29_24.png",
+    "role": "stem",
+    "page": 533,
+    "bbox_norm": [
+      497,
+      386,
+      894,
+      565
+    ],
+    "whiteout_norm": [
+      [
+        805,
+        523,
+        860,
+        563
+      ]
+    ],
+    "width": "280px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p533.png (MCQ Q11 / orig_qnum 24 circle ABCD with AD and BC extended to E; note right-margin checkbox at [805,523,860,563] lies inside empty bottom-right of bbox)"
+  },
+  "getting_pass_getting_pass_29_25": {
+    "file": "vec_getting_pass_getting_pass_29_25.png",
+    "role": "stem",
+    "page": 533,
+    "bbox_norm": [
+      508,
+      682,
+      790,
+      866
+    ],
+    "width": "230px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p533.png (MCQ Q12 / orig_qnum 25 circle ABCDE)"
+  },
+  "getting_pass_getting_pass_29_26": {
+    "file": "vec_getting_pass_getting_pass_29_26.png",
+    "role": "stem",
+    "page": 534,
+    "bbox_norm": [
+      521,
+      150,
+      751,
+      322
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p534.png (page corrected from 533 -> 534; MCQ Q13 / orig_qnum 26 circle ABCDE)"
+  },
+  "getting_pass_getting_pass_29_28": {
+    "file": "vec_getting_pass_getting_pass_29_28.png",
+    "role": "stem",
+    "page": 534,
+    "bbox_norm": [
+      438,
+      720,
+      783,
+      905
+    ],
+    "width": "260px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p534.png (page corrected from 533 -> 534; MCQ Q15 / orig_qnum 28 circle ABCD with extensions meeting at E and F)"
+  },
+  "getting_pass_getting_pass_30_03": {
+    "file": "vec_getting_pass_getting_pass_30_03.png",
+    "role": "stem",
+    "page": 551,
+    "bbox_norm": [
+      665,
+      82,
+      950,
+      265
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p551.png (page corrected from 550 -> 551; Quiz 15 Q3 circle ABCD with diameter AC)"
+  },
+  "getting_pass_getting_pass_30_04": {
+    "file": "vec_getting_pass_getting_pass_30_04.png",
+    "role": "stem",
+    "page": 551,
+    "bbox_norm": [
+      630,
+      500,
+      906,
+      701
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p551.png (Quiz 15 Q4 circle ABCDE with AD//BC, F, angles theta and x)"
+  },
+  "getting_pass_getting_pass_30_06": {
+    "file": "vec_getting_pass_getting_pass_30_06.png",
+    "role": "stem",
+    "page": 552,
+    "bbox_norm": [
+      565,
+      543,
+      793,
+      690
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p552.png (Quiz 15 Q6 circle with O, A, B, C)"
+  },
+  "getting_pass_getting_pass_30_07": {
+    "file": "vec_getting_pass_getting_pass_30_07.png",
+    "role": "stem",
+    "page": 552,
+    "bbox_norm": [
+      526,
+      772,
+      820,
+      878
+    ],
+    "width": "250px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p552.png (Quiz 15 Q7 semicircle ABCD)"
+  },
+  "getting_pass_getting_pass_30_02": {
+    "file": "vec_getting_pass_getting_pass_30_02.png",
+    "role": "stem",
+    "page": 550,
+    "bbox_norm": [
+      682,
+      604,
+      936,
+      786
+    ],
+    "width": "230px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p550.png (page corrected from 553 -> 550; Quiz 15 Q2 circle ABCD with centre O)"
+  },
+  "getting_pass_getting_pass_30_09": {
+    "file": "vec_getting_pass_getting_pass_30_09.png",
+    "role": "stem",
+    "page": 553,
+    "bbox_norm": [
+      610,
+      388,
+      815,
+      571
+    ],
+    "width": "210px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p553.png (Quiz 15 Q9 cyclic quadrilateral ABCD with AB & DC extended to E)"
+  },
+  "getting_pass_getting_pass_31_08": {
+    "file": "vec_getting_pass_getting_pass_31_08.png",
+    "role": "stem",
+    "page": 563,
+    "bbox_norm": [
+      705,
+      433,
+      908,
+      613
+    ],
+    "width": "220px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p563.png (Mini Paper Set 1 P1 Q8 circle ABCD with centre O and extensions meeting at E)"
+  },
+  "getting_pass_getting_pass_33_08": {
+    "file": "vec_getting_pass_getting_pass_33_08.png",
+    "role": "stem",
+    "page": 593,
+    "bbox_norm": [
+      228,
+      101,
+      778,
+      264
+    ],
+    "width": "340px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p593.png (Mini Paper Set 2 P1 Q8 trapezium/triangle AD//BG with E, F, G)"
+  },
+  "getting_pass_getting_pass_33_09": {
+    "file": "vec_getting_pass_getting_pass_33_09.png",
+    "role": "stem",
+    "page": 594,
+    "bbox_norm": [
+      277,
+      105,
+      741,
+      336
+    ],
+    "width": "340px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p594.png (Mini Paper Set 2 P1 Q9 bar chart of watches owned)"
+  },
+  "getting_pass_getting_pass_35_07": {
+    "file": "vec_getting_pass_getting_pass_35_07.png",
+    "role": "stem",
+    "page": 628,
+    "bbox_norm": [
+      406,
+      124,
+      594,
+      259
+    ],
+    "width": "200px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p628.png (Mini Paper Set 3 P1 Q7 pie chart of tutorial attendance, excluding caption '圖 1' already in stem)"
+  },
+  "getting_pass_getting_pass_35_08": {
+    "file": "vec_getting_pass_getting_pass_35_08.png",
+    "role": "stem",
+    "page": 629,
+    "bbox_norm": [
+      371,
+      124,
+      676,
+      418
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p629.png (Mini Paper Set 3 P1 Q8 square ABCD + rhombus AFEC with G, H)"
+  },
+  "getting_pass_getting_pass_36_11": {
+    "file": "vec_getting_pass_getting_pass_36_11.png",
+    "role": "stem",
+    "page": 645,
+    "bbox_norm": [
+      681,
+      698,
+      841,
+      814
+    ],
+    "width": "190px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p645.png (Mini Paper Set 3 P2 Q11 concentric circles shaded annulus 6 cm / 8 cm)"
+  },
+  "getting_pass_getting_pass_36_17": {
+    "file": "vec_getting_pass_getting_pass_36_17.png",
+    "role": "stem",
+    "page": 647,
+    "bbox_norm": [
+      600,
+      90,
+      892,
+      360
+    ],
+    "whiteout_norm": [
+      [
+        853,
+        325,
+        905,
+        364
+      ]
+    ],
+    "width": "240px",
+    "evidence": "AI visual grid verification on getting_pass/grid_pages/grid_p647.png (Mini Paper Set 3 P2 Q17 circle ADFBC with diameter AB, CD perp AB, extensions meeting at G; note right-margin checkbox at [853,325,905,364] overlaps bottom-right of bbox)"
+  }
+}

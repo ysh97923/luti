@@ -15,12 +15,117 @@ Follow this playbook sequentially whenever the user asks to record or rebuild an
 ## Before You Start
 
 1. Read [08-教材录题与章节标签规范.md](../../../08-教材录题与章节标签规范.md) for the mandatory business-tag & chapter hierarchy rules (two-digit zero-padded sequence codes `01`, `01.01`, question `seq = "01".."99"`).
-2. Check if [books/1A/build_book.py](../../../books/1A/build_book.py) and `books/1A/build_ch1.py` exist as the canonical reference implementation.
+2. Choose the right upstream branch before extracting (both branches converge into the exact same downstream contract: `books/<book_id>/` -> `weixue_builder.py` -> `enhance_figures.py` -> `review-app` -> `sync_to_online.py`):
+   - **PDF Branch** (scanned / native PDF books or exam papers): follow Step 1–7 below; reference `books/1A/build_book.py`.
+   - **DOCX Branch** (teacher resource `.docx` packs such as Workbook, Question Bank, Lesson Worksheets, Further Practice, Test Paper, Exam, Bridging, All-in-one Exam Pack): follow the **DOCX Upstream Branch (Step D1–D6)** below, then merge into Step 5–7; reference `books/2B_TR/` (gold-standard full-QA recipe), `books/1A_TR/sources.json`, `scripts/parse_2b_tr.py`, and `books/1A_WB/`.
 3. For detailed MCP tool signatures, online IDs (`subject_id=9`, `group_id=60`, `tag_parent_id=2138`), `update-exercise` constraints, and Portable Text node rules, read [references/mcp-and-schema-guide.md](./references/mcp-and-schema-guide.md) BEFORE building online payloads or running `sync_to_online.py`.
 
 ---
 
-## Step 1: Identify Target Book ID & Render 3x Source Pages
+## DOCX Upstream Branch (For `.docx` Teacher Resource Packs, Step D1–D6)
+
+Use this branch whenever the source under `docs/` consists of `.docx` teacher resource packs:
+
+### Step D1: Inventory, Deduplicate & Generate `books/<book_id>/sources.json`
+- Scan the target folder recursively and apply strict deduplication rules:
+  - **`.zip` archives**: ignore if a same-name extracted directory already exists; unzip ONLY archives that have no extracted directory.
+  - **`.pdf` files**: ignore if a same-name `.docx` exists; keep only unique PDFs without a `.docx` counterpart.
+  - **Bilingual / temp / non-question files**: skip `_S_B.docx` when English `_S_E.docx` exists; skip Word temp locks (`~$*`, `.~*`); skip Table of Contents (`*_Contents_*`) and teacher appendices (`*_Appendix*`); deduplicate byte-identical `Answers` files by MD5.
+- Write `books/<book_id>/sources.json` with `role` (`question` | `answer` | `solution`), `module`, `sub_dir`, `label`, and relative `path`.
+
+### Step D2: Per-Module Word COM Export -> Vector PDF -> 3x Pages
+- For large packs (multiple modules / 100+ `.docx` files), run `scripts/docx_to_pdf.py` **per module** (into `workspaces/<book_id>/<mod>/merged_source.pdf`, `page_map.json`, and `pages_3x/p001.png ...`) instead of one monolithic multi-thousand-page PDF:
+  ```powershell
+  python scripts/docx_to_pdf.py --manifest workspaces/<book_id>/<mod>/sources_mod.json
+  ```
+- **Heavy-Vector Crash Fallback (Built-In)**: `scripts/docx_to_pdf.py` automatically detects Word COM crashes/timeouts on massive vector-heavy `.docx` files (e.g. `>1,000 v:shape` like `QB_2B_Ch09_9.1_E.docx`), isolates the failing document, splits `<w:body>` XML elements into clean chunks preserving `<w:sectPr>` and all media/styles/rels (`export_docx_chunked_word_com`), exports each chunk cleanly, and merges them losslessly into the full PDF.
+- Each item records its own `_meta.page_base = "/workspaces/<book_id>/<mod>/pages_3x"`, `_meta.total_pages`, and exact document ranges (`question_doc`, `answer_doc`, `analysis_doc`, each `{label, start_page, end_page}`), powering `review-app`'s **single-page flip viewer + 3-way linkage (`题目文档` / `答案文档` / `解析文档`)** seamlessly.
+
+### Step D3: Structured XML Extraction, 3-Engine Formula Decode & `<wp:extent>` Capture
+```powershell
+python scripts/docx_extract.py --manifest books/<book_id>/sources.json
+```
+Automatically handles:
+- **3-Engine Formula-to-LaTeX**: MathType 6 (`MTEF v5`) + Equation Editor 3.0 (`MTEF v3`) + Word native OMML (`m:oMath`), plus Symbol-font recovery (`+ - = × ÷ < > ° ∠ △ ∴ ∵`).
+- **KaTeX Safety Fixes**: MathType left-brace `PILE` systems auto-convert to `\begin{cases}...\end{cases}` block math; split Word superscript runs (`^{15} ^{–} ^{2}`) merge cleanly into `^{15-2}` to prevent KaTeX double-superscript errors.
+- **Original Display Dimensions**: captures `<wp:extent cx cy>` (and VML fallback) into `media_extents` (`[w_css, h_css]`) alongside extracted lossless PNGs in `raw_media/`.
+
+### Step D4: Clean Catalog Hierarchy, 3-Way Page Linkage & Logical Image Widths
+- **Catalog Naming Gate (MUST confirm Subject + Chapter Tree with user before online sync)**:
+  - Once the top-level `chapter_version` already carries the book code & language (e.g., `教图 创新数学【教师资源 英文版】 1A`), **NEVER repeat `1A`, `1A01`, `_E`, `_S_E`, `_Main_E`, or nested zip folder paths** in Level-1/Level-2 chapter names!
+  - Use clean publication-grade English titles (2-level tree: `01 Workbook`, `02 Question Bank`, `03 Lesson Worksheets`, …, `12 All-in-one Exam Pack` -> clean leaf names like `1.1 Divisibility`, `Basic · 1.1`, `Chapter Test 2 (Pre)`, `01 Numbers and Arithmetic Operations`), max leaf length ≤ 60 chars.
+  - Guarantee continuous unique `qnum` (`1..N`) and `seq` (`01..N`) inside every `(chapter_name, section_name)` leaf so online `rb_by_key` never collides.
+- **Parsing & Formatting Rules** (reference `scripts/parse_2b_tr.py` and shared helpers in `scripts/weixue_builder.py`):
+  - Separate `_Sol` documents containing repeated stems + `Answer:` + `Solution:` via `parse_sol_file_maps()` so `answer` gets ONLY the clean final answer (no `=`, no `1A`/`1M` mark, no stem leak) and `analysis` gets ONLY the solution steps.
+  - Reuse shared cleaners from `scripts/weixue_builder.py`: `clean_pua_chars()` (decodes 30+ Symbol/Wingdings `U+F000..F8FF` glyphs & strips PUA `1M` `\uf031\uf04d`), `escape_hkd_currency_safe()` (escapes `($)`, `$1 000`, `$125.50` strictly outside balanced math spans — NEVER breaks `$9.3\times 10^{7}$` or `$5(2^{k})+...$`), and `strip_leaked_exam_headers()` (strips `Refer to HKDSE/HKCEE...` and leaked worksheet headers).
+  - Verify per-document 1-to-1 count parity (`extracted_items == source_answer_blocks`) and `(a)/(b)/(c)` multi-subquestion alignment across all modules; explicitly flag any genuinely source-missing answers (`NO_SOURCE_ANSWER`) for user confirmation (and if user approves AI authoring, inspect figures visually and persist to `books/<book_id>/ai_authored_answers.json`).
+  - Auto-map exact `page`, `answer_page`, and `analysis_page` by probing each module's `merged_source.pdf` text layer within the doc's `[start_page, end_page]`.
+  - Write logical CSS display width (`width` and `styles.width`, scaled ~1.35× from `<wp:extent>`, clamped to width `84px–440px` and height `≤ 250px`; for 3x vector crops, `natural_width / 2.25..2.6`) via `weixue_builder.py` so Retina-crisp assets render at natural reading size both in `review-app` and online!
+  - Always sync any post-parse edit via `sync_book_outputs(ws_dir, raw_full)` from `scripts/weixue_builder.py` so `full_book_items.json`, `full_book_mcp_import.json` (`list` key), and ALL per-module `items.json` + `mcp_import.json` never drift out of sync!
+
+### Step D4.5: 题型与答案契约 + AI 语义复核铁律（禁止纯靠规则盲信！）
+> **高频踩坑警示**：以下 4 类契约突破在教师版 `.docx`（尤其是 `Marking` / `TE` / `Sol`-only / 多栏补底工作纸）中**高频出现**，任何新会话都必须严格执行「规则初提 + AI 语义复核 + 自动化门禁」闭环：
+1. **多小题拆题契约（`unsplit_subparts = 0` & `swallowed_subpart_ana = 0`）**：
+   - 凡题干包含 `(a)/(b)/(c)` 或嵌套 `(i)/(ii)/(iii)`（包括同行内联写法 `(i) 對稱軸；(ii) 頂點的坐標；`）的简答题，**必须 1-to-1 拆分为独立的 `exercise.item_list[]` 小问**（公共背景放顶层 `content`，每小问只放自身题干、自身参考答案、自身解析），严禁把多道小题捆在一个 `item_list` 里导致只取到最后一条结论。
+   - **教师版交错工作纸（如 `RemedialWS` 补底工作纸）**：`(a) 题干 + 红字解答` 后紧跟 `(b) 题干 + 红字解答`，极易把 `(b)/(c)` 甚至下一题（如缺失 `2.` 编号的题）整段吞进 `(a)` 的 `analysis`、同时把最后一小问答案误填成第 1 题答案！必须按小节核对每份工作纸的**真实题数与小问数**（对照 3x PDF 原页），确保无漏题、无吞并、无 `$$` 空公式残片。
+2. **简答题「参考答案 vs 题目解析」分离契约（`leading_equals_ans = 0` & `rubric_ans = 0`）**：
+   - **「题目解析 (`analysis`)」** 保留完整推导过程；**「参考答案 (`answer`)」** 只能放**该小问干净、完整、不带前导 `=` 的最终结果/结论**。
+   - 严禁把推导步骤（`\begin{aligned} =... \\ =... \end{aligned}`）、前提假设句（`設...`、`把 x=0 代入...`、`∵...`、`在 △... 中`）、HKDSE 评分标准（`評分標準：情況 1/2 未附有正確理由...`）、或评分栏残余数字/说明（`1A 必須顯示理由`、`(5)`、`。 1`）写入参考答案。
+3. **强制 AI 语义复核门禁（规则提取 + 模型复核，严禁纯靠规则！）**：
+   - 正则/启发式规则最多正确提取 ~90% 的衍生答案，在**多值设问**（`求 a 及 b`、`求中位數、四分位數間距及方差`、`分別求醫生和護士人數`、`問總體和樣本分別是甚麼`）、**多句结论**、**带页码/评分栏干扰**或**表格选项题**上必然高频漏答或误截！
+   - 因此，凡属于**无独立纯答案页、需从 `Marking` / `TE` / `Sol` 推导参考答案的模块**（以及所有被标记 `DERIVED_ANSWER_FROM_SOLUTION` 的题目），**必须导出 `(qid, sq_idx, stem, answer, analysis)` 清单并由 AI 模型逐条语义阅读核对**，确认参考答案真正完整回答了该小问的每一个设问点，将所有修正持久化写入 `books/<book_id>/answer_overrides.json`！
+4. **MathType OLE 公式截图清零门禁（`olepreview_imgs` 审查）**：
+   - 扫描全书所有 `olepreview` / `.wmf.png` 图片引用并拼画廊对照 3x 原页目视：凡属旧版 MathType 解码回退产生的**公式截图**（导致原行留空、底部多出模糊公式图），必须全部替换为原位行内 LaTeX（仅保留经目视确认的真实统计图/几何图并标注 `_meta.allow_olepreview_diagram = True`）。
+
+### Step D5: Full-Coverage Visual QA (Stem + Option + Solution Figures), Deduplication & Alpha-Safe HD Repair
+1. **Recover & Visually Verify ALL Stem Vector Drawings (`w:drawing` / `v:group`, NO Sampling!)**:
+   - Many Word questions (geometry, symmetry, coordinate planes, histograms, charts) contain **NO bitmap image** in the `.docx` archive—only Word vector drawing objects. **Never leave `VECTOR_DRAWING_CHECK` questions image-less!**
+   - Run `scripts/recover_vector_figures.py` against each module's Word-COM vector `merged_source.pdf` (`page.get_drawings()` + inline image-rect fallback + `1.\t` same-baseline merge + stacked `stem_max_y1` clamping + monotonic page-window deduplication).
+   - **Full-Coverage AI Visual Gate (Mandatory — NEVER sample only 1 sheet!)**: Assemble ALL recovered `vec_*.png` figures into full-coverage contact-sheet galleries (25–30 tiles per sheet) and inspect EVERY tile via `read_file`. For EVERY defective crop (clipped label, neighbor bleed, lumped options, missing figure), follow **PDF Branch Step 4's Pure-AI 0–1000 Grid Rule**: render 0–1000 ruler grids, visually read exact `[x0, y0, x1, y1]` bboxes into `books/<book_id>/precise_bboxes.json`, re-crop at 3x, and visually verify repaired galleries.
+2. **Recover ALL MCQ Vector Option Figures (`opt_placeholder = 0`)**:
+   - Never ship `Option A/B/C/D` text placeholders when choices are Word vector diagrams (e.g. triangles, frequency curves, cumulative graphs).
+   - Render 0–1000 grid pages for every `opt_placeholder` MCQ, visually read all 4 option bboxes into `books/<book_id>/precise_option_bboxes.json`, 3x crop into `opt_<qid>_<A..D>.png` (deleting any lumped stem crop that held all 4 options), write identical image blocks into BOTH `opt["text"]` and `opt["text_json"]`, and visually verify a full option contact sheet (`option_figs_verify.png`).
+3. **Recover ALL Solution Vector Diagrams (`skip_no_sol = 0`)**:
+   - Never leave `(The answer is skipped.)` subquestions with completely empty `analysis` when `_Sol.docx` contains a vector compass construction, 3D sketch, or completed frequency/cumulative polygon!
+   - Render 0–1000 grid pages of the `_Sol` pages, visually read exact solution-diagram bboxes into `books/<book_id>/precise_sol_bboxes.json`, 3x crop into `sol_<qid>_sq<sort>.png`, inject into `sq["analysis"]`, update `_meta.analysis_page` to the exact visually verified solution page, and verify all solution crops via contact sheets (`sol_figs_verify_p*.png`). (If the publisher genuinely printed only a text note with no diagram, record the exact publisher text note.)
+4. **Pipe-Table vs `vec_` Deduplication & Flattened Stem-and-Leaf Repair**:
+   - Scan all items containing BOTH `|` pipe-table text AND a `vec_` image; build a visual contact sheet of their `vec_` images and inspect via `read_file`:
+     - If `vec_*.png` already renders the exact table/stem-and-leaf cleanly, strip the redundant pipe-table text blocks from the stem!
+     - If `vec_*.png` is a separate blank grid/chart and the pipe table is the dataset (e.g. `qb_qb_31_09`), KEEP both and set `_meta.allow_pipe_plus_vec = True`.
+   - Detect and unflatten any single-line stem-and-leaf pipe row (`4 5 6 7 | 6 8 ...`) into proper multi-row lines verified against the source PDF.
+5. **Recover Embedded `.bmp`/`.tif`/`.webp` Bitmaps & Visually Audit `unused_figs`**:
+   - Scan every `.docx` zip for `word/media/*.{bmp,tif,tiff,webp}` and extract losslessly to `raw_media/` as `{doc_label}__{stem}.png`.
+   - **Never blindly delete `unused_figs`!** Build a contact sheet and inspect them via `read_file` first — unused native PNGs often turn out to be unattached solution charts!
+6. **Non-Bloated HD Figure Repair (Alpha-Safe!)**:
+   ```powershell
+   python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-min-edge 360 --max-scale 2.0 --force
+   ```
+   - **CRITICAL**: `enhance_figures.py` MUST composite transparent `RGBA`/`LA`/palette-transparency PNGs onto pure `#FFFFFF` (`Image.alpha_composite`) before `.convert("RGB")`; bare `.convert("RGB")` turns transparent black-line geometry diagrams into solid black squares.
+
+### Step D6: 14-Dimension Pre-Sync Invariants, Real KaTeX Engine Check, Proactive Reporting, Review-App QA & Online Sync
+- **Proactive Issue-Reporting Gate (MANDATORY — NEVER HIDE OR SILENTLY SKIP)**:
+  - Whenever ANY anomaly occurs during extraction, parsing, figure recovery, enhancement, or visual inspection—including missing/vector-only figures (`cue_no_fig`), missing MCQ option figures (`opt_placeholder`), empty vector-solution subquestions (`skip_no_sol`), duplicated pipe-table+`vec_` blocks (`pipe_table_plus_vec`), flattened stem-and-leaf tables, PUA glyphs (`pua_chars`), broken `$` formulas (`broken_dollar_math`, `em_$`, `pipe_latex`), real KaTeX compile errors (`katex_errors`), blackened figures (`dark_figs`), repeated/decorative/QR icons (`repeated_figs`), `Wrong Answer Feedback` leaks (`waf_leaks`), `Refer to HKDSE/HKCEE` header leaks (`leaked_headers`), abnormal `multiple_choice` ratios (`>10%`), `Key Concepts` stubs, source-missing answers (`NO_SOURCE_ANSWER`), or publisher print duplicates—**MUST proactively report the exact count, affected modules/IDs, root cause, and fix/status directly to the user in the main summary** (never bury them or leave them for the user to discover via screenshot!).
+- **DOCX Branch Battle-Tested Checklist (Never Repeat These Bugs)**:
+  1. **Verify real chapter/section titles** directly from `.docx` headers (`QB`, `LessonWS`, `WB`) — never trust guessed placeholder titles.
+  2. **Deduplicate shared Answers by `(module, md5, role)`** (e.g., identical `WB_1B_Answers_E.docx` across 7 chapter folders), while keeping `answer_doc` linked for all chapters.
+  3. **Preprocessor order before parsing** (`scripts/parse_1b_tr.py` / `scripts/parse_2b_tr.py`): strip anchor-only `[[DRAWING]]`, move floating `[[IMG:...]]`/`[[DRAWING ...]]` before `1.\t` to the line after it (prevents 0-question docs!), split two-column `1. ...\t\t2. ...` questions, fix `A\t` missing-dot typo, and split multi-column option rows `A.\t\tB.` using **non-consuming lookahead** so `\t+` isn't eaten.
+  4. **Section-reset & subcode pairing**: handle `Workbook` `SolQAS` section-header resets (`7.1 -> 7.2 -> 1.`), and pair `All-in-one Exam Pack` (`1A`/`1B`/`14A`) strictly by `(sub_code, orig_qnum)` with `\s+` (not `\t+|\s{2,}`) so answers never collide and inflate `multiple_choice` counts.
+  5. **Strip non-question blocks**: filter `Useful Tools` / `Key Concepts` / `Calculator Programs` front matter in `Exam Pack`, strip `Refer to HKDSE/HKCEE` reference banners, and truncate `Wrong Answer Feedback:` inside BOTH `_Sol` and inline `SolQAS`/QB parsers.
+  6. **KaTeX-safe currency, PUA & math cleanup**: NEVER run a naive `\b` currency regex over `$9.3\times 10^{7}$`, `$5(2^{k})+...$`, or `$133\frac{1}{3}\%$`; use `escape_hkd_currency_safe()` and `clean_pua_chars()` from `scripts/weixue_builder.py` (which also prevents `*...*` italics from swallowing `$...$`, inserts space after `\circ` before letters, replaces `_______` inside math with `\underline{\qquad}`, escapes bare `% -> \%`, and upgrades multiline `\\` to `\begin{aligned}...\end{aligned}`).
+  7. **Decorative/QR icon gallery audit**: generate a contact sheet of repeated/small images (by content MD5) and visually inspect via `read_file` to blacklist cartoon avatars, exclamation badges, pushpins, and QR player frames before final build.
+- Run `python scripts/audit_dataset.py --workspace "workspaces/<book_id>"` (add `--strict-deep` for zero-tolerance on `opt_same_text` & `pipe_table_plus_vec`) and confirm ALL invariants pass:
+  - Standard gates: `gaps=[]`, `stubs=0`, `bad_markers=[]`, `empty_sq=0`, `waf_leaks=0`, `bare_pct_latex=0`, `unsplit_2col=0`, `ans_collisions=0`, `missing_files=0`, `unused_figs=0`, `dark_figs=0`, `mcp_import_sync` exact parity.
+  - 14-dim deep gates: `opt_placeholder=0`, `opt_empty=0`, `sol_skipped=0`, `skip_no_sol=0`, `pua=0`, `broken_$=0`, `em_$=0`, `pipe_latex=0`, `hdr_leaks=0`, `flat_stem_leaf=0`.
+  - **Real KaTeX engine gate**: `real_katex_engine: katex_errors=0/<total> (PASS)` via `scripts/check_katex.js` (if running inside a sandbox where symlinked `node_modules` causes `SKIPPED`, re-run `node scripts/check_katex.js workspaces/<book_id>/full_book_items.json` directly to confirm `0` real KaTeX errors!).
+  - Visually inspect any `[WARN]` (`repeated_figs`, `HIGH MC RATIO`, `cue_no_fig`, `opt_same_text`, `pipe_table_plus_vec`).
+- Preview in `review-app` (`http://127.0.0.1:5501/?doc=<book_id>_full`): verify left-pane single-page flip viewer, 3-way linkage (`题目文档` / `答案文档` / `解析文档`), sticky `.topic-header`, logical figure widths, zero raw `$ ... $`/red KaTeX errors, and hard-refresh after any rebuild.
+- Run dry-run first: `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --ensure-catalog`.
+  - *Note*: On large trees (200+ leaf nodes), `chapter_import_tree` may finish committing ~4–5s asynchronously; if the first `chapter_list` read raises leaf missing right after import, re-run the same dry-run command once to confirm `leaves == expected`, `qnum_tags == max_qnum`, 100% OSS upload, and clean `[Plan]`.
+- Execute live sync (`--execute`) and verify final `[Verified] online == local, missing_map == 0` plus `onlineCount` updated in `workspaces/manifest.json`.
+
+---
+
+## Step 1 (PDF Branch): Identify Target Book ID & Render 3x Source Pages
 
 Choose a short `<book_id>` (e.g., `1B`, `2A`, `2B`, `exam_2025`) matching the target file under `docs/`.
 

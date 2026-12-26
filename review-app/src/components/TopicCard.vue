@@ -6,6 +6,7 @@
       {
         'is-linked-question': isActive && activeMode === 'question',
         'is-linked-answer': isActive && activeMode === 'answer',
+        'is-linked-analysis': isActive && activeMode === 'analysis',
       },
     ]"
     @click="emit('focusQuestion', item)"
@@ -22,11 +23,17 @@
         <el-tag
           v-if="isActive"
           size="small"
-          :type="activeMode === 'answer' ? 'success' : 'primary'"
+          :type="activeMode === 'answer' ? 'success' : activeMode === 'analysis' ? 'warning' : 'primary'"
           effect="dark"
           class="ml-8"
         >
-          {{ activeMode === 'answer' ? `看答案 p.${meta.answer_page || '-'}` : `看原题 p.${meta.page}` }}
+          {{
+            activeMode === 'answer'
+              ? meta.answer_page ? `看答案 p.${meta.answer_page}` : '答案待定位'
+              : activeMode === 'analysis'
+              ? meta.analysis_page ? `看解析 p.${meta.analysis_page}` : '解析待定位'
+              : meta.source_ready === false ? '原页未就绪' : meta.page ? `看原题 p.${meta.page}` : '原题待定位'
+          }}
         </el-tag>
         <el-tag
           v-for="fl in meta.flags || []"
@@ -44,14 +51,18 @@
         <el-button type="primary" link @click="toggleAuthoringPreview">
           {{ showPreview ? '收起录题效果' : '正式录题效果' }}
         </el-button>
-        <el-button type="primary" link @click="emit('focusQuestion', item)">看原题 (p.{{ meta.page }})</el-button>
+        <el-button type="primary" link :disabled="meta.source_ready === false" @click="emit('focusQuestion', item)">看原题 ({{ meta.page ? `p.${meta.page}` : '待定位' }})</el-button>
         <el-button v-if="meta.answer_page" type="success" link @click="emit('focusAnswer', item)">
           看答案 (p.{{ meta.answer_page }})
+        </el-button>
+        <el-button v-if="meta.analysis_page || meta.analysis_doc" type="warning" link @click="emit('focusAnalysis', item)">
+          看解析 ({{ meta.analysis_page ? `p.${meta.analysis_page}` : '待定位' }})
         </el-button>
         <el-button type="primary" link @click="showJson = !showJson">{{ showJson ? '隐藏JSON' : 'MCP JSON' }}</el-button>
         <span class="sep">|</span>
         <el-button
           :type="meta.status === 'approved' ? 'success' : 'default'"
+          :disabled="meta.source_ready === false"
           size="small"
           plain
           @click="emit('setStatus', item.id, 'approved')"
@@ -118,12 +129,20 @@
             <span class="ans-jump-hint">点击查看答案页<template v-if="meta.answer_page"> (p.{{ meta.answer_page }})</template></span>
           </div>
 
-          <div v-if="(sub.analysis || []).length" class="topic-info-extra">
+          <div
+            v-if="(sub.analysis || []).length"
+            class="topic-info-extra clickable-analysis"
+            title="点击定位左侧解析文档"
+            @click.stop="emit('focusAnalysis', item)"
+          >
             <div class="info-row">
               <span class="info-label">【题目解析】</span>
               <div class="info-content">
                 <WeixueRenderVue :model-value="sub.analysis || []" />
               </div>
+              <span v-if="meta.analysis_page || meta.analysis_doc" class="ana-jump-hint">
+                {{ meta.analysis_page ? `解析文档 p.${meta.analysis_page}` : '解析文档（题目位置待定位）' }} ↗
+              </span>
             </div>
           </div>
         </div>
@@ -165,12 +184,20 @@
               <span v-if="meta.answer_page" class="ans-jump-hint">p.{{ meta.answer_page }} ↗</span>
             </div>
           </div>
-          <div v-if="(sub.analysis || []).length" class="topic-info-extra">
+          <div
+            v-if="(sub.analysis || []).length"
+            class="topic-info-extra clickable-analysis"
+            title="点击定位左侧解析文档"
+            @click.stop="emit('focusAnalysis', item)"
+          >
             <div class="info-row">
               <span class="info-label">【题目解析】</span>
               <div class="info-content">
                 <WeixueRenderVue :model-value="sub.analysis || []" />
               </div>
+              <span v-if="meta.analysis_page || meta.analysis_doc" class="ana-jump-hint">
+                {{ meta.analysis_page ? `解析文档 p.${meta.analysis_page}` : '解析文档（题目位置待定位）' }} ↗
+              </span>
             </div>
           </div>
         </div>
@@ -195,7 +222,7 @@
 
     <!-- TopicFooter -->
     <div class="topic-footer">
-      <span>原书页码：p.{{ meta.page }}</span>
+      <span>原书页码：{{ meta.page ? `p.${meta.page}` : meta.source_ready === false ? '原页未就绪' : '待定位' }}</span>
       <span>难度分级：{{ meta.level }}</span>
       <span>题目标题：<code>{{ exercise.title }}</code></span>
     </div>
@@ -268,7 +295,7 @@ const props = defineProps<{
   item: any
   order: number
   isActive?: boolean
-  activeMode?: 'question' | 'answer'
+  activeMode?: 'question' | 'answer' | 'analysis'
 }>()
 
 const emit = defineEmits<{
@@ -276,6 +303,7 @@ const emit = defineEmits<{
   (e: 'viewPage', item: any): void
   (e: 'focusQuestion', item: any): void
   (e: 'focusAnswer', item: any): void
+  (e: 'focusAnalysis', item: any): void
   (e: 'setStatus', id: string, status: string): void
   (e: 'saveInline', updated: any): void
 }>()
@@ -367,7 +395,7 @@ const cleanJson = computed(() => {
 <style scoped>
 .topic-card {
   position: relative;
-  padding: 16px;
+  padding: 0 16px 16px;
   font-size: 14px;
   background-color: #fff;
   border: 1px solid #e5e7eb;
@@ -375,6 +403,9 @@ const cleanJson = computed(() => {
   margin-bottom: 14px;
   cursor: pointer;
   transition: all 0.2s;
+}
+.topic-card:first-child {
+  margin-top: 14px;
 }
 .topic-card:hover {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -386,6 +417,10 @@ const cleanJson = computed(() => {
 .topic-card.is-linked-answer {
   border-color: #16a34a;
   box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
+}
+.topic-card.is-linked-analysis {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.16);
 }
 .topic-card.status-approved {
   border-left: 4px solid #16a34a;
@@ -399,13 +434,20 @@ const cleanJson = computed(() => {
 }
 
 .topic-header {
+  position: sticky;
+  top: 0;
+  z-index: 12;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #f0f2f5;
+  margin: 0 -16px;
+  padding: 12px 16px 10px;
+  background-color: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 .header-left,
 .header-right {
@@ -567,8 +609,30 @@ const cleanJson = computed(() => {
 
 .topic-info-extra {
   margin-top: 10px;
-  padding-top: 8px;
+  padding: 8px 10px;
   border-top: 1px dashed #e5e7eb;
+  border-radius: 4px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.clickable-analysis {
+  cursor: pointer;
+  border: 1px solid #ede9fe;
+  background: #faf5ff;
+}
+.clickable-analysis:hover {
+  border-color: #c4b5fd;
+  background: #f5f3ff;
+}
+.info-content {
+  flex: 1;
+  min-width: 0;
+}
+.ana-jump-hint {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: #7c3aed;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 .info-row {
   display: flex;

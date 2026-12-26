@@ -1,0 +1,4308 @@
+{
+  "book_id": "5B_TR_CN",
+  "book_name": "培生 高中數學與生活【教师资源 中文版】 5B",
+  "series": "培生 高中數學與生活【教师资源 中文版】",
+  "category": "教师资源 中文版",
+  "subject_id": 9,
+  "subject_name": "必修数学",
+  "base_dir": "docs/培生 高中數學與生活【教师资源 中文版】/培生 高中數學與生活【教师资源 中文版】5B",
+  "meta": {
+    "module_order": [
+      "cont_kit",
+      "term_exam",
+      "qb",
+      "adv_mcq",
+      "cross_mcq",
+      "add_rev",
+      "worksheets",
+      "lesson_ws",
+      "remedial"
+    ],
+    "module_titles": {
+      "cont_kit": "01 持續評核試卷套",
+      "term_exam": "02 期終試卷",
+      "qb": "03 題目庫",
+      "adv_mcq": "04 進階選擇題特訓班",
+      "cross_mcq": "05 基礎選擇題特訓班",
+      "add_rev": "06 額外重溫練習",
+      "worksheets": "07 鞏固及強化工作紙",
+      "lesson_ws": "08 課堂工作紙",
+      "remedial": "09 補底工作紙"
+    },
+    "ch_titles": {
+      "07": "第7章 圓的方程",
+      "08": "第8章 軌跡",
+      "09": "第9章 離差的量度",
+      "10": "第10章 排列與組合",
+      "11": "第11章 續概率"
+    },
+    "sec_titles": {
+      "7.1": "圓的方程",
+      "7.2": "續圓的方程",
+      "7.3": "直線與圓相交的各種情況",
+      "8.2": "繪畫及描述軌跡",
+      "8.3": "軌跡的代數方程",
+      "9.2": "分佈域及四分位數間距",
+      "9.3": "框線圖",
+      "9.4": "標準差",
+      "9.5": "使用適當的量度比較離差",
+      "9.6": "標準差的應用",
+      "9.7": "數據的變化對離差的量度的影響",
+      "10.1": "數數的基本原理",
+      "10.2": "排列",
+      "10.3": "組合",
+      "11.1": "集合語言",
+      "11.2": "概率中的集合語言",
+      "11.3": "概率的加法定律",
+      "11.4": "獨立事件中概率的乘法定律",
+      "11.5": "條件概率和相關事件中概率的乘法定律",
+      "11.6": "使用排列與組合解概率問題",
+      "9.4&9.5": "標準差及使用適當的量度比較離差"
+    }
+  },
+  "archives": [],
+  "skipped": [
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_Cross-topic_Answers_Chi.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Qs_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Sol_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Ans_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Qs_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Sol_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Ans_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Qs_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Sol_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Ans_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Qs_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Sol_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Answers_Chi.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Qs_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Sol_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Ans_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Qs_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Sol_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Ans_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Qs_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Sol_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Ans_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Qs_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Sol_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_177_Finding-the-Centre-and-the-Radius-of-a-Circle_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_177_Finding-the-Centre-and-the-Radius-of-a-Circle_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_177_Finding-the-Centre-and-the-Radius-of-a-Circle_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_178_Finding-the-Equation-of-a-Circle_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_178_Finding-the-Equation-of-a-Circle_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_178_Finding-the-Equation-of-a-Circle_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_179_Determine-whether-a-Point-Lies-Outside-Inside-or-On-a-Circle_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_179_Determine-whether-a-Point-Lies-Outside-Inside-or-On-a-Circle_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_179_Determine-whether-a-Point-Lies-Outside-Inside-or-On-a-Circle_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_180_Intersection-between-a-Straight-Line-and-a-Circle_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_180_Intersection-between-a-Straight-Line-and-a-Circle_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_180_Intersection-between-a-Straight-Line-and-a-Circle_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_181_Finding-the-Equation-of-the-Tangent-to-a-Circle_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_181_Finding-the-Equation-of-the-Tangent-to-a-Circle_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_181_Finding-the-Equation-of-the-Tangent-to-a-Circle_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_182_Measures-of-Dispersion-I_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_182_Measures-of-Dispersion-I_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_182_Measures-of-Dispersion-I_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_183_Measures-of-Dispersion-II_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_183_Measures-of-Dispersion-II_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_183_Measures-of-Dispersion-II_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_184_Measures-of-Dispersion-III_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_184_Measures-of-Dispersion-III_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_184_Measures-of-Dispersion-III_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_185_Measures-of-Dispersion-IV_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_185_Measures-of-Dispersion-IV_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_185_Measures-of-Dispersion-IV_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_186_Measures-of-Dispersion-V_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_186_Measures-of-Dispersion-V_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_186_Measures-of-Dispersion-V_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_187_Measures-of-Dispersion-VI_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_187_Measures-of-Dispersion-VI_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_187_Measures-of-Dispersion-VI_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_188_Effects-of-Data-Change-on-Measures-of-Dispersion_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_188_Effects-of-Data-Change-on-Measures-of-Dispersion_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_188_Effects-of-Data-Change-on-Measures-of-Dispersion_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_189_Basic-Principles-of-Counting_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B10 排列與組合/KS4_189_Basic-Principles-of-Counting_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_189_Basic-Principles-of-Counting_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_190_Permutation_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B10 排列與組合/KS4_190_Permutation_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_190_Permutation_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_191_Combination_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B10 排列與組合/KS4_191_Combination_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_191_Combination_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_192_Distinguish-between-Permutation-and-Combination_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B10 排列與組合/KS4_192_Distinguish-between-Permutation-and-Combination_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_192_Distinguish-between-Permutation-and-Combination_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_193_Mutually-Exclusive-Events-and-Non-mutually-Exclusive-Events_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_193_Mutually-Exclusive-Events-and-Non-mutually-Exclusive-Events_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_193_Mutually-Exclusive-Events-and-Non-mutually-Exclusive-Events_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_194_Addition-Law-of-Probability_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_194_Addition-Law-of-Probability_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_194_Addition-Law-of-Probability_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_195_Complementary-Events_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_195_Complementary-Events_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_195_Complementary-Events_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_196_Multiplication-Law-of-Probability-for-Independent-Events_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_196_Multiplication-Law-of-Probability-for-Independent-Events_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_196_Multiplication-Law-of-Probability-for-Independent-Events_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_197_Conditional-Probability-and-Multiplication-Law-of-Probability-for-Dependent-Events_SE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_197_Conditional-Probability-and-Multiplication-Law-of-Probability-for-Dependent-Events_SE_c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/KS4_197_Conditional-Probability-and-Multiplication-Law-of-Probability-for-Dependent-Events_TE_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B07_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B07_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B07_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B08_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B08_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B08_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B09_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B09_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B09_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B10_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B10_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B10_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B11_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B11_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B11_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_04_05c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_06c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_07c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_04c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_05c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_06c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_04_05c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_06c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_07c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_04c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_05c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_06c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Sol_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B07_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B07_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B07_01c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B07_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B07_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B07_02c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B07_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B07_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B07_03c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B08_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B08_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B08_02c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B08_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B08_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B08_03c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B09_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B09_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B09_02c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B09_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B09_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B09_03c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B09_04c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B09_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B09_04c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B09_05c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B09_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B09_05c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B09_06c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B09_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B09_06c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B09_07c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B09_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B09_07c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B10_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B10_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B10_01c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B10_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B10_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B10_02c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B10_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B10_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B10_03c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B11_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B11_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B11_01c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B11_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B11_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B11_02c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B11_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B11_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B11_03c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B11_04c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B11_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B11_04c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B11_05c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B11_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B11_05c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_[Guided]LessonWS_5B11_06c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5B11_CHI/HKDSE_MIA3E_[Guided]LessonWS_5B11_06c.docx",
+      "reason": "guided_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_CHI/HKDSE_MIA3E_LessonWS_5B07_01c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_CHI/HKDSE_MIA3E_LessonWS_5B07_02c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_CHI/HKDSE_MIA3E_LessonWS_5B07_03c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_01c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_02c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_03c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_CHI/HKDSE_MIA3E_LessonWS_5B08_02c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_CHI/HKDSE_MIA3E_LessonWS_5B08_03c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_02c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_03c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_CHI/HKDSE_MIA3E_LessonWS_5B09_02c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_CHI/HKDSE_MIA3E_LessonWS_5B09_03c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_04c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_CHI/HKDSE_MIA3E_LessonWS_5B09_04c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_05c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_CHI/HKDSE_MIA3E_LessonWS_5B09_05c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_06c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_CHI/HKDSE_MIA3E_LessonWS_5B09_06c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_07c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_CHI/HKDSE_MIA3E_LessonWS_5B09_07c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_02c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_03c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_04c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_05c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_06c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_07c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_CHI/HKDSE_MIA3E_LessonWS_5B10_01c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_CHI/HKDSE_MIA3E_LessonWS_5B10_02c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_CHI/HKDSE_MIA3E_LessonWS_5B10_03c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_01c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_02c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_03c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_01c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_CHI/HKDSE_MIA3E_LessonWS_5B11_01c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_02c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_CHI/HKDSE_MIA3E_LessonWS_5B11_02c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_03c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_CHI/HKDSE_MIA3E_LessonWS_5B11_03c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_04c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_CHI/HKDSE_MIA3E_LessonWS_5B11_04c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_05c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_CHI/HKDSE_MIA3E_LessonWS_5B11_05c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_06c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_CHI/HKDSE_MIA3E_LessonWS_5B11_06c.docx",
+      "reason": "student_copy"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_01c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_02c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_03c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_04c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_05c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_06c_TE.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_Ans_c.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B07_Section 1 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B07_Section 1 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B07_Section 2 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B07_Section 2 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B07_Section 3 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B07_Section 3 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B07_Test_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B07_Test_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B08_Section 2 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B08_Section 2 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B08_Section 3 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B08_Section 3 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B08_Test_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B08_Test_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 2 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 2 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 3 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 3 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 4&5 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 4&5 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 6 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 6 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 7 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Section 7 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Test_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B09_Test_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B10_Section 1 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B10_Section 1 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B10_Section 2 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B10_Section 2 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B10_Section 3 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B10_Section 3 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B10_Test_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B10_Test_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 1 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 1 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 2 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 2 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 3 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 3 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 4 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 4 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 5 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 5 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 6 Quiz_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Section 6 Quiz_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Test_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "25-評估資源-持續評核試卷套（最新）/5B11_Test_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final Exam_PaperI_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final Exam_PaperI_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final Exam_PaperII_C.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final Exam_PaperII_C_Marking.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_PaperI_C (2026).pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_PaperI_C_Marking (2026).pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_PaperII_C (2026).pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_PaperII_C_Marking (2026).pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B07_Qs_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B07_Qs_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B07_Qs_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B07_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B07_SOL_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B08_Qs_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B08_Qs_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B08_Qs_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B08_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B08_SOL_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B09_Qs_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B09_Qs_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B09_Qs_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B09_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B09_SOL_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B10_Qs_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B10_Qs_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B10_Qs_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B10_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B10_SOL_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B11_Qs_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B11_Qs_CHI.docx",
+      "reason": "included_in_qs_sol"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B11_Qs_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B11_SOL_CHI.pdf",
+      "reason": "docx_counterpart"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B11_SOL_CHI.docx",
+      "reason": "included_in_qs_sol"
+    }
+  ],
+  "sources": [
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi",
+      "label": "5B07_Section 1 Quiz_C",
+      "pair_key": "5B07_Section 1 Quiz_C",
+      "leaf_title": "分段小測 7.1 圓的方程",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi/5B07_Section 1 Quiz_C.docx",
+      "md5": "eb5d23ccb67538b7d68ee6e4eb9c8400",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B07_Section 1 Quiz_C.pdf",
+      "key": "cont_kit_001_5B07_Section_1_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi",
+      "label": "5B07_Section 1 Quiz_C_Marking",
+      "pair_key": "5B07_Section 1 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi/5B07_Section 1 Quiz_C_Marking.docx",
+      "md5": "eb0a4aa19e610dc7ec2e29ffc073fb77",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B07_Section 1 Quiz_C_Marking.pdf",
+      "key": "cont_kit_002_5B07_Section_1_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi",
+      "label": "5B07_Section 2 Quiz_C",
+      "pair_key": "5B07_Section 2 Quiz_C",
+      "leaf_title": "分段小測 7.2 續圓的方程",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi/5B07_Section 2 Quiz_C.docx",
+      "md5": "5b6d8c9ff37d5799f0709abbd832c2ba",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B07_Section 2 Quiz_C.pdf",
+      "key": "cont_kit_003_5B07_Section_2_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi",
+      "label": "5B07_Section 2 Quiz_C_Marking",
+      "pair_key": "5B07_Section 2 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi/5B07_Section 2 Quiz_C_Marking.docx",
+      "md5": "f2e2abc8a24a9419a3c76b08d1a17cbc",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B07_Section 2 Quiz_C_Marking.pdf",
+      "key": "cont_kit_004_5B07_Section_2_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi",
+      "label": "5B07_Section 3 Quiz_C",
+      "pair_key": "5B07_Section 3 Quiz_C",
+      "leaf_title": "分段小測 7.3 直線與圓相交的各種情況",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi/5B07_Section 3 Quiz_C.docx",
+      "md5": "0e329c3b222b1ee61fb860e7d0608ae7",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B07_Section 3 Quiz_C.pdf",
+      "key": "cont_kit_005_5B07_Section_3_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi",
+      "label": "5B07_Section 3 Quiz_C_Marking",
+      "pair_key": "5B07_Section 3 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi/5B07_Section 3 Quiz_C_Marking.docx",
+      "md5": "ed9a613f983f366da47b910a6ef0e1d8",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B07_Section 3 Quiz_C_Marking.pdf",
+      "key": "cont_kit_006_5B07_Section_3_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi",
+      "label": "5B07_Test_C",
+      "pair_key": "5B07_Test_C",
+      "leaf_title": "全章測驗 · 第7章 圓的方程",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi/5B07_Test_C.docx",
+      "md5": "3015768e8cd09f70a276b413bded38ee",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B07_Test_C.pdf",
+      "key": "cont_kit_007_5B07_Test_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi",
+      "label": "5B07_Test_C_Marking",
+      "pair_key": "5B07_Test_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B07_ContinuousAssessmentKit_Chi/5B07_Test_C_Marking.docx",
+      "md5": "ffe06f7fde957650d101a97bcd0a526a",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B07_Test_C_Marking.pdf",
+      "key": "cont_kit_008_5B07_Test_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi",
+      "label": "5B08_Section 2 Quiz_C",
+      "pair_key": "5B08_Section 2 Quiz_C",
+      "leaf_title": "分段小測 8.2 繪畫及描述軌跡",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi/5B08_Section 2 Quiz_C.docx",
+      "md5": "c849834d2ba25b4ffa7a7ab8572e3d8b",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B08_Section 2 Quiz_C.pdf",
+      "key": "cont_kit_009_5B08_Section_2_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi",
+      "label": "5B08_Section 2 Quiz_C_Marking",
+      "pair_key": "5B08_Section 2 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi/5B08_Section 2 Quiz_C_Marking.docx",
+      "md5": "f7c3aead0449ee5987c46b554665647b",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B08_Section 2 Quiz_C_Marking.pdf",
+      "key": "cont_kit_010_5B08_Section_2_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi",
+      "label": "5B08_Section 3 Quiz_C",
+      "pair_key": "5B08_Section 3 Quiz_C",
+      "leaf_title": "分段小測 8.3 軌跡的代數方程",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi/5B08_Section 3 Quiz_C.docx",
+      "md5": "e1a4af11721aeb0ec6f64beaa8946a18",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B08_Section 3 Quiz_C.pdf",
+      "key": "cont_kit_011_5B08_Section_3_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi",
+      "label": "5B08_Section 3 Quiz_C_Marking",
+      "pair_key": "5B08_Section 3 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi/5B08_Section 3 Quiz_C_Marking.docx",
+      "md5": "39af664d16f2f54695da79cd31fd576f",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B08_Section 3 Quiz_C_Marking.pdf",
+      "key": "cont_kit_012_5B08_Section_3_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi",
+      "label": "5B08_Test_C",
+      "pair_key": "5B08_Test_C",
+      "leaf_title": "全章測驗 · 第8章 軌跡",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi/5B08_Test_C.docx",
+      "md5": "096b140af4edd0b428b8493c07924df3",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B08_Test_C.pdf",
+      "key": "cont_kit_013_5B08_Test_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi",
+      "label": "5B08_Test_C_Marking",
+      "pair_key": "5B08_Test_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B08_ContinuousAssessmentKit_Chi/5B08_Test_C_Marking.docx",
+      "md5": "3615754df53cf55b2d1b6557edc47c71",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B08_Test_C_Marking.pdf",
+      "key": "cont_kit_014_5B08_Test_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 2 Quiz_C",
+      "pair_key": "5B09_Section 2 Quiz_C",
+      "leaf_title": "分段小測 9.2 分佈域及四分位數間距",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 2 Quiz_C.docx",
+      "md5": "7ca8a6e0214d66e6f0b75f61248fc2d9",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 2 Quiz_C.pdf",
+      "key": "cont_kit_015_5B09_Section_2_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 2 Quiz_C_Marking",
+      "pair_key": "5B09_Section 2 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 2 Quiz_C_Marking.docx",
+      "md5": "84a1705bfdc87ed5824d67562eff5b55",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 2 Quiz_C_Marking.pdf",
+      "key": "cont_kit_016_5B09_Section_2_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 3 Quiz_C",
+      "pair_key": "5B09_Section 3 Quiz_C",
+      "leaf_title": "分段小測 9.3 框線圖",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 3 Quiz_C.docx",
+      "md5": "8e2d29078751889b362fb6250f5cc912",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 3 Quiz_C.pdf",
+      "key": "cont_kit_017_5B09_Section_3_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 3 Quiz_C_Marking",
+      "pair_key": "5B09_Section 3 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 3 Quiz_C_Marking.docx",
+      "md5": "90d3072de16eadfd14c45d9b4514c2e8",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 3 Quiz_C_Marking.pdf",
+      "key": "cont_kit_018_5B09_Section_3_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 4&5 Quiz_C",
+      "pair_key": "5B09_Section 4&5 Quiz_C",
+      "leaf_title": "分段小測 9.4&9.5 標準差及使用適當的量度比較離差",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 4&5 Quiz_C.docx",
+      "md5": "0b5ed704d29a3900b96189e379eb5a8f",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 4&5 Quiz_C.pdf",
+      "key": "cont_kit_019_5B09_Section_4_5_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 4&5 Quiz_C_Marking",
+      "pair_key": "5B09_Section 4&5 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 4&5 Quiz_C_Marking.docx",
+      "md5": "101ab8566bc721d6dbf2a9e66eef20fc",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 4&5 Quiz_C_Marking.pdf",
+      "key": "cont_kit_020_5B09_Section_4_5_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 6 Quiz_C",
+      "pair_key": "5B09_Section 6 Quiz_C",
+      "leaf_title": "分段小測 9.6 標準差的應用",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 6 Quiz_C.docx",
+      "md5": "d44458123cdc3eec035b29810d59788e",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 6 Quiz_C.pdf",
+      "key": "cont_kit_021_5B09_Section_6_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 6 Quiz_C_Marking",
+      "pair_key": "5B09_Section 6 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 6 Quiz_C_Marking.docx",
+      "md5": "257dc617d56f1cf2f824c39907ecfdaa",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 6 Quiz_C_Marking.pdf",
+      "key": "cont_kit_022_5B09_Section_6_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 7 Quiz_C",
+      "pair_key": "5B09_Section 7 Quiz_C",
+      "leaf_title": "分段小測 9.7 數據的變化對離差的量度的影響",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 7 Quiz_C.docx",
+      "md5": "8fc0ef210b03533fe98a980046795949",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 7 Quiz_C.pdf",
+      "key": "cont_kit_023_5B09_Section_7_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Section 7 Quiz_C_Marking",
+      "pair_key": "5B09_Section 7 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Section 7 Quiz_C_Marking.docx",
+      "md5": "62ddaa37c84f4192f3a9e075bca4e780",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Section 7 Quiz_C_Marking.pdf",
+      "key": "cont_kit_024_5B09_Section_7_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Test_C",
+      "pair_key": "5B09_Test_C",
+      "leaf_title": "全章測驗 · 第9章 離差的量度",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Test_C.docx",
+      "md5": "f55d93521eaf9c48641b4f4919e05bf3",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Test_C.pdf",
+      "key": "cont_kit_025_5B09_Test_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi",
+      "label": "5B09_Test_C_Marking",
+      "pair_key": "5B09_Test_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B09_ContinuousAssessmentKit_Chi/5B09_Test_C_Marking.docx",
+      "md5": "b8b90e7ba48d26eb7570ad0f0aa902d7",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B09_Test_C_Marking.pdf",
+      "key": "cont_kit_026_5B09_Test_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi",
+      "label": "5B10_Section 1 Quiz_C",
+      "pair_key": "5B10_Section 1 Quiz_C",
+      "leaf_title": "分段小測 10.1 數數的基本原理",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi/5B10_Section 1 Quiz_C.docx",
+      "md5": "84e78d2fe34c7d5f7f5cbb0f22486108",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B10_Section 1 Quiz_C.pdf",
+      "key": "cont_kit_027_5B10_Section_1_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi",
+      "label": "5B10_Section 1 Quiz_C_Marking",
+      "pair_key": "5B10_Section 1 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi/5B10_Section 1 Quiz_C_Marking.docx",
+      "md5": "498bb5238f7406c1bfe0d78a56f219c7",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B10_Section 1 Quiz_C_Marking.pdf",
+      "key": "cont_kit_028_5B10_Section_1_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi",
+      "label": "5B10_Section 2 Quiz_C",
+      "pair_key": "5B10_Section 2 Quiz_C",
+      "leaf_title": "分段小測 10.2 排列",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi/5B10_Section 2 Quiz_C.docx",
+      "md5": "97462ce8330104205c6c286251486de9",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B10_Section 2 Quiz_C.pdf",
+      "key": "cont_kit_029_5B10_Section_2_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi",
+      "label": "5B10_Section 2 Quiz_C_Marking",
+      "pair_key": "5B10_Section 2 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi/5B10_Section 2 Quiz_C_Marking.docx",
+      "md5": "030272b52b0b52969a300745f68e048c",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B10_Section 2 Quiz_C_Marking.pdf",
+      "key": "cont_kit_030_5B10_Section_2_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi",
+      "label": "5B10_Section 3 Quiz_C",
+      "pair_key": "5B10_Section 3 Quiz_C",
+      "leaf_title": "分段小測 10.3 組合",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi/5B10_Section 3 Quiz_C.docx",
+      "md5": "8bf1fa4cff2a098c7de15329a48ac15c",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B10_Section 3 Quiz_C.pdf",
+      "key": "cont_kit_031_5B10_Section_3_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi",
+      "label": "5B10_Section 3 Quiz_C_Marking",
+      "pair_key": "5B10_Section 3 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi/5B10_Section 3 Quiz_C_Marking.docx",
+      "md5": "e3a7d1ad64e3096412308cbf52881a92",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B10_Section 3 Quiz_C_Marking.pdf",
+      "key": "cont_kit_032_5B10_Section_3_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi",
+      "label": "5B10_Test_C",
+      "pair_key": "5B10_Test_C",
+      "leaf_title": "全章測驗 · 第10章 排列與組合",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi/5B10_Test_C.docx",
+      "md5": "16d6aafcee4cbd096883c12f9c95f1a9",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B10_Test_C.pdf",
+      "key": "cont_kit_033_5B10_Test_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi",
+      "label": "5B10_Test_C_Marking",
+      "pair_key": "5B10_Test_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B10_ContinuousAssessmentKit_Chi/5B10_Test_C_Marking.docx",
+      "md5": "f2a4768271664de1c6eb5915013d67e9",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B10_Test_C_Marking.pdf",
+      "key": "cont_kit_034_5B10_Test_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 1 Quiz_C",
+      "pair_key": "5B11_Section 1 Quiz_C",
+      "leaf_title": "分段小測 11.1 集合語言",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 1 Quiz_C.docx",
+      "md5": "e7ef7d5a829f4c2cf3a27c7d6bc7bafd",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 1 Quiz_C.pdf",
+      "key": "cont_kit_035_5B11_Section_1_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 1 Quiz_C_Marking",
+      "pair_key": "5B11_Section 1 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 1 Quiz_C_Marking.docx",
+      "md5": "fd84b8a8752734cde9e2c3530abdfa8e",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 1 Quiz_C_Marking.pdf",
+      "key": "cont_kit_036_5B11_Section_1_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 2 Quiz_C",
+      "pair_key": "5B11_Section 2 Quiz_C",
+      "leaf_title": "分段小測 11.2 概率中的集合語言",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 2 Quiz_C.docx",
+      "md5": "b359a431514aa500263ba0fc37d8f6f1",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 2 Quiz_C.pdf",
+      "key": "cont_kit_037_5B11_Section_2_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 2 Quiz_C_Marking",
+      "pair_key": "5B11_Section 2 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 2 Quiz_C_Marking.docx",
+      "md5": "183dce50b60fda9bfc5b5b4316deef6c",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 2 Quiz_C_Marking.pdf",
+      "key": "cont_kit_038_5B11_Section_2_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 3 Quiz_C",
+      "pair_key": "5B11_Section 3 Quiz_C",
+      "leaf_title": "分段小測 11.3 概率的加法定律",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 3 Quiz_C.docx",
+      "md5": "0b9bfb2569835e5f8aa2e95b40d13fd8",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 3 Quiz_C.pdf",
+      "key": "cont_kit_039_5B11_Section_3_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 3 Quiz_C_Marking",
+      "pair_key": "5B11_Section 3 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 3 Quiz_C_Marking.docx",
+      "md5": "b880bd2456d3042c5189a25d43710a20",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 3 Quiz_C_Marking.pdf",
+      "key": "cont_kit_040_5B11_Section_3_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 4 Quiz_C",
+      "pair_key": "5B11_Section 4 Quiz_C",
+      "leaf_title": "分段小測 11.4 獨立事件中概率的乘法定律",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 4 Quiz_C.docx",
+      "md5": "e16a8591db80db2a29ab3433f789a0b9",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 4 Quiz_C.pdf",
+      "key": "cont_kit_041_5B11_Section_4_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 4 Quiz_C_Marking",
+      "pair_key": "5B11_Section 4 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 4 Quiz_C_Marking.docx",
+      "md5": "005a03fa45b87be7e950d361402903dc",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 4 Quiz_C_Marking.pdf",
+      "key": "cont_kit_042_5B11_Section_4_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 5 Quiz_C",
+      "pair_key": "5B11_Section 5 Quiz_C",
+      "leaf_title": "分段小測 11.5 條件概率和相關事件中概率的乘法定律",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 5 Quiz_C.docx",
+      "md5": "0e1abc5c78b96b26ca7d16501c255394",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 5 Quiz_C.pdf",
+      "key": "cont_kit_043_5B11_Section_5_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 5 Quiz_C_Marking",
+      "pair_key": "5B11_Section 5 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 5 Quiz_C_Marking.docx",
+      "md5": "9377f4f3c0fd8d12cb00e14688cec296",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 5 Quiz_C_Marking.pdf",
+      "key": "cont_kit_044_5B11_Section_5_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 6 Quiz_C",
+      "pair_key": "5B11_Section 6 Quiz_C",
+      "leaf_title": "分段小測 11.6 使用排列與組合解概率問題",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 6 Quiz_C.docx",
+      "md5": "8081ac4ecdd3714eed87e0335ee567ce",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 6 Quiz_C.pdf",
+      "key": "cont_kit_045_5B11_Section_6_Quiz_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Section 6 Quiz_C_Marking",
+      "pair_key": "5B11_Section 6 Quiz_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Section 6 Quiz_C_Marking.docx",
+      "md5": "5e872b4ac3010420b27177e64bbeb24f",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Section 6 Quiz_C_Marking.pdf",
+      "key": "cont_kit_046_5B11_Section_6_Quiz_C_Marking"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Test_C",
+      "pair_key": "5B11_Test_C",
+      "leaf_title": "全章測驗 · 第11章 續概率",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Test_C.docx",
+      "md5": "d0d8f6f01290c273a6ee810a26d396eb",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Test_C.pdf",
+      "key": "cont_kit_047_5B11_Test_C"
+    },
+    {
+      "module": "cont_kit",
+      "chapter": "cont_kit",
+      "module_title": "01 持續評核試卷套",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi",
+      "label": "5B11_Test_C_Marking",
+      "pair_key": "5B11_Test_C",
+      "leaf_title": null,
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5B11_ContinuousAssessmentKit_Chi/5B11_Test_C_Marking.docx",
+      "md5": "0e73e4027aa3dcd64950e1382f185b03",
+      "twin_pdf": "25-評估資源-持續評核試卷套（最新）/5B11_Test_C_Marking.pdf",
+      "key": "cont_kit_048_5B11_Test_C_Marking"
+    },
+    {
+      "module": "term_exam",
+      "chapter": "term_exam",
+      "module_title": "02 期終試卷",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_5B_Final_Exam_2025_Chi",
+      "label": "HKDSE_MIA3E_5B_Final Exam_PaperI_C",
+      "pair_key": "2025_P1",
+      "leaf_title": "2025 期終試卷 卷一",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_2025_Chi/HKDSE_MIA3E_5B_Final Exam_PaperI_C.docx",
+      "md5": "d0cdd1b7d941dd29b0fa9e4afeaeef63",
+      "twin_pdf": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final Exam_PaperI_C.pdf",
+      "key": "term_exam_001_HKDSE_MIA3E_5B_Final_Exam_PaperI_C"
+    },
+    {
+      "module": "term_exam",
+      "chapter": "term_exam",
+      "module_title": "02 期終試卷",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA3E_5B_Final_Exam_2025_Chi",
+      "label": "HKDSE_MIA3E_5B_Final Exam_PaperI_C_Marking",
+      "pair_key": "2025_P1",
+      "leaf_title": null,
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_2025_Chi/HKDSE_MIA3E_5B_Final Exam_PaperI_C_Marking.docx",
+      "md5": "cfa1da7197bb2309a993e8ace5869899",
+      "twin_pdf": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final Exam_PaperI_C_Marking.pdf",
+      "key": "term_exam_002_HKDSE_MIA3E_5B_Final_Exam_PaperI_C_Marking"
+    },
+    {
+      "module": "term_exam",
+      "chapter": "term_exam",
+      "module_title": "02 期終試卷",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_5B_Final_Exam_2025_Chi",
+      "label": "HKDSE_MIA3E_5B_Final Exam_PaperII_C",
+      "pair_key": "2025_P2",
+      "leaf_title": "2025 期終試卷 卷二",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_2025_Chi/HKDSE_MIA3E_5B_Final Exam_PaperII_C.docx",
+      "md5": "9aafd3f46f7e52f5f45a6ea699d09c31",
+      "twin_pdf": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final Exam_PaperII_C.pdf",
+      "key": "term_exam_003_HKDSE_MIA3E_5B_Final_Exam_PaperII_C"
+    },
+    {
+      "module": "term_exam",
+      "chapter": "term_exam",
+      "module_title": "02 期終試卷",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA3E_5B_Final_Exam_2025_Chi",
+      "label": "HKDSE_MIA3E_5B_Final Exam_PaperII_C_Marking",
+      "pair_key": "2025_P2",
+      "leaf_title": null,
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_2025_Chi/HKDSE_MIA3E_5B_Final Exam_PaperII_C_Marking.docx",
+      "md5": "2dc3a1a60ab22aa4e42f8464e7583612",
+      "twin_pdf": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final Exam_PaperII_C_Marking.pdf",
+      "key": "term_exam_004_HKDSE_MIA3E_5B_Final_Exam_PaperII_C_Marking"
+    },
+    {
+      "module": "term_exam",
+      "chapter": "term_exam",
+      "module_title": "02 期終試卷",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_5B_Final_Exam_2026_Chi",
+      "label": "HKDSE_MIA3E_5B_Final_Exam_PaperI_C (2026)",
+      "pair_key": "2026_P1",
+      "leaf_title": "2026 期終試卷 卷一",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_2026_Chi/HKDSE_MIA3E_5B_Final_Exam_PaperI_C (2026).docx",
+      "md5": "66a39ff43559e84fde78280aea0067b9",
+      "twin_pdf": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_PaperI_C (2026).pdf",
+      "key": "term_exam_005_HKDSE_MIA3E_5B_Final_Exam_PaperI_C_2026"
+    },
+    {
+      "module": "term_exam",
+      "chapter": "term_exam",
+      "module_title": "02 期終試卷",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA3E_5B_Final_Exam_2026_Chi",
+      "label": "HKDSE_MIA3E_5B_Final_Exam_PaperI_C_Marking (2026)",
+      "pair_key": "2026_P1",
+      "leaf_title": null,
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_2026_Chi/HKDSE_MIA3E_5B_Final_Exam_PaperI_C_Marking (2026).docx",
+      "md5": "489b68a661626a4774fd726ad1feb65f",
+      "twin_pdf": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_PaperI_C_Marking (2026).pdf",
+      "key": "term_exam_006_HKDSE_MIA3E_5B_Final_Exam_PaperI_C_Marking_2026"
+    },
+    {
+      "module": "term_exam",
+      "chapter": "term_exam",
+      "module_title": "02 期終試卷",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_5B_Final_Exam_2026_Chi",
+      "label": "HKDSE_MIA3E_5B_Final_Exam_PaperII_C (2026)",
+      "pair_key": "2026_P2",
+      "leaf_title": "2026 期終試卷 卷二",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_2026_Chi/HKDSE_MIA3E_5B_Final_Exam_PaperII_C (2026).docx",
+      "md5": "3020e08f028ff1bfa01b46e79b3ecd8b",
+      "twin_pdf": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_PaperII_C (2026).pdf",
+      "key": "term_exam_007_HKDSE_MIA3E_5B_Final_Exam_PaperII_C_2026"
+    },
+    {
+      "module": "term_exam",
+      "chapter": "term_exam",
+      "module_title": "02 期終試卷",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA3E_5B_Final_Exam_2026_Chi",
+      "label": "HKDSE_MIA3E_5B_Final_Exam_PaperII_C_Marking (2026)",
+      "pair_key": "2026_P2",
+      "leaf_title": null,
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_2026_Chi/HKDSE_MIA3E_5B_Final_Exam_PaperII_C_Marking (2026).docx",
+      "md5": "bd4049558f7a8eac9fbb388c0a2005a1",
+      "twin_pdf": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5B_Final_Exam_PaperII_C_Marking (2026).pdf",
+      "key": "term_exam_008_HKDSE_MIA3E_5B_Final_Exam_PaperII_C_Marking_2026"
+    },
+    {
+      "module": "qb",
+      "chapter": "qb",
+      "module_title": "03 題目庫",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA_3E_QBW_5B07_Qs_SOL_CHI",
+      "pair_key": "5B07",
+      "leaf_title": "第7章 圓的方程",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B07_Qs_SOL_CHI.docx",
+      "md5": "ce80e6d4fcc87a64b31f0be6c50a6059",
+      "twin_pdf": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B07_Qs_SOL_CHI.pdf",
+      "key": "qb_001_HKDSE_MIA_3E_QBW_5B07_Qs_SOL_CHI"
+    },
+    {
+      "module": "qb",
+      "chapter": "qb",
+      "module_title": "03 題目庫",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA_3E_QBW_5B08_Qs_SOL_CHI",
+      "pair_key": "5B08",
+      "leaf_title": "第8章 軌跡",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B08_Qs_SOL_CHI.docx",
+      "md5": "53a5272f23b41a446aa09dc3ab5c8d22",
+      "twin_pdf": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B08_Qs_SOL_CHI.pdf",
+      "key": "qb_002_HKDSE_MIA_3E_QBW_5B08_Qs_SOL_CHI"
+    },
+    {
+      "module": "qb",
+      "chapter": "qb",
+      "module_title": "03 題目庫",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA_3E_QBW_5B09_Qs_SOL_CHI",
+      "pair_key": "5B09",
+      "leaf_title": "第9章 離差的量度",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B09_Qs_SOL_CHI.docx",
+      "md5": "8c0f13a6b3e1a3a05f38e58ce3e0699b",
+      "twin_pdf": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B09_Qs_SOL_CHI.pdf",
+      "key": "qb_003_HKDSE_MIA_3E_QBW_5B09_Qs_SOL_CHI"
+    },
+    {
+      "module": "qb",
+      "chapter": "qb",
+      "module_title": "03 題目庫",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA_3E_QBW_5B10_Qs_SOL_CHI",
+      "pair_key": "5B10",
+      "leaf_title": "第10章 排列與組合",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B10_Qs_SOL_CHI.docx",
+      "md5": "f6f52bdb5892f5c3019082f151874f85",
+      "twin_pdf": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B10_Qs_SOL_CHI.pdf",
+      "key": "qb_004_HKDSE_MIA_3E_QBW_5B10_Qs_SOL_CHI"
+    },
+    {
+      "module": "qb",
+      "chapter": "qb",
+      "module_title": "03 題目庫",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA_3E_QBW_5B11_Qs_SOL_CHI",
+      "pair_key": "5B11",
+      "leaf_title": "第11章 續概率",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B11_Qs_SOL_CHI.docx",
+      "md5": "142965dbf410a38af01f6337b7b7f5ff",
+      "twin_pdf": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5B11_Qs_SOL_CHI.pdf",
+      "key": "qb_005_HKDSE_MIA_3E_QBW_5B11_Qs_SOL_CHI"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B07_08_Advanced_MCQ_Qs_C",
+      "pair_key": "5B0708",
+      "leaf_title": "第7及8章 圓的方程及軌跡",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Qs_C.docx",
+      "md5": "3eaa86798c0e9fde7584bb0dc1a8d0a2",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Qs_C.pdf",
+      "key": "adv_mcq_001_HKDSE_MIA3E_5B07_08_Advanced_MCQ_Qs_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B07_08_Advanced_MCQ_Answers_Chi",
+      "pair_key": "5B0708",
+      "leaf_title": null,
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Answers_Chi.docx",
+      "md5": "c0a6c7ce0624814918e9f1dcc27647bb",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Answers_Chi.pdf",
+      "key": "adv_mcq_002_HKDSE_MIA3E_5B07_08_Advanced_MCQ_Answers_Chi"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B07_08_Advanced_MCQ_Sol_C",
+      "pair_key": "5B0708",
+      "leaf_title": null,
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Sol_C.docx",
+      "md5": "34bb21539be370d3c7b18cb4e848a552",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B07_08_Advanced_MCQ_Sol_C.pdf",
+      "key": "adv_mcq_003_HKDSE_MIA3E_5B07_08_Advanced_MCQ_Sol_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B09_Advanced_MCQ_Qs_C",
+      "pair_key": "5B09",
+      "leaf_title": "第9章 離差的量度",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Qs_C.docx",
+      "md5": "85ab7cdd438a145d90f038dc7b9e28f0",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Qs_C.pdf",
+      "key": "adv_mcq_004_HKDSE_MIA3E_5B09_Advanced_MCQ_Qs_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B09_Advanced_MCQ_Ans_C",
+      "pair_key": "5B09",
+      "leaf_title": null,
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Ans_C.docx",
+      "md5": "63df31b7a2bf8179211ff859fb115677",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Ans_C.pdf",
+      "key": "adv_mcq_005_HKDSE_MIA3E_5B09_Advanced_MCQ_Ans_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B09_Advanced_MCQ_Sol_C",
+      "pair_key": "5B09",
+      "leaf_title": null,
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Sol_C.docx",
+      "md5": "3eef223da792c852f53cad536b10d47d",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B09_Advanced_MCQ_Sol_C.pdf",
+      "key": "adv_mcq_006_HKDSE_MIA3E_5B09_Advanced_MCQ_Sol_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B10_Advanced_MCQ_Qs_C",
+      "pair_key": "5B10",
+      "leaf_title": "第10章 排列與組合",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Qs_C.docx",
+      "md5": "b2a9c31290e1d16090fb27ed298c0ca3",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Qs_C.pdf",
+      "key": "adv_mcq_007_HKDSE_MIA3E_5B10_Advanced_MCQ_Qs_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B10_Advanced_MCQ_Ans_C",
+      "pair_key": "5B10",
+      "leaf_title": null,
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Ans_C.docx",
+      "md5": "b9aa5069516cd681ea6c3f3f22712d79",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Ans_C.pdf",
+      "key": "adv_mcq_008_HKDSE_MIA3E_5B10_Advanced_MCQ_Ans_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B10_Advanced_MCQ_Sol_C",
+      "pair_key": "5B10",
+      "leaf_title": null,
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Sol_C.docx",
+      "md5": "dc3a00ef605c36ceb0a212b6a1af1cc4",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B10_Advanced_MCQ_Sol_C.pdf",
+      "key": "adv_mcq_009_HKDSE_MIA3E_5B10_Advanced_MCQ_Sol_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B11_Advanced_MCQ_Qs_C",
+      "pair_key": "5B11",
+      "leaf_title": "第11章 續概率",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Qs_C.docx",
+      "md5": "83bbae1c6903c48344e47f7e2065b019",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Qs_C.pdf",
+      "key": "adv_mcq_010_HKDSE_MIA3E_5B11_Advanced_MCQ_Qs_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B11_Advanced_MCQ_Ans_C",
+      "pair_key": "5B11",
+      "leaf_title": null,
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Ans_C.docx",
+      "md5": "813f73b568d51fdf65e1e81c51a3f083",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Ans_C.pdf",
+      "key": "adv_mcq_011_HKDSE_MIA3E_5B11_Advanced_MCQ_Ans_C"
+    },
+    {
+      "module": "adv_mcq",
+      "chapter": "adv_mcq",
+      "module_title": "04 進階選擇題特訓班",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B11_Advanced_MCQ_Sol_C",
+      "pair_key": "5B11",
+      "leaf_title": null,
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Sol_C.docx",
+      "md5": "503fa40dcd6aa03cc4afdf639a105f85",
+      "twin_pdf": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5B11_Advanced_MCQ_Sol_C.pdf",
+      "key": "adv_mcq_012_HKDSE_MIA3E_5B11_Advanced_MCQ_Sol_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Qs_C",
+      "pair_key": "5B0708",
+      "leaf_title": "第7及8章 圓的方程及軌跡",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Qs_C.docx",
+      "md5": "1140afe02ff23059448369941c984f6c",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Qs_C.pdf",
+      "key": "cross_mcq_001_HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Qs_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B07_08_Cross-topic_Answers_Chi",
+      "pair_key": "5B0708",
+      "leaf_title": null,
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_Cross-topic_Answers_Chi.docx",
+      "md5": "a058646fe3828f1ab07d886c6605b22f",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_Cross-topic_Answers_Chi.pdf",
+      "key": "cross_mcq_002_HKDSE_MIA3E_5B07_08_Cross_topic_Answers_Chi"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Sol_C",
+      "pair_key": "5B0708",
+      "leaf_title": null,
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Sol_C.docx",
+      "md5": "09d67a65cd631c2a88c14aba1c619fe4",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Sol_C.pdf",
+      "key": "cross_mcq_003_HKDSE_MIA3E_5B07_08_CrossTopic_MCQ_Sol_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B09_CrossTopic_MCQ_Qs_C",
+      "pair_key": "5B09",
+      "leaf_title": "第9章 離差的量度",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Qs_C.docx",
+      "md5": "6b9b6b26d59222a1bf111fd02bbe1e35",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Qs_C.pdf",
+      "key": "cross_mcq_004_HKDSE_MIA3E_5B09_CrossTopic_MCQ_Qs_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B09_CrossTopic_MCQ_Ans_C",
+      "pair_key": "5B09",
+      "leaf_title": null,
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Ans_C.docx",
+      "md5": "45028c531c4be17e27a5bebb5afbba67",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Ans_C.pdf",
+      "key": "cross_mcq_005_HKDSE_MIA3E_5B09_CrossTopic_MCQ_Ans_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B09_CrossTopic_MCQ_Sol_C",
+      "pair_key": "5B09",
+      "leaf_title": null,
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Sol_C.docx",
+      "md5": "c150a51085070658baabea71dbf13f7c",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B09_CrossTopic_MCQ_Sol_C.pdf",
+      "key": "cross_mcq_006_HKDSE_MIA3E_5B09_CrossTopic_MCQ_Sol_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B10_CrossTopic_MCQ_Qs_C",
+      "pair_key": "5B10",
+      "leaf_title": "第10章 排列與組合",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Qs_C.docx",
+      "md5": "d8614ef2321b2917818f480ccbff6b77",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Qs_C.pdf",
+      "key": "cross_mcq_007_HKDSE_MIA3E_5B10_CrossTopic_MCQ_Qs_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B10_CrossTopic_MCQ_Ans_C",
+      "pair_key": "5B10",
+      "leaf_title": null,
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Ans_C.docx",
+      "md5": "43511e7716d6200e0368e7418515dc2e",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Ans_C.pdf",
+      "key": "cross_mcq_008_HKDSE_MIA3E_5B10_CrossTopic_MCQ_Ans_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B10_CrossTopic_MCQ_Sol_C",
+      "pair_key": "5B10",
+      "leaf_title": null,
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Sol_C.docx",
+      "md5": "73d5dac3139781ce830d19ff099e64e1",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B10_CrossTopic_MCQ_Sol_C.pdf",
+      "key": "cross_mcq_009_HKDSE_MIA3E_5B10_CrossTopic_MCQ_Sol_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B11_CrossTopic_MCQ_Qs_C",
+      "pair_key": "5B11",
+      "leaf_title": "第11章 續概率",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Qs_C.docx",
+      "md5": "4e32462d2d43f7f999ab4d64c4208fb9",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Qs_C.pdf",
+      "key": "cross_mcq_010_HKDSE_MIA3E_5B11_CrossTopic_MCQ_Qs_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B11_CrossTopic_MCQ_Ans_C",
+      "pair_key": "5B11",
+      "leaf_title": null,
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Ans_C.docx",
+      "md5": "e68867dc587d4bdd101433dd4930760c",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Ans_C.pdf",
+      "key": "cross_mcq_011_HKDSE_MIA3E_5B11_CrossTopic_MCQ_Ans_C"
+    },
+    {
+      "module": "cross_mcq",
+      "chapter": "cross_mcq",
+      "module_title": "05 基礎選擇題特訓班",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "HKDSE_MIA3E_5B11_CrossTopic_MCQ_Sol_C",
+      "pair_key": "5B11",
+      "leaf_title": null,
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Sol_C.docx",
+      "md5": "cd034db371789acf28325067cc0d99f4",
+      "twin_pdf": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5B11_CrossTopic_MCQ_Sol_C.pdf",
+      "key": "cross_mcq_012_HKDSE_MIA3E_5B11_CrossTopic_MCQ_Sol_C"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B07_c",
+      "pair_key": "5B07",
+      "leaf_title": "第7章 圓的方程",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B07_c.docx",
+      "md5": "0b5df2b14500e462ba49c88717adcb39",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B07_c.pdf",
+      "key": "add_rev_001_Add_Rev_5B07_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B07_Ans_c",
+      "pair_key": "5B07",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B07_Ans_c.docx",
+      "md5": "481d9e8ef94cebc3bd076ac6f92e3dd1",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B07_Ans_c.pdf",
+      "key": "add_rev_002_Add_Rev_5B07_Ans_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B07_Sol_c",
+      "pair_key": "5B07",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B07_Sol_c.docx",
+      "md5": "a98bbf51c65d4a513e06e9adca9e66f9",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B07_Sol_c.pdf",
+      "key": "add_rev_003_Add_Rev_5B07_Sol_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B08_c",
+      "pair_key": "5B08",
+      "leaf_title": "第8章 軌跡",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B08_c.docx",
+      "md5": "18b9afc12b0a3689f7d1bc1ab464067a",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B08_c.pdf",
+      "key": "add_rev_004_Add_Rev_5B08_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B08_Ans_c",
+      "pair_key": "5B08",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B08_Ans_c.docx",
+      "md5": "7456101890f11b17a8bc45bc44d96a65",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B08_Ans_c.pdf",
+      "key": "add_rev_005_Add_Rev_5B08_Ans_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B08_Sol_c",
+      "pair_key": "5B08",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B08_Sol_c.docx",
+      "md5": "28180cbd9d55f855c98f8a933146ec73",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B08_Sol_c.pdf",
+      "key": "add_rev_006_Add_Rev_5B08_Sol_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B09_c",
+      "pair_key": "5B09",
+      "leaf_title": "第9章 離差的量度",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B09_c.docx",
+      "md5": "4147c03b29c82509893f1c0b25cda8de",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B09_c.pdf",
+      "key": "add_rev_007_Add_Rev_5B09_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B09_Ans_c",
+      "pair_key": "5B09",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B09_Ans_c.docx",
+      "md5": "dc99cd6d4f72c3046c984697aefade99",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B09_Ans_c.pdf",
+      "key": "add_rev_008_Add_Rev_5B09_Ans_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B09_Sol_c",
+      "pair_key": "5B09",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B09_Sol_c.docx",
+      "md5": "ccbe379699600490ad22dbae2b724063",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B09_Sol_c.pdf",
+      "key": "add_rev_009_Add_Rev_5B09_Sol_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B10_c",
+      "pair_key": "5B10",
+      "leaf_title": "第10章 排列與組合",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B10_c.docx",
+      "md5": "1edbd72d41024c5f2303e3c46cd02394",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B10_c.pdf",
+      "key": "add_rev_010_Add_Rev_5B10_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B10_Ans_c",
+      "pair_key": "5B10",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B10_Ans_c.docx",
+      "md5": "75c56d1ecbda0ff16181979f3a77bde7",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B10_Ans_c.pdf",
+      "key": "add_rev_011_Add_Rev_5B10_Ans_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B10_Sol_c",
+      "pair_key": "5B10",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B10_Sol_c.docx",
+      "md5": "508b0c9d46a3c2c3445a3c7dd349093c",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B10_Sol_c.pdf",
+      "key": "add_rev_012_Add_Rev_5B10_Sol_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "question",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B11_c",
+      "pair_key": "5B11",
+      "leaf_title": "第11章 續概率",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B11_c.docx",
+      "md5": "4a5a67065cb8965c13aec2aae1523849",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B11_c.pdf",
+      "key": "add_rev_013_Add_Rev_5B11_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "answer",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B11_Ans_c",
+      "pair_key": "5B11",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B11_Ans_c.docx",
+      "md5": "7703b75dbb7e4d4613623d7dce8be264",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B11_Ans_c.pdf",
+      "key": "add_rev_014_Add_Rev_5B11_Ans_c"
+    },
+    {
+      "module": "add_rev",
+      "chapter": "add_rev",
+      "module_title": "06 額外重溫練習",
+      "role": "solution",
+      "sub_dir": ".",
+      "label": "Add_Rev_5B11_Sol_c",
+      "pair_key": "5B11",
+      "leaf_title": null,
+      "path": "22-練習資源-額外重温練習/Add_Rev_5B11_Sol_c.docx",
+      "md5": "a84cc6f2eb4801a0edf77110d6c9fd2e",
+      "twin_pdf": "22-練習資源-額外重温練習/Add_Rev_5B11_Sol_c.pdf",
+      "key": "add_rev_015_Add_Rev_5B11_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B07_01c",
+      "pair_key": "Basic_5B07",
+      "leaf_title": "鞏固 · 7.1 圓的方程",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Chi/HKDSE_MIA_3E_BasicWS_5B07_01c.docx",
+      "md5": "a4192b2344b76f32718bdc5b9218055c",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_01c.pdf",
+      "key": "worksheets_001_HKDSE_MIA_3E_BasicWS_5B07_01c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B07_02c",
+      "pair_key": "Basic_5B07",
+      "leaf_title": "鞏固 · 7.2 續圓的方程",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Chi/HKDSE_MIA_3E_BasicWS_5B07_02c.docx",
+      "md5": "2bf2cf8d53920b4a87f15cf8e7ec7413",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_02c.pdf",
+      "key": "worksheets_002_HKDSE_MIA_3E_BasicWS_5B07_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B07_03c",
+      "pair_key": "Basic_5B07",
+      "leaf_title": "鞏固 · 7.3 直線與圓相交的各種情況",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Chi/HKDSE_MIA_3E_BasicWS_5B07_03c.docx",
+      "md5": "4033f554ea67cda228d6b7fcc20b6d1f",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_03c.pdf",
+      "key": "worksheets_003_HKDSE_MIA_3E_BasicWS_5B07_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B07_Ans_c",
+      "pair_key": "Basic_5B07",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Chi/HKDSE_MIA_3E_BasicWS_5B07_Ans_c.docx",
+      "md5": "c3b9a9d7e1eff7eb78ae4aed55e5a7b6",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Ans_c.pdf",
+      "key": "worksheets_004_HKDSE_MIA_3E_BasicWS_5B07_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B07_Sol_c",
+      "pair_key": "Basic_5B07",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Chi/HKDSE_MIA_3E_BasicWS_5B07_Sol_c.docx",
+      "md5": "57741622864a98f2aeb9fe60b1f1d717",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B07_Sol_c.pdf",
+      "key": "worksheets_005_HKDSE_MIA_3E_BasicWS_5B07_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B08_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B08_02c",
+      "pair_key": "Basic_5B08",
+      "leaf_title": "鞏固 · 8.2 繪畫及描述軌跡",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_Chi/HKDSE_MIA_3E_BasicWS_5B08_02c.docx",
+      "md5": "19a50fdf156032b1168d405c6fffe927",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_02c.pdf",
+      "key": "worksheets_006_HKDSE_MIA_3E_BasicWS_5B08_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B08_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B08_03c",
+      "pair_key": "Basic_5B08",
+      "leaf_title": "鞏固 · 8.3 軌跡的代數方程",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_Chi/HKDSE_MIA_3E_BasicWS_5B08_03c.docx",
+      "md5": "70a7c9b565c21e29b407a0eeafa7b2d6",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_03c.pdf",
+      "key": "worksheets_007_HKDSE_MIA_3E_BasicWS_5B08_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B08_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B08_Ans_c",
+      "pair_key": "Basic_5B08",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_Chi/HKDSE_MIA_3E_BasicWS_5B08_Ans_c.docx",
+      "md5": "98bd972e41e4a1ddbbabf6e90100c104",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_Ans_c.pdf",
+      "key": "worksheets_008_HKDSE_MIA_3E_BasicWS_5B08_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B08_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B08_Sol_c",
+      "pair_key": "Basic_5B08",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_Chi/HKDSE_MIA_3E_BasicWS_5B08_Sol_c.docx",
+      "md5": "b22a801201e87a79ce49292aa0261b8a",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B08_Sol_c.pdf",
+      "key": "worksheets_009_HKDSE_MIA_3E_BasicWS_5B08_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B09_02c",
+      "pair_key": "Basic_5B09",
+      "leaf_title": "鞏固 · 9.2 分佈域及四分位數間距",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Chi/HKDSE_MIA_3E_BasicWS_5B09_02c.docx",
+      "md5": "9d529e38960c6cbfcca524cb7f9f6b16",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_02c.pdf",
+      "key": "worksheets_010_HKDSE_MIA_3E_BasicWS_5B09_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B09_03c",
+      "pair_key": "Basic_5B09",
+      "leaf_title": "鞏固 · 9.3 框線圖",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Chi/HKDSE_MIA_3E_BasicWS_5B09_03c.docx",
+      "md5": "c9ca865ddf4fe73cca305374136ea1ab",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_03c.pdf",
+      "key": "worksheets_011_HKDSE_MIA_3E_BasicWS_5B09_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B09_04_05c",
+      "pair_key": "Basic_5B09",
+      "leaf_title": "鞏固 · 9.4&9.5 標準差及使用適當的量度比較離差",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Chi/HKDSE_MIA_3E_BasicWS_5B09_04_05c.docx",
+      "md5": "4d383bd575a13699307f9575bb1fba58",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_04_05c.pdf",
+      "key": "worksheets_012_HKDSE_MIA_3E_BasicWS_5B09_04_05c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B09_06c",
+      "pair_key": "Basic_5B09",
+      "leaf_title": "鞏固 · 9.6 標準差的應用",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Chi/HKDSE_MIA_3E_BasicWS_5B09_06c.docx",
+      "md5": "f839cae8193f004d8cc9fe7b8b70cbb4",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_06c.pdf",
+      "key": "worksheets_013_HKDSE_MIA_3E_BasicWS_5B09_06c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B09_07c",
+      "pair_key": "Basic_5B09",
+      "leaf_title": "鞏固 · 9.7 數據的變化對離差的量度的影響",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Chi/HKDSE_MIA_3E_BasicWS_5B09_07c.docx",
+      "md5": "f8c9dda9bc20a593b54d348b150c659a",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_07c.pdf",
+      "key": "worksheets_014_HKDSE_MIA_3E_BasicWS_5B09_07c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B09_Ans_c",
+      "pair_key": "Basic_5B09",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Chi/HKDSE_MIA_3E_BasicWS_5B09_Ans_c.docx",
+      "md5": "1c6fbb238d40bcef470295965f20a086",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Ans_c.pdf",
+      "key": "worksheets_015_HKDSE_MIA_3E_BasicWS_5B09_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B09_Sol_c",
+      "pair_key": "Basic_5B09",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Chi/HKDSE_MIA_3E_BasicWS_5B09_Sol_c.docx",
+      "md5": "7abe229ef4294ed39666720ef35654c9",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B09_Sol_c.pdf",
+      "key": "worksheets_016_HKDSE_MIA_3E_BasicWS_5B09_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B10_01c",
+      "pair_key": "Basic_5B10",
+      "leaf_title": "鞏固 · 10.1 數數的基本原理",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Chi/HKDSE_MIA_3E_BasicWS_5B10_01c.docx",
+      "md5": "50d5b98985b0fe344a223ec2787df322",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_01c.pdf",
+      "key": "worksheets_017_HKDSE_MIA_3E_BasicWS_5B10_01c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B10_02c",
+      "pair_key": "Basic_5B10",
+      "leaf_title": "鞏固 · 10.2 排列",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Chi/HKDSE_MIA_3E_BasicWS_5B10_02c.docx",
+      "md5": "e4e8d80f9615108dffcf436983c87ee7",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_02c.pdf",
+      "key": "worksheets_018_HKDSE_MIA_3E_BasicWS_5B10_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B10_03c",
+      "pair_key": "Basic_5B10",
+      "leaf_title": "鞏固 · 10.3 組合",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Chi/HKDSE_MIA_3E_BasicWS_5B10_03c.docx",
+      "md5": "cffb3be232f9aa309989587beaf60cc1",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_03c.pdf",
+      "key": "worksheets_019_HKDSE_MIA_3E_BasicWS_5B10_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B10_Ans_c",
+      "pair_key": "Basic_5B10",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Chi/HKDSE_MIA_3E_BasicWS_5B10_Ans_c.docx",
+      "md5": "cfed8ffb3a32cd9c2a061c35e189ae16",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Ans_c.pdf",
+      "key": "worksheets_020_HKDSE_MIA_3E_BasicWS_5B10_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B10_Sol_c",
+      "pair_key": "Basic_5B10",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Chi/HKDSE_MIA_3E_BasicWS_5B10_Sol_c.docx",
+      "md5": "3b75ec6ce7e3de5f6a742a07b80e8929",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B10_Sol_c.pdf",
+      "key": "worksheets_021_HKDSE_MIA_3E_BasicWS_5B10_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B11_01c",
+      "pair_key": "Basic_5B11",
+      "leaf_title": "鞏固 · 11.1 集合語言",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Chi/HKDSE_MIA_3E_BasicWS_5B11_01c.docx",
+      "md5": "810d7b6cf6a9e99b2816c187b0156b1b",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_01c.pdf",
+      "key": "worksheets_022_HKDSE_MIA_3E_BasicWS_5B11_01c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B11_02c",
+      "pair_key": "Basic_5B11",
+      "leaf_title": "鞏固 · 11.2 概率中的集合語言",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Chi/HKDSE_MIA_3E_BasicWS_5B11_02c.docx",
+      "md5": "7ae8ed0ad316ac9916fda9f2795b4dcd",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_02c.pdf",
+      "key": "worksheets_023_HKDSE_MIA_3E_BasicWS_5B11_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B11_03c",
+      "pair_key": "Basic_5B11",
+      "leaf_title": "鞏固 · 11.3 概率的加法定律",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Chi/HKDSE_MIA_3E_BasicWS_5B11_03c.docx",
+      "md5": "82e7202b601dbd316f6aacbc605ec77d",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_03c.pdf",
+      "key": "worksheets_024_HKDSE_MIA_3E_BasicWS_5B11_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B11_04c",
+      "pair_key": "Basic_5B11",
+      "leaf_title": "鞏固 · 11.4 獨立事件中概率的乘法定律",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Chi/HKDSE_MIA_3E_BasicWS_5B11_04c.docx",
+      "md5": "773e8e21cd12b8892ec3d466897931d7",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_04c.pdf",
+      "key": "worksheets_025_HKDSE_MIA_3E_BasicWS_5B11_04c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B11_05c",
+      "pair_key": "Basic_5B11",
+      "leaf_title": "鞏固 · 11.5 條件概率和相關事件中概率的乘法定律",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Chi/HKDSE_MIA_3E_BasicWS_5B11_05c.docx",
+      "md5": "3c12fdaf8b783e4371babe24c125d73b",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_05c.pdf",
+      "key": "worksheets_026_HKDSE_MIA_3E_BasicWS_5B11_05c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B11_06c",
+      "pair_key": "Basic_5B11",
+      "leaf_title": "鞏固 · 11.6 使用排列與組合解概率問題",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Chi/HKDSE_MIA_3E_BasicWS_5B11_06c.docx",
+      "md5": "96f5f56104c563e4c7cbd7fb1f7b1b5e",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_06c.pdf",
+      "key": "worksheets_027_HKDSE_MIA_3E_BasicWS_5B11_06c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B11_Ans_c",
+      "pair_key": "Basic_5B11",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Chi/HKDSE_MIA_3E_BasicWS_5B11_Ans_c.docx",
+      "md5": "bbf391f18d72b13f4bd35628f9160718",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Ans_c.pdf",
+      "key": "worksheets_028_HKDSE_MIA_3E_BasicWS_5B11_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_BasicWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_BasicWS_5B11_Sol_c",
+      "pair_key": "Basic_5B11",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Chi/HKDSE_MIA_3E_BasicWS_5B11_Sol_c.docx",
+      "md5": "7ef7946798e79e0a9be1050315a0bf8c",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5B11_Sol_c.pdf",
+      "key": "worksheets_029_HKDSE_MIA_3E_BasicWS_5B11_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B07_01c",
+      "pair_key": "Enhanced_5B07",
+      "leaf_title": "強化 · 7.1 圓的方程",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Chi/HKDSE_MIA_3E_EnhancedWS_5B07_01c.docx",
+      "md5": "f8d6e8dfc54ce7ed411dd59f8f6e79fc",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_01c.pdf",
+      "key": "worksheets_030_HKDSE_MIA_3E_EnhancedWS_5B07_01c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B07_02c",
+      "pair_key": "Enhanced_5B07",
+      "leaf_title": "強化 · 7.2 續圓的方程",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Chi/HKDSE_MIA_3E_EnhancedWS_5B07_02c.docx",
+      "md5": "a7d286ac3f27fd3082abbdd97c4ee9fa",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_02c.pdf",
+      "key": "worksheets_031_HKDSE_MIA_3E_EnhancedWS_5B07_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B07_03c",
+      "pair_key": "Enhanced_5B07",
+      "leaf_title": "強化 · 7.3 直線與圓相交的各種情況",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Chi/HKDSE_MIA_3E_EnhancedWS_5B07_03c.docx",
+      "md5": "d121268ce971b40340b789d83be6bb78",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_03c.pdf",
+      "key": "worksheets_032_HKDSE_MIA_3E_EnhancedWS_5B07_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B07_Ans_c",
+      "pair_key": "Enhanced_5B07",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Chi/HKDSE_MIA_3E_EnhancedWS_5B07_Ans_c.docx",
+      "md5": "560d3d909508645a0905064b56e4064c",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Ans_c.pdf",
+      "key": "worksheets_033_HKDSE_MIA_3E_EnhancedWS_5B07_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B07_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B07_Sol_c",
+      "pair_key": "Enhanced_5B07",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Chi/HKDSE_MIA_3E_EnhancedWS_5B07_Sol_c.docx",
+      "md5": "04feea178b9322b88d0e0f6271b6e2b0",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B07_Sol_c.pdf",
+      "key": "worksheets_034_HKDSE_MIA_3E_EnhancedWS_5B07_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B08_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B08_02c",
+      "pair_key": "Enhanced_5B08",
+      "leaf_title": "強化 · 8.2 繪畫及描述軌跡",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_Chi/HKDSE_MIA_3E_EnhancedWS_5B08_02c.docx",
+      "md5": "aead17efd77e9d061e3968bb61879b5e",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_02c.pdf",
+      "key": "worksheets_035_HKDSE_MIA_3E_EnhancedWS_5B08_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B08_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B08_03c",
+      "pair_key": "Enhanced_5B08",
+      "leaf_title": "強化 · 8.3 軌跡的代數方程",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_Chi/HKDSE_MIA_3E_EnhancedWS_5B08_03c.docx",
+      "md5": "48cee7a591704caf2800743202147fe6",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_03c.pdf",
+      "key": "worksheets_036_HKDSE_MIA_3E_EnhancedWS_5B08_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B08_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B08_Ans_c",
+      "pair_key": "Enhanced_5B08",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_Chi/HKDSE_MIA_3E_EnhancedWS_5B08_Ans_c.docx",
+      "md5": "188d8c2c80949ed5db4fe8cbbb23b219",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_Ans_c.pdf",
+      "key": "worksheets_037_HKDSE_MIA_3E_EnhancedWS_5B08_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B08_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B08_Sol_c",
+      "pair_key": "Enhanced_5B08",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_Chi/HKDSE_MIA_3E_EnhancedWS_5B08_Sol_c.docx",
+      "md5": "46034ce62062191c70c91e8187fea3b2",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B08_Sol_c.pdf",
+      "key": "worksheets_038_HKDSE_MIA_3E_EnhancedWS_5B08_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B09_02c",
+      "pair_key": "Enhanced_5B09",
+      "leaf_title": "強化 · 9.2 分佈域及四分位數間距",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Chi/HKDSE_MIA_3E_EnhancedWS_5B09_02c.docx",
+      "md5": "b8b3ee0a97b1385b45f59305df81510c",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_02c.pdf",
+      "key": "worksheets_039_HKDSE_MIA_3E_EnhancedWS_5B09_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B09_03c",
+      "pair_key": "Enhanced_5B09",
+      "leaf_title": "強化 · 9.3 框線圖",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Chi/HKDSE_MIA_3E_EnhancedWS_5B09_03c.docx",
+      "md5": "c1065cd28228dd8ad24b415abaef6b2b",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_03c.pdf",
+      "key": "worksheets_040_HKDSE_MIA_3E_EnhancedWS_5B09_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B09_04_05c",
+      "pair_key": "Enhanced_5B09",
+      "leaf_title": "強化 · 9.4&9.5 標準差及使用適當的量度比較離差",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Chi/HKDSE_MIA_3E_EnhancedWS_5B09_04_05c.docx",
+      "md5": "e3a9ad6bf5003d0ba1ce4cc6a32d8b03",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_04_05c.pdf",
+      "key": "worksheets_041_HKDSE_MIA_3E_EnhancedWS_5B09_04_05c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B09_06c",
+      "pair_key": "Enhanced_5B09",
+      "leaf_title": "強化 · 9.6 標準差的應用",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Chi/HKDSE_MIA_3E_EnhancedWS_5B09_06c.docx",
+      "md5": "5e2514bf5ce9bf8387d3c48e125f8d26",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_06c.pdf",
+      "key": "worksheets_042_HKDSE_MIA_3E_EnhancedWS_5B09_06c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B09_07c",
+      "pair_key": "Enhanced_5B09",
+      "leaf_title": "強化 · 9.7 數據的變化對離差的量度的影響",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Chi/HKDSE_MIA_3E_EnhancedWS_5B09_07c.docx",
+      "md5": "216d218c2bfc2a92c708d77f63b9851a",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_07c.pdf",
+      "key": "worksheets_043_HKDSE_MIA_3E_EnhancedWS_5B09_07c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B09_Ans_c",
+      "pair_key": "Enhanced_5B09",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Chi/HKDSE_MIA_3E_EnhancedWS_5B09_Ans_c.docx",
+      "md5": "a2c7035ae3d30374ddc7044314384e76",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Ans_c.pdf",
+      "key": "worksheets_044_HKDSE_MIA_3E_EnhancedWS_5B09_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B09_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B09_Sol_c",
+      "pair_key": "Enhanced_5B09",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Chi/HKDSE_MIA_3E_EnhancedWS_5B09_Sol_c.docx",
+      "md5": "77e805fc5c5142c4c41d77004461c51b",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B09_Sol_c.pdf",
+      "key": "worksheets_045_HKDSE_MIA_3E_EnhancedWS_5B09_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B10_01c",
+      "pair_key": "Enhanced_5B10",
+      "leaf_title": "強化 · 10.1 數數的基本原理",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Chi/HKDSE_MIA_3E_EnhancedWS_5B10_01c.docx",
+      "md5": "86d9daa567ca82996961545f3ff0d203",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_01c.pdf",
+      "key": "worksheets_046_HKDSE_MIA_3E_EnhancedWS_5B10_01c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B10_02c",
+      "pair_key": "Enhanced_5B10",
+      "leaf_title": "強化 · 10.2 排列",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Chi/HKDSE_MIA_3E_EnhancedWS_5B10_02c.docx",
+      "md5": "40c2d1c5b1c75c9333904daa13802baf",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_02c.pdf",
+      "key": "worksheets_047_HKDSE_MIA_3E_EnhancedWS_5B10_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B10_03c",
+      "pair_key": "Enhanced_5B10",
+      "leaf_title": "強化 · 10.3 組合",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Chi/HKDSE_MIA_3E_EnhancedWS_5B10_03c.docx",
+      "md5": "cb0ea9b1c8d663ecc1ffecee889a0b3e",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_03c.pdf",
+      "key": "worksheets_048_HKDSE_MIA_3E_EnhancedWS_5B10_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B10_Ans_c",
+      "pair_key": "Enhanced_5B10",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Chi/HKDSE_MIA_3E_EnhancedWS_5B10_Ans_c.docx",
+      "md5": "9358b9914cdfe196a093f29cd1fcc4ed",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Ans_c.pdf",
+      "key": "worksheets_049_HKDSE_MIA_3E_EnhancedWS_5B10_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B10_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B10_Sol_c",
+      "pair_key": "Enhanced_5B10",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Chi/HKDSE_MIA_3E_EnhancedWS_5B10_Sol_c.docx",
+      "md5": "52631dad6f95794af56acd4e41074b38",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B10_Sol_c.pdf",
+      "key": "worksheets_050_HKDSE_MIA_3E_EnhancedWS_5B10_Sol_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B11_01c",
+      "pair_key": "Enhanced_5B11",
+      "leaf_title": "強化 · 11.1 集合語言",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Chi/HKDSE_MIA_3E_EnhancedWS_5B11_01c.docx",
+      "md5": "cb13a981176d405cd44da5bd9b74cb24",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_01c.pdf",
+      "key": "worksheets_051_HKDSE_MIA_3E_EnhancedWS_5B11_01c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B11_02c",
+      "pair_key": "Enhanced_5B11",
+      "leaf_title": "強化 · 11.2 概率中的集合語言",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Chi/HKDSE_MIA_3E_EnhancedWS_5B11_02c.docx",
+      "md5": "01813ed2452aea8543ade5605fc72b56",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_02c.pdf",
+      "key": "worksheets_052_HKDSE_MIA_3E_EnhancedWS_5B11_02c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B11_03c",
+      "pair_key": "Enhanced_5B11",
+      "leaf_title": "強化 · 11.3 概率的加法定律",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Chi/HKDSE_MIA_3E_EnhancedWS_5B11_03c.docx",
+      "md5": "959e201785cc4f5454963f564a621905",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_03c.pdf",
+      "key": "worksheets_053_HKDSE_MIA_3E_EnhancedWS_5B11_03c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B11_04c",
+      "pair_key": "Enhanced_5B11",
+      "leaf_title": "強化 · 11.4 獨立事件中概率的乘法定律",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Chi/HKDSE_MIA_3E_EnhancedWS_5B11_04c.docx",
+      "md5": "56249f5f95604812757768c9c9445573",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_04c.pdf",
+      "key": "worksheets_054_HKDSE_MIA_3E_EnhancedWS_5B11_04c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B11_05c",
+      "pair_key": "Enhanced_5B11",
+      "leaf_title": "強化 · 11.5 條件概率和相關事件中概率的乘法定律",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Chi/HKDSE_MIA_3E_EnhancedWS_5B11_05c.docx",
+      "md5": "04d497b25a70efd303279a44fbf3a071",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_05c.pdf",
+      "key": "worksheets_055_HKDSE_MIA_3E_EnhancedWS_5B11_05c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B11_06c",
+      "pair_key": "Enhanced_5B11",
+      "leaf_title": "強化 · 11.6 使用排列與組合解概率問題",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Chi/HKDSE_MIA_3E_EnhancedWS_5B11_06c.docx",
+      "md5": "71dcdd1222ee0ba9101ea481b9358fad",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_06c.pdf",
+      "key": "worksheets_056_HKDSE_MIA_3E_EnhancedWS_5B11_06c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B11_Ans_c",
+      "pair_key": "Enhanced_5B11",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Chi/HKDSE_MIA_3E_EnhancedWS_5B11_Ans_c.docx",
+      "md5": "65a2435d59a9b9f2eb482794f486e5f3",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Ans_c.pdf",
+      "key": "worksheets_057_HKDSE_MIA_3E_EnhancedWS_5B11_Ans_c"
+    },
+    {
+      "module": "worksheets",
+      "chapter": "worksheets",
+      "module_title": "07 鞏固及強化工作紙",
+      "role": "solution",
+      "sub_dir": "HKDSE_MIA_3E_EnhancedWS_5B11_Chi",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5B11_Sol_c",
+      "pair_key": "Enhanced_5B11",
+      "leaf_title": null,
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Chi/HKDSE_MIA_3E_EnhancedWS_5B11_Sol_c.docx",
+      "md5": "599b76380bf591ca2210587bf83390f6",
+      "twin_pdf": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5B11_Sol_c.pdf",
+      "key": "worksheets_058_HKDSE_MIA_3E_EnhancedWS_5B11_Sol_c"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B07_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B07_01c_TE",
+      "pair_key": "5B07_7.1",
+      "leaf_title": "7.1 圓的方程",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_TE_CHI/HKDSE_MIA3E_LessonWS_5B07_01c_TE.docx",
+      "md5": "9af9b03936fb9c0f3863c9dc5eaf63df",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_01c_TE.pdf",
+      "key": "lesson_ws_001_HKDSE_MIA3E_LessonWS_5B07_01c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B07_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B07_02c_TE",
+      "pair_key": "5B07_7.2",
+      "leaf_title": "7.2 續圓的方程",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_TE_CHI/HKDSE_MIA3E_LessonWS_5B07_02c_TE.docx",
+      "md5": "4ab010c9852a5f17b0f29c6bbb8820ea",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_02c_TE.pdf",
+      "key": "lesson_ws_002_HKDSE_MIA3E_LessonWS_5B07_02c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B07_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B07_03c_TE",
+      "pair_key": "5B07_7.3",
+      "leaf_title": "7.3 直線與圓相交的各種情況",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_TE_CHI/HKDSE_MIA3E_LessonWS_5B07_03c_TE.docx",
+      "md5": "cdf1d04722e2f2b37045208549ef8c2d",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_03c_TE.pdf",
+      "key": "lesson_ws_003_HKDSE_MIA3E_LessonWS_5B07_03c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B07_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B07_Ans_c",
+      "pair_key": "5B07",
+      "leaf_title": null,
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_TE_CHI/HKDSE_MIA3E_LessonWS_5B07_Ans_c.docx",
+      "md5": "d3d16b80d1b07a89e56e894077d453b9",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B07_Ans_c.pdf",
+      "key": "lesson_ws_004_HKDSE_MIA3E_LessonWS_5B07_Ans_c"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B08_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B08_02c_TE",
+      "pair_key": "5B08_8.2",
+      "leaf_title": "8.2 繪畫及描述軌跡",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_TE_CHI/HKDSE_MIA3E_LessonWS_5B08_02c_TE.docx",
+      "md5": "706717b059e6a58090ca5e22fbd17097",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_02c_TE.pdf",
+      "key": "lesson_ws_005_HKDSE_MIA3E_LessonWS_5B08_02c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B08_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B08_03c_TE",
+      "pair_key": "5B08_8.3",
+      "leaf_title": "8.3 軌跡的代數方程",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_TE_CHI/HKDSE_MIA3E_LessonWS_5B08_03c_TE.docx",
+      "md5": "8b0b6fbe0b9b72bd31a0f621228c41ce",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_03c_TE.pdf",
+      "key": "lesson_ws_006_HKDSE_MIA3E_LessonWS_5B08_03c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B08_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B08_Ans_c",
+      "pair_key": "5B08",
+      "leaf_title": null,
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_TE_CHI/HKDSE_MIA3E_LessonWS_5B08_Ans_c.docx",
+      "md5": "39846d5dec8756a25f9f17f98a3f6183",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B08_Ans_c.pdf",
+      "key": "lesson_ws_007_HKDSE_MIA3E_LessonWS_5B08_Ans_c"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B09_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B09_02c_TE",
+      "pair_key": "5B09_9.2",
+      "leaf_title": "9.2 分佈域及四分位數間距",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_TE_CHI/HKDSE_MIA3E_LessonWS_5B09_02c_TE.docx",
+      "md5": "dd476c3e201fd5c2c7391aca468883db",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_02c_TE.pdf",
+      "key": "lesson_ws_008_HKDSE_MIA3E_LessonWS_5B09_02c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B09_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B09_03c_TE",
+      "pair_key": "5B09_9.3",
+      "leaf_title": "9.3 框線圖",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_TE_CHI/HKDSE_MIA3E_LessonWS_5B09_03c_TE.docx",
+      "md5": "73585843a9bd2a88dfe2a4da675090ad",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_03c_TE.pdf",
+      "key": "lesson_ws_009_HKDSE_MIA3E_LessonWS_5B09_03c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B09_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B09_04c_TE",
+      "pair_key": "5B09_9.4",
+      "leaf_title": "9.4 標準差",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_TE_CHI/HKDSE_MIA3E_LessonWS_5B09_04c_TE.docx",
+      "md5": "f2d37ae904618723b4a4272f46af2ecb",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_04c_TE.pdf",
+      "key": "lesson_ws_010_HKDSE_MIA3E_LessonWS_5B09_04c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B09_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B09_05c_TE",
+      "pair_key": "5B09_9.5",
+      "leaf_title": "9.5 使用適當的量度比較離差",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_TE_CHI/HKDSE_MIA3E_LessonWS_5B09_05c_TE.docx",
+      "md5": "07891e6467010cc42fa82da46f8d48dd",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_05c_TE.pdf",
+      "key": "lesson_ws_011_HKDSE_MIA3E_LessonWS_5B09_05c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B09_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B09_06c_TE",
+      "pair_key": "5B09_9.6",
+      "leaf_title": "9.6 標準差的應用",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_TE_CHI/HKDSE_MIA3E_LessonWS_5B09_06c_TE.docx",
+      "md5": "5332844816c5a24891e00aa88fb1da09",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_06c_TE.pdf",
+      "key": "lesson_ws_012_HKDSE_MIA3E_LessonWS_5B09_06c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B09_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B09_07c_TE",
+      "pair_key": "5B09_9.7",
+      "leaf_title": "9.7 數據的變化對離差的量度的影響",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_TE_CHI/HKDSE_MIA3E_LessonWS_5B09_07c_TE.docx",
+      "md5": "61254b3abe8524a9b3c77a654ccae14c",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_07c_TE.pdf",
+      "key": "lesson_ws_013_HKDSE_MIA3E_LessonWS_5B09_07c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B09_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B09_Ans_c",
+      "pair_key": "5B09",
+      "leaf_title": null,
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_TE_CHI/HKDSE_MIA3E_LessonWS_5B09_Ans_c.docx",
+      "md5": "78b8f37d20f71ed5f8763777539d0c2b",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B09_Ans_c.pdf",
+      "key": "lesson_ws_014_HKDSE_MIA3E_LessonWS_5B09_Ans_c"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B10_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B10_01c_TE",
+      "pair_key": "5B10_10.1",
+      "leaf_title": "10.1 數數的基本原理",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_TE_CHI/HKDSE_MIA3E_LessonWS_5B10_01c_TE.docx",
+      "md5": "b2d0424bb88112a04eb0672b81c021ae",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_01c_TE.pdf",
+      "key": "lesson_ws_015_HKDSE_MIA3E_LessonWS_5B10_01c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B10_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B10_02c_TE",
+      "pair_key": "5B10_10.2",
+      "leaf_title": "10.2 排列",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_TE_CHI/HKDSE_MIA3E_LessonWS_5B10_02c_TE.docx",
+      "md5": "3215ca58115c38ebd5d7b714bb35d4d5",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_02c_TE.pdf",
+      "key": "lesson_ws_016_HKDSE_MIA3E_LessonWS_5B10_02c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B10_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B10_03c_TE",
+      "pair_key": "5B10_10.3",
+      "leaf_title": "10.3 組合",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_TE_CHI/HKDSE_MIA3E_LessonWS_5B10_03c_TE.docx",
+      "md5": "36882c8fd101e9a611ffde26585a68d4",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_03c_TE.pdf",
+      "key": "lesson_ws_017_HKDSE_MIA3E_LessonWS_5B10_03c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B10_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B10_Ans_c",
+      "pair_key": "5B10",
+      "leaf_title": null,
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_TE_CHI/HKDSE_MIA3E_LessonWS_5B10_Ans_c.docx",
+      "md5": "04cefa2ff484dc0ac7499d3f3f3c831d",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B10_Ans_c.pdf",
+      "key": "lesson_ws_018_HKDSE_MIA3E_LessonWS_5B10_Ans_c"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B11_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B11_01c_TE",
+      "pair_key": "5B11_11.1",
+      "leaf_title": "11.1 集合語言",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_TE_CHI/HKDSE_MIA3E_LessonWS_5B11_01c_TE.docx",
+      "md5": "317b8cbfb2b2375b55a332f765233eb2",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_01c_TE.pdf",
+      "key": "lesson_ws_019_HKDSE_MIA3E_LessonWS_5B11_01c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B11_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B11_02c_TE",
+      "pair_key": "5B11_11.2",
+      "leaf_title": "11.2 概率中的集合語言",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_TE_CHI/HKDSE_MIA3E_LessonWS_5B11_02c_TE.docx",
+      "md5": "ec6700fe37c08a7153b1cbdb3afe9dbf",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_02c_TE.pdf",
+      "key": "lesson_ws_020_HKDSE_MIA3E_LessonWS_5B11_02c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B11_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B11_03c_TE",
+      "pair_key": "5B11_11.3",
+      "leaf_title": "11.3 概率的加法定律",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_TE_CHI/HKDSE_MIA3E_LessonWS_5B11_03c_TE.docx",
+      "md5": "0cb9dd163c93b261b2ef7e8e1bf05bb1",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_03c_TE.pdf",
+      "key": "lesson_ws_021_HKDSE_MIA3E_LessonWS_5B11_03c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B11_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B11_04c_TE",
+      "pair_key": "5B11_11.4",
+      "leaf_title": "11.4 獨立事件中概率的乘法定律",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_TE_CHI/HKDSE_MIA3E_LessonWS_5B11_04c_TE.docx",
+      "md5": "7199985f03d9220e24a60ea95dda6960",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_04c_TE.pdf",
+      "key": "lesson_ws_022_HKDSE_MIA3E_LessonWS_5B11_04c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B11_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B11_05c_TE",
+      "pair_key": "5B11_11.5",
+      "leaf_title": "11.5 條件概率和相關事件中概率的乘法定律",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_TE_CHI/HKDSE_MIA3E_LessonWS_5B11_05c_TE.docx",
+      "md5": "1ba55bc8f040de82078e02b5b1d00a80",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_05c_TE.pdf",
+      "key": "lesson_ws_023_HKDSE_MIA3E_LessonWS_5B11_05c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "question",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B11_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B11_06c_TE",
+      "pair_key": "5B11_11.6",
+      "leaf_title": "11.6 使用排列與組合解概率問題",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_TE_CHI/HKDSE_MIA3E_LessonWS_5B11_06c_TE.docx",
+      "md5": "03996678bda7609a188fbd2f7c64a914",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_06c_TE.pdf",
+      "key": "lesson_ws_024_HKDSE_MIA3E_LessonWS_5B11_06c_TE"
+    },
+    {
+      "module": "lesson_ws",
+      "chapter": "lesson_ws",
+      "module_title": "08 課堂工作紙",
+      "role": "answer",
+      "sub_dir": "HKDSE_MIA3E_LessonWS_5B11_TE_CHI",
+      "label": "HKDSE_MIA3E_LessonWS_5B11_Ans_c",
+      "pair_key": "5B11",
+      "leaf_title": null,
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_TE_CHI/HKDSE_MIA3E_LessonWS_5B11_Ans_c.docx",
+      "md5": "03f99975c59aaab9d0327fa5df826304",
+      "twin_pdf": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5B11_Ans_c.pdf",
+      "key": "lesson_ws_025_HKDSE_MIA3E_LessonWS_5B11_Ans_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B07 圆的方程",
+      "label": "KS4_177_Finding-the-Centre-and-the-Radius-of-a-Circle_TE_c",
+      "pair_key": "KS4_177_Finding-the-Centre-and-the-Radius-of-a-Circle_TE_c",
+      "leaf_title": "177 求圓的圓心和半徑",
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_177_Finding-the-Centre-and-the-Radius-of-a-Circle_TE_c.docx",
+      "md5": "6affa47723728985bb67047efa0b39fd",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_177_Finding-the-Centre-and-the-Radius-of-a-Circle_TE_c.pdf",
+      "key": "remedial_001_KS4_177_Finding_the_Centre_and_the_Radius_of_a_Circle_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B07 圆的方程",
+      "label": "KS4_178_Finding-the-Equation-of-a-Circle_TE_c",
+      "pair_key": "KS4_178_Finding-the-Equation-of-a-Circle_TE_c",
+      "leaf_title": "178 求圓的方程",
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_178_Finding-the-Equation-of-a-Circle_TE_c.docx",
+      "md5": "5f79018be04dc06f62ddd83819bff5e6",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_178_Finding-the-Equation-of-a-Circle_TE_c.pdf",
+      "key": "remedial_002_KS4_178_Finding_the_Equation_of_a_Circle_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B07 圆的方程",
+      "label": "KS4_179_Determine-whether-a-Point-Lies-Outside-Inside-or-On-a-Circle_TE_c",
+      "pair_key": "KS4_179_Determine-whether-a-Point-Lies-Outside-Inside-or-On-a-Circle_TE_c",
+      "leaf_title": "179 判斷一點位於圓內、圓外還是圓上",
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_179_Determine-whether-a-Point-Lies-Outside-Inside-or-On-a-Circle_TE_c.docx",
+      "md5": "b4fc9f921b9bf45d978b2906b83dfc95",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_179_Determine-whether-a-Point-Lies-Outside-Inside-or-On-a-Circle_TE_c.pdf",
+      "key": "remedial_003_KS4_179_Determine_whether_a_Point_Lies_Outside_Inside_or_On"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B07 圆的方程",
+      "label": "KS4_180_Intersection-between-a-Straight-Line-and-a-Circle_TE_c",
+      "pair_key": "KS4_180_Intersection-between-a-Straight-Line-and-a-Circle_TE_c",
+      "leaf_title": "180 直線與圓相交的各種情況",
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_180_Intersection-between-a-Straight-Line-and-a-Circle_TE_c.docx",
+      "md5": "39fba791541e6a2b7d11bc408393c288",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_180_Intersection-between-a-Straight-Line-and-a-Circle_TE_c.pdf",
+      "key": "remedial_004_KS4_180_Intersection_between_a_Straight_Line_and_a_Circle_TE"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B07 圆的方程",
+      "label": "KS4_181_Finding-the-Equation-of-the-Tangent-to-a-Circle_TE_c",
+      "pair_key": "KS4_181_Finding-the-Equation-of-the-Tangent-to-a-Circle_TE_c",
+      "leaf_title": "181 求圓的切線的方程",
+      "path": "21-練習資源-補底工作紙/5B07 圆的方程/KS4_181_Finding-the-Equation-of-the-Tangent-to-a-Circle_TE_c.docx",
+      "md5": "e5330cdd0efd05e759a82cbf49682d91",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_181_Finding-the-Equation-of-the-Tangent-to-a-Circle_TE_c.pdf",
+      "key": "remedial_005_KS4_181_Finding_the_Equation_of_the_Tangent_to_a_Circle_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B09 離差的量度",
+      "label": "KS4_182_Measures-of-Dispersion-I_TE_c",
+      "pair_key": "KS4_182_Measures-of-Dispersion-I_TE_c",
+      "leaf_title": "182 分佈域",
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_182_Measures-of-Dispersion-I_TE_c.docx",
+      "md5": "e7e15bfd799eac390281dd2bae01f8cc",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_182_Measures-of-Dispersion-I_TE_c.pdf",
+      "key": "remedial_006_KS4_182_Measures_of_Dispersion_I_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B09 離差的量度",
+      "label": "KS4_183_Measures-of-Dispersion-II_TE_c",
+      "pair_key": "KS4_183_Measures-of-Dispersion-II_TE_c",
+      "leaf_title": "183 框線圖",
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_183_Measures-of-Dispersion-II_TE_c.docx",
+      "md5": "d2122a9e3628f6169cfc34d37c72b369",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_183_Measures-of-Dispersion-II_TE_c.pdf",
+      "key": "remedial_007_KS4_183_Measures_of_Dispersion_II_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B09 離差的量度",
+      "label": "KS4_184_Measures-of-Dispersion-III_TE_c",
+      "pair_key": "KS4_184_Measures-of-Dispersion-III_TE_c",
+      "leaf_title": "184 標準差",
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_184_Measures-of-Dispersion-III_TE_c.docx",
+      "md5": "eeeed88d65d0b573b2c1eed51ef9a50e",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_184_Measures-of-Dispersion-III_TE_c.pdf",
+      "key": "remedial_008_KS4_184_Measures_of_Dispersion_III_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B09 離差的量度",
+      "label": "KS4_185_Measures-of-Dispersion-IV_TE_c",
+      "pair_key": "KS4_185_Measures-of-Dispersion-IV_TE_c",
+      "leaf_title": "185 使用適當的量度比較離差",
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_185_Measures-of-Dispersion-IV_TE_c.docx",
+      "md5": "478c93d935bf9eedd57f4fcf0c226786",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_185_Measures-of-Dispersion-IV_TE_c.pdf",
+      "key": "remedial_009_KS4_185_Measures_of_Dispersion_IV_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B09 離差的量度",
+      "label": "KS4_186_Measures-of-Dispersion-V_TE_c",
+      "pair_key": "KS4_186_Measures-of-Dispersion-V_TE_c",
+      "leaf_title": "186 標準分",
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_186_Measures-of-Dispersion-V_TE_c.docx",
+      "md5": "1df50e80d9618b3b620dc18bfe3af73d",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_186_Measures-of-Dispersion-V_TE_c.pdf",
+      "key": "remedial_010_KS4_186_Measures_of_Dispersion_V_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B09 離差的量度",
+      "label": "KS4_187_Measures-of-Dispersion-VI_TE_c",
+      "pair_key": "KS4_187_Measures-of-Dispersion-VI_TE_c",
+      "leaf_title": "187 正態分佈",
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_187_Measures-of-Dispersion-VI_TE_c.docx",
+      "md5": "2e3e1c5f9e5cc0fdff9c0f7cf65cae87",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_187_Measures-of-Dispersion-VI_TE_c.pdf",
+      "key": "remedial_011_KS4_187_Measures_of_Dispersion_VI_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B09 離差的量度",
+      "label": "KS4_188_Effects-of-Data-Change-on-Measures-of-Dispersion_TE_c",
+      "pair_key": "KS4_188_Effects-of-Data-Change-on-Measures-of-Dispersion_TE_c",
+      "leaf_title": "188 數據的變化對離差的影響",
+      "path": "21-練習資源-補底工作紙/5B09 離差的量度/KS4_188_Effects-of-Data-Change-on-Measures-of-Dispersion_TE_c.docx",
+      "md5": "f5eab20ba13236493d6ecbbe532eb96e",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_188_Effects-of-Data-Change-on-Measures-of-Dispersion_TE_c.pdf",
+      "key": "remedial_012_KS4_188_Effects_of_Data_Change_on_Measures_of_Dispersion_TE"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B10 排列與組合",
+      "label": "KS4_189_Basic-Principles-of-Counting_TE_c",
+      "pair_key": "KS4_189_Basic-Principles-of-Counting_TE_c",
+      "leaf_title": "189 數數的基本原理",
+      "path": "21-練習資源-補底工作紙/5B10 排列與組合/KS4_189_Basic-Principles-of-Counting_TE_c.docx",
+      "md5": "c32f50068fac82a47879f99fe3213b62",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_189_Basic-Principles-of-Counting_TE_c.pdf",
+      "key": "remedial_013_KS4_189_Basic_Principles_of_Counting_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B10 排列與組合",
+      "label": "KS4_190_Permutation_TE_c",
+      "pair_key": "KS4_190_Permutation_TE_c",
+      "leaf_title": "190 排列",
+      "path": "21-練習資源-補底工作紙/5B10 排列與組合/KS4_190_Permutation_TE_c.docx",
+      "md5": "c7eeb10350378f11cd36113ae1acf42c",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_190_Permutation_TE_c.pdf",
+      "key": "remedial_014_KS4_190_Permutation_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B10 排列與組合",
+      "label": "KS4_191_Combination_TE_c",
+      "pair_key": "KS4_191_Combination_TE_c",
+      "leaf_title": "191 組合",
+      "path": "21-練習資源-補底工作紙/5B10 排列與組合/KS4_191_Combination_TE_c.docx",
+      "md5": "b4440be1b375a6187a1a201a0e7b0127",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_191_Combination_TE_c.pdf",
+      "key": "remedial_015_KS4_191_Combination_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B10 排列與組合",
+      "label": "KS4_192_Distinguish-between-Permutation-and-Combination_TE_c",
+      "pair_key": "KS4_192_Distinguish-between-Permutation-and-Combination_TE_c",
+      "leaf_title": "192 區別排列與組合",
+      "path": "21-練習資源-補底工作紙/5B10 排列與組合/KS4_192_Distinguish-between-Permutation-and-Combination_TE_c.docx",
+      "md5": "b880986137ad512189721515b11da31e",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_192_Distinguish-between-Permutation-and-Combination_TE_c.pdf",
+      "key": "remedial_016_KS4_192_Distinguish_between_Permutation_and_Combination_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B11 績概率",
+      "label": "KS4_193_Mutually-Exclusive-Events-and-Non-mutually-Exclusive-Events_TE_c",
+      "pair_key": "KS4_193_Mutually-Exclusive-Events-and-Non-mutually-Exclusive-Events_TE_c",
+      "leaf_title": "193 互斥事件與非互斥事件",
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_193_Mutually-Exclusive-Events-and-Non-mutually-Exclusive-Events_TE_c.docx",
+      "md5": "e346f333d1d57040dba4bf86378ac675",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_193_Mutually-Exclusive-Events-and-Non-mutually-Exclusive-Events_TE_c.pdf",
+      "key": "remedial_017_KS4_193_Mutually_Exclusive_Events_and_Non_mutually_Exclusive"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B11 績概率",
+      "label": "KS4_194_Addition-Law-of-Probability_TE_c",
+      "pair_key": "KS4_194_Addition-Law-of-Probability_TE_c",
+      "leaf_title": "194 概率的加法定律",
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_194_Addition-Law-of-Probability_TE_c.docx",
+      "md5": "012d43ccdab06193eac164e6828c4863",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_194_Addition-Law-of-Probability_TE_c.pdf",
+      "key": "remedial_018_KS4_194_Addition_Law_of_Probability_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B11 績概率",
+      "label": "KS4_195_Complementary-Events_TE_c",
+      "pair_key": "KS4_195_Complementary-Events_TE_c",
+      "leaf_title": "195 互補事件",
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_195_Complementary-Events_TE_c.docx",
+      "md5": "557719de336b20826e5695c93ee8840d",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_195_Complementary-Events_TE_c.pdf",
+      "key": "remedial_019_KS4_195_Complementary_Events_TE_c"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B11 績概率",
+      "label": "KS4_196_Multiplication-Law-of-Probability-for-Independent-Events_TE_c",
+      "pair_key": "KS4_196_Multiplication-Law-of-Probability-for-Independent-Events_TE_c",
+      "leaf_title": "196 獨立事件中概率的乘法定律",
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_196_Multiplication-Law-of-Probability-for-Independent-Events_TE_c.docx",
+      "md5": "7cd5a7f37daf0905e96e77406ec41efa",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_196_Multiplication-Law-of-Probability-for-Independent-Events_TE_c.pdf",
+      "key": "remedial_020_KS4_196_Multiplication_Law_of_Probability_for_Independent_Ev"
+    },
+    {
+      "module": "remedial",
+      "chapter": "remedial",
+      "module_title": "09 補底工作紙",
+      "role": "question",
+      "sub_dir": "5B11 績概率",
+      "label": "KS4_197_Conditional-Probability-and-Multiplication-Law-of-Probability-for-Dependent-Events_TE_c",
+      "pair_key": "KS4_197_Conditional-Probability-and-Multiplication-Law-of-Probability-for-Dependent-Events_TE_c",
+      "leaf_title": "197 條件概率和相關事件中概率的乘法定律",
+      "path": "21-練習資源-補底工作紙/5B11 績概率/KS4_197_Conditional-Probability-and-Multiplication-Law-of-Probability-for-Dependent-Events_TE_c.docx",
+      "md5": "c88669eb005fdc6582955e9c6e24fe9f",
+      "twin_pdf": "21-練習資源-補底工作紙/KS4_197_Conditional-Probability-and-Multiplication-Law-of-Probability-for-Dependent-Events_TE_c.pdf",
+      "key": "remedial_021_KS4_197_Conditional_Probability_and_Multiplication_Law_of_Pr"
+    }
+  ]
+}

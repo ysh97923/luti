@@ -35,9 +35,20 @@ def mcp_call(server_name: str, method: str, params: dict):
         **cfg.get("headers", {}),
     }
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode("utf-8")
-    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        raw = resp.read().decode("utf-8")
+    import time, urllib.error, ssl
+    last_err = None
+    for attempt in range(4):
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                raw = resp.read().decode("utf-8")
+            break
+        except (urllib.error.URLError, ssl.SSLError, TimeoutError, ConnectionResetError, OSError) as exc:
+            last_err = exc
+            if attempt < 3:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
     data = parse_sse_or_json(raw)
     if "error" in data:
         raise RuntimeError(f"MCP error from {server_name}.{method}: {data['error']}")

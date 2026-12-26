@@ -1,0 +1,37 @@
+{
+  "note": "Visually verified decorative icons (ellipses, rounded borders, gradient rules, hand-drawn arrows, pushpins, pencils, 12x12 bullets) and pure-blank/tiny fragments.",
+  "excluded_md5": [
+    "004f519562f4",
+    "23fe7170f094",
+    "7516bd88493d",
+    "759267ba933f",
+    "7ea57d69aa3f",
+    "8d89b08c1bcb",
+    "9035f251f8af",
+    "a453f4673507",
+    "afc234f0b407",
+    "b77c3a7847ac",
+    "ba71a7729570",
+    "beee2dfb324c",
+    "f2b314223210",
+    "fa69934dab05",
+    "ffe3f52937e9"
+  ],
+  "details": {
+    "7ea57d69aa3f": "6A04_Test_C__image1.png",
+    "fa69934dab05": "Star_Lesson_9_Answers_C__image2.jpeg",
+    "7516bd88493d": "MiniDSE-Paper-2-Set-3_C__image2.png",
+    "b77c3a7847ac": "MiniDSE-Paper-2-Set-3_C__image3.png",
+    "759267ba933f": "Star_Lesson_3_Quiz_solutions_C__olepreview_rId29.png",
+    "ffe3f52937e9": "Training_EYA_03c__image108.jpeg",
+    "004f519562f4": "Getting_Pass_Tutorial_Quiz_15_c__image3.png",
+    "8d89b08c1bcb": "RemedialWS_62_Intro-to-Coordinates-IV_TE_c__image1.png",
+    "beee2dfb324c": "RemedialWS_62_Intro-to-Coordinates-IV_TE_c__image2.png",
+    "ba71a7729570": "blank_or_tiny(8x8,std=127.5) MiniDSE-Paper-2-Set-3_C__image59.gif",
+    "afc234f0b407": "blank_or_tiny(31x43,std=0.0) Mock 6 Compulsory part Paper 2 Solutions_c__olepreview_rId44.png",
+    "23fe7170f094": "RemedialWS_27_Zero-and-Negative-Integral-Indices_TE_c__image4.png",
+    "f2b314223210": "RemedialWS_27_Zero-and-Negative-Integral-Indices_TE_c__image5.png",
+    "a453f4673507": "blank_or_tiny(35x67,std=0.0) RemedialWS_25_Laws-of-Integral-Indices-II_TE_c__olepreview_rId45.png",
+    "9035f251f8af": "bare parabola curve without axes (replaced by full-axes 3x crops in figure_crops.json)"
+  }
+}

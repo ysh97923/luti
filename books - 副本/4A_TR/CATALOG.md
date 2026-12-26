@@ -1,0 +1,216 @@
+# 培生 高中數學與生活【教师资源 英文版】 4A
+
+学科：DSE > 必修数学（`subject_id=9`）
+
+以下为拟录题完整两级章节目录（顶层版本已含册次与语言，下级章节不含 `4A` / `_E` / `HKDSE_MIA` 文件名前缀套娃名）。章节与小节标题均直接从真实 docx 核实（QBW 的 §x.y 题头、Basic Worksheet 页眉表、Lesson Worksheet 页眉）。
+已排除：PDF 同名对应件 380 份（docx 优先）、Lesson Worksheets 学生版 23 份与 Guide 版 23 份（TE 教师版为超集，作权威源）、Remedial 学生版 51 份（TE 教师版作权威源）、Question Bank 纯解析版 SOL 5 份（Qs_SOL 标记版作权威源）、MD5 完全重复 0 份、临时锁文件 0 份。
+
+- 01 Continuous Assessment Kit
+  - 01.01 Section Quiz 1.1
+  - 01.02 Section Quiz 1.2
+  - 01.03 Section Quiz 1.3
+  - 01.04 Section Quiz 1.4
+  - 01.05 Section Quiz 1.5
+  - 01.06 Chapter 1 Test
+  - 01.07 Section Quiz 2.1
+  - 01.08 Section Quiz 2.2
+  - 01.09 Section Quiz 2.3
+  - 01.10 Section Quiz 2.4
+  - 01.11 Chapter 2 Test
+  - 01.12 Section Quiz 3.1
+  - 01.13 Section Quiz 3.2
+  - 01.14 Section Quiz 3.3
+  - 01.15 Section Quiz 3.4
+  - 01.16 Chapter 3 Test
+  - 01.17 Section Quiz 4.1
+  - 01.18 Section Quiz 4.2
+  - 01.19 Section Quiz 4.3
+  - 01.20 Section Quiz 4.4
+  - 01.21 Chapter 4 Test
+  - 01.22 Section Quiz 5.1
+  - 01.23 Section Quiz 5.2
+  - 01.24 Section Quiz 5.3
+  - 01.25 Section Quiz 5.4
+  - 01.26 Section Quiz 5.5
+  - 01.27 Section Quiz 5.6
+  - 01.28 Chapter 5 Test
+- 02 Term Exam Papers
+  - 02.01 Term Exam 2023 Paper I
+  - 02.02 Term Exam 2023 Paper II
+  - 02.03 Term Exam 2024 Paper I
+  - 02.04 Term Exam 2024 Paper II
+  - 02.05 Term Exam 2025 Paper I
+  - 02.06 Term Exam 2025 Paper II
+- 03 Question Bank
+  - 03.01 1.1 Real Number System
+  - 03.02 1.2 Solving Quadratic Equations by the Factor Method
+  - 03.03 1.3 Solving Quadratic Equations by the Quadratic Formula
+  - 03.04 1.4 Solving Quadratic Equations by the Graphical Method
+  - 03.05 1.5 Problems Leading to Quadratic Equations
+  - 03.06 2.1 Nature of Roots of a Quadratic Equation
+  - 03.07 2.2 Forming a Quadratic Equation with Given Roots
+  - 03.08 2.3 Relations between Roots and Coefficients
+  - 03.09 2.4 Complex Number System
+  - 03.10 3.1 Introduction to Functions
+  - 03.11 3.2 Notation of a Function
+  - 03.12 3.3 Some Common Functions and their Graphs
+  - 03.13 3.4 Optimum Values of Quadratic Functions
+  - 03.14 4.1 Slope and Inclination
+  - 03.15 4.2 Equations of Straight Lines
+  - 03.16 4.3 General Form of Equations of Straight Lines
+  - 03.17 4.4 Possible Intersection of Straight Lines
+  - 03.18 5.1 More about Polynomials
+  - 03.19 5.2 Division of Polynomials
+  - 03.20 5.3 Remainder Theorem
+  - 03.21 5.4 Factor Theorem
+  - 03.22 5.5 H.C.F. and L.C.M. of Polynomials
+  - 03.23 5.6 Rational Functions and their Manipulations
+- 04 Advanced MCQ Training
+  - 04.01 Chapter 1 Quadratic Equations in One Unknown (I)
+  - 04.02 Chapter 2 Quadratic Equations in One Unknown (II)
+  - 04.03 Chapter 3 Functions and Graphs
+  - 04.04 Chapter 4 Equations of Straight Lines
+  - 04.05 Chapter 5 More about Polynomials
+- 05 Exam Focus Plus
+  - 05.01 Chapter 1 Quadratic Equations in One Unknown (I)
+  - 05.02 Chapter 2 Quadratic Equations in One Unknown (II)
+  - 05.03 Chapter 3 Functions and Graphs
+  - 05.04 Chapter 4 Equations of Straight Lines
+  - 05.05 Chapter 5 More about Polynomials
+- 06 MCQ Training (Cross-topic)
+  - 06.01 Chapter 1 Quadratic Equations in One Unknown (I)
+  - 06.02 Chapter 2 Quadratic Equations in One Unknown (II)
+  - 06.03 Chapter 3 Functions and Graphs
+  - 06.04 Chapter 4 Equations of Straight Lines
+  - 06.05 Chapter 5 More about Polynomials
+- 07 Additional Revision Exercises
+  - 07.01 Chapter 1 Quadratic Equations in One Unknown (I)
+  - 07.02 Chapter 2 Quadratic Equations in One Unknown (II)
+  - 07.03 Chapter 3 Functions and Graphs
+  - 07.04 Chapter 4 Equations of Straight Lines
+  - 07.05 Chapter 5 More about Polynomials
+- 08 Basic and Enhanced Worksheets
+  - 08.01 Basic · 1.1
+  - 08.02 Basic · 1.2
+  - 08.03 Basic · 1.3
+  - 08.04 Basic · 1.4
+  - 08.05 Basic · 1.5
+  - 08.06 Basic · 2.1
+  - 08.07 Basic · 2.2
+  - 08.08 Basic · 2.3
+  - 08.09 Basic · 2.4
+  - 08.10 Basic · 3.1
+  - 08.11 Basic · 3.2
+  - 08.12 Basic · 3.3
+  - 08.13 Basic · 3.4
+  - 08.14 Basic · 4.1
+  - 08.15 Basic · 4.2
+  - 08.16 Basic · 4.3
+  - 08.17 Basic · 4.4
+  - 08.18 Basic · 5.1
+  - 08.19 Basic · 5.2
+  - 08.20 Basic · 5.3
+  - 08.21 Basic · 5.4
+  - 08.22 Basic · 5.5
+  - 08.23 Basic · 5.6
+  - 08.24 Enhanced · 1.1
+  - 08.25 Enhanced · 1.2
+  - 08.26 Enhanced · 1.3
+  - 08.27 Enhanced · 1.4
+  - 08.28 Enhanced · 1.5
+  - 08.29 Enhanced · 2.1
+  - 08.30 Enhanced · 2.2
+  - 08.31 Enhanced · 2.3
+  - 08.32 Enhanced · 2.4
+  - 08.33 Enhanced · 3.1
+  - 08.34 Enhanced · 3.2
+  - 08.35 Enhanced · 3.3
+  - 08.36 Enhanced · 3.4
+  - 08.37 Enhanced · 4.1
+  - 08.38 Enhanced · 4.2
+  - 08.39 Enhanced · 4.3
+  - 08.40 Enhanced · 4.4
+  - 08.41 Enhanced · 5.1
+  - 08.42 Enhanced · 5.2
+  - 08.43 Enhanced · 5.3
+  - 08.44 Enhanced · 5.4
+  - 08.45 Enhanced · 5.5
+  - 08.46 Enhanced · 5.6
+- 09 Lesson Worksheets
+  - 09.01 1.1 Real Number System
+  - 09.02 1.2 Solving Quadratic Equations by the Factor Method
+  - 09.03 1.3 Solving Quadratic Equations by the Quadratic Formula
+  - 09.04 1.4 Solving Quadratic Equations by the Graphical Method
+  - 09.05 1.5 Problems Leading to Quadratic Equations
+  - 09.06 2.1 Nature of Roots of a Quadratic Equation
+  - 09.07 2.2 Forming a Quadratic Equation with Given Roots
+  - 09.08 2.3 Relations between Roots and Coefficients
+  - 09.09 2.4 Complex Number System
+  - 09.10 3.1 Introduction to Functions
+  - 09.11 3.2 Notation of a Function
+  - 09.12 3.3 Some Common Functions and their Graphs
+  - 09.13 3.4 Optimum Values of Quadratic Functions
+  - 09.14 4.1 Slope and Inclination
+  - 09.15 4.2 Equations of Straight Lines
+  - 09.16 4.3 General Form of Equations of Straight Lines
+  - 09.17 4.4 Possible Intersection of Straight Lines
+  - 09.18 5.1 More about Polynomials
+  - 09.19 5.2 Division of Polynomials
+  - 09.20 5.3 Remainder Theorem
+  - 09.21 5.4 Factor Theorem
+  - 09.22 5.5 H.C.F. and L.C.M. of Polynomials
+  - 09.23 5.6 Rational Functions and their Manipulations
+- 10 Remedial Worksheets
+  - 10.01 6 Polynomials I
+  - 10.02 7 Polynomials II
+  - 10.03 8 Polynomials III
+  - 10.04 9 Factorization I
+  - 10.05 10 Factorization II
+  - 10.06 11 Factorization III
+  - 10.07 12 Factorization IV
+  - 10.08 13 Factorization V
+  - 10.09 14 Factorization VI
+  - 10.10 15 Algebraic Fractions I
+  - 10.11 16 Algebraic Fractions II
+  - 10.12 17 Method of Substitution
+  - 10.13 18 Formulas
+  - 10.14 20 Graphs of Linear Equations
+  - 10.15 22 Solving Simultaneous Linear Equations II
+  - 10.16 23 Solving Simultaneous Linear Equations III
+  - 10.17 29 Rationalization of Denominators
+  - 10.18 30 Surd in its Simplest Form
+  - 10.19 31 Addition and Subtraction of Surds
+  - 10.20 32 Multiplication and Division of Surds
+  - 10.21 33 Linear Inequalities
+  - 10.22 60 Intro to Coordinates II
+  - 10.23 63 Coordinate Geometry I
+  - 10.24 64 Coordinate Geometry II
+  - 10.25 65 Coordinate Geometry III
+  - 10.26 66 Coordinate Geometry IV
+  - 10.27 67 Coordinate Geometry V
+  - 10.28 68 Coordinate Geometry VI
+  - 10.29 97 Number System
+  - 10.30 98 Complex Numbers I
+  - 10.31 99 Complex Numbers II
+  - 10.32 100 Solving Quadratic Equations in One Unknown I
+  - 10.33 101 Solving Quadratic Equations in One Unknown II
+  - 10.34 102 Solving Quadratic Equations in One Unknown III
+  - 10.35 103 Nature of Roots of a Quadratic Equation
+  - 10.36 104 Sum and Product of Roots of a Quadratic Equation
+  - 10.37 105 Values of Functions
+  - 10.38 106 Graphs of Quadratic Functions
+  - 10.39 107 Completing the Square
+  - 10.40 108 Finding the Optimum Values of Quadratic Functions
+  - 10.41 109 Polynomials IV
+  - 10.42 110 Polynomials V
+  - 10.43 111 Polynomials VI
+  - 10.44 112 Remainder Theorem
+  - 10.45 113 Factor Theorem
+  - 10.46 114 Operations of Rational Functions
+  - 10.47 145 Coordinate Geometry of Straight Lines VII
+  - 10.48 146 Finding Equation of a Straight Line I
+  - 10.49 147 Finding Equation of a Straight Line II
+  - 10.50 148 Finding Equation of a Straight Line III
+  - 10.51 149 Features of Straight Lines
+
+合计：**10 个一级模块，197 个末级节点**。

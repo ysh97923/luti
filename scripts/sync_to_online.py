@@ -14,6 +14,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SCRIPT_DIR)
 sys.path.insert(0, SCRIPT_DIR)
 from mcp_client import call_tool
+from weixue_builder import backbind_online_ids
 
 
 def blocks_to_plain(blocks):
@@ -334,10 +335,18 @@ def main():
     parser.add_argument("--ensure-catalog", action="store_true", help="Create missing chapter_version, chapter tree, and qnum tags online")
     parser.add_argument("--skip-updates", action="store_true", help="Skip updating already-matched online exercises (fast resume for creates only)")
     parser.add_argument("--only-ids-file", default=None, help="JSON file containing list of local_ids to restrict online updates to")
+    parser.add_argument("--only-online-ids", default=None, help="Comma-separated online exercise IDs to restrict online updates to (e.g. 216790,216792)")
+    parser.add_argument("--backbind-only", action="store_true", help="Pure local operation: back-bind existing sync/online_id_map.json into full_book_items.json & module items.json without calling online MCP")
     parser.add_argument("--execute", action="store_true", help="Actually perform online updates & imports (default is dry-run plan only)")
     args = parser.parse_args()
 
     ws_dir = os.path.join(ROOT, "workspaces", args.book)
+    if args.backbind_only:
+        res = backbind_online_ids(ws_dir, sync_modules=True, update_manifest=True)
+        if res.get("skipped"):
+            raise SystemExit(f"[Backbind] Skipped {args.book}: {res.get('reason')}")
+        print(f"[Backbind] {args.book}: cv_id={res['cv_id']}, full={res['bound']}/{res['total']}, modules={len(res['modules'])}")
+        return
     sync_dir = os.path.join(ws_dir, "sync")
     os.makedirs(sync_dir, exist_ok=True)
 
@@ -424,6 +433,11 @@ def main():
             only_ids = set(json.load(f))
         updates = {oid_num: ridx for oid_num, ridx in updates.items() if book_data["items"][ridx]["id"] in only_ids}
         print(f"[Filter] --only-ids-file restricted updates to {len(updates)} / {len(only_ids)} target local_ids", flush=True)
+
+    if args.only_online_ids:
+        target_oids = {int(x.strip()) for x in args.only_online_ids.split(",") if x.strip()}
+        updates = {oid_num: ridx for oid_num, ridx in updates.items() if int(oid_num) in target_oids}
+        print(f"[Filter] --only-online-ids restricted updates to {len(updates)} / {len(target_oids)} target online_ids", flush=True)
 
     creates = [i for i in range(len(mcp_online["list"])) if i not in used_rb]
     print(f"[Plan] online_existing={len(online_items)} -> updates={len(updates)} (reassigned={len(leftover)}), creates={len(creates)}, target_total={len(mcp_online['list'])}")
@@ -558,6 +572,14 @@ def main():
 
     missing = [x for x in id_map if not x["online_id"]]
     print(f"[Verified] online={len(final_online)} vs local={len(book_data['items'])}, missing_map={len(missing)}")
+    # Back-bind online ids into local cache (full_book_items.json + all per-module/per-chapter items.json)
+    # so review-app and repair scripts can locate any online question instantly.
+    bb = backbind_online_ids(ws_dir, sync_modules=True, update_manifest=True)
+    if not bb.get("skipped"):
+        print(
+            f"[Backbind] _meta.online_id written to full_book_items.json ({bb['bound']}/{bb['total']}) "
+            f"and {len(bb.get('modules', {}))} module items.json"
+        )
     # Update onlineCount in workspaces/manifest.json if this book is registered
     m_path = os.path.join(ROOT, "workspaces", "manifest.json")
     if os.path.exists(m_path):
@@ -566,6 +588,8 @@ def main():
         for doc in mf.get("documents", []):
             if doc.get("id") == args.book:
                 doc["onlineCount"] = len(final_online)
+                doc["onlineChapterVersionId"] = cv_id
+                doc["onlineBoundCount"] = bb.get("bound", len(final_online))
         with open(m_path, "w", encoding="utf-8") as f:
             json.dump(mf, f, ensure_ascii=False, indent=2)
     if len(final_online) != len(book_data["items"]) or missing:

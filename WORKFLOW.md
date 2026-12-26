@@ -10,9 +10,10 @@
 ## 一、目录与 Git 边界约定
 
 - **永不入库大文件**：`docs/` 原文档及附件、`workspaces/` 全部渲染页/切图/拼板/中间 JSON、`_archive/`、`node_modules/` 均由 `.gitignore` 忽略。
-- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；共享下游：`weixue_builder.py`、`enhance_figures.py`、`audit_dataset.py`、`sync_to_online.py`），单本资料配方沉淀于 `books/<book_id>/`。
+- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；共享下游：`weixue_builder.py`、`enhance_figures.py`、`audit_dataset.py`、`sync_to_online.py`、`backbind_online_ids.py`），单本资料配方沉淀于 `books/<book_id>/`。
 - **关键数据字段契约（两条分支完全一致）**：
   - 每道题的 `_meta` 必须包含：`page`（原题物理 PDF 页码）、`answer_page`（精确答案/详解物理 PDF 页码）、`chapter_answer_pages`（所在章答案/详解页列表）、`page_base`（统一指向 `/workspaces/<book_id>/pages_3x`）。
+  - 已入库同步后的题目，`_meta` 必须反绑线上标识：`online_id`（线上题库主键 ID）、`online_cv_id`（线上章节版本 ID）、`online_chapter_id`（线上叶子章节 ID），并在顶层记录 `online_sync`（同步写入 `full_book_items.json` 及各子模块/子章节 `items.json`）。
   - DOCX 教师资源如含步骤详解（如 `SolQAS`），同步写入 `item_list[*].analysis`（`ChapterBuilder.add(..., analysis=..., analysis_figure=...)`），与 `review-app` 和 `sync_to_online.py` 无缝兼容。
   - 业务标签和序号严格对齐 [08-教材录题与章节标签规范.md](./08-教材录题与章节标签规范.md)。
 
@@ -64,7 +65,7 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
 ### Step D6：核对台抽检与人工上线闸门（严禁擅自入库）
 - 核对前置不变量（`dups=0`、`bad_book_code=[]`、`empty_ans=0`、`missing_imgs=0`），在 `review-app` 抽检单页翻页对照、三向联动、粘性头部与逻辑图宽；
 - **在此强制停止**：向用户汇报质检结果、章节目录与 `review-app` 核对台链接，**严禁 Agent 自行跑上线**；
-- **必须等用户明确声明「可以上线」/「确认入库」后**，再按下方 **Step 6** 先干跑（大目录 200+ 叶子节点首次 `chapter_import_tree` 若异步落库延迟，等待数秒重跑一次干跑即可确认 `leaves`、`qnum_tags`、OSS 上传与 `[Plan]`），确认无误后再 `--execute` 批量入库并回查 `online == local, missing_map == 0`。
+- **必须等用户明确声明「可以上线」/「确认入库」后**，再按下方 **Step 6** 先干跑（大目录 200+ 叶子节点首次 `chapter_import_tree` 若异步落库延迟，等待数秒重跑一次干跑即可确认 `leaves`、`qnum_tags`、OSS 上传与 `[Plan]`），确认无误后再 `--execute` 批量入库、回查 `online == local, missing_map == 0`，并自动将线上 ID 反绑回本地 `full_book_items.json` 与各模块 `items.json`。
 
 ---
 
@@ -133,4 +134,43 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
    1. 按文件 MD5 去重上传全部本地切图到 OSS；
    2. 拉取线上已有同版本题目，按同章节+序号**同题型 1-to-1 更新**（调用 `admin/resource/exercise/update-exercise`；若遇重构跨题型变化，自动同题型重映射到新增槽位避免 `100025` 错误）；
    3. 其余未入库新题按每批 50 题调用 `question_import_submit` 异步批量导入并轮询结果；
-   4. 全量回查线上该版本下题数、76+ 叶子章节数量、查重与图片 `https://` 状态，输出映射至 `workspaces/<book_id>/sync/online_id_map.json`。
+   4. 全量回查线上该版本下题数、叶子章节数量、查重与图片 `https://` 状态，输出映射至 `workspaces/<book_id>/sync/online_id_map.json`；
+   5. **自动反绑本地缓存**：调用 `weixue_builder.backbind_online_ids()` 将每个 `online_id`、`online_cv_id`、`online_chapter_id` 写回 `full_book_items.json` 以及全部子模块/子章节 `items.json`，同时更新 `workspaces/manifest.json`（`onlineCount`、`onlineChapterVersionId`、`onlineBoundCount`），保证 `review-app` 与命令行立即可按线上 ID 反向定位。
+
+---
+
+## 四、已入库题目 ID 反绑、审查快速定位与定向热修闭环
+
+本闭环用于保障所有已入库题目在用户后续线上审查中，能**秒级定位到对应本地教材、题目缓存与原书页码**，并在修改验收后**精准定向热修**，不污染其他已审题目。
+
+### 1. 纯本地反绑与全量绑定巡检（零线上写入）
+- 对新入库教材，`sync_to_online.py --execute` 会在收尾自动完成反绑；
+- 对历史已入库教材或重建后需补绑的目录，随时可执行纯本地反绑与巡检（不触发任何线上 MCP 调用）：
+  ```powershell
+  # 批量反绑所有已同步目录（full_book_items.json + 全部子模块/子章节 items.json + manifest.json）
+  python scripts/backbind_online_ids.py --all
+  # 或单本补绑
+  python scripts/sync_to_online.py --book <book_id> --backbind-only
+  # 巡检全部已同步目录是否 100% 反绑
+  python scripts/backbind_online_ids.py --check
+  ```
+- **重建防丢绑定**：后续对已入库教材执行修图、修公式等本地修改时，必须调用 `weixue_builder.sync_book_outputs(ws_dir, raw_full)` 落盘——该方法会自动读取 `sync/online_id_map.json` 回填 `_meta.online_id` / `_meta.online_cv_id` / `_meta.online_chapter_id` 与 `online_sync`，防止重建覆盖导致线上 ID 丢失。
+
+### 2. 用户审查快速定位（两种入口）
+- **核对台 UI 定位（`http://127.0.0.1:5501/`）**：
+  - **首页全局直达**：在首页顶部「输入线上ID快速定位…」框输入线上 ID 回车，自动跨全部教材匹配并直接跳入该书三栏核对台且定位到该题及原书页码（URL 形态：`/?doc=<book_id>_full&q=<online_id>`）；
+  - **书内检索**：在三栏核对台搜索框直接输入 `online_id` 过滤，题卡吸顶头部与底部同步展示 `线上ID: <id>`（浏览器本地缓存即使旧于反绑也会自动合并服务端最新 `online_id`）。
+- **命令行 / Agent 秒定位**：
+  ```powershell
+  python scripts/backbind_online_ids.py --find <online_id_1> [online_id_2 ...]
+  ```
+  即时输出对应 `book_id`、`local_id`、章节路径、`seq`、原题/答案/解析页码与 `review-app` 直达链接（支持 `--json` 输出）。
+
+### 3. 本地修正与定向线上热修（仍须用户明确确认上线）
+1. 按上述定位结果对照原书 3x 页面修改本地配方/配图/公式，经 `sync_book_outputs()` 落盘（自动保留线上 ID 绑定），跑 `audit_dataset.py` + `check_katex.js` 验收；
+2. 通知用户在 `http://127.0.0.1:5501/?doc=<book_id>_full&q=<online_id>` 复核修改结果，**停下来等待用户明确确认上线**；
+3. 获得用户明确上线指令后，用 `--only-online-ids` 仅定向更新受影响题目（先干跑核对计划，再 `--execute`）：
+   ```powershell
+   python scripts/sync_to_online.py --book <book_id> --subject-id 9 --only-online-ids <id1,id2>
+   python scripts/sync_to_online.py --book <book_id> --subject-id 9 --only-online-ids <id1,id2> --execute
+   ```

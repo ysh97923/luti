@@ -43,6 +43,56 @@ export default defineConfig({
           res.end(JSON.stringify({ files }))
         })
 
+        server.middlewares.use('/api/find-online-id', (req, res) => {
+          const urlObj = new URL(req.url || '/', 'http://127.0.0.1')
+          const targetId = (urlObj.searchParams.get('id') || '').trim()
+          const matches: Array<{
+            bookId: string
+            datasetId: string
+            localId: string
+            onlineId: number | string
+            title: string
+            type: string
+            cvId: number | null
+          }> = []
+          if (targetId) {
+            const wsRoot = path.join(WORKSPACE_ROOT, 'workspaces')
+            if (fs.existsSync(wsRoot)) {
+              for (const entry of fs.readdirSync(wsRoot, { withFileTypes: true })) {
+                if (!entry.isDirectory()) continue
+                const mapFile = path.join(wsRoot, entry.name, 'sync', 'online_id_map.json')
+                if (!fs.existsSync(mapFile)) continue
+                try {
+                  const arr = JSON.parse(fs.readFileSync(mapFile, 'utf-8'))
+                  if (!Array.isArray(arr)) continue
+                  let cvId: number | null = null
+                  const idsFile = path.join(wsRoot, entry.name, 'sync', 'online_ids.json')
+                  for (const row of arr) {
+                    if (String(row?.online_id ?? '') === targetId) {
+                      if (cvId === null && fs.existsSync(idsFile)) {
+                        try {
+                          cvId = JSON.parse(fs.readFileSync(idsFile, 'utf-8'))?.chapter_version_id ?? null
+                        } catch {}
+                      }
+                      matches.push({
+                        bookId: entry.name,
+                        datasetId: `${entry.name}_full`,
+                        localId: String(row.local_id || ''),
+                        onlineId: row.online_id,
+                        title: String(row.title || ''),
+                        type: String(row.type || ''),
+                        cvId,
+                      })
+                    }
+                  }
+                } catch {}
+              }
+            }
+          }
+          res.setHeader('Content-Type', 'application/json; charset=utf-8')
+          res.end(JSON.stringify({ query: targetId, matches }))
+        })
+
         server.middlewares.use('/workspaces', (req, res, next) => {
           const rel = decodeURIComponent((req.url || '/').split('?')[0]).replace(/^\/+/, '')
           const fullPath = path.join(WORKSPACE_ROOT, 'workspaces', rel)

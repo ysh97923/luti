@@ -107,3 +107,22 @@ Via `question_bank_api_request` (requires `"idempotencyKey"` on all `write=True`
   ```
 - **Multi-part `short_answer`**: Put shared background text/figure in top-level `content`, and split `(a)`, `(b)`, ... cleanly into `exercise.item_list[idx]`, pairing each subquestion `text` with its matching `answer` and non-empty `plain_text` / `search_text`.
 - **Choice questions (`single_choice` / `multiple_choice`)**: Keep top-level `content: []`, put stem + optional diagram in `item_list[0].text`, and populate each option with `text`, `text_json`, `text_is_rich: true`, `search_text`, and `is_right: true/false`.
+
+---
+
+## 5. Local Cache Back-Binding & Targeted Hotfix Contract
+
+After every `scripts/sync_to_online.py --execute` run (or via pure-local `python scripts/backbind_online_ids.py --all` / `sync_to_online.py --book <book_id> --backbind-only`), `weixue_builder.backbind_online_ids()` binds online primary keys back into local caches:
+
+- **Per-question `_meta` fields** (in both `full_book_items.json` and every per-module/per-chapter `items.json`):
+  - `_meta.online_id`: integer online exercise ID (`sync/online_id_map.json`)
+  - `_meta.online_cv_id`: integer online `chapter_version_id` (`sync/online_ids.json`)
+  - `_meta.online_chapter_id`: integer online leaf `chapter_id` (`sync/online_ids.json["chapter_map"]`)
+- **Top-level dataset field**:
+  - `online_sync`: `{"chapter_version_id": <int>, "question_count": <int>, "total_local": <int>, "id_map_file": "sync/online_id_map.json"}`
+- **Manifest fields (`workspaces/manifest.json` -> `documents[]`)**:
+  - `onlineCount`, `onlineChapterVersionId`, `onlineBoundCount`
+- **Rebuild preservation**: `weixue_builder.sync_book_outputs()` automatically re-hydrates `_meta.online_id` / `_meta.online_cv_id` / `_meta.online_chapter_id` and `online_sync` from `sync/online_id_map.json` whenever present.
+- **Cross-book lookup & targeted update**:
+  - Locate: `python scripts/backbind_online_ids.py --find <online_id> [...] [--json]` (or `review-app` `/api/find-online-id?id=<online_id>` and URL `/?doc=<book_id>_full&q=<online_id>`)
+  - Targeted update (ONLY after explicit user go-live approval): `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --only-online-ids <id1,id2> [--execute]` (also supports `--only-ids-file <json_path>` for local IDs)

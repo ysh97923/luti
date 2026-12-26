@@ -280,10 +280,14 @@ def audit_items(
 
         if re.search(r"\[(?:CC|C|DC)\d*\s*#\d+\s*[-–]\s*\d+\]", all_stem_txt):
             stubs.append((qid, all_stem_txt[:60]))
+        all_fields_txt = all_stem_txt + "\n" + all_ans_txt + "\n" + all_ana_txt
         if (
             "?(check" in (all_stem_txt + all_ans_txt).replace(" ", "").lower()
             or "check p." in (all_stem_txt + all_ans_txt).lower()
             or "todo" in (all_stem_txt + all_ans_txt).lower()
+            or "[[fig:" in all_fields_txt.lower()
+            or "[[img:" in all_fields_txt.lower()
+            or "[[drawing" in all_fields_txt.lower()
         ):
             bad_markers.append(qid)
         if "wrong answer feedback" in all_ana_txt.lower():

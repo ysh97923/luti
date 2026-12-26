@@ -51,10 +51,22 @@
             </div>
           </div>
           <div class="ht-right">
+            <div class="online-jump-box">
+              <el-input
+                v-model="onlineIdInput"
+                clearable
+                style="width: 190px"
+                placeholder="输入线上ID快速定位..."
+                @keyup.enter="locateByOnlineId"
+              />
+              <el-button type="success" plain :loading="locatingOnlineId" @click="locateByOnlineId">
+                定位题目
+              </el-button>
+            </div>
             <el-input
               v-model="search"
               clearable
-              style="width: 280px"
+              style="width: 240px"
               placeholder="搜索教材/试卷名称、学科、系列..."
             />
             <el-button @click="emit('reload')">刷新清单</el-button>
@@ -239,11 +251,13 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'open', datasetId: string): void
+  (e: 'open', datasetId: string, query?: string): void
   (e: 'reload'): void
 }>()
 
 const search = ref('')
+const onlineIdInput = ref('')
+const locatingOnlineId = ref(false)
 const fCategory = ref('全部')
 const docsInventory = ref<Array<{ relPath: string; name: string; folder: string; sizeBytes: number }>>([])
 const reviewProgress = ref<Record<string, { approved: number; total: number }>>({})
@@ -376,6 +390,31 @@ function formatSize(bytes: number) {
   if (!bytes) return '-'
   const mb = bytes / (1024 * 1024)
   return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`
+}
+
+async function locateByOnlineId() {
+  const raw = onlineIdInput.value.trim()
+  if (!raw) {
+    ElMessage.warning('请输入要定位的线上题目 ID')
+    return
+  }
+  locatingOnlineId.value = true
+  try {
+    const resp = await fetch(`/api/find-online-id?id=${encodeURIComponent(raw)}&t=${Date.now()}`)
+    const data = await resp.json()
+    const matches = data?.matches || []
+    if (!matches.length) {
+      ElMessage.warning(`未在本地缓存中找到线上ID ${raw}（请确认该书已同步并已执行 ID 反绑）`)
+      return
+    }
+    const hit = matches[0]
+    ElMessage.success(`已定位：${hit.bookId} · ${hit.localId}（线上ID ${hit.onlineId}）`)
+    emit('open', hit.datasetId, String(hit.onlineId))
+  } catch {
+    ElMessage.error('查询本地缓存失败，请确认 review-app 服务正常')
+  } finally {
+    locatingOnlineId.value = false
+  }
 }
 
 async function copyCommand(relPath: string) {
@@ -514,6 +553,12 @@ async function copyCommand(relPath: string) {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
+}
+.online-jump-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .sec-heading {
   margin: 0;

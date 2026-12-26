@@ -56,12 +56,38 @@ SECTION_SKIP_RE = re.compile(
 PURE_CURRENCY_RE = re.compile(r"(?<!\\)\$(\d+(?:,\d{3})*(?:\.\d+)?)(?![A-Za-z0-9\\^{}_])")
 
 
-def clean_text(s: str, keep_math: bool = True) -> tuple[str, list[str], bool]:
-    """Strip Word drawing/temp markers, extract bitmap filenames, escape literal currency $."""
+def _strip_tag_lines(text: str, pattern: re.Pattern) -> str:
+    """Remove `pattern` occurrences and drop lines that become empty solely because of the removal."""
+    if not text or not pattern.search(text):
+        return text
+    out = []
+    for ln in text.split("\n"):
+        if pattern.search(ln):
+            cleaned = pattern.sub("", ln)
+            if cleaned.strip():
+                out.append(cleaned)
+        else:
+            out.append(ln)
+    return "\n".join(out)
+
+
+def clean_text(s: str, keep_math: bool = True, keep_img_tags: bool = False) -> tuple[str, list[str], bool]:
+    """Strip Word drawing/temp markers, extract bitmap filenames, escape literal currency $.
+
+    When `keep_img_tags=True`, preserves `[[IMG:raw_fn]]` verbatim in the returned text
+    so downstream `replace_img_placeholders()` + `text_to_pt()` can render figures in place.
+    """
     imgs = IMG_TAG_RE.findall(s)
     has_drawing = bool(DRAWING_TAG_RE.search(s))
-    s = IMG_TAG_RE.sub("", s)
-    s = DRAWING_TAG_RE.sub("", s)
+    stashed_imgs = []
+    if keep_img_tags and imgs:
+        def _stash_img(m):
+            stashed_imgs.append(m.group(0))
+            return f"\x00IMG{len(stashed_imgs) - 1}\x00"
+        s = IMG_TAG_RE.sub(_stash_img, s)
+    else:
+        s = _strip_tag_lines(s, IMG_TAG_RE)
+    s = _strip_tag_lines(s, DRAWING_TAG_RE)
     s = CHECK_TAG_RE.sub("", s)
     s = EQ_CHK_RE.sub("[formula]", s)
     s = s.replace("\t", " ")
@@ -92,6 +118,9 @@ def clean_text(s: str, keep_math: bool = True) -> tuple[str, list[str], bool]:
         line = re.sub(r"(?<!\\)\$(\d+(?:[, ]\d{3})*(?:\.\d+)?)(?![A-Za-z\\^{}_])", r"\\$\1", line)
         return line
     s = "\n".join(_escape_currency_in_line(ln) for ln in s.split("\n"))
+    if stashed_imgs:
+        for i, tok in enumerate(stashed_imgs):
+            s = s.replace(f"\x00IMG{i}\x00", tok)
     return s.strip(), imgs, has_drawing
 
 
@@ -498,7 +527,8 @@ def locate_page(page_idx: dict, entry_key: str, qnum: int, text_hint: str, fallb
     if start_p == end_p:
         return start_p
     # Build clean alphanumeric search probes from text_hint
-    clean_hint = re.sub(r"\$[^$]*\$", " ", text_hint or "")
+    clean_hint = re.sub(r"\[\[(?:FIG|IMG|DRAWING)[^\]]*\]\]", " ", text_hint or "")
+    clean_hint = re.sub(r"\$[^$]*\$", " ", clean_hint)
     words = [w for w in re.sub(r"[^a-z0-9]+", " ", clean_hint.lower()).split() if len(w) >= 3]
     probes = []
     if len(words) >= 6:

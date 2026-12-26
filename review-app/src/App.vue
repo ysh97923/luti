@@ -83,7 +83,7 @@
           <el-option label="需修改" value="needs_edit" />
           <el-option label="已跳过" value="skipped" />
         </el-select>
-        <el-input v-model="fSearch" clearable style="width: 260px" placeholder="搜索题号、标题、题干或答案..." />
+        <el-input v-model="fSearch" clearable style="width: 310px" placeholder="搜索线上ID、本地ID、题号、标题、题干或答案..." />
         <span class="shown-count">共筛选出 {{ filteredItems.length }} 题</span>
       </div>
     </div>
@@ -248,18 +248,19 @@ watch([fChapter, fSectionKey, fType, fRisk, fStatus, fSearch], () => {
   page.value = 1
 })
 
-function readRouteFromUrl(): { doc: string; chapter: string; section: string } {
-  if (typeof window === 'undefined') return { doc: '', chapter: '', section: '' }
+function readRouteFromUrl(): { doc: string; chapter: string; section: string; q: string } {
+  if (typeof window === 'undefined') return { doc: '', chapter: '', section: '', q: '' }
   const params = new URLSearchParams(window.location.search)
   return {
     doc: params.get('doc') || '',
     chapter: params.get('chapter') || '',
     section: params.get('section') || '',
+    q: params.get('q') || '',
   }
 }
 
 function writeRouteToUrl(
-  next: { doc: string; chapter?: string; section?: string },
+  next: { doc: string; chapter?: string; section?: string; q?: string },
   push = true
 ) {
   if (typeof window === 'undefined') return
@@ -279,12 +280,19 @@ function writeRouteToUrl(
     url.searchParams.delete('section')
   }
 
+  if (next.doc && next.q && next.q.trim()) {
+    url.searchParams.set('q', next.q.trim())
+  } else {
+    url.searchParams.delete('q')
+  }
+
   const targetHref = url.toString()
   if (targetHref === window.location.href) return
   const state = {
     doc: next.doc || '',
     chapter: next.chapter && next.chapter !== 'all' ? next.chapter : '',
     section: next.section && next.section !== 'all' ? next.section : '',
+    q: next.q && next.q.trim() ? next.q.trim() : '',
   }
   if (push) window.history.pushState(state, '', targetHref)
   else window.history.replaceState(state, '', targetHref)
@@ -364,9 +372,10 @@ async function syncRouteFromUrl() {
     currentDatasetId.value = route.doc
     if (sameDataset) {
       applyChapterSelectionFromUrl(route)
+      fSearch.value = route.q || ''
       initActiveFromItems()
     } else {
-      await switchDataset(false, true)
+      await switchDataset(false, true, route.q || '')
     }
   } else {
     currentDatasetId.value = ''
@@ -374,11 +383,11 @@ async function syncRouteFromUrl() {
   }
 }
 
-async function openDocument(datasetId: string) {
+async function openDocument(datasetId: string, query = '') {
   if (!datasets.value.some((d) => d.id === datasetId)) return
   currentDatasetId.value = datasetId
-  writeRouteToUrl({ doc: datasetId }, true)
-  await switchDataset(false, false)
+  writeRouteToUrl({ doc: datasetId, q: query || undefined }, true)
+  await switchDataset(false, false, query)
 }
 
 function goHome() {
@@ -402,16 +411,16 @@ onBeforeUnmount(() => {
   }
 })
 
-async function switchDataset(updateUrl = true, preserveUrlChapter = false) {
+async function switchDataset(updateUrl = true, preserveUrlChapter = false, initialQuery = '') {
   if (updateUrl && currentDatasetId.value) {
-    writeRouteToUrl({ doc: currentDatasetId.value }, false)
+    writeRouteToUrl({ doc: currentDatasetId.value, q: initialQuery || undefined }, false)
   }
   fChapter.value = 'all'
   fSectionKey.value = 'all'
   fType.value = 'all'
   fRisk.value = 'all'
   fStatus.value = 'all'
-  fSearch.value = ''
+  fSearch.value = initialQuery
   page.value = 1
   await loadCurrentDataset(preserveUrlChapter)
 }
@@ -438,7 +447,24 @@ async function loadCurrentDataset(preserveUrlChapter = false) {
     if (saved) {
       const parsed = JSON.parse(saved)
       if (Array.isArray(parsed.items) && parsed.items.length && parsed.build_id && parsed.build_id === data.build_id) {
-        sourceMeta.value = { ...(parsed.meta || {}), quality_gate: data.quality_gate }
+        const freshOnlineById = new Map<string, any>()
+        for (const it of data.items || []) {
+          if (it?._meta?.online_id != null) {
+            freshOnlineById.set(it.id, it._meta)
+          }
+        }
+        if (freshOnlineById.size) {
+          for (const it of parsed.items) {
+            const fm = freshOnlineById.get(it.id)
+            if (fm) {
+              it._meta = it._meta || {}
+              it._meta.online_id = fm.online_id
+              if (fm.online_cv_id != null) it._meta.online_cv_id = fm.online_cv_id
+              if (fm.online_chapter_id != null) it._meta.online_chapter_id = fm.online_chapter_id
+            }
+          }
+        }
+        sourceMeta.value = { ...(parsed.meta || {}), quality_gate: data.quality_gate, online_sync: data.online_sync }
         items.value = parsed.items
         if (preserveUrlChapter) applyChapterSelectionFromUrl()
         else {
@@ -588,7 +614,7 @@ const filteredItems = computed(() => {
     if (fStatus.value !== 'all' && m.status !== fStatus.value) return false
     if (kw) {
       const sub0 = it.exercise?.item_list?.[0] || {}
-      const hay = `${it.id} ${m.seq} ${m.node_name} ${it.exercise?.title || ''} ${sub0.plain_text || ''} ${JSON.stringify(sub0.answer || '')}`.toLowerCase()
+      const hay = `${it.id} ${m.online_id || ''} ${m.online_cv_id || ''} ${m.seq} ${m.node_name} ${it.exercise?.title || ''} ${sub0.plain_text || ''} ${JSON.stringify(sub0.answer || '')}`.toLowerCase()
       if (!hay.includes(kw)) return false
     }
     return true

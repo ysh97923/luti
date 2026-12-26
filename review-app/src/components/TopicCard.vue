@@ -17,6 +17,7 @@
         <span class="header-left_index">{{ order }}</span>
         <el-tag size="small" type="danger" effect="plain" round>{{ typeLabel }}</el-tag>
         <el-tag size="small" class="ml-10">ID: {{ item.id }}</el-tag>
+        <el-tag v-if="meta.online_id" size="small" type="success" effect="plain" class="ml-8">线上ID: {{ meta.online_id }}</el-tag>
         <span class="sep">|</span>
         <span class="meta-label">业务标题：</span>
         <span class="meta-val">{{ businessTitle }}</span>
@@ -224,6 +225,7 @@
     <div class="topic-footer">
       <span>原书页码：{{ meta.page ? `p.${meta.page}` : meta.source_ready === false ? '原页未就绪' : '待定位' }}</span>
       <span>难度分级：{{ meta.level }}</span>
+      <span v-if="meta.online_id">线上ID：<code>{{ meta.online_id }}</code><template v-if="meta.online_cv_id">（cv {{ meta.online_cv_id }}）</template></span>
       <span>题目标题：<code>{{ exercise.title }}</code></span>
     </div>
 

@@ -65,6 +65,7 @@ Automatically handles:
   - Reuse shared cleaners from `scripts/weixue_builder.py`: `clean_pua_chars()` (decodes 30+ Symbol/Wingdings `U+F000..F8FF` glyphs & strips PUA `1M` `\uf031\uf04d`), `escape_hkd_currency_safe()` (escapes `($)`, `$1 000`, `$125.50` strictly outside balanced math spans — NEVER breaks `$9.3\times 10^{7}$` or `$5(2^{k})+...$`), and `strip_leaked_exam_headers()` (strips `Refer to HKDSE/HKCEE...` and leaked worksheet headers).
   - Verify per-document 1-to-1 count parity (`extracted_items == source_answer_blocks`) and `(a)/(b)/(c)` multi-subquestion alignment across all modules; explicitly flag any genuinely source-missing answers (`NO_SOURCE_ANSWER`) for user confirmation (and if user approves AI authoring, inspect figures visually and persist to `books/<book_id>/ai_authored_answers.json`).
   - Auto-map exact `page`, `answer_page`, and `analysis_page` by probing each module's `merged_source.pdf` text layer within the doc's `[start_page, end_page]`.
+  - **In-Place Figure Placement (No Trailing-Image Drift / No Blank Gaps)**: NEVER strip `[[IMG:...]]` into empty strings before `ChapterBuilder.add()` (which leaves blank paragraphs in the middle and appends all figures to the end). Pass `keep_img_tags=True` to `clean_text_1b()` / `clean_text()`, map accepted non-decorative figures via `replace_img_placeholders(text, raw_to_local)` (`[[IMG:raw]] -> [[FIG:local_file]]`, automatically dropping lines that only held filtered-out decorative tags or `[[DRAWING]]`), and let `weixue_builder.text_to_pt()` render `[[FIG:...]]` at its exact original paragraph position (including inside individual `(a)/(b)` sub-questions). Unanchored figures (e.g. PDF crops or vector fallback) still append to the end cleanly.
   - Write logical CSS display width (`width` and `styles.width`, scaled ~1.35× from `<wp:extent>`, clamped to width `84px–440px` and height `≤ 250px`; for 3x vector crops, `natural_width / 2.25..2.6`) via `weixue_builder.py` so Retina-crisp assets render at natural reading size both in `review-app` and online!
   - Always sync any post-parse edit via `sync_book_outputs(ws_dir, raw_full)` from `scripts/weixue_builder.py` so `full_book_items.json`, `full_book_mcp_import.json` (`list` key), and ALL per-module `items.json` + `mcp_import.json` never drift out of sync!
 
@@ -113,7 +114,7 @@ Automatically handles:
 - **ONLY AFTER explicit user go-live approval**:
   - Run dry-run first: `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --ensure-catalog` (omit `--ensure-catalog` if catalog already exists).
     - *Note*: On large trees (200+ leaf nodes), `chapter_import_tree` may finish committing ~4–5s asynchronously; if the first `chapter_list` read raises leaf missing right after import, re-run the same dry-run command once to confirm `leaves == expected`, `qnum_tags == max_qnum`, 100% OSS upload, and clean `[Plan]`.
-  - Execute live sync (`--execute`) and verify final `[Verified] online == local, missing_map == 0` plus `onlineCount` updated in `workspaces/manifest.json`.
+  - Execute live sync (`--execute`), verify final `[Verified] online == local, missing_map == 0`, confirm automatic `[Backbind]` wrote `_meta.online_id` into `full_book_items.json` + all per-module `items.json`, and run `python scripts/backbind_online_ids.py --check --book <book_id>`.
 
 ---
 
@@ -270,4 +271,34 @@ Before touching online MCP:
    ```powershell
    python scripts/sync_to_online.py --book <book_id> --subject-id 9 [--ensure-catalog] --execute
    ```
-3. Confirm the final `[Verified]` line reports `online == local`, `missing_map == 0`, and share `workspaces/<book_id>/sync/online_id_map.json` summary with the user.
+3. Confirm the final `[Verified]` line reports `online == local`, `missing_map == 0`, and `[Backbind]` wrote `_meta.online_id` / `_meta.online_cv_id` / `_meta.online_chapter_id` into `full_book_items.json` and all per-module/per-chapter `items.json` (verify with `python scripts/backbind_online_ids.py --check --book <book_id>`), then share the summary with the user.
+
+---
+
+## Step 8: Post-Sync Online ID Back-Binding & Fast Locate-and-Fix Loop (已入库 ID 反绑与审查快速定位修正)
+
+Whenever questions are already synced online and the user reports issues by `online_id` (or when backfilling older synced books):
+
+1. **Pure-Local Back-Bind & Audit (Zero Online Writes)**:
+   - `scripts/sync_to_online.py --execute` automatically calls `weixue_builder.backbind_online_ids(ws_dir, sync_modules=True, update_manifest=True)` at the end of every sync.
+   - To backfill existing synced workspaces or verify 100% binding coverage locally:
+     ```powershell
+     python scripts/backbind_online_ids.py --all
+     python scripts/backbind_online_ids.py --check
+     ```
+   - **Rebuild Preservation**: Always write post-fix outputs via `weixue_builder.sync_book_outputs(ws_dir, raw_full)`, which automatically re-hydrates `_meta.online_id` / `_meta.online_cv_id` / `_meta.online_chapter_id` and `online_sync` from `sync/online_id_map.json` so local rebuilds NEVER erase online IDs.
+2. **Instant Cross-Book Locate by `online_id`**:
+   - **CLI / Agent lookup**:
+     ```powershell
+     python scripts/backbind_online_ids.py --find <online_id_1> [online_id_2 ...]
+     ```
+     Returns exact `book_id`, `local_id`, `chapter_name :: section_name`, `seq`, original PDF `page`/`answer_page`/`analysis_page`, and direct `review-app` URL (`http://127.0.0.1:5501/?doc=<book_id>_full&q=<online_id>`).
+   - **`review-app` UI lookup**: Users can either paste an `online_id` into the Home Page **"输入线上ID快速定位"** box (auto-jumps across all books via `/api/find-online-id`), search `online_id` inside any book's search box, or open `/?doc=<book_id>_full&q=<online_id>` directly.
+3. **Fix Locally -> Preview -> Targeted Online Hotfix (STILL REQUIRES EXPLICIT USER GO-LIVE APPROVAL)**:
+   - Inspect the original 3x source page, fix the local recipe/figure/formula, persist via `sync_book_outputs()`, and pass `audit_dataset.py` + `check_katex.js`.
+   - Share the `review-app` deep link (`http://127.0.0.1:5501/?doc=<book_id>_full&q=<online_id>`) and **STOP for user verification & explicit go-live approval**.
+   - **ONLY AFTER explicit user approval**, push ONLY the fixed online ID(s) (dry-run first, then `--execute`):
+     ```powershell
+     python scripts/sync_to_online.py --book <book_id> --subject-id 9 --only-online-ids <id1,id2>
+     python scripts/sync_to_online.py --book <book_id> --subject-id 9 --only-online-ids <id1,id2> --execute
+     ```

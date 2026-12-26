@@ -8,6 +8,44 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKEN_RE = re.compile(r"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\])+\$|\\\$|\*[^*$\n]+\*)")
 PART_RE = re.compile(r"(?:^|(?<=\s))\(([a-f])\)\s*(?=\S)")
 LINE_PART_RE = re.compile(r"^\(([a-f])\)\s+(?=\S)", re.MULTILINE)
+FIG_TAG_RE = re.compile(r"\[\[FIG:([^\]]+)\]\]")
+IMG_RAW_TAG_RE = re.compile(r"\[\[IMG:([^\]]+)\]\]")
+
+
+def _fig_meta(fig):
+    """Normalize a figure spec (str or dict) into (fname, width)."""
+    if not fig:
+        return "", "auto"
+    if isinstance(fig, dict):
+        fname = fig.get("file") or fig.get("local_file") or fig.get("src") or ""
+        img_w = fig.get("width") or "auto"
+    else:
+        fname = str(fig)
+        img_w = "auto"
+    return fname, img_w
+
+
+def replace_img_placeholders(text: str, raw_to_local: dict) -> str:
+    """Replace `[[IMG:raw_fn]]` placeholders in `text` with `[[FIG:local_file]]` (or strip if filtered out).
+
+    When a line originally held only stripped `[[IMG:...]]` tag(s), drops that empty
+    line completely instead of leaving an artificial blank paragraph.
+    """
+    if not text or "[[IMG:" not in text:
+        return text
+    out_lines = []
+    for ln in text.split("\n"):
+        if "[[IMG:" not in ln:
+            out_lines.append(ln)
+            continue
+        def _sub(m):
+            dst = raw_to_local.get(m.group(1))
+            return f"[[FIG:{dst}]]" if dst else ""
+        new_ln = IMG_RAW_TAG_RE.sub(_sub, ln)
+        new_ln = re.sub(r"[ \t]{2,}", " ", new_ln).strip()
+        if new_ln:
+            out_lines.append(new_ln)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out_lines)).strip()
 
 # Visually verified Symbol / Wingdings Private-Use-Area (U+F000..F8FF) glyphs across HK textbook DOCX packs
 PUA_CHAR_MAP = {
@@ -148,6 +186,70 @@ def _fix_latex_symbols(latex: str) -> str:
 
 def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = ""):
     blocks = []
+    figs = []
+    if figure:
+        raw_figs = figure if isinstance(figure, (list, tuple)) else [figure]
+        for fig in raw_figs:
+            fname, img_w = _fig_meta(fig)
+            if fname:
+                figs.append((fname, img_w))
+    fig_map = {}
+    for fname, img_w in figs:
+        fig_map.setdefault(fname, img_w)
+
+    def _append_text_block(line_str: str, bkey: str):
+        children = []
+        pos, ci = 0, 0
+        for m in TOKEN_RE.finditer(line_str):
+            if m.start() > pos:
+                children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": line_str[pos:m.start()], "marks": []})
+                ci += 1
+            tok = m.group(0)
+            if tok == r"\$":
+                children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": "$", "marks": []})
+            elif tok.startswith("$$"):
+                children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[2:-2].strip()), "displayMode": "block", "subject": "math", "title": "", "source": "markdown", "styles": {}})
+            elif tok.startswith("$"):
+                children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[1:-1].strip()), "displayMode": "inline", "subject": "math", "title": "", "source": "markdown", "styles": {}})
+            elif tok.startswith("*"):
+                children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": tok[1:-1], "marks": ["em"]})
+            ci += 1
+            pos = m.end()
+        if pos < len(line_str):
+            children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": line_str[pos:], "marks": []})
+        if not children:
+            children.append({"_type": "span", "_key": f"{bkey}-0", "text": "", "marks": []})
+        blocks.append({"_key": bkey, "_type": "block", "style": "normal", "children": children, "markDefs": []})
+
+    img_occ = {}
+
+    def _append_img_block(fname: str, img_w):
+        cnt = img_occ.get(fname, 0)
+        img_occ[fname] = cnt + 1
+        seed = f"{seed_prefix}_img_{fname}" if cnt == 0 else f"{seed_prefix}_img_{fname}_{cnt}"
+        ikey = make_key(seed)
+        blocks.append({
+            "_key": f"{ikey}-blk",
+            "_type": "block",
+            "style": "normal",
+            "children": [{
+                "_type": "image",
+                "_key": ikey,
+                "src": f"{fig_url_prefix}/{fname}" if fig_url_prefix else fname,
+                "asset": None,
+                "status": "success",
+                "caption": fname,
+                "styles": {"display": "block", "alignment": "center", "verticalAlign": "baseline", "width": img_w, "height": "auto"},
+                "display": "block",
+                "alignment": "center",
+                "width": img_w,
+                "height": "auto",
+                "_local_file": fname,
+            }],
+            "markDefs": [],
+        })
+
+    placed = set()
     if text:
         # bare-text arc refs (outside math): AB<arc> -> $\overset{\frown}{AB}$
         if "⌢" in text:
@@ -156,68 +258,35 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
         # cascades when source lines have odd $ counts across paragraphs).
         text = clean_pua_chars(text)
         for li, line in enumerate(text.split("\n")):
-            bkey = make_key(f"{seed_prefix}_b{li}")
-            children = []
-            pos, ci = 0, 0
-            for m in TOKEN_RE.finditer(line):
-                if m.start() > pos:
-                    children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": line[pos:m.start()], "marks": []})
-                    ci += 1
-                tok = m.group(0)
-                if tok == r"\$":
-                    children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": "$", "marks": []})
-                elif tok.startswith("$$"):
-                    children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[2:-2].strip()), "displayMode": "block", "subject": "math", "title": "", "source": "markdown", "styles": {}})
-                elif tok.startswith("$"):
-                    children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[1:-1].strip()), "displayMode": "inline", "subject": "math", "title": "", "source": "markdown", "styles": {}})
-                elif tok.startswith("*"):
-                    children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": tok[1:-1], "marks": ["em"]})
-                ci += 1
-                pos = m.end()
-            if pos < len(line):
-                children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": line[pos:], "marks": []})
-            if not children:
-                children.append({"_type": "span", "_key": f"{bkey}-0", "text": "", "marks": []})
-            blocks.append({"_key": bkey, "_type": "block", "style": "normal", "children": children, "markDefs": []})
-    if figure:
-        figs = figure if isinstance(figure, (list, tuple)) else [figure]
-        for fig in figs:
-            if not fig:
-                continue
-            if isinstance(fig, dict):
-                fname = fig.get("file") or fig.get("src") or ""
-                img_w = fig.get("width") or "auto"
+            if "[[FIG:" in line and FIG_TAG_RE.search(line):
+                segs = FIG_TAG_RE.split(line)
+                for si, seg in enumerate(segs):
+                    if si % 2 == 0:
+                        seg_s = seg.strip()
+                        if seg_s:
+                            _append_text_block(seg_s, make_key(f"{seed_prefix}_b{li}_{si}"))
+                    else:
+                        fname = seg.strip()
+                        if fname:
+                            _append_img_block(fname, fig_map.get(fname, "auto"))
+                            placed.add(fname)
             else:
-                fname = str(fig)
-                img_w = "auto"
-            if not fname:
-                continue
-            ikey = make_key(f"{seed_prefix}_img_{fname}")
-            blocks.append({
-                "_key": f"{ikey}-blk",
-                "_type": "block",
-                "style": "normal",
-                "children": [{
-                    "_type": "image",
-                    "_key": ikey,
-                    "src": f"{fig_url_prefix}/{fname}" if fig_url_prefix else fname,
-                    "asset": None,
-                    "status": "success",
-                    "caption": fname,
-                    "styles": {"display": "block", "alignment": "center", "verticalAlign": "baseline", "width": img_w, "height": "auto"},
-                    "display": "block",
-                    "alignment": "center",
-                    "width": img_w,
-                    "height": "auto",
-                    "_local_file": fname,
-                }],
-                "markDefs": [],
-            })
+                _append_text_block(line, make_key(f"{seed_prefix}_b{li}"))
+    for fname, img_w in figs:
+        if fname not in placed:
+            _append_img_block(fname, img_w)
+            placed.add(fname)
     return blocks
 
 
 def to_plain(text: str) -> str:
-    return text.replace(r"\$", "$").replace("$", "").strip()
+    if not text:
+        return ""
+    s = FIG_TAG_RE.sub("", text)
+    s = IMG_RAW_TAG_RE.sub("", s)
+    s = re.sub(r"[ \t]+\n", "\n", s)
+    s = re.sub(r"\n{3,}", "\n\n", s)
+    return s.replace(r"\$", "$").replace("$", "").strip()
 
 
 def _flatten_figs(figs):
@@ -380,8 +449,15 @@ class ChapterBuilder:
                     else:
                         ana_map = {"a": analysis}
                 ana_fig_map = analysis_figure if isinstance(analysis_figure, dict) else {}
-                if prefix or figure:
-                    content = text_to_pt(prefix, f"{qid}_content", figure=figure, fig_url_prefix=self.fig_url_prefix)
+                all_stem_figs = list(figure) if isinstance(figure, (list, tuple)) else ([figure] if figure else [])
+                part_fig_names = {fn for _, seg in stem_parts for fn in FIG_TAG_RE.findall(seg)}
+                prefix_fig_names = set(FIG_TAG_RE.findall(prefix))
+                content_figs = [
+                    f for f in all_stem_figs
+                    if (_fig_meta(f)[0] not in part_fig_names) or (_fig_meta(f)[0] in prefix_fig_names)
+                ] or None
+                if prefix or content_figs:
+                    content = text_to_pt(prefix, f"{qid}_content", figure=content_figs, fig_url_prefix=self.fig_url_prefix)
                 for idx, (lbl, seg) in enumerate(stem_parts, start=1):
                     a_text = ans_map.get(lbl, "")
                     if a_text.startswith(f"({lbl})"):
@@ -409,11 +485,13 @@ class ChapterBuilder:
                         _ans_fig = answer_figure
                     else:
                         _ans_fig = None
+                    seg_fig_names = set(FIG_TAG_RE.findall(seg))
+                    seg_figs = [f for f in all_stem_figs if _fig_meta(f)[0] in seg_fig_names] or None
                     item_list.append({
                         "id": 0,
                         "type_code": "short_answer",
                         "sort": idx,
-                        "text": text_to_pt(seg, f"{qid}_sq{idx}"),
+                        "text": text_to_pt(seg, f"{qid}_sq{idx}", figure=seg_figs, fig_url_prefix=self.fig_url_prefix),
                         "answer": text_to_pt(a_text, f"{qid}_ans{idx}", figure=_ans_fig, fig_url_prefix=self.fig_url_prefix),
                         "analysis": ana_pt,
                         "plain_text": plain,
@@ -577,10 +655,12 @@ def register_book_manifest(
         with open(m_path, "r", encoding="utf-8") as f:
             manifest = json.load(f)
 
-    # Preserve existing onlineCount if caller didn't override it
+    # Preserve existing onlineCount / onlineChapterVersionId / onlineBoundCount if caller didn't override
     prev_doc = next((d for d in manifest.get("documents", []) if d.get("id") == book_id), None)
     if online_count is None and prev_doc:
         online_count = prev_doc.get("onlineCount")
+    online_cv_id = prev_doc.get("onlineChapterVersionId") if prev_doc else None
+    online_bound_count = prev_doc.get("onlineBoundCount") if prev_doc else None
 
     doc_entry = {
         "id": book_id,
@@ -597,6 +677,8 @@ def register_book_manifest(
         "chapterCount": chapter_count,
         "totalPages": total_pages,
         "onlineCount": online_count,
+        **({"onlineChapterVersionId": online_cv_id} if online_cv_id is not None else {}),
+        **({"onlineBoundCount": online_bound_count} if online_bound_count is not None else {}),
         "buildId": build_id,
         "chapters": [
             {"label": default_dataset.get("shortLabel", f"全书汇总 ({question_count}题)"), "datasetId": default_dataset["id"], "count": question_count},
@@ -639,14 +721,165 @@ def _to_mcp_record(it: dict) -> dict:
     }
 
 
+def _load_sync_maps(ws_abs: str):
+    """Load local sync/online_id_map.json and sync/online_ids.json if present."""
+    sync_dir = os.path.join(ws_abs, "sync")
+    map_path = os.path.join(sync_dir, "online_id_map.json")
+    if not os.path.exists(map_path):
+        return None
+    with open(map_path, "r", encoding="utf-8") as f:
+        id_map = json.load(f)
+    by_local = {
+        str(x["local_id"]): x["online_id"]
+        for x in (id_map if isinstance(id_map, list) else [])
+        if isinstance(x, dict) and x.get("local_id") and x.get("online_id")
+    }
+    if not by_local:
+        return None
+    ids_path = os.path.join(sync_dir, "online_ids.json")
+    online_ids = {}
+    if os.path.exists(ids_path):
+        with open(ids_path, "r", encoding="utf-8") as f:
+            online_ids = json.load(f)
+    return {
+        "by_local": by_local,
+        "cv_id": online_ids.get("chapter_version_id"),
+        "chapter_map": online_ids.get("chapter_map") or {},
+        "map_count": len(id_map) if isinstance(id_map, list) else len(by_local),
+    }
+
+
+def _apply_online_meta_to_items(items: list, sync_info: dict, sub_prefix: str = "") -> int:
+    """Attach _meta.online_id / online_cv_id / online_chapter_id onto items in-place."""
+    by_local = sync_info["by_local"]
+    cv_id = sync_info.get("cv_id")
+    chapter_map = sync_info.get("chapter_map") or {}
+    bound = 0
+    for it in items:
+        lid = str(it.get("id", ""))
+        oid = by_local.get(lid)
+        if oid is None and sub_prefix:
+            oid = by_local.get(f"{sub_prefix}_{lid}")
+        if oid is None:
+            continue
+        m = it.setdefault("_meta", {})
+        m["online_id"] = oid
+        if cv_id is not None:
+            m["online_cv_id"] = cv_id
+        ch_key = f"{m.get('chapter_name')}::{m.get('section_name')}"
+        if ch_key in chapter_map:
+            m["online_chapter_id"] = chapter_map[ch_key]
+        bound += 1
+    return bound
+
+
+def backbind_online_ids(ws_dir: str, sync_modules: bool = True, update_manifest: bool = True) -> dict:
+    """
+    Back-bind online question IDs from `sync/online_id_map.json` + `sync/online_ids.json`
+    into local cache (`full_book_items.json` and per-module/per-chapter `items.json`)
+    so review-app and repair scripts can locate any online question instantly.
+    """
+    ws_abs = ws_dir if os.path.isabs(ws_dir) else os.path.join(ROOT, ws_dir)
+    book_id = os.path.basename(os.path.normpath(ws_abs))
+    sync_info = _load_sync_maps(ws_abs)
+    if not sync_info:
+        return {"book_id": book_id, "skipped": True, "reason": "no sync/online_id_map.json"}
+
+    full_items_path = os.path.join(ws_abs, "full_book_items.json")
+    if not os.path.exists(full_items_path):
+        return {"book_id": book_id, "skipped": True, "reason": "no full_book_items.json"}
+
+    with open(full_items_path, "r", encoding="utf-8") as f:
+        raw_full = json.load(f)
+    items = raw_full["items"] if isinstance(raw_full, dict) else raw_full
+    bound = _apply_online_meta_to_items(items, sync_info)
+
+    if isinstance(raw_full, dict):
+        raw_full["online_sync"] = {
+            "chapter_version_id": sync_info.get("cv_id"),
+            "question_count": bound,
+            "total_local": len(items),
+            "id_map_file": "sync/online_id_map.json",
+        }
+    with open(full_items_path, "w", encoding="utf-8") as f:
+        json.dump(raw_full, f, ensure_ascii=False, indent=2)
+
+    mod_stats = {}
+    if sync_modules:
+        for sub in sorted(os.listdir(ws_abs)):
+            sub_dir = os.path.join(ws_abs, sub)
+            mod_items_p = os.path.join(sub_dir, "items.json")
+            if not (os.path.isdir(sub_dir) and os.path.exists(mod_items_p)):
+                continue
+            with open(mod_items_p, "r", encoding="utf-8") as f:
+                mod_raw = json.load(f)
+            mod_list = mod_raw["items"] if isinstance(mod_raw, dict) else mod_raw
+            m_bound = _apply_online_meta_to_items(mod_list, sync_info, sub_prefix=sub)
+            if isinstance(mod_raw, dict):
+                mod_raw["items"] = mod_list
+                if sync_info.get("cv_id") is not None:
+                    mod_raw["online_sync"] = {
+                        "chapter_version_id": sync_info.get("cv_id"),
+                        "question_count": m_bound,
+                        "total_local": len(mod_list),
+                        "id_map_file": "../sync/online_id_map.json",
+                    }
+                with open(mod_items_p, "w", encoding="utf-8") as f:
+                    json.dump(mod_raw, f, ensure_ascii=False, indent=2)
+            else:
+                with open(mod_items_p, "w", encoding="utf-8") as f:
+                    json.dump(mod_list, f, ensure_ascii=False, indent=2)
+            mod_stats[sub] = (m_bound, len(mod_list))
+
+    if update_manifest:
+        m_path = os.path.join(ROOT, "workspaces", "manifest.json")
+        if os.path.exists(m_path):
+            with open(m_path, "r", encoding="utf-8") as f:
+                mf = json.load(f)
+            changed = False
+            for doc in mf.get("documents", []):
+                if doc.get("id") == book_id:
+                    if doc.get("onlineCount") is None and bound > 0:
+                        doc["onlineCount"] = bound
+                    if sync_info.get("cv_id") is not None:
+                        doc["onlineChapterVersionId"] = sync_info.get("cv_id")
+                    doc["onlineBoundCount"] = bound
+                    changed = True
+            if changed:
+                with open(m_path, "w", encoding="utf-8") as f:
+                    json.dump(mf, f, ensure_ascii=False, indent=2)
+
+    return {
+        "book_id": book_id,
+        "skipped": False,
+        "cv_id": sync_info.get("cv_id"),
+        "bound": bound,
+        "total": len(items),
+        "modules": mod_stats,
+    }
+
+
 def sync_book_outputs(ws_dir: str, raw_full: dict) -> dict:
     """
     Atomically sync `full_book_items.json`, `full_book_mcp_import.json` (`list` key),
     and every per-module `items.json` + `mcp_import.json` so review-app and online MCP
     imports never drift out of sync after post-processing or visual repairs.
+    Automatically preserves/re-hydrates back-bound `_meta.online_id` from
+    `sync/online_id_map.json` when present so local rebuilds never lose online bindings.
     """
     ws_abs = ws_dir if os.path.isabs(ws_dir) else os.path.join(ROOT, ws_dir)
     items = raw_full["items"] if isinstance(raw_full, dict) else raw_full
+
+    sync_info = _load_sync_maps(ws_abs)
+    if sync_info:
+        bound = _apply_online_meta_to_items(items, sync_info)
+        if isinstance(raw_full, dict) and bound > 0:
+            raw_full["online_sync"] = {
+                "chapter_version_id": sync_info.get("cv_id"),
+                "question_count": bound,
+                "total_local": len(items),
+                "id_map_file": "sync/online_id_map.json",
+            }
 
     full_items_path = os.path.join(ws_abs, "full_book_items.json")
     with open(full_items_path, "w", encoding="utf-8") as f:

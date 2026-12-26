@@ -61,9 +61,10 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
 ```
 对全部配图执行去白底杂色 + 细墨迹加深 + 柔和锐化修复，仅对真正 `< 360px` 的小图做轻度补足（不将原生印刷图无脑拉大到 `1100px`），体积紧凑且锐利。
 
-### Step D6：核对台抽检与线上幂等入库
+### Step D6：核对台抽检与人工上线闸门（严禁擅自入库）
 - 核对前置不变量（`dups=0`、`bad_book_code=[]`、`empty_ans=0`、`missing_imgs=0`），在 `review-app` 抽检单页翻页对照、三向联动、粘性头部与逻辑图宽；
-- 按下方 **Step 6** 先执行 `--ensure-catalog` 干跑（大目录 200+ 叶子节点首次 `chapter_import_tree` 若异步落库延迟，等待数秒重跑一次干跑即可确认 `leaves`、`qnum_tags`、OSS 上传与 `[Plan]`），确认无误后再 `--execute` 批量入库并回查 `online == local, missing_map == 0`。
+- **在此强制停止**：向用户汇报质检结果、章节目录与 `review-app` 核对台链接，**严禁 Agent 自行跑上线**；
+- **必须等用户明确声明「可以上线」/「确认入库」后**，再按下方 **Step 6** 先干跑（大目录 200+ 叶子节点首次 `chapter_import_tree` 若异步落库延迟，等待数秒重跑一次干跑即可确认 `leaves`、`qnum_tags`、OSS 上传与 `[Plan]`），确认无误后再 `--execute` 批量入库并回查 `online == local, missing_map == 0`。
 
 ---
 
@@ -115,8 +116,10 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
    - 左栏支持**单页精准对照与上/下翻页**，并支持 **题目文档 / 答案文档 / 解析文档** 三向联动（点击题干切原题、点击绿色参考答案切答案、点击紫色题目解析切解析）；
    - 中栏题卡头部支持**粘性吸顶**（`0px` 缝隙），图片按逻辑 `width` 正常比例高清渲染，LaTeX 公式、选择题选项及「正式录题效果」「全屏编辑」均显示正常且控制台零报错。
 
-### Step 6：线上 MCP 幂等同步与全量回查
-1. 先执行只读试跑（Dry-run），检查线上章节树/标签状态与更新/新增数量：
+### Step 6：线上 MCP 幂等同步与全量回查（必须用户明确声明「可以上线」后才可执行）
+> **硬性红线**：本步骤严禁由 Agent 自动触发！仅当用户在对话中**明确声明可以上线**（如「可以上线」「确认上线」「开始入库」）时，方可运行 `scripts/sync_to_online.py`。
+
+1. 先执行干跑（Dry-run），检查线上章节树/标签状态与更新/新增数量：
    - 若为全新教材版本（需在线建章节版本、导入章节树、补齐题号标签），加 `--ensure-catalog`；
    - 若学科、章节版本、章节树与业务标签**已入库**（无需改动目录），不传 `--ensure-catalog`：
    ```powershell

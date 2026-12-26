@@ -11,6 +11,11 @@ summary: Project rules, directory layout, and zero-context textbook question-ent
 - **Git 忽略（严禁提交到版本库）**：`books/*`（各本教材专属解析配方/目录/补丁，仅保留 `books/README.md` 占位）、`docs/*`（原文档及附件，仅保留 `docs/README.md` 占位）、`workspaces/*`（`pages_3x/`、`grid_pages/`、`figures/`、`verify_sheets/`、`docx_pdfs/`、`docx_draft/`、生成 JSON、`sync/` 同步缓存，仅保留 `workspaces/README.md` 占位）、`.agents/mcp/weixue-textbook-entry.json`（含本地鉴权 Token）、`_archive/`、`node_modules/`
 
 ## 二、录题铁律（任何新对话必须遵守）
+0. **【最高红线】严禁擅自上线/入库（必须等用户明确声明「可以上线」才允许执行）**：
+   - **绝对禁止** Agent 在未收到用户明确上线指令的情况下，自行执行任何线上写入或同步操作（包括但不限于 `scripts/sync_to_online.py` 的 `--execute`、`--ensure-catalog` 创建章节/标签、以及直接调用任何 `weixue-*-线上` MCP 写接口）。
+   - 用户发送「开始录题 `docs/...`」「修图」「重建」「核对」等指令时，**默认只做到本地完成并上线前就绪**（本地解析 → 配图修复 → 14 维硬门禁 + KaTeX 校验 → `review-app` 本地核对台可预览 → 向用户汇报结果与章节目录），**在此必须停下来等待用户验收**。
+   - **只有在用户明确声明可以上线后**（例如用户明确回复「可以上线」「确认上线」「开始入库」「执行线上同步」等），才允许跑 `scripts/sync_to_online.py`（先干跑核对计划，再 `--execute` 正式写入线上）。
+   - 即使所有本地质检 100% 通过、哪怕之前对话曾同意过其他书上线，**每本书/每次同步都必须单独获得用户当次明确声明「可以上线」**，严禁自作主张顺手跑上线！
 1. **激活工作流技能与分支选择**：收到「开始录题 `docs/...`」「重建某书/某章」「精修切图」或「同步线上」等请求时，**必须先读取** [.agents/skills/textbook-entry/SKILL.md](.agents/skills/textbook-entry/SKILL.md) 与 [08-教材录题与章节标签规范.md](08-教材录题与章节标签规范.md)，再按源文档类型选择 **PDF 分支**（参考 `books/1A/`）或 **DOCX 分支**（参考 `books/1A_TR/`、`books/1A_WB/`、`scripts/parse_1a_tr.py`）。
 2. **PDF 答案反查 / DOCX 结构化去重**：
    - **PDF 分支**：禁止盲信空白 OCR 或盲猜题干；必须先渲染 3x 页面，人工/视觉逐页核对答案页列出的全部题号，按一题一记录、`(a)/(b)` 小问独立拆入 `item_list`，禁止 `[CC9 #1-3]` 类合并占位或 `? (check ...)` 未决标记。
@@ -25,5 +30,5 @@ summary: Project rules, directory layout, and zero-context textbook question-ent
 4. **先审目录与核对台、14 维硬门禁 + 真实 KaTeX 引擎校验、问题必须主动显式提示，再干跑后入库**：
    - **主动提示与全模块自行校对铁律（严禁静默遗留）**：每次生成结束后，**必须自行对全部模块做逐模块校对**（`scripts/audit_dataset.py` 14 维门禁 + `scripts/check_katex.js` 真实 KaTeX 引擎全量编译 + 核对台/浏览器跨模块真实抽检题干、导语、选项、参考答案、解析、配图 6 要素对齐原页），遇到的**任何异常或未决问题**（`unsplit_2col`、`ans_collisions`、缺图/`cue_no_fig`、`opt_placeholder`、`skip_no_sol`、`pipe_table_plus_vec`、`pua`、`broken_$`、`katex_errors`、原卷缺答案 `NO_SOURCE_ANSWER`、`VECTOR_DRAWING_CHECK`、黑图/`dark_figs`、装饰图标、跨页重复裁图、`Wrong Answer Feedback` 泄露、多选比例异常等），**必须在当次汇报中主动显式列出数量、受影响 ID/模块、根因与处理状态**，坚决反对藏着掖着等用户截图发现！
    - 全新章节版本入库前必须先向用户输出「学科 + 完整章节目录」确认（顶层版本名已含册次时，下级章节严禁再重复 `1A`/`1B`/`2B`/`_E`/`_S_E` 或套娃目录名）；
-   - 必须在 `review-app` 三栏联动核对台（`http://127.0.0.1:5501/`）与 `scripts/audit_dataset.py` 全量硬门禁（`gaps=0`、`stubs=0`、`bad_markers=0`、`empty_sq=0`、`missing_files=0`、`unused_figs=0`、`dark_figs=0`、`waf_leaks=0`、`bare_pct_latex=0`、`unsplit_2col=0`、`ans_collisions=0`、`opt_placeholder=0`、`skip_no_sol=0`、`pipe_table_text=0`、`pua=0`、`broken_$=0`、`em_$=0`、`pipe_latex=0`、`hdr_leaks=0`、`flat_stem_leaf=0`、`katex_errors=0`、`mcp_import` 数量一致）通过后，先不带 `--execute` 干跑 `scripts/sync_to_online.py` 核对计划，再执行 `--execute` 正式写入线上 MCP 并确认 `online == local, missing_map == 0`。
+   - 必须在 `review-app` 三栏联动核对台（`http://127.0.0.1:5501/`）与 `scripts/audit_dataset.py` 全量硬门禁（`gaps=0`、`stubs=0`、`bad_markers=0`、`empty_sq=0`、`missing_files=0`、`unused_figs=0`、`dark_figs=0`、`waf_leaks=0`、`bare_pct_latex=0`、`unsplit_2col=0`、`ans_collisions=0`、`opt_placeholder=0`、`skip_no_sol=0`、`pipe_table_text=0`、`pua=0`、`broken_$=0`、`em_$=0`、`pipe_latex=0`、`hdr_leaks=0`、`flat_stem_leaf=0`、`katex_errors=0`、`mcp_import` 数量一致）通过后，**停止并向用户汇报等待确认**；**严禁自行跑上线**，必须等用户明确声明「可以上线」后，才先不带 `--execute` 干跑 `scripts/sync_to_online.py` 核对计划，再执行 `--execute` 正式写入线上 MCP 并确认 `online == local, missing_map == 0`。
 5. **代码复用与统一步落盘**：复用 `scripts/` 公共工具（`weixue_builder.sync_book_outputs`、`audit_dataset.py`、`check_katex.js`）与 `books/1A/`、`books/2B_TR/` 参考配方；不将一次性调试脚本留在仓库根目录，临时产物与同步状态统一写入 `workspaces/<book_id>/`。

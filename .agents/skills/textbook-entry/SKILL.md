@@ -12,6 +12,11 @@ description: >-
 
 Follow this playbook sequentially whenever the user asks to record or rebuild any document in `docs/`. Do **not** skip visual verification gates or improvise ad-hoc JSON schemas.
 
+> **HARD STOP — NEVER AUTO-SYNC TO ONLINE (`严禁擅自上线`)**
+> - **NEVER** run `scripts/sync_to_online.py` (`--execute` or `--ensure-catalog`) or call any online MCP write tool (`weixue-*-线上`) automatically on your own!
+> - A user request like `"开始录题 docs/xxx"`, `"重建"`, or `"修图"` authorizes **local pipeline + audit + `review-app` preview ONLY**. Always **STOP** after local verification, report the summary + chapter catalog + any issues, and wait.
+> - You may run online sync **ONLY AFTER the user explicitly declares it is cleared to go live** (e.g., 「可以上线」「确认上线」「开始入库」「同步线上」). Even if all local gates pass 100%, NEVER launch online sync without explicit per-book user go-live authorization!
+
 ## Before You Start
 
 1. Read [08-教材录题与章节标签规范.md](../../../08-教材录题与章节标签规范.md) for the mandatory business-tag & chapter hierarchy rules (two-digit zero-padded sequence codes `01`, `01.01`, question `seq = "01".."99"`).
@@ -104,9 +109,11 @@ Automatically handles:
   - **Real KaTeX engine gate**: `real_katex_engine: katex_errors=0/<total> (PASS)` via `scripts/check_katex.js` (if running inside a sandbox where symlinked `node_modules` causes `SKIPPED`, re-run `node scripts/check_katex.js workspaces/<book_id>/full_book_items.json` directly to confirm `0` real KaTeX errors!).
   - Visually inspect any `[WARN]` (`repeated_figs`, `HIGH MC RATIO`, `cue_no_fig`, `opt_same_text`, `pipe_table_plus_vec`).
 - Preview in `review-app` (`http://127.0.0.1:5501/?doc=<book_id>_full`): verify left-pane single-page flip viewer, 3-way linkage (`题目文档` / `答案文档` / `解析文档`), sticky `.topic-header`, logical figure widths, zero raw `$ ... $`/red KaTeX errors, and hard-refresh after any rebuild.
-- Run dry-run first: `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --ensure-catalog`.
-  - *Note*: On large trees (200+ leaf nodes), `chapter_import_tree` may finish committing ~4–5s asynchronously; if the first `chapter_list` read raises leaf missing right after import, re-run the same dry-run command once to confirm `leaves == expected`, `qnum_tags == max_qnum`, 100% OSS upload, and clean `[Plan]`.
-- Execute live sync (`--execute`) and verify final `[Verified] online == local, missing_map == 0` plus `onlineCount` updated in `workspaces/manifest.json`.
+- **HARD STOP BEFORE ONLINE SYNC**: Do **NOT** run `scripts/sync_to_online.py` yet! Report the full audit results, chapter catalog, and `review-app` preview link to the user, and **wait for the user to explicitly declare 「可以上线」 / go-live authorization**.
+- **ONLY AFTER explicit user go-live approval**:
+  - Run dry-run first: `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --ensure-catalog` (omit `--ensure-catalog` if catalog already exists).
+    - *Note*: On large trees (200+ leaf nodes), `chapter_import_tree` may finish committing ~4–5s asynchronously; if the first `chapter_list` read raises leaf missing right after import, re-run the same dry-run command once to confirm `leaves == expected`, `qnum_tags == max_qnum`, 100% OSS upload, and clean `[Plan]`.
+  - Execute live sync (`--execute`) and verify final `[Verified] online == local, missing_map == 0` plus `onlineCount` updated in `workspaces/manifest.json`.
 
 ---
 
@@ -246,14 +253,14 @@ Before touching online MCP:
    - Confirm `<book_id>` appears as its own document card on the Home Page (`/`), then click **"进入三栏核对台 →"** (or open `/?doc=<book_id>_full`).
    - Verify 3-column linkage works: clicking a question stem updates Left Document Pane to `原题页 (p.XX)`; clicking green `参考答案` updates Left Document Pane to exact `答案页 (p.YY)` with no stale page flash.
    - Spot-check LaTeX math, multi-subquestion alignment, cropped PNG visuals (HTTP 200), 「正式录题效果」, and Right Chapter Tree filtering.
-3. Ask for or confirm user sign-off before executing online import if user didn't already instruct immediate online upload.
+3. **HARD STOP — DO NOT AUTO-SYNC**: Present the audit report, chapter tree, and `review-app` URL to the user, and **STOP**. Do **NOT** execute `scripts/sync_to_online.py` (`--ensure-catalog` or `--execute`) until the user explicitly declares it can go live (e.g., 「可以上线」「确认上线」「开始入库」).
 
 ---
 
-## Step 7: Sync to Online MCP (`scripts/sync_to_online.py`)
+## Step 7: Sync to Online MCP (`scripts/sync_to_online.py`) — **REQUIRES EXPLICIT USER GO-LIVE APPROVAL**
 
-Only after Steps 4–6 pass 100%:
-1. **Dry-run first** (read-only check of online catalog, OSS image upload, and diff plan):
+**PRECONDITION (NON-NEGOTIABLE)**: Steps 4–6 pass 100% **AND** the user has explicitly declared in this conversation that this book/dataset is cleared to go live (「可以上线」/「开始入库」). Never run this step proactively!
+1. **Dry-run first** (check online catalog, OSS image upload, and diff plan):
    - If the book's chapter version / chapter tree / question-number tags are **new** and need creation online, pass `--ensure-catalog`.
    - If the user stated **"学科/章节已入库，不需要处理"**, omit `--ensure-catalog` (read-only catalog check only):
    ```powershell

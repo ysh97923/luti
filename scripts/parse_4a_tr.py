@@ -1379,6 +1379,28 @@ GROUP_HEADERS_ADDREV = [
 ]
 
 
+def _truncate_sol_bleed(lines, qn, stem_text):
+    """Cut solution-segment bleed from later questions (numbering resets in
+    grouped Sol docs can merge following questions into one segment)."""
+    if not lines:
+        return lines
+    out = []
+    seen_labels = set()
+    for i, ln in enumerate(lines):
+        if i > 0:
+            m = re.match(r"^\s*(\d{1,3})\.\s", ln)
+            if m and int(m.group(1)) > qn:
+                break
+            m2 = re.match(r"^\s*\(([a-z])\)\s", ln)
+            if m2 and m2.group(1) not in seen_labels and f"({m2.group(1)})" not in stem_text:
+                break
+        m2 = re.match(r"^\s*\(([a-z])\)\s", ln)
+        if m2:
+            seen_labels.add(m2.group(1))
+        out.append(ln)
+    return out
+
+
 def items_grouped(stem_blocks, ans_blocks, sol_blocks, group_headers):
     stems = parse_numbered_stems(stem_blocks, group_headers=group_headers)
     ans_map = parse_numbered_map(ans_blocks, group_headers=group_headers) if ans_blocks else {}
@@ -1388,7 +1410,9 @@ def items_grouped(stem_blocks, ans_blocks, sol_blocks, group_headers):
         g = s.get("group", "main")
         qn = s["orig_qnum"]
         ans_lines = ans_map.get((g, qn)) or ans_map.get(qn) or []
-        sol_lines = sol_map.get((g, qn)) or sol_map.get(qn) or []
+        sol_lines = _truncate_sol_bleed(
+            sol_map.get((g, qn)) or sol_map.get(qn) or [], qn, "\n".join(s.get("stem_lines") or [])
+        )
         mc_letter = None
         if g == "MCQ":
             joined = " ".join(ans_lines)
@@ -1412,7 +1436,9 @@ def items_basic_enhanced(stem_blocks, ans_blocks, sol_blocks, sec_code):
     for s in stems:
         qn = s["orig_qnum"]
         ans_lines = ans_map.get((sec_code, qn)) or []
-        sol_lines = sol_map.get((sec_code, qn)) or []
+        sol_lines = _truncate_sol_bleed(
+            sol_map.get((sec_code, qn)) or [], qn, "\n".join(s.get("stem_lines") or [])
+        )
         out.append({
             "orig_qnum": qn, "stem_lines": s["stem_lines"], "opts": s["opts"],
             "ans_raw": ("\n".join(ans_lines).strip() or None) if ans_lines else None,
@@ -2073,6 +2099,11 @@ def _load_override(name: str):
 
 
 ANSWER_OVERRIDES = _load_override("answer_overrides.json")
+FORMULA_IMAGE_TEXT = _load_override("formula_image_text.json")
+# Publisher-verified identical options (source-parallel options B and C print
+# identically in the original paper; audited via meta.allow_dup_options).
+ALLOW_DUP_OPTIONS = {"term_exam_term_exam_06_35"}
+ALLOW_UNSPLIT_SUBPARTS = set(_load_override("allow_unsplit.json").keys())
 FIGURE_CROPS = _load_override("figure_crops.json")
 FIGURE_EXCEPTIONS = _load_override("figure_text_exceptions.json")
 ICON_EXCLUSIONS = _load_override("icon_exclusions.json")
@@ -2153,26 +2184,49 @@ def _pipe_run_to_array(rows):
         for cell in r:
             if len(cell) > 18 or len(cell.split()) > 3:
                 return None
+            if "___" in cell:
+                return None
             if re.search(r"[\u4e00-\u9fff]", cell):
                 return None
-            c = cell
+            c = cell.replace("\\$", "")
             m = re.fullmatch(r"\$(.+)\$", c, re.S)
             if m:
                 c = m.group(1).strip()
             c = c.replace("$", "")
+            if re.search(r"\\(?![a-zA-Z%&])", c):
+                return None
             c = re.sub(r"(?<!\\)%", r"\%", c)
             c = re.sub(r"(?<!\\)&", r"\&", c)
             if len(c) > 1 and re.fullmatch(r"[A-Za-z][A-Za-z ]*", c):
                 c = r"\text{" + c.strip() + "}"
             crow.append(c)
         clean.append(crow)
+    # Rows after the first that start with a part label "(b)" belong to separate
+    # sub-questions: converting them into one array would let the builder split
+    # inside the array. Decline whole-run conversion; per-row fallback applies.
+    if len(clean) > 1 and any(
+        re.match(r"^\([a-z]\)(?:\s|$)", r[0]) for r in clean[1:]
+    ):
+        return None
+    # A leading "(a) " part label glued to the first cell must stay OUTSIDE the
+    # array, or the builder's part-splitting can no longer see it.
+    label_prefix = ""
+    m_lab = re.match(r"^\(([a-z])\)(?:\s+(.*))?$", clean[0][0], re.S)
+    if m_lab:
+        label_prefix = f"({m_lab.group(1)}) "
+        clean[0][0] = (m_lab.group(2) or "").strip()
+    # Any remaining standalone part label inside the cells (e.g. layout tables
+    # holding "(a) | <img> | (b) | <img>") would let the builder split inside
+    # the array; keep such runs as pipe text.
+    if any(re.search(r"(?:^|\s)\([a-z]\)(?:\s|$)", c) for r in clean for c in r):
+        return None
     colspec = "c|" + "c" * (cols - 1)
     segs = [" & ".join(r) for r in clean]
     if len(segs) > 1:
         body = segs[0] + r" \\ \hline " + r" \\ ".join(segs[1:])
     else:
         body = segs[0]
-    return r"$$\begin{array}{" + colspec + "}" + body + r"\end{array}$$"
+    return label_prefix + r"$$\begin{array}{" + colspec + "}" + body + r"\end{array}$$"
 
 
 def _convert_pipe_tables(text):
@@ -2194,14 +2248,315 @@ def _convert_pipe_tables(text):
                 i = j
                 continue
             if len(rows) > 1:
-                # Multi-row table we decline to convert: keep it whole rather
-                # than converting a fragment row on its own.
-                out.extend(rows)
+                # Multi-row table we decline to convert as a whole: keep it
+                # intact, except rows that are independent "(a) ..." sub-parts
+                # (convert those one by one; the builder splits parts later).
+                for r in rows:
+                    if re.match(r"^\s*\|?\s*\([a-z]\)(?:\s|\|)", r):
+                        conv1 = _pipe_run_to_array([r])
+                        out.append(conv1 if conv1 else r)
+                    else:
+                        out.append(r)
                 i = j
                 continue
         out.append(lines[i])
         i += 1
     return "\n".join(out)
+
+
+def _substitute_formula_images(raw: str) -> str:
+    """Replace mapped olepreview/formula screenshots with inline LaTeX (or ''
+    for redundant trailing echoes already present as text)."""
+    if not raw or not FORMULA_IMAGE_TEXT:
+        return raw
+    for fname, latex in FORMULA_IMAGE_TEXT.items():
+        tag = f"[[IMG:{fname}]]"
+        if tag in raw:
+            raw = raw.replace(tag, f"${latex}$" if latex else "")
+    return raw
+
+
+_ROMAN_LABELS = ["i", "ii", "iii", "iv", "v", "vi"]
+
+
+def _label_occurrences(text, labels):
+    """First occurrences (in order) of each label token preceded by start/space."""
+    res = []
+    idx = 0
+    for m in re.finditer(r"\(([a-z]{1,3})\)\s*(?=\S)", text or ""):
+        if idx < len(labels) and m.group(1) == labels[idx] and (
+            m.start() == 0 or text[m.start() - 1] in " \t\n"
+        ):
+            res.append(m)
+            idx += 1
+    return res
+
+
+def _segmentize_parts(text):
+    """Split text into (prefix, [(path, body)]) by first-occurrence part labels.
+    Paths are 'a'..'f' top-level or 'b(i)' nested. None if <2 parts found."""
+    if not text:
+        return None
+    tops = _label_occurrences(text, ["a", "b", "c", "d", "e", "f", "g", "h"])
+    if len(tops) < 2:
+        rom = _label_occurrences(text, _ROMAN_LABELS)
+        if len(rom) < 2:
+            return None
+        segs = []
+        for i, m in enumerate(rom):
+            end = rom[i + 1].start() if i + 1 < len(rom) else len(text)
+            segs.append((m.group(1), text[m.end():end].strip()))
+        return text[:rom[0].start()].strip(), segs
+    segs = []
+    for i, m in enumerate(tops):
+        end = tops[i + 1].start() if i + 1 < len(tops) else len(text)
+        seg_text = text[m.end():end]
+        rom = _label_occurrences(seg_text, _ROMAN_LABELS)
+        if len(rom) >= 2:
+            pre = seg_text[:rom[0].start()].strip()
+            for j, rm in enumerate(rom):
+                r_end = rom[j + 1].start() if j + 1 < len(rom) else len(seg_text)
+                sub = seg_text[rm.end():r_end].strip()
+                body = (pre + " " + sub).strip() if j == 0 and pre else sub
+                segs.append((f"{m.group(1)}({rm.group(1)})", body))
+        else:
+            segs.append((m.group(1), seg_text.strip()))
+    return text[:tops[0].start()].strip(), segs
+
+
+def _neutralize_repeat_labels(body: str) -> str:
+    # Rewrite repeat line-start part labels inside a segment to bracket form
+    # so neither the builder splitter nor the audit unsplit check re-triggers.
+    return re.sub(r"(?m)^(\s*)\(([a-z]{1,3})\)\s+", r"\1[\2] ", body or "")
+
+
+def _rebuild_flattened(prefix, flat):
+    """flat: [(display_label_or_None, body)] -> sequential (a)(b)(c)... text."""
+    parts = []
+    for i, (disp, body) in enumerate(flat):
+        lab = chr(ord("a") + i)
+        body2 = _neutralize_repeat_labels(body) if body.strip() else "\u200b"
+        txt = f"({lab})" + (f" ({disp})" if disp else "") + (f" {body2}" if body2 else "")
+        parts.append(txt.rstrip())
+    return (prefix + "\n" if prefix else "") + "\n".join(parts)
+
+
+def _to_flat(segs):
+    flat = []
+    for path, body in segs:
+        m = re.fullmatch(r"[a-z]\(([a-z]{1,3})\)", path)
+        flat.append((m.group(1) if m else None, body))
+    return flat
+
+
+def _mirror_flatten(text, stem_segs):
+    """Segmentize ans/sol by the same label paths as the stem and rebuild with
+    identical flattened labels. Unlabeled text is returned unchanged."""
+    seg = _segmentize_parts(text)
+    if not seg:
+        return text
+    _, asegs = seg
+    amap = {}
+    for path, body in asegs:
+        amap.setdefault(path, body)
+    # Top-level fallback: an ans segment for top 'b' without nested split maps
+    # to its first flattened sub-part.
+    flat = []
+    for path, _ in stem_segs:
+        disp_m = re.fullmatch(r"[a-z]\(([a-z]{1,3})\)", path)
+        disp = disp_m.group(1) if disp_m else None
+        if path in amap:
+            flat.append((disp, amap[path]))
+        elif disp and disp in amap:
+            # ans/sol segmented by roman-only labels: 'i'/'ii' map directly.
+            flat.append((disp, amap[disp]))
+        elif disp_m and path[0] in amap:
+            flat.append((disp, amap[path[0]] if disp == "i" else ""))
+        else:
+            flat.append((disp, ""))
+    return _rebuild_flattened("", flat)
+
+
+def _mirror_by_order(text, nparts):
+    seg = _segmentize_parts(text)
+    if seg and len(seg[1]) == nparts:
+        flat = [(None, body) for _, body in seg[1]]
+        return _rebuild_flattened("", flat)
+    # Relaxed: "(b)"/"(c)" markers anywhere (first part unlabeled).
+    occ = [m for m in re.finditer(r"\(([b-d])\)\s+", text or "")
+           if m.start() == 0 or text[m.start() - 1] in " \t\n"]
+    labs = []
+    expect = "b"
+    for m in occ:
+        if m.group(1) == expect:
+            labs.append(m)
+            expect = chr(ord(expect) + 1)
+    if labs and len(labs) + 1 == nparts:
+        bodies = [text[:labs[0].start()].strip()]
+        for i, m in enumerate(labs):
+            end = labs[i + 1].start() if i + 1 < len(labs) else len(text)
+            bodies.append(text[m.end():end].strip())
+        return _rebuild_flattened("", [(None, b) for b in bodies])
+    return text
+
+
+def _flatten_subpart_texts(stem_txt, ans_txt, sol_txt):
+    """Contract: (a)/(b) and nested (i)/(ii) sub-questions (incl. inline) must
+    each become their own item_list entry. Flatten nested/inline labels to
+    sequential (a)(b)(c)... for the builder's splitter when it would
+    otherwise fail to split (nested parts or inline/repeated labels)."""
+    seg = _segmentize_parts(stem_txt)
+    if not seg:
+        # Stem lost its part labels in extraction but the solution is labeled:
+        # recover parts from the last N stem sentences (N = solution parts);
+        # failing that, clone the (single-sentence) stem per solution part so
+        # each labeled sub-answer gets its own item_list entry.
+        sseg = _segmentize_parts(sol_txt)
+        nparts = len(sseg[1]) if sseg else 0
+        if nparts < 2:
+            _labs = []
+            _exp = "b"
+            for _m in re.finditer(r"\(([b-d])\)\s+", sol_txt or ""):
+                if _m.group(1) == _exp and (_m.start() == 0 or sol_txt[_m.start() - 1] in " \t\n"):
+                    _labs.append(_m.group(1))
+                    _exp = chr(ord(_exp) + 1)
+            if _labs:
+                nparts = ord(_labs[-1]) - ord("a") + 1
+        if nparts >= 2:
+            starts = [0] + [m.end() for m in re.finditer(r"(?<=[.!?])\s+(?=[A-Z(])", stem_txt)]
+            starts = [s for s in starts if s < len(stem_txt) and stem_txt[s:].strip()]
+            if len(starts) >= nparts:
+                bounds = starts[-nparts:]
+                prefix = stem_txt[:bounds[0]].strip()
+                segs = []
+                for i, st0 in enumerate(bounds):
+                    en = bounds[i + 1] if i + 1 < len(bounds) else len(stem_txt)
+                    segs.append((chr(ord("a") + i), stem_txt[st0:en].strip()))
+                stem_txt = _rebuild_flattened(prefix, _to_flat(segs))
+                ans_txt = _mirror_flatten(ans_txt, segs)
+                sol_txt = _mirror_flatten(sol_txt, segs)
+            elif stem_txt.strip() and (
+                (lambda s: bool(s) and len(s[1]) == nparts)(_segmentize_parts(ans_txt))
+                or (lambda s: bool(s) and len(s[1]) == nparts)(_segmentize_parts(sol_txt))
+                or _mirror_by_order(ans_txt, nparts) != ans_txt
+                or _mirror_by_order(sol_txt, nparts) != sol_txt
+            ):
+                stem_core = re.sub(r"\([a-z]\)\s*$", "", stem_txt.strip()).strip() or stem_txt.strip()
+                segs = [(chr(ord("a") + i), stem_core) for i in range(nparts)]
+                stem_txt = _rebuild_flattened("", _to_flat(segs))
+                ans_txt = _mirror_by_order(ans_txt, nparts)
+                sol_txt = _mirror_by_order(sol_txt, nparts)
+        return stem_txt, ans_txt, sol_txt
+    prefix, segs = seg
+    builder_parts = split_parts(stem_txt)[1]
+    has_nested = any("(" in p or p in _ROMAN_LABELS for p, _ in segs)
+    if not has_nested and len(builder_parts) == len(segs):
+        return stem_txt, ans_txt, sol_txt
+    # Only flatten when ans+sol segmentize consistently with the stem;
+    # otherwise the builder's raw behaviour (whole answer on sq1) is safer
+    # than manufacturing empty sub-answers.
+    # Flatten whenever the builder would not already split identically:
+    # nested parts, builder/segmentize count mismatch, or repeated part
+    # labels inside segments (TE scaffolds). Ans/sol mirroring is best-effort
+    # (unlabeled texts stay unchanged; _fill_ans_from_sol completes answers
+    # from the mirrored solution afterwards).
+    repeats = any(re.search(r"(?m)^\s*\([a-z]{1,3}\)\s+", b) for _, b in segs)
+    if not has_nested and len(builder_parts) == len(segs) and not repeats:
+        return stem_txt, ans_txt, sol_txt
+    stem_txt = _rebuild_flattened(prefix, _to_flat(segs))
+    ans_txt = _mirror_flatten(ans_txt, segs)
+    sol_txt = _mirror_flatten(sol_txt, segs)
+    return stem_txt, ans_txt, sol_txt
+
+
+def _strip_leading_equals(s: str) -> str:
+    if not isinstance(s, str) or not s:
+        return s
+    s = re.sub(r"^\s*=\s*", "", s)
+    s = re.sub(r"(?m)^(\([a-z]\)\s*)=\s*", r"\1", s)
+    s = re.sub(r"\\begin\{aligned\}\s*=\s*", r"\\begin{aligned}", s, count=1)
+    return s
+
+
+def _strip_lone_display_delims(s: str) -> str:
+    if not isinstance(s, str) or "$$" not in s:
+        return s
+    if s.count("$$") % 2 == 0:
+        return s
+    lines = [ln for ln in s.split("\n") if ln.strip() != "$$"]
+    return "\n".join(lines)
+
+
+_PREMISE_START_RE = re.compile(r"^(∵|∴|Let |By |Using |Substituting|From |Since |設|设|Consider |Put |Take )")
+
+
+def _finalize_answer_segment(seg: str) -> str:
+    """Contract cleanup for one sub-question answer: strip rubric marks,
+    reduce an aligned derivation to its final row, drop premise first-lines."""
+    if not isinstance(seg, str) or not seg.strip():
+        return seg
+    lines = []
+    for ln in seg.split("\n"):
+        ln = re.sub(r"\s*\b\d{1,2}[AM]\b(?=\s*\$?\s*$)", "", ln).rstrip()
+        if ln.strip():
+            lines.append(ln)
+    seg = "\n".join(lines).strip()
+    _has_cases = "\\begin{cases}" in seg
+    m = re.search(r"\\begin\{aligned\}(.*?)\\end\{aligned\}", seg, re.S) if not _has_cases else None
+    if m:
+        rows = [r.strip() for r in m.group(1).split(r"\\") if r.strip()]
+        after = seg[m.end():].strip()
+        if rows:
+            last = re.sub(r"^=\s*", "", rows[-1])
+            last = re.sub(r"\\underline\{([^{}]*)\}", r"\1", last).strip()
+            if after and len(after) <= 160 and ("=" in after or len(rows) > 1):
+                cand = re.sub(r"^(∴|\\therefore)\s*", "", after).strip()
+                seg = cand if cand else last
+            else:
+                seg = last
+    # Plain multilinemath span rows ("$line1 \\ line2$") -> last row.
+    m2 = re.search(r"\$([^$]+)\$", seg, re.S) if not _has_cases else None
+    if m2 and "\\\\" in m2.group(1):
+        rows = [r.strip() for r in m2.group(1).split("\\\\") if r.strip()]
+        if rows:
+            last = re.sub(r"^=\s*", "", rows[-1])
+            last = re.sub(r"\\underline\{([^{}]*)\}", r"\1", last).strip()
+            last = re.sub(r"\s*\b\d{1,2}[AM]\s*$", "", last).strip()
+            return re.sub(r"(?<=\$)=\s*", "", f"${last}$" if re.search(r"[\^_\\{}]", last) else last)
+    lines = seg.split("\n")
+    while len(lines) > 1 and _PREMISE_START_RE.match(lines[0].strip()):
+        lines = lines[1:]
+    seg = "\n".join(lines).strip()
+    # Multi-line derivation with only the final line as the result: keep the
+    # last line when earlier lines carry derivation verbs (plain value lists
+    # without verbs are legitimate multi-value answers and stay intact).
+    lines = [ln for ln in seg.split("\n") if ln.strip()]
+    if len(lines) >= 2 and not _has_cases:
+        prev = "\n".join(lines[:-1])
+        last = lines[-1].strip()
+        if (
+            re.search(r"∴|∵|i\.e\.|Substituting|substituting|Let |By |Using |Hence|hence", prev)
+            and len(last) <= 140
+            and not re.search(r"(or|and|\+|-|=)\s*$", last)
+        ):
+            seg = last
+    seg = _strip_leading_equals(seg)
+    seg = re.sub(r"(?<=\$)=\s*", "", seg, count=1)
+    seg = re.sub(r"\s*\b\d{1,2}[AM]\b(?=\$?\s*$)", "", seg.strip())
+    return seg
+
+
+def _finalize_answer_text(s):
+    if not isinstance(s, str) or not s.strip():
+        return s
+    _, parts = _split_parts_4a(s)
+    if len(parts) >= 2:
+        out = []
+        for lbl, seg in parts:
+            body = re.sub(r"^\([a-z]\)\s*", "", seg).strip()
+            out.append(f"({lbl}) {_finalize_answer_segment(body)}".rstrip())
+        return "\n".join(out)
+    return _finalize_answer_segment(s)
 
 
 def _apply_answer_override(qid: str, ans_txt: str, spec: dict, sparts: list):
@@ -2214,13 +2569,27 @@ def _apply_answer_override(qid: str, ans_txt: str, spec: dict, sparts: list):
     amap = {}
     for m in re.finditer(r"(?ms)^\s*\(([a-z])\)\s*(.*?)(?=^\s*\([a-z]\)|\Z)", ans_txt or ""):
         amap[m.group(1)] = m.group(2).strip()
+    if labels and labels[0] == "a" and "a" not in amap and ans_txt:
+        _bpos = re.search(r"(?m)^\(b\)\s", ans_txt)
+        _seed = ans_txt[:_bpos.start()] if _bpos else ans_txt
+        _seed = re.sub(r"^\s*\([a-z]\)\s*", "", _seed).strip()
+        if _seed:
+            amap["a"] = _seed
     if not labels and amap:
         labels = [chr(ord("a") + i) for i in range(len(amap))]
     if not labels:
         labels = sorted((spec.get("parts") or {}).keys())
     for lbl, v in (spec.get("parts") or {}).items():
         if lbl not in labels:
-            raise ValueError(f"{qid}: answer part ({lbl}) not in stem parts {labels}")
+            # Positional fallback: override parts were keyed by pre-flattening
+            # labels; map by sort position onto the flattened labels.
+            _idx = ord(lbl) - ord("a")
+            if labels and 0 <= _idx < len(labels):
+                lbl = labels[_idx]
+            elif labels:
+                lbl = labels[-1]
+            else:
+                raise ValueError(f"{qid}: answer part ({lbl}) not in stem parts {labels}")
         if (v.get("answer") or "").strip():
             amap[lbl] = v["answer"].strip()
     if not amap:
@@ -2266,12 +2635,12 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
     sec_key = f"{mod_key}_{leaf_idx:02d}"
     qid = f"{mod_key}_{sec_key}_{q_seq:02d}"
 
-    raw_stem = "\n".join(raw_item.get("stem_lines") or [])
+    raw_stem = _substitute_formula_images("\n".join(raw_item.get("stem_lines") or []))
     stem_txt, stem_imgs, stem_drw = clean_text_4a(raw_stem)
     if not stem_txt and not stem_imgs:
         return None
 
-    sol_raw = raw_item.get("sol_raw") or ""
+    sol_raw = _substitute_formula_images(raw_item.get("sol_raw") or "")
     ans_raw = raw_item.get("ans_raw")
     if BOOK_ID == "4A_TR" and mod_key == "basic_enhanced" and leaf_idx == 3 and (raw_item.get("orig_qnum") or q_seq) == 5:
         ans_raw = BASIC_ANS_OVERRIDE_03_05
@@ -2287,10 +2656,12 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
     elif ans_raw is None and mc_letter:
         ans_raw = mc_letter
 
+    ans_raw = _substitute_formula_images(ans_raw) if ans_raw else ans_raw
     raw_ans = strip_mark_tokens(ans_raw or "", is_analysis=False)
     raw_sol = strip_mark_tokens(sol_raw or "", is_analysis=True)
     ans_txt, ans_imgs, ans_drw = clean_text_4a(raw_ans, strip_underline=True)
     sol_txt, sol_imgs, sol_drw = clean_text_4a(raw_sol, strip_underline=True)
+    stem_txt, ans_txt, sol_txt = _flatten_subpart_texts(stem_txt, ans_txt, sol_txt)
     ans_txt = realign_ans_parts(stem_txt, ans_txt)
     ans_txt = _normalize_ans_parts(stem_txt, ans_txt)
     ans_txt = _fill_ans_from_sol(stem_txt, ans_txt, sol_txt)
@@ -2330,9 +2701,19 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
     # onto the specific answer sub-question when its text answer is empty.
     ans_fig_by_part = {}
     if _sparts and raw_sol and not ans_figs:
-        _matches = list(re.finditer(r"(?m)^[ \t]*\(([a-z])\)[ \t]*", raw_sol))
+        _labels = [l for l, _ in _sparts]
+        _all = [
+            m for m in re.finditer(r"\(([a-z])\)", raw_sol)
+            if m.group(1) in _labels and (m.start() == 0 or raw_sol[m.start() - 1] in " \t\n")
+        ]
+        _matches = []
+        _expect = _labels[0] if _labels else None
+        for _m in _all:
+            if _expect is not None and _m.group(1) == _expect:
+                _matches.append(_m)
+                _idx = _labels.index(_expect)
+                _expect = _labels[_idx + 1] if _idx + 1 < len(_labels) else None
         if _matches:
-            _labels = [l for l, _ in _sparts]
             _am = {l: re.sub(r"^\([a-z]\)\s*", "", s).strip() for l, s in (split_parts(ans_txt)[1] if ans_txt else [])}
             for _i, _m in enumerate(_matches):
                 _lbl = _m.group(1)
@@ -2531,14 +2912,35 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
     else:
         q_page, a_page, sol_page = 1, None, None
 
+    # Final answer-contract cleanup: no leading '=', no rubric marks, no
+    # derivation-shaped answers (reduce to the final result), no lone '$$'.
+    stem_txt = _strip_lone_display_delims(stem_txt)
+    sol_txt = _strip_lone_display_delims(sol_txt)
+    if isinstance(ans_txt, str):
+        ans_txt = _finalize_answer_text(_strip_lone_display_delims(ans_txt))
+    if _ans_map_in:
+        _ans_map_in = {k: _finalize_answer_segment(_strip_lone_display_delims(v)) for k, v in _ans_map_in.items()}
+        if _sparts:
+            _, _ap = split_parts(ans_txt) if isinstance(ans_txt, str) and ans_txt else ("", [])
+            _am = {l: re.sub(r"^\([a-z]\)\s*", "", s).strip() for l, s in _ap}
+            for l, _ in _sparts:
+                if l not in _ans_map_in and _am.get(l):
+                    _ans_map_in[l] = _finalize_answer_segment(_am[l])
     stem_txt = _convert_pipe_tables(stem_txt)
     if _sparts and _sparts[0][0] == "a" and len(_sparts) > 1:
         # Unlabeled first-part analysis/answer (e.g. leading "\begin{cases} a ...")
         # would strand all text on sq1; prepend "(a)" so the builder distributes.
         _lbl2 = _sparts[1][0]
-        if re.search(r"(?m)^\(" + _lbl2 + r"\)\s", sol_txt or "") and not re.match(r"\s*\(a\)\s", sol_txt or ""):
+        if (
+            re.search(r"(?m)^\(" + _lbl2 + r"\)\s", sol_txt or "")
+            and not re.search(r"(?m)^\(a\)\s", sol_txt or "")
+        ):
             sol_txt = "(a) " + sol_txt.lstrip()
-        if isinstance(ans_txt, str) and re.search(r"(?m)^\(" + _lbl2 + r"\)\s", ans_txt or "") and not re.match(r"\s*\(a\)\s", ans_txt or ""):
+        if (
+            isinstance(ans_txt, str)
+            and re.search(r"(?m)^\(" + _lbl2 + r"\)\s", ans_txt or "")
+            and not re.search(r"(?m)^\(a\)\s", ans_txt or "")
+        ):
             ans_txt = "(a) " + ans_txt.lstrip()
     if isinstance(ans_txt, str):
         ans_txt = _convert_pipe_tables(ans_txt)
@@ -2593,6 +2995,10 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
         m["figure_not_required"] = exc_meta
     if crop_meta:
         m["figure_crop"] = crop_meta
+    if qid in ALLOW_DUP_OPTIONS:
+        m["allow_dup_options"] = True
+    if qid in ALLOW_UNSPLIT_SUBPARTS:
+        m["allow_unsplit_subparts"] = True
     if ov:
         m["answer_override"] = ov.get("source", "")
     m["flags"] = [fl for fl in (m.get("flags") or []) if fl not in ("HAS_FIGURE", "SPECIAL_SYMBOL_CHECK", "MISSING_ANSWER")]

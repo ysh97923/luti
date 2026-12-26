@@ -171,6 +171,8 @@ def _scan_pt_blocks(blocks, qid: str, loc: str, out: dict):
             if ct == "image":
                 continue
             t = c.get("latex", "") if ct == "latexFormula" else c.get("text", "")
+            if ct == "span" and "$$" in t:
+                out["literal_empty_dollar"].append((qid, loc, t[:70]))
             if ct == "span" and "em" in (c.get("marks") or []) and "$" in t:
                 out["em_dollar"].append((qid, loc, t[:70]))
             if ct == "latexFormula" and "|" in t and not re.search(
@@ -218,7 +220,7 @@ def audit_items(
     sc_cnt = 0
     mc_cnt = 0
 
-    # 14-dimension deep QA buckets (battle-tested from 2B_TR full audit)
+    # 20-dimension deep QA buckets (battle-tested from 2B_TR + 6_TR_CN full audits)
     deep = {
         "opt_placeholder": [],
         "opt_empty_no_img": [],
@@ -232,6 +234,12 @@ def audit_items(
         "leaked_headers": [],
         "pipe_table_plus_vec": [],
         "flattened_stem_leaf": [],
+        "literal_empty_dollar": [],
+        "leading_equals_ans": [],
+        "mark_or_rubric_ans": [],
+        "unsplit_subparts": [],
+        "swallowed_subpart_ana": [],
+        "olepreview_imgs": [],
     }
 
     cue_re = re.compile(
@@ -321,6 +329,38 @@ def audit_items(
                 collect_images(il.get("analysis", []), ana_imgs)
                 if "skipped" in ans.lower() and not al_txt.strip() and not ana_imgs:
                     deep["skip_no_sol"].append((qid, il.get("sort")))
+                # Short-answer & sub-question contract checks (6_TR_CN lessons)
+                if not meta.get("allow_unsplit_subparts"):
+                    if (
+                        (re.search(r"(?:^|\n)\s*\(a\)\s+", st_txt) and re.search(r"(?:^|\n)\s*\(b\)\s+", st_txt))
+                        or (re.search(r"(?:^|\n)\s*\(i\)\s+", st_txt) and re.search(r"(?:^|\n)\s*\(ii\)\s+", st_txt))
+                    ):
+                        deep["unsplit_subparts"].append((qid, il.get("sort"), st_txt.replace("\n", " ")[:60]))
+                if (
+                    len(il_list) == 1
+                    and re.search(r"(?:^|\n)\s*\([bc]\)\s+", al_txt)
+                    and not re.search(r"\([bc]\)", st_txt)
+                    and not re.search(r"\([bc]\)", top_txt)
+                ):
+                    deep["swallowed_subpart_ana"].append((qid, il.get("sort"), al_txt.replace("\n", " ")[:60]))
+                if ans:
+                    first_ans_tok = ""
+                    for _b in (il.get("answer") or []):
+                        if not isinstance(_b, dict):
+                            continue
+                        for _c in (_b.get("children") or []):
+                            if _c.get("_type") == "span" and (_c.get("text") or "").strip():
+                                first_ans_tok = _c["text"].strip()
+                                break
+                            if _c.get("_type") == "latexFormula" and (_c.get("latex") or "").strip():
+                                first_ans_tok = _c["latex"].strip()
+                                break
+                        if first_ans_tok:
+                            break
+                    if first_ans_tok.startswith("=") or re.match(r"^\\begin\{aligned\}\s*=", first_ans_tok):
+                        deep["leading_equals_ans"].append((qid, il.get("sort"), first_ans_tok[:50]))
+                    if re.search(r"(?:評分標準|評分準則|情況\s*[12]\s*(?:附有|未附有)|\b[1-9][AM]\b\s*(?:必須顯示理由|任何一項|給全部正確|給利用))", ans):
+                        deep["mark_or_rubric_ans"].append((qid, il.get("sort"), ans[:60]))
 
         ltx_nodes = []
         _collect_latex_nodes(x.get("content", []), ltx_nodes)
@@ -334,6 +374,10 @@ def audit_items(
         collect_images(il_list, item_imgs)
         ref_urls.extend(item_imgs)
         for u in item_imgs:
+            bn_u = os.path.basename(u).lower()
+            if "olepreview" in bn_u or ".wmf." in bn_u:
+                if not meta.get("allow_olepreview_diagram"):
+                    deep["olepreview_imgs"].append((qid, os.path.basename(u)))
             if u.startswith("/"):
                 lp = os.path.join(ROOT, u.lstrip("/").replace("/", os.sep))
                 if not os.path.exists(lp):
@@ -402,21 +446,27 @@ def audit_items(
     if repeated_figs:
         print(f"  [WARN] repeated_figs(>=4x, inspect for icons/cross-page crops)={len(repeated_figs)} {repeated_figs[:8]}")
     print(f"  cue_no_fig={len(cue_no_fig)} {cue_no_fig[:10]}")
-    # Print deep 14-dimension QA lines
+    # Print deep 20-dimension QA lines
     print(
         f"  deep_qa: opt_placeholder={len(deep['opt_placeholder'])}, opt_empty={len(deep['opt_empty_no_img'])}, "
         f"sol_skipped={len(deep['sol_skipped'])}, skip_no_sol={len(deep['skip_no_sol'])}, "
         f"pua={len(deep['pua_chars'])}, broken_$={len(deep['broken_dollar_math'])}, "
         f"em_$={len(deep['em_dollar'])}, pipe_latex={len(deep['pipe_in_latex'])}, "
-        f"hdr_leaks={len(deep['leaked_headers'])}, flat_stem_leaf={len(deep['flattened_stem_leaf'])}"
+        f"hdr_leaks={len(deep['leaked_headers'])}, flat_stem_leaf={len(deep['flattened_stem_leaf'])}, "
+        f"empty_$$={len(deep['literal_empty_dollar'])}, lead_eq_ans={len(deep['leading_equals_ans'])}, "
+        f"rubric_ans={len(deep['mark_or_rubric_ans'])}, unsplit_sub={len(deep['unsplit_subparts'])}, "
+        f"swallow_sub={len(deep['swallowed_subpart_ana'])}"
     )
     for k in (
         "opt_placeholder", "opt_empty_no_img", "sol_skipped", "skip_no_sol",
         "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
-        "leaked_headers", "flattened_stem_leaf",
+        "leaked_headers", "flattened_stem_leaf", "literal_empty_dollar",
+        "leading_equals_ans", "mark_or_rubric_ans", "unsplit_subparts", "swallowed_subpart_ana",
     ):
         if deep[k]:
             print(f"    -> {k}: {deep[k][:5]}")
+    if deep["olepreview_imgs"]:
+        print(f"  [WARN] olepreview_imgs(check if formula screenshot)={len(deep['olepreview_imgs'])} {deep['olepreview_imgs'][:5]}")
     if deep["opt_same_text"]:
         print(f"  [WARN] opt_same_text={len(deep['opt_same_text'])} {deep['opt_same_text'][:5]}")
     if deep["pipe_table_plus_vec"]:
@@ -433,7 +483,8 @@ def audit_items(
         for k in (
             "opt_placeholder", "opt_empty_no_img", "sol_skipped", "skip_no_sol",
             "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
-            "leaked_headers", "flattened_stem_leaf",
+            "leaked_headers", "flattened_stem_leaf", "literal_empty_dollar",
+            "leading_equals_ans", "mark_or_rubric_ans", "unsplit_subparts", "swallowed_subpart_ana",
         )
     )
     strict_fail = strict_deep and bool(deep["opt_same_text"] or deep["pipe_table_plus_vec"])

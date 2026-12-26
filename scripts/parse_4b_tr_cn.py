@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import parse_1a_tr as base
-from weixue_builder import ChapterBuilder, register_book_manifest
+from weixue_builder import ChapterBuilder, register_book_manifest, split_parts
 
 BOOK_ID = "4B_TR_CN"
 BOOK_NAME = "培生 高中數學與生活【教师资源 中文版】 4B"
@@ -508,11 +508,86 @@ def strip_mark_tokens(ans: str) -> str:
         return ""
     lines = []
     for ln in ans.splitlines():
-        ln = re.sub(r"\s+\d+[AM](?:\s*\+\s*\d+[AM])*\s*$", "", ln).strip()
+        if re.match(r"^\s*(?:評分標準|評分準則|情況\s*[12]\s*(?:附有|未附有))", ln):
+            break
+        ln = re.sub(
+            r"\s*\b[1-9][AM](?:\s*[+,]\s*[1-9][AM])*\s*(?:必須顯示理由|或等價|任何一項\*?|給全部正確|給兩[項者](?:皆)?正確|全對|給分|可接受|給正確[^\n]*|給利用[^\n]*)?\]*$",
+            "",
+            ln,
+        ).strip()
+        # Only strip trailing `(3 marks)` / `(5 分)` or trailing `(5)` when preceded by non-empty text (never strip standalone fill-in `(4)`!)
         ln = re.sub(r"\s*\(\s*\d+\s*(?:marks?|分)\s*\)\s*$", "", ln, flags=re.I).strip()
+        if re.search(r"[\u4e00-\u9fff。！？.?!$]\s*\(\s*\d{1,2}\s*\)\s*$", ln):
+            ln = re.sub(r"\s*\(\s*\d{1,2}\s*\)\s*$", "", ln).strip()
         if ln:
             lines.append(ln)
     return "\n".join(lines).strip()
+
+
+# Visually verified replacements for all 22 remaining olepreview fallback images (from ole_remaining_22.png):
+# 21 are completely blank white OLE boxes; 1 is a real equation (`Add_Rev_4B09_Sol_c__olepreview_rId320.png`).
+OLE_IMG_TO_LATEX = {
+    "Add_Rev_4B09_Sol_c__olepreview_rId320.png": r"$$\begin{aligned} V_{1}=k\sqrt{w_{1}} \qquad \ldots\ldots(1) \\ V_{2}=k\sqrt{w_{2}} \qquad \ldots\ldots(2) \end{aligned}$$",
+    "Add_Rev_4B06_Sol_c__olepreview_rId289.png": "",
+    "Add_Rev_4B09_Sol_c__olepreview_rId322.png": "",
+    "Add_Rev_4B09_Sol_c__olepreview_rId587.png": "",
+    "HKDSE_MIA3E_4B_Final_Exam_PaperI_C_Marking (2025)__olepreview_rId41.png": "",
+    "HKDSE_MIA3E_4B_Final_Exam_PaperI_C_Marking (2026)__olepreview_rId49.png": "",
+    "HKDSE_MIA3E_4B_Final_Exam_PaperI_C_Marking__olepreview_rId41.png": "",
+    "HKDSE_MIA_3E_BasicWS_4B07_03c__olepreview_rId91.png": "",
+    "HKDSE_MIA_3E_BasicWS_4B10_Sol_c__olepreview_rId185.png": "",
+    "HKDSE_MIA_3E_QBW_4B06_Qs_SOL_CHI__olepreview_rId327.png": "",
+    "HKDSE_MIA_3E_QBW_4B06_SOL_CHI__olepreview_rId151.png": "",
+    "HKDSE_MIA_3E_QBW_4B07_Qs_SOL_CHI__olepreview_rId4584.png": "",
+    "HKDSE_MIA_3E_QBW_4B07_Qs_SOL_CHI__olepreview_rId4587.png": "",
+    "HKDSE_MIA_3E_QBW_4B07_Qs_SOL_CHI__olepreview_rId4590.png": "",
+    "HKDSE_MIA_3E_QBW_4B07_Qs_SOL_CHI__olepreview_rId4598.png": "",
+    "HKDSE_MIA_3E_QBW_4B07_SOL_CHI__olepreview_rId2739.png": "",
+    "HKDSE_MIA_3E_QBW_4B07_SOL_CHI__olepreview_rId2743.png": "",
+    "HKDSE_MIA_3E_QBW_4B07_SOL_CHI__olepreview_rId2747.png": "",
+    "HKDSE_MIA_3E_QBW_4B07_SOL_CHI__olepreview_rId2750.png": "",
+    "RemedialWS_24_Laws-of-Integral-Indices-I_TE_c__olepreview_rId18.png": "",
+    "RemedialWS_25_Laws-of-Integral-Indices-II_TE_c__olepreview_rId45.png": "",
+    "RemedialWS_25_Laws-of-Integral-Indices-II_c__olepreview_rId39.png": "",
+}
+
+
+_WMF_MAP_PATH = os.path.join(ROOT, "books", BOOK_ID, "wmf_to_latex.json")
+if os.path.exists(_WMF_MAP_PATH):
+    with open(_WMF_MAP_PATH, encoding="utf-8") as _wf:
+        OLE_IMG_TO_LATEX.update(json.load(_wf))
+
+
+def _replace_ole_imgs_in_blocks(blocks: list[dict]) -> list[dict]:
+    def _sub_img(m):
+        fn = m.group(1)
+        if fn in OLE_IMG_TO_LATEX:
+            return OLE_IMG_TO_LATEX[fn]
+        return m.group(0)
+
+    out = []
+    for blk in blocks:
+        if blk.get("type") == "p":
+            t = blk.get("text") or ""
+            if "[[IMG:" in t:
+                nt = IMG_TAG_RE.sub(_sub_img, t)
+                if nt != t:
+                    blk = {**blk, "text": nt}
+        elif blk.get("type") == "tbl":
+            rows = blk.get("rows") or []
+            if any("[[IMG:" in str(c) for r in rows for c in r):
+                new_rows = []
+                for r in rows:
+                    nr = []
+                    for c in r:
+                        cs = str(c or "")
+                        if "[[IMG:" in cs:
+                            cs = IMG_TAG_RE.sub(_sub_img, cs)
+                        nr.append(cs)
+                    new_rows.append(nr)
+                blk = {**blk, "rows": new_rows}
+        out.append(blk)
+    return out
 
 
 # ---------------------------------------------------------------- preprocessing
@@ -580,7 +655,10 @@ def _load_draft(key: str):
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        doc = json.load(f)
+    if isinstance(doc, dict) and doc.get("blocks"):
+        doc["blocks"] = _replace_ole_imgs_in_blocks(doc["blocks"])
+    return doc
 
 
 _SKIP_LINE_RES = [
@@ -748,6 +826,14 @@ def parse_numbered_map_cn(blocks: list[dict], word_start=False, stop_headers=())
             continue
         raw_nodrw = re.sub(r"^(?:\[\[DRAWING[^\]]*\]\]\s*)+", "", raw).strip()
         m_q = re_q.match(raw_nodrw)
+        if not m_q and not word_start:
+            m_lone_q = re.fullmatch(r"(\d{1,3})\.", raw_nodrw)
+            if m_lone_q:
+                qn_l = int(m_lone_q.group(1))
+                if (cur_qn is not None and qn_l == cur_qn + 1) or (cur_qn is None and qn_l == 1):
+                    cur_qn = qn_l
+                    out.setdefault(qn_l, [])
+                    continue
         if m_q:
             qn = int(m_q.group(1))
             if cur_qn is None or qn == cur_qn + 1 or (qn == 1 and cur_qn and cur_qn >= 3 and not word_start):
@@ -809,12 +895,214 @@ def split_subpart_segments(text: str):
 def _wrap_underline_ans(val: str) -> str:
     """Wrap raw LaTeX extracted from \\underline{...} in $...$ if it contains LaTeX syntax and no unescaped $."""
     v = (val or "").strip()
+    if not v:
+        return v
+    v = re.sub(r"^\s*=\s*", "", v).strip()
+    # Unwrap RemedialWS TE fill-in parentheses like `(4)` -> `4`, `(-2)` -> `-2`, `(0)` -> `0`
+    m_fill = re.fullmatch(r"\((-?\d+(?:\.\d+)?)\)", v)
+    if m_fill:
+        v = m_fill.group(1)
     if not v or "$" in v:
         return v
-    # Only wrap if it contains LaTeX commands/superscripts/subscripts and no Chinese prose
     if re.search(r"\\[A-Za-z]+|[\^_]", v) and not re.search(r"[\u4e00-\u9fff]", v):
         return f"${v}$"
     return v
+
+
+_ROMAN_ORDER = ["i", "ii", "iii", "iv", "v", "vi"]
+_MARK_TAIL_RX = re.compile(
+    r"\s*(?:\b[1-9][AM](?:\s*[+,]\s*[1-9][AM])*\s*(?:必須顯示理由|或等價|任何一項\*?|給全部正確|給兩[項者](?:皆)?正確|全對|給分|可接受|給正確[^\n]*|給利用[^\n]*)?\]*"
+    r"|[1-9]\$?\s*(?:必須顯示理由|或等價)"
+    r"|\(\d{1,2}\))\s*$"
+)
+_EXPLICIT_VERDICT_RX = re.compile(
+    r"^(?:\([a-zivx]+\)\s*)?(?:是|否|同意|不同意|正確|不正確|可能|不可能|會|不會|有|沒有|能|不能)(?:[。，,；;\s]|$)"
+)
+
+
+def _strip_trailing_mark_digit(s: str) -> str:
+    prev = None
+    while prev != s:
+        prev = s
+        s = _MARK_TAIL_RX.sub("", s).strip()
+        # Strip inline `1M`/`1A` mark tokens (e.g. `y=\frac{5}{2}x 1A 或 y = 2.5x`)
+        s = re.sub(r"\s+\b[1-9][AM](?:\s*[+,]\s*[1-9][AM])*\s*(?:任何一項\*?|給全部正確|給兩[項者](?:皆)?正確)?(?=\s|$|或)", " ", s)
+        # Strip trailing equation labels `......(1)` / `…… (1)` / `\ldots \ldots (2)`
+        s = re.sub(r"\s*&?\s*(?:\.{3,}|…{2,}|\\ldots(?:\s*\\ldots)*)\s*\(\d+\)\s*", "", s)
+        s = re.sub(r"(?<=\$)\s*[12]\$?\s*$", "", s)
+        s = re.sub(r"(?<=[。）\)])\s+[12]\s*$", "", s)
+        s = re.sub(r"((?:cm|mm|m|km)\$?)\s+[12]\s*$", r"\1", s)
+        s = re.sub(r"([a-zA-Z]\s*=\s*-?\d+(?:\.\d+)?)\s+[12]\s*$", r"\1", s)
+    return re.sub(r"[ ]{2,}", " ", s).strip()
+
+
+def _aligned_last_cand(s: str) -> str:
+    t = s.strip()
+    t = re.sub(r"^\$\$?\s*", "", t)
+    t = re.sub(r"\s*\$\$?$", "", t)
+    t = re.sub(r"\\begin\{(?:aligned|cases)\}", "", t)
+    t = re.sub(r"\\end\{(?:aligned|cases)\}", "", t)
+    t = re.sub(r"\\begin\{array\}\{[^}]*\}", "", t)
+    t = re.sub(r"\\end\{array\}", "", t)
+    subs = [x.strip() for x in t.split("\\\\") if x.strip()]
+    if not subs:
+        return ""
+    cand = subs[-1]
+    cand = re.sub(r"^\s*[=&]+\s*", "", cand)
+    cand = re.sub(r"\s*[1-9][AM](?:\s*[+,]\s*[1-9][AM])*\s*(?:[^\n]{0,16})?$", "", cand).strip()
+    cand = cand.rstrip("\\").strip()
+    if not cand:
+        return ""
+    m_cjk = re.search(r"[\u4e00-\u9fff]", cand)
+    if m_cjk and cand[:m_cjk.start()].strip():
+        math_part = cand[:m_cjk.start()].strip()
+        rest = _strip_trailing_mark_digit(cand[m_cjk.start():].strip())
+        return f"${math_part}$ {rest}".strip()
+    if cand.startswith("$") and cand.endswith("$") and len(cand) >= 2:
+        return cand
+    return f"${cand}$"
+
+
+def _segment_answer_4b_cn(seg_text: str) -> str:
+    """Conclusion-first short-answer extractor (Step D4.5 contract):
+    Drops grading rubrics, mark annotations, leading `=`, and multi-line working."""
+    if not seg_text or not seg_text.strip():
+        return ""
+    lines = [ln.strip() for ln in seg_text.splitlines() if ln.strip()]
+    # Drop trailing HKDSE grading rubric
+    cut = len(lines)
+    for i, ln in enumerate(lines):
+        if re.match(r"^(?:評分標準|評分準則|情況\s*[12]\s*(?:附有|未附有))", ln):
+            cut = i
+            break
+    if cut > 0:
+        lines = lines[:cut]
+    lines = [ln for ln in lines if not re.fullmatch(r"\(\d{1,2}\)|試卷完|~\s*全卷完\s*~|\[*1A[^\n]*\]*", ln)]
+    if not lines:
+        return ""
+    while len(lines) >= 2 and re.fullmatch(r"\[\[IMG:[^\]]+\]\]", lines[-1]):
+        if not re.search(r"(?:所求的圖像|如下|圖示)", lines[-2]):
+            lines.pop()
+        else:
+            break
+    lines = [_strip_trailing_mark_digit(strip_mark_tokens(ln)) for ln in lines]
+    lines = [ln for ln in lines if ln]
+    if not lines:
+        return ""
+
+    def _clean_final(s: str) -> str:
+        s = re.sub(r"^\s*\([a-z]\)\s*", "", s).strip()
+        # Handle marking-scheme lines like `1M + 1A 給 y=log_{\frac{1}{2}}x`
+        m_give = re.match(r"^(?:[|]\s*)?[1-9][AM](?:\s*\+\s*[1-9][AM])*\s*給\s*(.+)$", s)
+        if m_give:
+            s = m_give.group(1).strip()
+        s = re.sub(r"^\s*(?:答案(?:是|為|[：:︰])|∴|因此[，,]?|故[，,]?|所以[，,]?)\s*", "", s).strip()
+        s = re.sub(r"^\s*\$\s*=\s*", "$", s)
+        s = re.sub(r"^\s*=\s*", "", s)
+        if "\\begin{aligned}" in s or "\\\\" in s:
+            s = _aligned_last_cand(s) or s
+        # Collapse single-line multi-step `1M` derivation chains (`A 1M = B 1M = C` -> `C`)
+        if re.search(r"\b[1-9]M\b", s) and "=" in s:
+            tail_eq = s.split("=")[-1].strip()
+            tail_eq = re.sub(r"\s*[1-9][AM](?:\s*任何一項\*?)?\s*$", "", tail_eq).strip()
+            if tail_eq:
+                s = f"${tail_eq.strip('$')}$" if ("\\" in tail_eq or "^" in tail_eq or "_" in tail_eq) and "$" not in tail_eq else tail_eq
+        return _strip_trailing_mark_digit(strip_mark_tokens(s))
+
+    # Prefer underlined final value (unless a later ∴ conclusion follows it)
+    ul_idx = [i for i, ln in enumerate(lines) if "\\underline{" in ln]
+    if ul_idx:
+        li = ul_idx[-1]
+        later_concl = [ln for ln in lines[li + 1:] if re.match(r"^(?:∴|因此|所以|故)", ln)]
+        if later_concl:
+            return _clean_final(later_concl[-1])
+        u = extract_underlines(lines[li])
+        if u:
+            cand_u = _wrap_underline_ans(u[-1])
+            cand_u = _clean_final(cand_u)
+            if cand_u:
+                return cand_u
+        return _clean_final(lines[li])
+
+    if (
+        len(lines) >= 2
+        and _EXPLICIT_VERDICT_RX.match(lines[0])
+        and len(lines[0]) <= 80
+        and not any(re.match(r"^(?:∴|因此|所以)", ln) for ln in lines[1:])
+    ):
+        return _clean_final(lines[0])
+
+    # Search backwards for a conclusion line (`∴` / `因此`) before falling back to last line
+    for ln in reversed(lines):
+        if re.match(r"^(?:∴|因此|所以|故)", ln):
+            return _clean_final(ln)
+    return _clean_final(lines[-1])
+
+
+def _split_sequential_roman(seg: str):
+    """Split a sub-part body into sequential roman sub-sub-parts (i), (ii), (iii)...
+    Supports BOTH line-start AND inline `(i) ... (ii) ...`, ignoring references like `由 (i) 及 (ii)`."""
+    if not seg or "(i)" not in seg or "(ii)" not in seg:
+        return None
+    cand_rx = re.compile(r"(?:^|(?<=[\s；;，,。]))\((i{1,3}|iv|v|vi)\)(?=\s|[\u4e00-\u9fffA-Za-z0-9$(（])")
+    picked = []
+    expected_idx = 0
+    for m in cand_rx.finditer(seg):
+        tok = m.group(1)
+        if expected_idx >= len(_ROMAN_ORDER) or tok != _ROMAN_ORDER[expected_idx]:
+            continue
+        before = seg[max(0, m.start() - 6):m.start()]
+        if re.search(r"(?:根據|由|從|利用|在|見|於|把|代入|及|和|與|\([a-z]\))[ \t]*\Z", before):
+            continue
+        picked.append(m)
+        expected_idx += 1
+    if len(picked) < 2:
+        return None
+    pre = seg[:picked[0].start()].strip()
+    subs = []
+    for i, m in enumerate(picked):
+        end = picked[i + 1].start() if i + 1 < len(picked) else len(seg)
+        subs.append((m.group(1), seg[m.end():end].strip()))
+    return pre, subs
+
+
+def _flatten_roman_parts_4b_cn(text: str):
+    """Flatten nested (a)(i)/(ii) or top-level (i)/(ii) into sequential (a)/(b)/(c)... sub-questions."""
+    if not text:
+        return text, False, []
+    prefix, parts = split_parts(text)
+    if not parts:
+        # Also support top-level `(i) ... (ii) ...` without outer `(a)/(b)`
+        res = _split_sequential_roman(text)
+        if res is None:
+            return text, False, []
+        pre, subs = res
+        out = [f"({chr(ord('a') + i)}) {r_body}".rstrip() for i, (_, r_body) in enumerate(subs)]
+        orig_labels = [f"({r_lbl})" for r_lbl, _ in subs]
+        new = ((pre.rstrip() + "\n") if pre else "") + "\n".join(out)
+        return new.strip(), True, orig_labels
+    flat = []
+    orig_labels = []
+    changed = False
+    for _lbl, seg in parts:
+        seg_body = re.sub(r"^\s*\([a-z]\)[ \t]*", "", seg)
+        res = _split_sequential_roman(seg_body)
+        if res is not None:
+            pre, subs = res
+            changed = True
+            for idx_s, (r_lbl, r_body) in enumerate(subs):
+                if idx_s == 0 and pre:
+                    r_body = (pre + "\n" + r_body).strip() if r_body else pre
+                flat.append(r_body)
+                orig_labels.append(f"({_lbl}) ({r_lbl})")
+        else:
+            flat.append(seg_body.strip())
+            orig_labels.append(f"({_lbl})")
+    if not changed:
+        return text, False, []
+    out = [f"({chr(ord('a') + i)}) {seg}".rstrip() for i, seg in enumerate(flat)]
+    new = ((prefix.rstrip() + "\n") if prefix and prefix.strip() else "") + "\n".join(out)
+    return new.strip(), True, orig_labels
 
 
 def derive_from_solution_cn(text: str, is_mcq: bool):
@@ -855,19 +1143,16 @@ def derive_from_solution_cn(text: str, is_mcq: bool):
     if segs:
         parts = []
         for lbl, seg in segs:
-            u = extract_underlines(seg)
-            if u:
-                parts.append(f"({lbl}) {_wrap_underline_ans(u[-1])}")
+            r_res = _split_sequential_roman(seg)
+            if r_res is not None:
+                _, r_subs = r_res
+                r_parts = [f"({rl}) {_segment_answer_4b_cn(rb)}" for rl, rb in r_subs]
+                parts.append(f"({lbl}) " + " ".join(r_parts))
             else:
-                seg_lines = [ln.strip() for ln in seg.splitlines() if ln.strip()]
-                parts.append(f"({lbl}) {strip_mark_tokens(seg_lines[-1]) if seg_lines else ''}")
+                parts.append(f"({lbl}) {_segment_answer_4b_cn(seg)}")
         return "\n".join(parts), ana
-    u = extract_underlines(text)
-    if u:
-        return _wrap_underline_ans(u[-1]), ana
-    tail_lines = [ln.strip() for ln in ana.splitlines() if ln.strip()]
-    if tail_lines and not is_mcq:
-        return strip_mark_tokens(tail_lines[-1]), ana
+    if not is_mcq:
+        return _segment_answer_4b_cn(text), ana
     return "", ana
 
 
@@ -1058,12 +1343,13 @@ def parse_bews_question_blocks_cn(blocks: list[dict]):
     pre = _preprocess(blocks)
     items, cur, last_q = [], None, 0
     started = False
+    in_scaffold = False
     seen_key_points = False
     has_key_points = any("要點提示" in (b.get("text") or "") for b in pre if b.get("type") == "p")
     pending_instr = []
     for blk in pre:
         if blk["type"] == "tbl":
-            if cur is not None:
+            if cur is not None and not in_scaffold:
                 tbl_txt = "\n".join(" | ".join(c.replace("\n", " ").strip() for c in r) for r in blk.get("rows") or [])
                 if tbl_txt.strip(" |"):
                     cur["stem_lines"].append(tbl_txt)
@@ -1082,8 +1368,18 @@ def parse_bews_question_blocks_cn(blocks: list[dict]):
         m_q = Q_NUM_RE.match(raw_nodrw)
         if m_q:
             qn = int(m_q.group(1))
+            # Handle Ch9 Key-Points box having numbered notes `1. 若 y 隨 x 而正變...` `2. y = kx 的圖像...`
+            # followed by the real exercise restarting at `1.`!
+            if started and qn == 1 and last_q <= 3:
+                prev_blob = "\n".join(
+                    ln for it0 in (items + ([cur] if cur else [])) for ln in it0.get("stem_lines", [])
+                )
+                if any(k in prev_blob for k in ("變分常數", "例︰", "成正比", "成反比", "要點")):
+                    items, cur, last_q = [], None, 0
+                    started = False
             if not started or qn == last_q + 1:
                 started = True
+                in_scaffold = False
                 if cur and cur["stem_lines"]:
                     items.append(cur)
                 last_q = qn
@@ -1105,7 +1401,29 @@ def parse_bews_question_blocks_cn(blocks: list[dict]):
             continue
         if INSTR_CARRY_RE.search(raw_nodrw) and not SUBPART_LINE_RE.match(raw_nodrw):
             pending_instr.append(raw_nodrw)
+            in_scaffold = True
             continue
+        # Once student-work solution marker `解` appears, stop appending scaffold lines (like blank `(a)\n(b)`) to stem!
+        if SOL_MARKER_CN_RE.match(raw_nodrw) or re.fullmatch(r"(?:解|題解|Solution)(?:\s+(?:解|題解|Solution))+", raw_nodrw):
+            in_scaffold = True
+            continue
+        if in_scaffold:
+            # If a NEW unseen subpart `(b) ...`..`(f) ...` with real stem content appears after `(a)`'s `解` (e.g. bews_11_01), resume!
+            m_new_sp = re.match(r"^\(([b-f])\)\s+(\S.*)$", raw_nodrw)
+            if m_new_sp:
+                existing_stem = "\n".join(cur["stem_lines"])
+                if f"({m_new_sp.group(1)})" not in existing_stem and not re.match(r"^(?:∵|∴|解|把|設|由)", m_new_sp.group(2)):
+                    in_scaffold = False
+                else:
+                    continue
+            else:
+                continue
+        # Also detect repeated blank `(a)` student-work scaffold when `(a)` and `(b)` were already collected in stem
+        if re.match(r"^\(a\)(?:\s*$|[\s∵∴])", raw_nodrw):
+            existing_stem = "\n".join(cur["stem_lines"])
+            if "(a)" in existing_stem and "(b)" in existing_stem:
+                in_scaffold = True
+                continue
         if _is_scaffold_line_cn(raw):
             continue
         parts = re.split(r"(?=\t\([a-f]\))", raw)
@@ -1238,15 +1556,37 @@ def parse_lesson_items_cn(blocks: list[dict]):
                     mode = None
                     continue
                 continue
-            heads = []
-            for ci, kind in ((0, "ex"), (1, "try")):
-                cell0 = str(rows[0][ci]).split("\n")[0].strip()
-                m = EX_HEAD_CN_RE.match(cell0) if kind == "ex" else TRY_HEAD_CN_RE.match(cell0)
-                heads.append((kind, m.group(1) if m else None))
-            if all(num is None for _, num in heads):
-                if mode == "check":
+            # Multi-row 2-column table (e.g. LessonWS 10.6 has 例題 17/做一做 17 in row 0 AND 例題 18/做一做 18 in row 1)
+            row_heads_any = False
+            for row in rows:
+                heads = []
+                for ci, kind in ((0, "ex"), (1, "try")):
+                    if ci >= len(row):
+                        heads.append((kind, None))
+                        continue
+                    cell0 = str(row[ci]).split("\n")[0].strip()
+                    m = EX_HEAD_CN_RE.match(cell0) if kind == "ex" else TRY_HEAD_CN_RE.match(cell0)
+                    heads.append((kind, m.group(1) if m else None))
+                if any(num is not None for _, num in heads):
+                    row_heads_any = True
+                    flush_check_pending()
                     flush()
-                    tbl_lines = [" | ".join(c.replace("\n", " ").strip() for c in r) for r in rows]
+                    for ci, (kind, num) in enumerate(heads):
+                        if num is None:
+                            continue
+                        items.append({
+                            "kind": kind, "num": num, "occ": check_occ,
+                            "stem_lines": _lesson_cell_stem_cn(row[ci], kind),
+                            "opts": {}, "ans_lines": [], "sol_lines": [], "orig_qnum": 0,
+                        })
+            if row_heads_any:
+                mode = None
+                continue
+            if mode == "check":
+                tbl_lines = [" | ".join(c.replace("\n", " ").strip() for c in r) for r in rows]
+                if cur is not None:
+                    cur["stem_lines"].extend(tbl_lines)
+                else:
                     items.append({
                         "kind": "check", "num": "*", "occ": check_occ,
                         "stem_lines": list(check_pending) + tbl_lines, "opts": {},
@@ -1255,18 +1595,6 @@ def parse_lesson_items_cn(blocks: list[dict]):
                     check_pending = []
                     check_numbered = True
                     mode = None
-                continue
-            flush_check_pending()
-            flush()
-            for ci, (kind, num) in enumerate(heads):
-                if num is None:
-                    continue
-                items.append({
-                    "kind": kind, "num": num, "occ": check_occ,
-                    "stem_lines": _lesson_cell_stem_cn(rows[0][ci], kind),
-                    "opts": {}, "ans_lines": [], "sol_lines": [], "orig_qnum": 0,
-                })
-            mode = None
             continue
         raw = blk["text"].strip()
         if not raw:
@@ -1312,6 +1640,7 @@ def parse_lesson_items_cn(blocks: list[dict]):
                 if cur is None or qn == last_q + 1:
                     flush()
                     last_q = qn
+                    in_sol = False
                     _stem = (list(check_pending) if not check_numbered else []) + [m_q.group(2).strip()]
                     check_pending = []
                     check_numbered = True
@@ -1321,7 +1650,11 @@ def parse_lesson_items_cn(blocks: list[dict]):
                     }
                     continue
             if cur is not None:
-                cur["stem_lines"].append(raw)
+                if SOL_MARKER_CN_RE.match(raw_nodrw):
+                    in_sol = True
+                    continue
+                if not in_sol:
+                    cur["stem_lines"].append(raw)
             else:
                 check_pending.append(raw)
             continue
@@ -1329,6 +1662,9 @@ def parse_lesson_items_cn(blocks: list[dict]):
             if SOL_MARKER_CN_RE.match(raw_nodrw):
                 in_sol = True
                 continue
+            # If a subsequent subpart `(b) ...` appears after `(a)`'s `解` marker, resume collecting stem!
+            if in_sol and re.match(r"^\([b-f]\)\s+\S", raw_nodrw):
+                in_sol = False
             if not in_sol:
                 cur["stem_lines"].append(raw)
             continue
@@ -1385,33 +1721,28 @@ def parse_lesson_te_solutions_cn(blocks: list[dict]):
                             elif str(cell).strip() and not SOL_MARKER_CN_RE.match(str(cell).strip()):
                                 out.setdefault(key, []).append(_unwrap_drawing_text(str(cell).strip()))
                     continue
-            keys = []
-            for ci, kind in ((0, "ex"), (1, "try")):
-                if ci >= len(rows[0]):
-                    keys.append(None)
-                    continue
-                c0 = str(rows[0][ci]).split("\n")[0].strip()
-                m = EX_HEAD_CN_RE.match(c0) if kind == "ex" else TRY_HEAD_CN_RE.match(c0)
-                keys.append((kind, m.group(1)) if m else None)
-            if any(keys):
-                cur_pair = (keys[0], keys[1])
-                cur_key = None
-                data_rows = rows[1:]
-                for ci, key in enumerate(keys):
-                    if key and ci < len(rows[0]):
-                        sp = _cell_sol_part_cn(rows[0][ci])
-                        if sp:
-                            out.setdefault(key, []).append(sp)
-            else:
-                if cur_pair is None:
-                    continue
-                keys = list(cur_pair)
-                data_rows = rows
-            for row in data_rows:
-                for ci, key in enumerate(keys):
-                    if key and ci < len(row) and str(row[ci]).strip():
-                        sp = _cell_sol_part_cn(row[ci])
-                        out.setdefault(key, []).append(_unwrap_drawing_text(str(row[ci]).strip()) if not sp else sp)
+            for row in rows:
+                row_keys = []
+                for ci, kind in ((0, "ex"), (1, "try")):
+                    if ci >= len(row):
+                        row_keys.append(None)
+                        continue
+                    c0 = str(row[ci]).split("\n")[0].strip()
+                    m = EX_HEAD_CN_RE.match(c0) if kind == "ex" else TRY_HEAD_CN_RE.match(c0)
+                    row_keys.append((kind, m.group(1)) if m else None)
+                if any(row_keys):
+                    cur_pair = (row_keys[0], row_keys[1])
+                    cur_key = None
+                    for ci, key in enumerate(row_keys):
+                        if key and ci < len(row):
+                            sp = _cell_sol_part_cn(row[ci])
+                            if sp:
+                                out.setdefault(key, []).append(sp)
+                elif cur_pair is not None:
+                    for ci, key in enumerate(cur_pair):
+                        if key and ci < len(row) and str(row[ci]).strip():
+                            sp = _cell_sol_part_cn(row[ci])
+                            out.setdefault(key, []).append(_unwrap_drawing_text(str(row[ci]).strip()) if not sp else sp)
             continue
         raw = blk["text"].strip()
         raw_nodrw = re.sub(r"^(?:\[\[DRAWING[^\]]*\]\]\s*)+", "", raw).strip()
@@ -1495,12 +1826,15 @@ def parse_lesson_ans_cn(blocks: list[dict]):
                     ans[(sheet, "ex", int(tok))] = val
             elif kind_key == "try":
                 exp = []
-                for mm in re.finditer(r"(?:^|\n|\t)(\d+(?:\.\d+)?)\.?(?=\t|\s)", text):
-                    tok = mm.group(1)
+                # Require either decimal `4.2` OR trailing dot `5.` so bare answer integers like `(a)\t2` never corrupt `exp`!
+                for mm in re.finditer(r"(?:^|\n|\t)(\d+\.\d+|\d+\.)(?=\t|\s)", text):
+                    tok = mm.group(1).rstrip(".")
                     if tok not in exp:
                         exp.append(tok)
                 def tok_re(tok):
-                    return re.compile(r"(?:^|\n|\t)" + re.escape(tok) + r"\.?(?=\t|\s)")
+                    if "." in tok:
+                        return re.compile(r"(?:^|\n|\t)" + re.escape(tok) + r"\.?(?=\t|\s)")
+                    return re.compile(r"(?:^|\n|\t)" + re.escape(tok) + r"\.(?=\t|\s)")
                 for tok, val in expected_token_map(text, exp, tok_re).items():
                     ans[(sheet, "try", tok)] = val
     return ans
@@ -1899,8 +2233,8 @@ VERIFIED_TEXT_ONLY_IDS = {
     "final_exam_final_exam_04_22", "final_exam_final_exam_05_04",
     "final_exam_final_exam_05_14", "final_exam_final_exam_06_05",
     "final_exam_final_exam_06_13", "final_exam_final_exam_06_22",
-    "bews_bews_17_04", "bews_bews_31_06", "bews_bews_31_08",
-    "bews_bews_37_05", "bews_bews_38_02",
+    "bews_bews_13_07", "bews_bews_17_04", "bews_bews_31_06", "bews_bews_31_08",
+    "bews_bews_35_01", "bews_bews_35_05", "bews_bews_37_05", "bews_bews_38_02",
     "lesson_ws_lesson_ws_03_08", "lesson_ws_lesson_ws_08_01",
     "lesson_ws_lesson_ws_10_08", "lesson_ws_lesson_ws_18_02",
     "remedial_remedial_27_01",
@@ -1928,6 +2262,9 @@ def _sanitize_latex_str(lx: str) -> str:
             r"^{\1\2}",
             lx,
         )
+    # Strip stray bare `&` alignment tabs outside aligned/cases/array environments (prevents KaTeX EOF error)
+    if "&" in lx and not re.search(r"\\begin\{(?:aligned|cases|array|matrix|pmatrix|bmatrix)\}", lx):
+        lx = re.sub(r"(?<!\\)&", "", lx)
     # Strip stray `]]` left over from nested drawing/check tags
     lx = re.sub(r"\]\]\s*(?=\\end\{|$)", "", lx)
     # Only trim excess trailing `}` when brace depth is genuinely negative (preserves `\underline{\begin{cases}...\end{cases}}`)
@@ -1993,14 +2330,16 @@ def main():
                     ext.setdefault(kk, vv)
         return ext
 
-    # Load visually verified 3x vector figures (stem + options) and TE remedial answer patches
+    # Load visually verified 3x vector figures (stem + options), TE remedial answer patches, and AI-reviewed answer overrides
     vec_dir = os.path.join(WS_DIR, "vec_verified")
     vec_map_path = os.path.join(vec_dir, "verified_vec_map.json")
     opt_map_path = os.path.join(vec_dir, "verified_opt_map.json")
     rem_patch_path = os.path.join(ROOT, "books", BOOK_ID, "remedial_answer_patches.json")
+    ans_ov_path = os.path.join(ROOT, "books", BOOK_ID, "answer_overrides.json")
     verified_vec_map = json.load(open(vec_map_path, encoding="utf-8")) if os.path.exists(vec_map_path) else {}
     verified_opt_map = json.load(open(opt_map_path, encoding="utf-8")) if os.path.exists(opt_map_path) else {}
     remedial_ans_patches = json.load(open(rem_patch_path, encoding="utf-8")) if os.path.exists(rem_patch_path) else {}
+    answer_overrides = json.load(open(ans_ov_path, encoding="utf-8")) if os.path.exists(ans_ov_path) else {}
 
     all_items, chapter_tree, chapter_datasets = [], [], []
     parse_errors = []
@@ -2403,6 +2742,17 @@ def main():
                     opt_dump = [f"{k}. {clean_text_4b_cn(opts[k])[0]}" for k in sorted(opts.keys())]
                     stem_txt = (stem_txt + "\n" + "\n".join(opt_dump)).strip()
 
+                if qtype == "short_answer" and cand_id in answer_overrides:
+                    ov_val = answer_overrides[cand_id]
+                    if isinstance(ov_val, dict):
+                        if "answer" in ov_val:
+                            ans_txt = ov_val["answer"]
+                        if "stem" in ov_val:
+                            stem_txt = ov_val["stem"]
+                        if "analysis" in ov_val:
+                            sol_txt = ov_val["analysis"]
+                    elif isinstance(ov_val, str):
+                        ans_txt = ov_val
                 if qtype == "short_answer" and not ans_txt:
                     if cand_id in remedial_ans_patches:
                         ans_txt = remedial_ans_patches[cand_id]
@@ -2411,6 +2761,37 @@ def main():
                     else:
                         flags.append("NO_SOURCE_ANSWER")
                         stats["empty_ans"] += 1
+                # Single-part marking scheme where publisher labeled 2 solution steps `(a)` / `(b)`
+                if cand_id == "caq_caq_23_04":
+                    ans_txt = "$x = 42^\\circ、138^\\circ、222^\\circ$ 或 $318^\\circ$"
+                    sol_txt = re.sub(r"^\(a\)\s*", "步驟 1：", sol_txt, flags=re.M)
+                    sol_txt = re.sub(r"^\(b\)\s*", "步驟 2：", sol_txt, flags=re.M)
+                # Flatten nested (a)(i)/(ii) or top-level (i)/(ii) sub-questions into 1-to-1 item_list[] entries
+                # (preserving original `(a) (i)` / `(a) (ii)` labels on the built sub-question text).
+                _nested_display = []
+                if qtype == "short_answer":
+                    _flat_stem, _stem_flat_changed, _stem_orig_labels = _flatten_roman_parts_4b_cn(stem_txt)
+                    if _stem_flat_changed:
+                        _, _flat_sparts = split_parts(_flat_stem)
+                        _flat_ans, _ans_flat_changed, _ = _flatten_roman_parts_4b_cn(ans_txt)
+                        _flat_sol, _sol_flat_changed, _ = _flatten_roman_parts_4b_cn(sol_txt)
+                        _, _ap_chk = split_parts(_flat_ans) if _ans_flat_changed else ("", [])
+                        _, _sp_chk = split_parts(_flat_sol) if _sol_flat_changed else ("", [])
+                        # If ans didn't flatten cleanly but sol DID flatten cleanly, re-derive per-part answers from _flat_sol!
+                        if len(_ap_chk) != len(_flat_sparts) and len(_sp_chk) == len(_flat_sparts):
+                            _re_ans = []
+                            for _l, _seg_s in _sp_chk:
+                                _b = re.sub(r"^\s*\([a-z]\)\s*", "", _seg_s).strip()
+                                _a = _segment_answer_4b_cn(_b)
+                                _re_ans.append(f"({_l}) {_a}".rstrip())
+                            _flat_ans = "\n".join(_re_ans)
+                            _, _ap_chk = split_parts(_flat_ans)
+                        if len(_ap_chk) == len(_flat_sparts):
+                            stem_txt = _flat_stem
+                            ans_txt = _flat_ans
+                            if len(_sp_chk) == len(_flat_sparts):
+                                sol_txt = _flat_sol
+                            _nested_display = list(_stem_orig_labels)
                 if not figs and cand_id in verified_vec_map:
                     vinfo = verified_vec_map[cand_id]
                     vsrc = os.path.join(vec_dir, vinfo["file"])
@@ -2455,6 +2836,16 @@ def main():
                     analysis_figure=sol_figs if sol_figs else None,
                 )
                 it = cb.items[-1]
+                # Relabel flattened nested roman sub-questions back to original `(a) (i)` / `(a) (ii)` display labels
+                if _nested_display and len(_nested_display) == len(it["exercise"].get("item_list", [])):
+                    for _sq, _orig_lbl in zip(it["exercise"]["item_list"], _nested_display):
+                        _sq["plain_text"] = re.sub(r"^\([a-z]\)\s*", f"{_orig_lbl} ", _sq.get("plain_text") or "")
+                        _sq["search_text"] = _sq["plain_text"]
+                        for _b in (_sq.get("text") or []):
+                            _ch = _b.get("children") or []
+                            if _ch and _ch[0].get("_type") == "span":
+                                _ch[0]["text"] = re.sub(r"^\([a-z]\)\s*", f"{_orig_lbl} ", _ch[0].get("text") or "")
+                                break
                 _sanitize_pt_node(it.get("content"))
                 _sanitize_pt_node(it.get("exercise"))
                 if cand_id == "final_exam_final_exam_04_04":

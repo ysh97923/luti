@@ -63,6 +63,20 @@ Automatically handles:
   - Write logical CSS display width (`width` and `styles.width`, scaled ~1.35× from `<wp:extent>`, clamped to width `84px–440px` and height `≤ 250px`; for 3x vector crops, `natural_width / 2.25..2.6`) via `weixue_builder.py` so Retina-crisp assets render at natural reading size both in `review-app` and online!
   - Always sync any post-parse edit via `sync_book_outputs(ws_dir, raw_full)` from `scripts/weixue_builder.py` so `full_book_items.json`, `full_book_mcp_import.json` (`list` key), and ALL per-module `items.json` + `mcp_import.json` never drift out of sync!
 
+### Step D4.5: 题型与答案契约 + AI 语义复核铁律（禁止纯靠规则盲信！）
+> **高频踩坑警示**：以下 4 类契约突破在教师版 `.docx`（尤其是 `Marking` / `TE` / `Sol`-only / 多栏补底工作纸）中**高频出现**，任何新会话都必须严格执行「规则初提 + AI 语义复核 + 自动化门禁」闭环：
+1. **多小题拆题契约（`unsplit_subparts = 0` & `swallowed_subpart_ana = 0`）**：
+   - 凡题干包含 `(a)/(b)/(c)` 或嵌套 `(i)/(ii)/(iii)`（包括同行内联写法 `(i) 對稱軸；(ii) 頂點的坐標；`）的简答题，**必须 1-to-1 拆分为独立的 `exercise.item_list[]` 小问**（公共背景放顶层 `content`，每小问只放自身题干、自身参考答案、自身解析），严禁把多道小题捆在一个 `item_list` 里导致只取到最后一条结论。
+   - **教师版交错工作纸（如 `RemedialWS` 补底工作纸）**：`(a) 题干 + 红字解答` 后紧跟 `(b) 题干 + 红字解答`，极易把 `(b)/(c)` 甚至下一题（如缺失 `2.` 编号的题）整段吞进 `(a)` 的 `analysis`、同时把最后一小问答案误填成第 1 题答案！必须按小节核对每份工作纸的**真实题数与小问数**（对照 3x PDF 原页），确保无漏题、无吞并、无 `$$` 空公式残片。
+2. **简答题「参考答案 vs 题目解析」分离契约（`leading_equals_ans = 0` & `rubric_ans = 0`）**：
+   - **「题目解析 (`analysis`)」** 保留完整推导过程；**「参考答案 (`answer`)」** 只能放**该小问干净、完整、不带前导 `=` 的最终结果/结论**。
+   - 严禁把推导步骤（`\begin{aligned} =... \\ =... \end{aligned}`）、前提假设句（`設...`、`把 x=0 代入...`、`∵...`、`在 △... 中`）、HKDSE 评分标准（`評分標準：情況 1/2 未附有正確理由...`）、或评分栏残余数字/说明（`1A 必須顯示理由`、`(5)`、`。 1`）写入参考答案。
+3. **强制 AI 语义复核门禁（规则提取 + 模型复核，严禁纯靠规则！）**：
+   - 正则/启发式规则最多正确提取 ~90% 的衍生答案，在**多值设问**（`求 a 及 b`、`求中位數、四分位數間距及方差`、`分別求醫生和護士人數`、`問總體和樣本分別是甚麼`）、**多句结论**、**带页码/评分栏干扰**或**表格选项题**上必然高频漏答或误截！
+   - 因此，凡属于**无独立纯答案页、需从 `Marking` / `TE` / `Sol` 推导参考答案的模块**（以及所有被标记 `DERIVED_ANSWER_FROM_SOLUTION` 的题目），**必须导出 `(qid, sq_idx, stem, answer, analysis)` 清单并由 AI 模型逐条语义阅读核对**，确认参考答案真正完整回答了该小问的每一个设问点，将所有修正持久化写入 `books/<book_id>/answer_overrides.json`！
+4. **MathType OLE 公式截图清零门禁（`olepreview_imgs` 审查）**：
+   - 扫描全书所有 `olepreview` / `.wmf.png` 图片引用并拼画廊对照 3x 原页目视：凡属旧版 MathType 解码回退产生的**公式截图**（导致原行留空、底部多出模糊公式图），必须全部替换为原位行内 LaTeX（仅保留经目视确认的真实统计图/几何图并标注 `_meta.allow_olepreview_diagram = True`）。
+
 ### Step D5: Full-Coverage Visual QA (Stem + Option + Solution Figures), Deduplication & Alpha-Safe HD Repair
 1. **Recover & Visually Verify ALL Stem Vector Drawings (`w:drawing` / `v:group`, NO Sampling!)**:
    - Many Word questions (geometry, symmetry, coordinate planes, histograms, charts) contain **NO bitmap image** in the `.docx` archive—only Word vector drawing objects. **Never leave `VECTOR_DRAWING_CHECK` questions image-less!**

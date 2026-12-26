@@ -71,6 +71,17 @@ def replace_images(nodes, uploaded):
     return cnt
 
 
+def strip_local_answer_provenance(mcp_list):
+    """Keep review provenance local; the online item schema rejects this field."""
+    removed = 0
+    for item in mcp_list:
+        for part in item.get("exercise", {}).get("item_list", []):
+            if "answer_provenance" in part:
+                part.pop("answer_provenance")
+                removed += 1
+    return removed
+
+
 def ensure_catalog(book_data: dict, subject_id: int, cv_name: str, qnum_group_id: int, qnum_parent_id: int, max_qnum: int, allow_create: bool):
     cv_list = call_tool("weixue-question-catalog-线上", "chapter_version_list", {"subject_id": subject_id}).get("data", [])
     cv = next((x for x in cv_list if x["name"] == cv_name), None)
@@ -373,6 +384,9 @@ def main():
     uploaded = upload_all_images(args.book, mcp_data["list"], os.path.join(sync_dir, "uploaded_images.json"))
 
     mcp_online = copy.deepcopy(mcp_data)
+    removed_provenance = strip_local_answer_provenance(mcp_online["list"])
+    if removed_provenance:
+        print(f"[Payload] Kept {removed_provenance} answer_provenance records local (not accepted by online schema)")
     for ui, mcp in zip(book_data["items"], mcp_online["list"]):
         m = ui["_meta"]
         ch_id = online_ids["chapter_map"][f"{m['chapter_name']}::{m['section_name']}"]

@@ -1,0 +1,3403 @@
+{
+  "book_id": "5A_TR_CN",
+  "book_name": "培生 高中數學與生活【教师资源 中文版】 5A",
+  "category": "教师资源 中文版",
+  "series": "培生 高中數學與生活【教师资源 中文版】",
+  "subject_id": 9,
+  "subject_name": "必修数学",
+  "base_dir": "docs/培生 高中數學與生活【教师资源 中文版】/培生 高中數學與生活【教师资源 中文版】5A",
+  "meta": {
+    "module_order": [
+      "cross_mcq",
+      "adv_mcq",
+      "remedial",
+      "add_rev",
+      "worksheets",
+      "lesson_ws",
+      "cont_kit",
+      "term_exam",
+      "qb"
+    ],
+    "module_titles": {
+      "cross_mcq": "01 基礎 MCQ 特訓班",
+      "adv_mcq": "02 進階 MCQ 特訓班",
+      "remedial": "03 補底工作紙",
+      "add_rev": "04 額外重温練習",
+      "worksheets": "05 鞏固及強化工作紙",
+      "lesson_ws": "06 課堂工作紙",
+      "cont_kit": "07 持續評核試卷套",
+      "term_exam": "08 期中及期末考試卷",
+      "qb": "09 題目庫"
+    }
+  },
+  "sources": [
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A01_Cross-topic_Answers_Chi",
+      "label": "HKDSE_MIA3E_5A01_Cross-topic_Answers_Chi",
+      "role": "answer",
+      "md5": "2b494b47ab8f84a91f230cd60c65e7ef",
+      "chapter": 1,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A01_Cross-topic_Answers_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A01_Cross-topic_Questions_Chi",
+      "label": "HKDSE_MIA3E_5A01_Cross-topic_Questions_Chi",
+      "role": "question",
+      "md5": "4255887ef5c9e08f9ef0ce3661d2c277",
+      "chapter": 1,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A01_Cross-topic_Questions_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A01_Cross-topic_Solutions_Chi",
+      "label": "HKDSE_MIA3E_5A01_Cross-topic_Solutions_Chi",
+      "role": "solution",
+      "md5": "cef0e20e660c3821f6235b55f9ccd20e",
+      "chapter": 1,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A01_Cross-topic_Solutions_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A02_Cross-topic_Answers_Chi",
+      "label": "HKDSE_MIA3E_5A02_Cross-topic_Answers_Chi",
+      "role": "answer",
+      "md5": "118a956076d01e60d7ec68072248dd6b",
+      "chapter": 2,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A02_Cross-topic_Answers_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A02_Cross-topic_Questions_Chi",
+      "label": "HKDSE_MIA3E_5A02_Cross-topic_Questions_Chi",
+      "role": "question",
+      "md5": "e81799a120f775f8f6b18b0c97fba109",
+      "chapter": 2,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A02_Cross-topic_Questions_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A02_Cross-topic_Solutions_Chi",
+      "label": "HKDSE_MIA3E_5A02_Cross-topic_Solutions_Chi",
+      "role": "solution",
+      "md5": "dd06e9cdf719d43eed7a6bea340f0929",
+      "chapter": 2,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A02_Cross-topic_Solutions_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A03_Cross-topic_Answers_Chi",
+      "label": "HKDSE_MIA3E_5A03_Cross-topic_Answers_Chi",
+      "role": "answer",
+      "md5": "6d22a2407aae7e3bed51e0f89ab8c62a",
+      "chapter": 3,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A03_Cross-topic_Answers_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A03_Cross-topic_Questions_Chi",
+      "label": "HKDSE_MIA3E_5A03_Cross-topic_Questions_Chi",
+      "role": "question",
+      "md5": "f4d19452d9bb96fe5c326636cb6a478c",
+      "chapter": 3,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A03_Cross-topic_Questions_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A03_Cross-topic_Solutions_Chi",
+      "label": "HKDSE_MIA3E_5A03_Cross-topic_Solutions_Chi",
+      "role": "solution",
+      "md5": "de13080e82882ef2b3648dfc23e8af9c",
+      "chapter": 3,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A03_Cross-topic_Solutions_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A04_Cross-topic_Answers_Chi",
+      "label": "HKDSE_MIA3E_5A04_Cross-topic_Answers_Chi",
+      "role": "answer",
+      "md5": "afaf239a69e92b8e3e2ce18c3c4704f1",
+      "chapter": 4,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A04_Cross-topic_Answers_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A04_Cross-topic_Questions_Chi",
+      "label": "HKDSE_MIA3E_5A04_Cross-topic_Questions_Chi",
+      "role": "question",
+      "md5": "227a516a05e4e6da64159fc6ab1705af",
+      "chapter": 4,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A04_Cross-topic_Questions_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A04_Cross-topic_Solutions_Chi",
+      "label": "HKDSE_MIA3E_5A04_Cross-topic_Solutions_Chi",
+      "role": "solution",
+      "md5": "fb9f8c144c9239e4de918cfd320cbf31",
+      "chapter": 4,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A04_Cross-topic_Solutions_Chi.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Ans_C",
+      "label": "HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Ans_C",
+      "role": "answer",
+      "md5": "d8e7f506ab3ec675a40f1a9c7cd966ba",
+      "chapter": 5,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Ans_C.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Qs_C",
+      "label": "HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Qs_C",
+      "role": "question",
+      "md5": "0c9d01a0ffd3f1df98987dfe3bc3ee86",
+      "chapter": 5,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Qs_C.docx"
+    },
+    {
+      "module": "cross_mcq",
+      "key": "cross_mcq_HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Sol_C",
+      "label": "HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Sol_C",
+      "role": "solution",
+      "md5": "de7251a72729f0f1cb530100af4d0085",
+      "chapter": 5,
+      "sub_dir": "10-DSE 資源基础MCQ 特訓班",
+      "path": "10-DSE 資源基础MCQ 特訓班/HKDSE_MIA3E_5A05_06_CrossTopic_MCQ_Sol_C.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A01_Advanced_Answers_Chi",
+      "label": "HKDSE_MIA3E_5A01_Advanced_Answers_Chi",
+      "role": "answer",
+      "md5": "73b94115ebf34a0a73fada97a60b9eae",
+      "chapter": 1,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A01_Advanced_Answers_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A01_Advanced_Questions_Chi",
+      "label": "HKDSE_MIA3E_5A01_Advanced_Questions_Chi",
+      "role": "question",
+      "md5": "99d7676da1c862dc9d90f1ac377bc1ec",
+      "chapter": 1,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A01_Advanced_Questions_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A01_Advanced_Solutions_Chi",
+      "label": "HKDSE_MIA3E_5A01_Advanced_Solutions_Chi",
+      "role": "solution",
+      "md5": "409e174ab5cdbb9f4bbf1b4a2bed7b36",
+      "chapter": 1,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A01_Advanced_Solutions_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A02_Advanced_Answers_Chi",
+      "label": "HKDSE_MIA3E_5A02_Advanced_Answers_Chi",
+      "role": "answer",
+      "md5": "91db8b67c1cc04bc53eb90c6d2136175",
+      "chapter": 2,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A02_Advanced_Answers_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A02_Advanced_Questions_Chi",
+      "label": "HKDSE_MIA3E_5A02_Advanced_Questions_Chi",
+      "role": "question",
+      "md5": "eb74bb42314e77f7ff2bafc0f863f204",
+      "chapter": 2,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A02_Advanced_Questions_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A02_Advanced_Solutions_Chi",
+      "label": "HKDSE_MIA3E_5A02_Advanced_Solutions_Chi",
+      "role": "solution",
+      "md5": "9ba392d6449c3d463db40844a8e240b0",
+      "chapter": 2,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A02_Advanced_Solutions_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A03_Advanced_Answers_Chi",
+      "label": "HKDSE_MIA3E_5A03_Advanced_Answers_Chi",
+      "role": "answer",
+      "md5": "9f11b336522fe54e773a6fa8e38ee4c7",
+      "chapter": 3,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A03_Advanced_Answers_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A03_Advanced_Questions_Chi",
+      "label": "HKDSE_MIA3E_5A03_Advanced_Questions_Chi",
+      "role": "question",
+      "md5": "52dd1cb337b4b430b3871daa940a8c81",
+      "chapter": 3,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A03_Advanced_Questions_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A03_Advanced_Solutions_Chi",
+      "label": "HKDSE_MIA3E_5A03_Advanced_Solutions_Chi",
+      "role": "solution",
+      "md5": "e399215983a377ad31575043e0c56d0b",
+      "chapter": 3,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A03_Advanced_Solutions_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A04_Advanced_Answers_Chi",
+      "label": "HKDSE_MIA3E_5A04_Advanced_Answers_Chi",
+      "role": "answer",
+      "md5": "46d2a1475b63c7ed71465eeefdf08ff1",
+      "chapter": 4,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A04_Advanced_Answers_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A04_Advanced_Questions_Chi",
+      "label": "HKDSE_MIA3E_5A04_Advanced_Questions_Chi",
+      "role": "question",
+      "md5": "d811e0c763640a3d12fd82ec23d3ed58",
+      "chapter": 4,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A04_Advanced_Questions_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A04_Advanced_Solutions_Chi",
+      "label": "HKDSE_MIA3E_5A04_Advanced_Solutions_Chi",
+      "role": "solution",
+      "md5": "1d512e28a9628268f867923d811fd22d",
+      "chapter": 4,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A04_Advanced_Solutions_Chi.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A05_06_Advanced_MCQ_Ans_C",
+      "label": "HKDSE_MIA3E_5A05_06_Advanced_MCQ_Ans_C",
+      "role": "answer",
+      "md5": "dffbe2ad5075aed55b2270401d3dbfaa",
+      "chapter": 5,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A05_06_Advanced_MCQ_Ans_C.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A05_06_Advanced_MCQ_Qs_C",
+      "label": "HKDSE_MIA3E_5A05_06_Advanced_MCQ_Qs_C",
+      "role": "question",
+      "md5": "42112ec7c794926b257fd32e35cd5a03",
+      "chapter": 5,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A05_06_Advanced_MCQ_Qs_C.docx"
+    },
+    {
+      "module": "adv_mcq",
+      "key": "adv_mcq_HKDSE_MIA3E_5A05_06_Advanced_MCQ_Sol_C",
+      "label": "HKDSE_MIA3E_5A05_06_Advanced_MCQ_Sol_C",
+      "role": "solution",
+      "md5": "165746f01acef6ba87c84b9a4af25622",
+      "chapter": 5,
+      "sub_dir": "12-DSE 資源-進階 MCQ 特訓班",
+      "path": "12-DSE 資源-進階 MCQ 特訓班/HKDSE_MIA3E_5A05_06_Advanced_MCQ_Sol_C.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_166_Terminology-of-Circles_TE_c",
+      "label": "KS4_166_Terminology-of-Circles_TE_c",
+      "role": "solution",
+      "md5": "e8d0c94db5333cbf1cf46fc2464040ce",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_166_Terminology-of-Circles_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_167_Basic-Properties-of-Circles-I_TE_c",
+      "label": "KS4_167_Basic-Properties-of-Circles-I_TE_c",
+      "role": "solution",
+      "md5": "76f35fd88ee34e1cdad0de14a16cba7a",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_167_Basic-Properties-of-Circles-I_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_168_Basic-Properties-of-Circles-II_TE_c",
+      "label": "KS4_168_Basic-Properties-of-Circles-II_TE_c",
+      "role": "solution",
+      "md5": "5dd25ce8f62e5aef306ad18a4e4acfce",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_168_Basic-Properties-of-Circles-II_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_169_Basic-Properties-of-Circles-III_TE_c",
+      "label": "KS4_169_Basic-Properties-of-Circles-III_TE_c",
+      "role": "solution",
+      "md5": "4e990a01ada6c4b82bee79f778c45255",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_169_Basic-Properties-of-Circles-III_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_170_Basic-Properties-of-Circles-IV_TE_c",
+      "label": "KS4_170_Basic-Properties-of-Circles-IV_TE_c",
+      "role": "solution",
+      "md5": "c8790c58f5991335d42c7ada50738d68",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_170_Basic-Properties-of-Circles-IV_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_171_Basic-Properties-of-Circles-V_TE_c",
+      "label": "KS4_171_Basic-Properties-of-Circles-V_TE_c",
+      "role": "solution",
+      "md5": "3d4cfa201014a310723192d7e7a4eef6",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_171_Basic-Properties-of-Circles-V_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_172_Basic-Properties-of-Circles-VI_TE_c",
+      "label": "KS4_172_Basic-Properties-of-Circles-VI_TE_c",
+      "role": "solution",
+      "md5": "4c033bded440030772296ed626976e02",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_172_Basic-Properties-of-Circles-VI_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_173_Test-for-Concyclic-Points_TE_c",
+      "label": "KS4_173_Test-for-Concyclic-Points_TE_c",
+      "role": "solution",
+      "md5": "cf0f2cfe9cf241f8e793bb0384d11f81",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_173_Test-for-Concyclic-Points_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_52_Congruent-Triangles-I_TE_c",
+      "label": "RemedialWS_52_Congruent-Triangles-I_TE_c",
+      "role": "solution",
+      "md5": "03d215af14bd86550cec0f93402c8123",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_52_Congruent-Triangles-I_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_53_Congruent-Triangles-II_TE_c",
+      "label": "RemedialWS_53_Congruent-Triangles-II_TE_c",
+      "role": "solution",
+      "md5": "e75b07742de9ab9197eefeb37ed83b8d",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_53_Congruent-Triangles-II_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_54_Isosceles-Triangles_TE_c",
+      "label": "RemedialWS_54_Isosceles-Triangles_TE_c",
+      "role": "solution",
+      "md5": "bceeae6c8408d552c6ff75d288461261",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_54_Isosceles-Triangles_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_55_Similar-Triangles-I_TE_c",
+      "label": "RemedialWS_55_Similar-Triangles-I_TE_c",
+      "role": "solution",
+      "md5": "4edb25b75e1a980828d575ef188a7b5d",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_55_Similar-Triangles-I_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_56_Similar-Triangles-II_TE_c",
+      "label": "RemedialWS_56_Similar-Triangles-II_TE_c",
+      "role": "solution",
+      "md5": "00774ffe9f057f701106ec294fcdce0d",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_56_Similar-Triangles-II_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_69_Angles-related-to-Lines-I_TE_c",
+      "label": "RemedialWS_69_Angles-related-to-Lines-I_TE_c",
+      "role": "solution",
+      "md5": "6aa18b16cfa57b86b1811362567e6180",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_69_Angles-related-to-Lines-I_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_70_Angles-related-to-Lines-II_TE_c",
+      "label": "RemedialWS_70_Angles-related-to-Lines-II_TE_c",
+      "role": "solution",
+      "md5": "ab6d93e3a7a6bddffd38fbdc115cd5c5",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_70_Angles-related-to-Lines-II_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_71_Angles-related-to-Lines-III_TE_c",
+      "label": "RemedialWS_71_Angles-related-to-Lines-III_TE_c",
+      "role": "solution",
+      "md5": "0cbd0c424c549dc1f2c7493a9ddc2c6c",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_71_Angles-related-to-Lines-III_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_72_Angles-related-to-Triangles-I_TE_c",
+      "label": "RemedialWS_72_Angles-related-to-Triangles-I_TE_c",
+      "role": "solution",
+      "md5": "b3657056bd65cea171e8ee88715890e9",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_72_Angles-related-to-Triangles-I_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_73_Angles-related-to-Triangles-II_TE_c",
+      "label": "RemedialWS_73_Angles-related-to-Triangles-II_TE_c",
+      "role": "solution",
+      "md5": "01570f0589ac436c45ae8c17bea75300",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_73_Angles-related-to-Triangles-II_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_75_Converse-of-Pyth-Theorem_TE_c",
+      "label": "RemedialWS_75_Converse-of-Pyth-Theorem_TE_c",
+      "role": "solution",
+      "md5": "e4f091404caedad7ab9bd18eadacd2ef",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_75_Converse-of-Pyth-Theorem_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_174_Tangents-to-Circles-I_TE_c",
+      "label": "KS4_174_Tangents-to-Circles-I_TE_c",
+      "role": "solution",
+      "md5": "f3565b5d1e2a4e58121312fa8dab1ed4",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A02 圓的切線",
+      "path": "21-練習資源-補底工作紙/5A02 圓的切線/KS4_174_Tangents-to-Circles-I_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_175_Tangents-to-Circles-II_TE_c",
+      "label": "KS4_175_Tangents-to-Circles-II_TE_c",
+      "role": "solution",
+      "md5": "e92933eb576b645c63b1ede4b4a9ec6d",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A02 圓的切線",
+      "path": "21-練習資源-補底工作紙/5A02 圓的切線/KS4_175_Tangents-to-Circles-II_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_176_Tangents-to-Circles-III_TE_c",
+      "label": "KS4_176_Tangents-to-Circles-III_TE_c",
+      "role": "solution",
+      "md5": "846217a4f77f4c4bbe1a3990ebfa1d40",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A02 圓的切線",
+      "path": "21-練習資源-補底工作紙/5A02 圓的切線/KS4_176_Tangents-to-Circles-III_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_78_Centres-of-Triangles-I-NF_TE_c",
+      "label": "RemedialWS_78_Centres-of-Triangles-I-NF_TE_c",
+      "role": "solution",
+      "md5": "0aa39f46e904e372f1267c74cb7ebc1f",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A02 圓的切線",
+      "path": "21-練習資源-補底工作紙/5A02 圓的切線/RemedialWS_78_Centres-of-Triangles-I-NF_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_131_Solving-Compound-Linear-Inequalities-in-One-Unknown_TE_c",
+      "label": "KS4_131_Solving-Compound-Linear-Inequalities-in-One-Unknown_TE_c",
+      "role": "solution",
+      "md5": "db27625ecd4710702a4a310a8effb53a",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A03 不等式",
+      "path": "21-練習資源-補底工作紙/5A03 不等式/KS4_131_Solving-Compound-Linear-Inequalities-in-One-Unknown_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_132_Solving-Quadratic-Inequalities-in-One-Unknown-by-the-Graphical-Method_TE_c",
+      "label": "KS4_132_Solving-Quadratic-Inequalities-in-One-Unknown-by-the-Graphical-Method_TE_c",
+      "role": "solution",
+      "md5": "8168087966334af2660961e729590ae9",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A03 不等式",
+      "path": "21-練習資源-補底工作紙/5A03 不等式/KS4_132_Solving-Quadratic-Inequalities-in-One-Unknown-by-the-Graphical-Method_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_133_Solving-Quadratic-Inequalities-in-One-Unknown-by-the-Algebraic-Method_TE_c",
+      "label": "KS4_133_Solving-Quadratic-Inequalities-in-One-Unknown-by-the-Algebraic-Method_TE_c",
+      "role": "solution",
+      "md5": "e21b8eabed15ca30a123b97aa949dd96",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A03 不等式",
+      "path": "21-練習資源-補底工作紙/5A03 不等式/KS4_133_Solving-Quadratic-Inequalities-in-One-Unknown-by-the-Algebraic-Method_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_134_Solving-a-Linear-Inequality-in-Two-Unknowns-Graphically_TE_c",
+      "label": "KS4_134_Solving-a-Linear-Inequality-in-Two-Unknowns-Graphically_TE_c",
+      "role": "solution",
+      "md5": "88dce77b723d0512af67cb69112520cc",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A04 線性規書",
+      "path": "21-練習資源-補底工作紙/5A04 線性規書/KS4_134_Solving-a-Linear-Inequality-in-Two-Unknowns-Graphically_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_135_Solving-Systems-of-Linear-Inequalities-in-Two-Unknowns-Graphically_TE_c",
+      "label": "KS4_135_Solving-Systems-of-Linear-Inequalities-in-Two-Unknowns-Graphically_TE_c",
+      "role": "solution",
+      "md5": "5b91024bbe031fff99927827d60b399f",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A04 線性規書",
+      "path": "21-練習資源-補底工作紙/5A04 線性規書/KS4_135_Solving-Systems-of-Linear-Inequalities-in-Two-Unknowns-Graphically_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_136_Linear-Programming_TE_c",
+      "label": "KS4_136_Linear-Programming_TE_c",
+      "role": "solution",
+      "md5": "27ede5307c2b9bfce257f51cbd93c44f",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A04 線性規書",
+      "path": "21-練習資源-補底工作紙/5A04 線性規書/KS4_136_Linear-Programming_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_157_Applications-of-Trigonometry-IV_TE_c",
+      "label": "KS4_157_Applications-of-Trigonometry-IV_TE_c",
+      "role": "solution",
+      "md5": "92c8dd613457440e7528bb69a13813fc",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_157_Applications-of-Trigonometry-IV_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_158_Applications-of-Trigonometry-V_TE_c",
+      "label": "KS4_158_Applications-of-Trigonometry-V_TE_c",
+      "role": "solution",
+      "md5": "bdd8a168ccb9025fd92bac152a03619a",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_158_Applications-of-Trigonometry-V_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_159_Applications-of-Trigonometry-VI_TE_c",
+      "label": "KS4_159_Applications-of-Trigonometry-VI_TE_c",
+      "role": "solution",
+      "md5": "55ba7eaed8bc096fd1f3a774d50016b3",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_159_Applications-of-Trigonometry-VI_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_160_Applications-of-Trigonometry-VII_TE_c",
+      "label": "KS4_160_Applications-of-Trigonometry-VII_TE_c",
+      "role": "solution",
+      "md5": "507987bde07e7139903606a935f3b1e1",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_160_Applications-of-Trigonometry-VII_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_162_Basic-Terminologies-in-3-dimensional-Problems-I_TE_c",
+      "label": "KS4_162_Basic-Terminologies-in-3-dimensional-Problems-I_TE_c",
+      "role": "solution",
+      "md5": "4b4a3667925e4dac4f0d9a162a4ad7cb",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_162_Basic-Terminologies-in-3-dimensional-Problems-I_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_163_Basic-Terminologies-in-3-dimensional-Problems-II_TE_c",
+      "label": "KS4_163_Basic-Terminologies-in-3-dimensional-Problems-II_TE_c",
+      "role": "solution",
+      "md5": "239f9918bf0b973715dcf1e2a561624e",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_163_Basic-Terminologies-in-3-dimensional-Problems-II_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_164_Basic-Terminologies-in-3-dimensional-Problems-III_TE_c",
+      "label": "KS4_164_Basic-Terminologies-in-3-dimensional-Problems-III_TE_c",
+      "role": "solution",
+      "md5": "2dd8fbe519f3e496f25251c9e79671f7",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_164_Basic-Terminologies-in-3-dimensional-Problems-III_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_165_Trigonometric-Problems-in-Three-Dimensions_TE_c",
+      "label": "KS4_165_Trigonometric-Problems-in-Three-Dimensions_TE_c",
+      "role": "solution",
+      "md5": "045a5c05641e6c093cc8908adaa65de8",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_165_Trigonometric-Problems-in-Three-Dimensions_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_87_Applications-of-Trigonometry-II_TE_c",
+      "label": "RemedialWS_87_Applications-of-Trigonometry-II_TE_c",
+      "role": "solution",
+      "md5": "22eba068b411bd81db02e145394d7ac4",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/RemedialWS_87_Applications-of-Trigonometry-II_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_88_Applications-of-Trigonometry-III_TE_c",
+      "label": "RemedialWS_88_Applications-of-Trigonometry-III_TE_c",
+      "role": "solution",
+      "md5": "9d088b58d4a736dc8665cadfc13433ac",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/RemedialWS_88_Applications-of-Trigonometry-III_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_161_More-Trigonometric-Problems-in-Two-Dimensions_TE_c",
+      "label": "KS4_161_More-Trigonometric-Problems-in-Two-Dimensions_TE_c",
+      "role": "solution",
+      "md5": "4ee424b414be9aaf073860d7addb94e9",
+      "chapter": null,
+      "sub_dir": "21-練習資源-補底工作紙/5A05 三角學的應用二維空間",
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_161_More-Trigonometric-Problems-in-Two-Dimensions_TE_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A01_Ans_c",
+      "label": "Add_Rev_5A01_Ans_c",
+      "role": "answer",
+      "md5": "e4439d6b42c66219488e4064efc4d44c",
+      "chapter": 1,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A01_Ans_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A01_c",
+      "label": "Add_Rev_5A01_c",
+      "role": "question",
+      "md5": "b43eabec495f2dcf4f7e1a5cca600827",
+      "chapter": 1,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A01_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A01_Sol_c",
+      "label": "Add_Rev_5A01_Sol_c",
+      "role": "solution",
+      "md5": "5df4e58c554b72b86791e7677913bca3",
+      "chapter": 1,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A01_Sol_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A02_Ans_c",
+      "label": "Add_Rev_5A02_Ans_c",
+      "role": "answer",
+      "md5": "8ecc7729bd5ccaffdaa9b24efbc2a41d",
+      "chapter": 2,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A02_Ans_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A02_c",
+      "label": "Add_Rev_5A02_c",
+      "role": "question",
+      "md5": "62e5f1d3c6f19cd3a70ebcb029bdd936",
+      "chapter": 2,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A02_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A02_Sol_c",
+      "label": "Add_Rev_5A02_Sol_c",
+      "role": "solution",
+      "md5": "6c31c9aa545ac79b86cc6396a1b941bc",
+      "chapter": 2,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A02_Sol_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A03_Ans_c",
+      "label": "Add_Rev_5A03_Ans_c",
+      "role": "answer",
+      "md5": "5b4379f88afdac46ad9a5770614e778e",
+      "chapter": 3,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A03_Ans_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A03_c",
+      "label": "Add_Rev_5A03_c",
+      "role": "question",
+      "md5": "c72171890ade913f936a5e8eb893b3a2",
+      "chapter": 3,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A03_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A03_Sol_c",
+      "label": "Add_Rev_5A03_Sol_c",
+      "role": "solution",
+      "md5": "6f664603dd1df61bbd5afddb63ea136d",
+      "chapter": 3,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A03_Sol_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A04_Ans_c",
+      "label": "Add_Rev_5A04_Ans_c",
+      "role": "answer",
+      "md5": "7f6f0920d3aa1ae22d46368a19d30dbe",
+      "chapter": 4,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A04_Ans_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A04_c",
+      "label": "Add_Rev_5A04_c",
+      "role": "question",
+      "md5": "662f2cbb6ed39cd8f45aaabca01b733f",
+      "chapter": 4,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A04_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A04_Sol_c",
+      "label": "Add_Rev_5A04_Sol_c",
+      "role": "solution",
+      "md5": "11cd71f16fc337ddd55e2eb025e803fc",
+      "chapter": 4,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A04_Sol_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A05_Ans_c",
+      "label": "Add_Rev_5A05_Ans_c",
+      "role": "answer",
+      "md5": "e015b8ae2052097b86b4088c4a24f2da",
+      "chapter": 5,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A05_Ans_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A05_c",
+      "label": "Add_Rev_5A05_c",
+      "role": "question",
+      "md5": "823ffeb99909e2939122158008ea6dc8",
+      "chapter": 5,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A05_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A05_Sol_c",
+      "label": "Add_Rev_5A05_Sol_c",
+      "role": "solution",
+      "md5": "3f74c11d428a2ab2505c144253d620ee",
+      "chapter": 5,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A05_Sol_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A06_Ans_c",
+      "label": "Add_Rev_5A06_Ans_c",
+      "role": "answer",
+      "md5": "41b8f3f2841d05a41abad9d15d728e7d",
+      "chapter": 6,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A06_Ans_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A06_c",
+      "label": "Add_Rev_5A06_c",
+      "role": "question",
+      "md5": "403ee04539d1a9a01cbc0ccdf1a9a8fb",
+      "chapter": 6,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A06_c.docx"
+    },
+    {
+      "module": "add_rev",
+      "key": "add_rev_Add_Rev_5A06_Sol_c",
+      "label": "Add_Rev_5A06_Sol_c",
+      "role": "solution",
+      "md5": "f4a4a8cb44407a2c7c427203bf9011a2",
+      "chapter": 6,
+      "sub_dir": "22-練習資源-額外重温練習",
+      "path": "22-練習資源-額外重温練習/Add_Rev_5A06_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A01_02c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A01_02c",
+      "role": "question",
+      "md5": "a5d6f97555eac06c2d0c8f3a9a589bbf",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi/HKDSE_MIA_3E_BasicWS_5A01_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A01_03c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A01_03c",
+      "role": "question",
+      "md5": "edbeb6bc145c33279debdf8603b2f62a",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi/HKDSE_MIA_3E_BasicWS_5A01_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A01_04c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A01_04c",
+      "role": "question",
+      "md5": "c676af14964ca333880f22f71755f9f1",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi/HKDSE_MIA_3E_BasicWS_5A01_04c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A01_05c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A01_05c",
+      "role": "question",
+      "md5": "e85ab655243ef21965f4db426c51a288",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi/HKDSE_MIA_3E_BasicWS_5A01_05c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A01_06c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A01_06c",
+      "role": "question",
+      "md5": "ced78330d484ec5cfc7629f582dce7b3",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi/HKDSE_MIA_3E_BasicWS_5A01_06c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A01_Ans_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A01_Ans_c",
+      "role": "answer",
+      "md5": "516af49bbe5d8400160ae2fd42604af0",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi/HKDSE_MIA_3E_BasicWS_5A01_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A01_Sol_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A01_Sol_c",
+      "role": "solution",
+      "md5": "2246f238a686ab30cdf5649691e89c5d",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A01_Chi/HKDSE_MIA_3E_BasicWS_5A01_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A02_01c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A02_01c",
+      "role": "question",
+      "md5": "ec242f21063b53648a2ef33610422c26",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi/HKDSE_MIA_3E_BasicWS_5A02_01c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A02_02c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A02_02c",
+      "role": "question",
+      "md5": "d5ce36e5366614ba130a65ea2d3fa235",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi/HKDSE_MIA_3E_BasicWS_5A02_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A02_03c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A02_03c",
+      "role": "question",
+      "md5": "5d05c20e64e72e87524c7f25cff6eda4",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi/HKDSE_MIA_3E_BasicWS_5A02_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A02_Ans_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A02_Ans_c",
+      "role": "answer",
+      "md5": "1064c0c28cafd5e3e5715b014a128619",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi/HKDSE_MIA_3E_BasicWS_5A02_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A02_Sol_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A02_Sol_c",
+      "role": "solution",
+      "md5": "490c33de1e54e72214844a9afb32377d",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A02_Chi/HKDSE_MIA_3E_BasicWS_5A02_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A03_01Ac",
+      "label": "HKDSE_MIA_3E_BasicWS_5A03_01Ac",
+      "role": "question",
+      "md5": "36bfcd90358f171c3bb4630c0509196b",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi/HKDSE_MIA_3E_BasicWS_5A03_01Ac.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A03_01BCc",
+      "label": "HKDSE_MIA_3E_BasicWS_5A03_01BCc",
+      "role": "question",
+      "md5": "ddac1346dcffcc85d5e2b7b008b7492b",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi/HKDSE_MIA_3E_BasicWS_5A03_01BCc.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A03_02c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A03_02c",
+      "role": "question",
+      "md5": "d9bb34c47af2c0ceb115fe8e2e765ced",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi/HKDSE_MIA_3E_BasicWS_5A03_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A03_03c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A03_03c",
+      "role": "question",
+      "md5": "b6b26b8eb1121f31438c1235c4c5e59c",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi/HKDSE_MIA_3E_BasicWS_5A03_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A03_04c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A03_04c",
+      "role": "question",
+      "md5": "117e5ce591d41af415ebd25b0768cb27",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi/HKDSE_MIA_3E_BasicWS_5A03_04c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A03_Ans_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A03_Ans_c",
+      "role": "answer",
+      "md5": "15eeea5cf9f845e776d9e9dfdcbe25fb",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi/HKDSE_MIA_3E_BasicWS_5A03_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A03_Sol_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A03_Sol_c",
+      "role": "solution",
+      "md5": "b165a77595c75962095d1f8f86b205f8",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A03_Chi/HKDSE_MIA_3E_BasicWS_5A03_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A04_01c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A04_01c",
+      "role": "question",
+      "md5": "4d41b76e86c4e179a28e31b91577e1d9",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi/HKDSE_MIA_3E_BasicWS_5A04_01c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A04_02c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A04_02c",
+      "role": "question",
+      "md5": "5c8e33dcea2d3a30382923c2064852f1",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi/HKDSE_MIA_3E_BasicWS_5A04_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A04_03c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A04_03c",
+      "role": "question",
+      "md5": "f22570cc70ed102592036058a18cb058",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi/HKDSE_MIA_3E_BasicWS_5A04_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A04_04c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A04_04c",
+      "role": "question",
+      "md5": "243be362c28f80fc0dd18c75cc8cff9d",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi/HKDSE_MIA_3E_BasicWS_5A04_04c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A04_Ans_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A04_Ans_c",
+      "role": "answer",
+      "md5": "9849717c2d4ad4c6a1de8b4a4e064fd0",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi/HKDSE_MIA_3E_BasicWS_5A04_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A04_Sol_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A04_Sol_c",
+      "role": "solution",
+      "md5": "81faafe304cdde81e7f1a3c24fbac091",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A04_Chi/HKDSE_MIA_3E_BasicWS_5A04_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A05_01Ac",
+      "label": "HKDSE_MIA_3E_BasicWS_5A05_01Ac",
+      "role": "question",
+      "md5": "f555cabdf4e103b8eb4f074c431e4234",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi/HKDSE_MIA_3E_BasicWS_5A05_01Ac.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A05_01Bc",
+      "label": "HKDSE_MIA_3E_BasicWS_5A05_01Bc",
+      "role": "question",
+      "md5": "31103079d85013ff12e8b5c76af4fc21",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi/HKDSE_MIA_3E_BasicWS_5A05_01Bc.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A05_02c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A05_02c",
+      "role": "question",
+      "md5": "6c266899c0cc5f41a4a53b162d0ebb51",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi/HKDSE_MIA_3E_BasicWS_5A05_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A05_03c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A05_03c",
+      "role": "question",
+      "md5": "971ae466234d831d497491f289893026",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi/HKDSE_MIA_3E_BasicWS_5A05_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A05_04Ac",
+      "label": "HKDSE_MIA_3E_BasicWS_5A05_04Ac",
+      "role": "question",
+      "md5": "4b1aad841089d015e5a75e843501362c",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi/HKDSE_MIA_3E_BasicWS_5A05_04Ac.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A05_04Bc",
+      "label": "HKDSE_MIA_3E_BasicWS_5A05_04Bc",
+      "role": "question",
+      "md5": "2dc34152d4dba424c1020cd6d483a480",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi/HKDSE_MIA_3E_BasicWS_5A05_04Bc.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A05_Ans_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A05_Ans_c",
+      "role": "answer",
+      "md5": "c90329d3e03bb2cfdb85cf5acaecbfe5",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi/HKDSE_MIA_3E_BasicWS_5A05_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A05_Sol_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A05_Sol_c",
+      "role": "solution",
+      "md5": "c91ad6979f6bcfc72cfd815a508bc704",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A05_Chi/HKDSE_MIA_3E_BasicWS_5A05_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A06_01c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A06_01c",
+      "role": "question",
+      "md5": "b5c5b77f63eb66a43d0b66ff680e98a5",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi/HKDSE_MIA_3E_BasicWS_5A06_01c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A06_02c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A06_02c",
+      "role": "question",
+      "md5": "b83c9187295ca87443f754fc99c69ccc",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi/HKDSE_MIA_3E_BasicWS_5A06_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A06_03c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A06_03c",
+      "role": "question",
+      "md5": "e461361db5e3d7b34d88b6b14b76dbd2",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi/HKDSE_MIA_3E_BasicWS_5A06_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A06_Ans_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A06_Ans_c",
+      "role": "answer",
+      "md5": "9762d9d63859bff00b1eb00d6a41f975",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi/HKDSE_MIA_3E_BasicWS_5A06_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_BasicWS_5A06_Sol_c",
+      "label": "HKDSE_MIA_3E_BasicWS_5A06_Sol_c",
+      "role": "solution",
+      "md5": "70d9d3ed233339a0f75358ef348d85d8",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_BasicWS_5A06_Chi/HKDSE_MIA_3E_BasicWS_5A06_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A01_02c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A01_02c",
+      "role": "question",
+      "md5": "a32012abd58cd828b287e7542ef2273a",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi/HKDSE_MIA_3E_EnhancedWS_5A01_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A01_03c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A01_03c",
+      "role": "question",
+      "md5": "f602ab98a48c51199c159d048bc970b2",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi/HKDSE_MIA_3E_EnhancedWS_5A01_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A01_04c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A01_04c",
+      "role": "question",
+      "md5": "a67abd6176c3a7f7ece4dbabcbf8b86e",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi/HKDSE_MIA_3E_EnhancedWS_5A01_04c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A01_05c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A01_05c",
+      "role": "question",
+      "md5": "0d9e08016e0bc866ecebe7d0bcfbcbb8",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi/HKDSE_MIA_3E_EnhancedWS_5A01_05c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A01_06c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A01_06c",
+      "role": "question",
+      "md5": "a22915a57f66885da424839b7258a2a1",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi/HKDSE_MIA_3E_EnhancedWS_5A01_06c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A01_Ans_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A01_Ans_c",
+      "role": "answer",
+      "md5": "321b903410d81498390a0a938d6e6438",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi/HKDSE_MIA_3E_EnhancedWS_5A01_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A01_Sol_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A01_Sol_c",
+      "role": "solution",
+      "md5": "442e5d3651b88b2d1a1212d300ca43fe",
+      "chapter": 1,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A01_Chi/HKDSE_MIA_3E_EnhancedWS_5A01_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A02_01c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A02_01c",
+      "role": "question",
+      "md5": "4c69b921bb34bf6b39379d7dfb003659",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi/HKDSE_MIA_3E_EnhancedWS_5A02_01c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A02_02c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A02_02c",
+      "role": "question",
+      "md5": "e06c7ba88c6d1c682669862cd1f6a48f",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi/HKDSE_MIA_3E_EnhancedWS_5A02_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A02_03c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A02_03c",
+      "role": "question",
+      "md5": "e32acb79d616b31a73c6c81aebbeaf21",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi/HKDSE_MIA_3E_EnhancedWS_5A02_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A02_Ans_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A02_Ans_c",
+      "role": "answer",
+      "md5": "626d5b98bf12c1030e38e110c44396a7",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi/HKDSE_MIA_3E_EnhancedWS_5A02_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A02_Sol_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A02_Sol_c",
+      "role": "solution",
+      "md5": "86b95ac7cc8287a5617d7f7b89bf9687",
+      "chapter": 2,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A02_Chi/HKDSE_MIA_3E_EnhancedWS_5A02_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A03_01Ac",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A03_01Ac",
+      "role": "question",
+      "md5": "f4cec7016ae3ba179480f5ae1f6fb89c",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi/HKDSE_MIA_3E_EnhancedWS_5A03_01Ac.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A03_01BCc",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A03_01BCc",
+      "role": "question",
+      "md5": "24a0293e014780275985914bf2bd7cb7",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi/HKDSE_MIA_3E_EnhancedWS_5A03_01BCc.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A03_02c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A03_02c",
+      "role": "question",
+      "md5": "41d9a8947ae5c5943a381c898f552274",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi/HKDSE_MIA_3E_EnhancedWS_5A03_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A03_03c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A03_03c",
+      "role": "question",
+      "md5": "4e138169b2c3100ccbf64bfe0d70da9d",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi/HKDSE_MIA_3E_EnhancedWS_5A03_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A03_04c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A03_04c",
+      "role": "question",
+      "md5": "cb3fae27da4a6aef52dd4fa2d8a7173c",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi/HKDSE_MIA_3E_EnhancedWS_5A03_04c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A03_Ans_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A03_Ans_c",
+      "role": "answer",
+      "md5": "8cfc229c431fdc46d068e1f97b51e895",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi/HKDSE_MIA_3E_EnhancedWS_5A03_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A03_Sol_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A03_Sol_c",
+      "role": "solution",
+      "md5": "44c0cc27a9c39e107a6b653a708fabe1",
+      "chapter": 3,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A03_Chi/HKDSE_MIA_3E_EnhancedWS_5A03_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A04_01c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A04_01c",
+      "role": "question",
+      "md5": "ad24d1f4827a384869c663a20b31dcf8",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi/HKDSE_MIA_3E_EnhancedWS_5A04_01c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A04_02c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A04_02c",
+      "role": "question",
+      "md5": "c1121decbc126b2cf4e9c2221a0b873e",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi/HKDSE_MIA_3E_EnhancedWS_5A04_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A04_03c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A04_03c",
+      "role": "question",
+      "md5": "ab7e51021c2e010441e73ff321eb0f2e",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi/HKDSE_MIA_3E_EnhancedWS_5A04_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A04_04c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A04_04c",
+      "role": "question",
+      "md5": "7645f0e50886c2e865524fd19c8d71d6",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi/HKDSE_MIA_3E_EnhancedWS_5A04_04c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A04_Ans_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A04_Ans_c",
+      "role": "answer",
+      "md5": "2ec4e70ff52925c612f526694f83efce",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi/HKDSE_MIA_3E_EnhancedWS_5A04_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A04_Sol_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A04_Sol_c",
+      "role": "solution",
+      "md5": "8e911cd2c4861f44afcc34d6015cc5e8",
+      "chapter": 4,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A04_Chi/HKDSE_MIA_3E_EnhancedWS_5A04_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A05_01Ac",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A05_01Ac",
+      "role": "question",
+      "md5": "3036988b79e09bcd767bfb9eb3cb2ba8",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi/HKDSE_MIA_3E_EnhancedWS_5A05_01Ac.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A05_01Bc",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A05_01Bc",
+      "role": "question",
+      "md5": "e981e8b05ad4c581b77e2497a4a31baf",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi/HKDSE_MIA_3E_EnhancedWS_5A05_01Bc.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A05_02c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A05_02c",
+      "role": "question",
+      "md5": "965720c9ad6d3e18044f0e72dece06dc",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi/HKDSE_MIA_3E_EnhancedWS_5A05_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A05_03c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A05_03c",
+      "role": "question",
+      "md5": "ea289570af5eb81c93e87e4fc1a363eb",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi/HKDSE_MIA_3E_EnhancedWS_5A05_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A05_04Ac",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A05_04Ac",
+      "role": "question",
+      "md5": "0ead90a01fab048a26da51a0b39230de",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi/HKDSE_MIA_3E_EnhancedWS_5A05_04Ac.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A05_04Bc",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A05_04Bc",
+      "role": "question",
+      "md5": "99e20c6510a8b5dc83b47e6a5d61be35",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi/HKDSE_MIA_3E_EnhancedWS_5A05_04Bc.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A05_Ans_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A05_Ans_c",
+      "role": "answer",
+      "md5": "8d580403326e45f9ff16f26c091d0fed",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi/HKDSE_MIA_3E_EnhancedWS_5A05_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A05_Sol_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A05_Sol_c",
+      "role": "solution",
+      "md5": "e7e06d3a969bc3a1694bcd52870adb9f",
+      "chapter": 5,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A05_Chi/HKDSE_MIA_3E_EnhancedWS_5A05_Sol_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A06_01c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A06_01c",
+      "role": "question",
+      "md5": "3bf43a2f9e6a3df8a4983e8d74132bf9",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi/HKDSE_MIA_3E_EnhancedWS_5A06_01c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A06_02c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A06_02c",
+      "role": "question",
+      "md5": "a69da9a2f960ec82a6a427f887347007",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi/HKDSE_MIA_3E_EnhancedWS_5A06_02c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A06_03c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A06_03c",
+      "role": "question",
+      "md5": "4af5d1737aec515b1155fdd919d0e80b",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi/HKDSE_MIA_3E_EnhancedWS_5A06_03c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A06_Ans_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A06_Ans_c",
+      "role": "answer",
+      "md5": "b29002bf08df98d7eaef0ec80cc05437",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi/HKDSE_MIA_3E_EnhancedWS_5A06_Ans_c.docx"
+    },
+    {
+      "module": "worksheets",
+      "key": "worksheets_HKDSE_MIA_3E_EnhancedWS_5A06_Sol_c",
+      "label": "HKDSE_MIA_3E_EnhancedWS_5A06_Sol_c",
+      "role": "solution",
+      "md5": "e1b46a1670592f84b848e9e359d1df5e",
+      "chapter": 6,
+      "sub_dir": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi",
+      "path": "23-練習資源-鞏固及強化工作紙/HKDSE_MIA_3E_EnhancedWS_5A06_Chi/HKDSE_MIA_3E_EnhancedWS_5A06_Sol_c.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A01_01&02c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A01_01&02c_TE",
+      "role": "solution",
+      "md5": "8eec97548fd3557bdfc476252301ac47",
+      "chapter": 1,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI/HKDSE_MIA3E_LessonWS_5A01_01&02c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A01_03c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A01_03c_TE",
+      "role": "solution",
+      "md5": "e0d8a5c4c2cf96c280c48e05478eb681",
+      "chapter": 1,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI/HKDSE_MIA3E_LessonWS_5A01_03c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A01_04c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A01_04c_TE",
+      "role": "solution",
+      "md5": "d690793ab16a647774e35e68b4729d3f",
+      "chapter": 1,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI/HKDSE_MIA3E_LessonWS_5A01_04c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A01_05c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A01_05c_TE",
+      "role": "solution",
+      "md5": "00c7a17f0cf56ef914c71f5f969ed5ca",
+      "chapter": 1,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI/HKDSE_MIA3E_LessonWS_5A01_05c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A01_06c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A01_06c_TE",
+      "role": "solution",
+      "md5": "7211b62d5834369f51fec58b9b22dac4",
+      "chapter": 1,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI/HKDSE_MIA3E_LessonWS_5A01_06c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A01_Ans_c",
+      "label": "HKDSE_MIA3E_LessonWS_5A01_Ans_c",
+      "role": "answer",
+      "md5": "9fe57d1d879d2c078f0ea80dae484ebc",
+      "chapter": 1,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_TE_CHI/HKDSE_MIA3E_LessonWS_5A01_Ans_c.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A02_01c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A02_01c_TE",
+      "role": "solution",
+      "md5": "deb4c795f09e3070a4f208e19afdbd4b",
+      "chapter": 2,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_TE_CHI/HKDSE_MIA3E_LessonWS_5A02_01c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A02_02c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A02_02c_TE",
+      "role": "solution",
+      "md5": "e73c0cdbe830de2bfd3513ff715b75f1",
+      "chapter": 2,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_TE_CHI/HKDSE_MIA3E_LessonWS_5A02_02c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A02_03c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A02_03c_TE",
+      "role": "solution",
+      "md5": "052f404e54e5407726d36dfafad90ed9",
+      "chapter": 2,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_TE_CHI/HKDSE_MIA3E_LessonWS_5A02_03c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A02_Ans_c",
+      "label": "HKDSE_MIA3E_LessonWS_5A02_Ans_c",
+      "role": "answer",
+      "md5": "950908be6482891cb16f4badcf652a34",
+      "chapter": 2,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_TE_CHI/HKDSE_MIA3E_LessonWS_5A02_Ans_c.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A03_01Ac_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A03_01Ac_TE",
+      "role": "solution",
+      "md5": "e49cff1ef84e28f2a9c20c213a3fbadb",
+      "chapter": 3,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI/HKDSE_MIA3E_LessonWS_5A03_01Ac_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A03_01BCc_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A03_01BCc_TE",
+      "role": "solution",
+      "md5": "01bff274dc63eb68cfc51253914b0a4e",
+      "chapter": 3,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI/HKDSE_MIA3E_LessonWS_5A03_01BCc_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A03_02c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A03_02c_TE",
+      "role": "solution",
+      "md5": "25ec431f73853f21dc95f1e14d9e0cd0",
+      "chapter": 3,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI/HKDSE_MIA3E_LessonWS_5A03_02c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A03_03c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A03_03c_TE",
+      "role": "solution",
+      "md5": "92ba67b9c27a640c0eae0ac3cd881e43",
+      "chapter": 3,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI/HKDSE_MIA3E_LessonWS_5A03_03c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A03_04c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A03_04c_TE",
+      "role": "solution",
+      "md5": "8b25cafef69578a3e193c495c042808e",
+      "chapter": 3,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI/HKDSE_MIA3E_LessonWS_5A03_04c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A03_Ans_c",
+      "label": "HKDSE_MIA3E_LessonWS_5A03_Ans_c",
+      "role": "answer",
+      "md5": "f3d3dbbd6f2d1ca3b9ecbdd8f29f3a69",
+      "chapter": 3,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_TE_CHI/HKDSE_MIA3E_LessonWS_5A03_Ans_c.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A04_01c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A04_01c_TE",
+      "role": "solution",
+      "md5": "68a8c69af671567b7e45358324d2bdf9",
+      "chapter": 4,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI/HKDSE_MIA3E_LessonWS_5A04_01c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A04_02c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A04_02c_TE",
+      "role": "solution",
+      "md5": "de7eba6326e5f28f059f2e4ebbafb593",
+      "chapter": 4,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI/HKDSE_MIA3E_LessonWS_5A04_02c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A04_03c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A04_03c_TE",
+      "role": "solution",
+      "md5": "405b4ec57988f38b9a091839e90fec7b",
+      "chapter": 4,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI/HKDSE_MIA3E_LessonWS_5A04_03c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A04_04c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A04_04c_TE",
+      "role": "solution",
+      "md5": "48da72633629b591dfc07d6918262f6f",
+      "chapter": 4,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI/HKDSE_MIA3E_LessonWS_5A04_04c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A04_Ans_c",
+      "label": "HKDSE_MIA3E_LessonWS_5A04_Ans_c",
+      "role": "answer",
+      "md5": "29e810d7ba06e2e2c677ac4453922022",
+      "chapter": 4,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_TE_CHI/HKDSE_MIA3E_LessonWS_5A04_Ans_c.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A05_01Ac_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A05_01Ac_TE",
+      "role": "solution",
+      "md5": "dbd36b010bdced652a32207318e63a3e",
+      "chapter": 5,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI/HKDSE_MIA3E_LessonWS_5A05_01Ac_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A05_01Bc_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A05_01Bc_TE",
+      "role": "solution",
+      "md5": "01857350b81e98e45903d9921b6daab5",
+      "chapter": 5,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI/HKDSE_MIA3E_LessonWS_5A05_01Bc_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A05_02c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A05_02c_TE",
+      "role": "solution",
+      "md5": "fe8d5280d7de0ffc14276073797e5537",
+      "chapter": 5,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI/HKDSE_MIA3E_LessonWS_5A05_02c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A05_03c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A05_03c_TE",
+      "role": "solution",
+      "md5": "4bba05faac3a84d1c34368fc3dd781e3",
+      "chapter": 5,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI/HKDSE_MIA3E_LessonWS_5A05_03c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A05_04Ac_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A05_04Ac_TE",
+      "role": "solution",
+      "md5": "97f6f3395f950592917bc9d5f10d27ee",
+      "chapter": 5,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI/HKDSE_MIA3E_LessonWS_5A05_04Ac_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A05_04Bc_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A05_04Bc_TE",
+      "role": "solution",
+      "md5": "b07c4a774c5d62dd660aad3c772f68d8",
+      "chapter": 5,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI/HKDSE_MIA3E_LessonWS_5A05_04Bc_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A05_Ans_c",
+      "label": "HKDSE_MIA3E_LessonWS_5A05_Ans_c",
+      "role": "answer",
+      "md5": "640bbf74016d6be0fc120e8258679639",
+      "chapter": 5,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_TE_CHI/HKDSE_MIA3E_LessonWS_5A05_Ans_c.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A06_01c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A06_01c_TE",
+      "role": "solution",
+      "md5": "3883c1b4a4de698b8087b9f9f200e812",
+      "chapter": 6,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_TE_CHI/HKDSE_MIA3E_LessonWS_5A06_01c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A06_02c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A06_02c_TE",
+      "role": "solution",
+      "md5": "0e084513dfc575349be316c263ffd891",
+      "chapter": 6,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_TE_CHI/HKDSE_MIA3E_LessonWS_5A06_02c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A06_03c_TE",
+      "label": "HKDSE_MIA3E_LessonWS_5A06_03c_TE",
+      "role": "solution",
+      "md5": "2498d0a8395cf0d160fc480b20d67689",
+      "chapter": 6,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_TE_CHI/HKDSE_MIA3E_LessonWS_5A06_03c_TE.docx"
+    },
+    {
+      "module": "lesson_ws",
+      "key": "lesson_ws_HKDSE_MIA3E_LessonWS_5A06_Ans_c",
+      "label": "HKDSE_MIA3E_LessonWS_5A06_Ans_c",
+      "role": "answer",
+      "md5": "c203ef53fe6035eabcaa17e80138e2e2",
+      "chapter": 6,
+      "sub_dir": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_TE_CHI",
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_TE_CHI/HKDSE_MIA3E_LessonWS_5A06_Ans_c.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_2_Quiz_C",
+      "label": "5A01_Section 2 Quiz_C",
+      "role": "question",
+      "md5": "c74c60df01fc1b92aafadbe5db361ad3",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 2 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_2_Quiz_C_Marking",
+      "label": "5A01_Section 2 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "2e615d95bdac9b73872e697c004e30ea",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 2 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_3_Quiz_C",
+      "label": "5A01_Section 3 Quiz_C",
+      "role": "question",
+      "md5": "cd111818e5fee68f7ce7baf685bae50e",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 3 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_3_Quiz_C_Marking",
+      "label": "5A01_Section 3 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "7ec2994b7a58d8dc7564babc3bdd7b52",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 3 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_4_Quiz_C",
+      "label": "5A01_Section 4 Quiz_C",
+      "role": "question",
+      "md5": "62cc6206a3bdac348a332b24342984ac",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 4 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_4_Quiz_C_Marking",
+      "label": "5A01_Section 4 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "94d7b88d188cee383a96188d94bc2fee",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 4 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_5_Quiz_C",
+      "label": "5A01_Section 5 Quiz_C",
+      "role": "question",
+      "md5": "3954fb132a2a360d14d6bd0db9726597",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 5 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_5_Quiz_C_Marking",
+      "label": "5A01_Section 5 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "6e96e82f11bd555329971977cad13efd",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 5 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_6_Quiz_C",
+      "label": "5A01_Section 6 Quiz_C",
+      "role": "question",
+      "md5": "63c8ecbcb0c320119fc7e77db99dc2b5",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 6 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Section_6_Quiz_C_Marking",
+      "label": "5A01_Section 6 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "2d45822ed44570a1805e3a2d89e0e755",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Section 6 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Test_C",
+      "label": "5A01_Test_C",
+      "role": "question",
+      "md5": "d39241c5bdca1606776b3a1047a09165",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Test_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A01_Test_C_Marking",
+      "label": "5A01_Test_C_Marking",
+      "role": "solution",
+      "md5": "e241dfcb9eb6267f663a13739d28894f",
+      "chapter": 1,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A01_ContinuousAssessmentKit_Chi/5A01_Test_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A02_Section_1_Quiz_C",
+      "label": "5A02_Section 1 Quiz_C",
+      "role": "question",
+      "md5": "28420415f01731bc7cc1c9a74497a700",
+      "chapter": 2,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi/5A02_Section 1 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A02_Section_1_Quiz_C_Marking",
+      "label": "5A02_Section 1 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "208452628873253c3a2423f724589b73",
+      "chapter": 2,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi/5A02_Section 1 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A02_Section_2_Quiz_C",
+      "label": "5A02_Section 2 Quiz_C",
+      "role": "question",
+      "md5": "637d570fcbea6758f94d1abf05172fd4",
+      "chapter": 2,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi/5A02_Section 2 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A02_Section_2_Quiz_C_Marking",
+      "label": "5A02_Section 2 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "450f913a6b0272f48186408617136a56",
+      "chapter": 2,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi/5A02_Section 2 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A02_Section_3_Quiz_C",
+      "label": "5A02_Section 3 Quiz_C",
+      "role": "question",
+      "md5": "1531ce070557ed4cdeae9d7ab40948a4",
+      "chapter": 2,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi/5A02_Section 3 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A02_Section_3_Quiz_C_Marking",
+      "label": "5A02_Section 3 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "9fa859467e81369c9b9163510a83a28d",
+      "chapter": 2,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi/5A02_Section 3 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A02_Test_C",
+      "label": "5A02_Test_C",
+      "role": "question",
+      "md5": "5cc4ee7bd21312151a1ba9ff8db4e651",
+      "chapter": 2,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi/5A02_Test_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A02_Test_C_Marking",
+      "label": "5A02_Test_C_Marking",
+      "role": "solution",
+      "md5": "6a5fab1fd5dedde81df8faa3f1e4268a",
+      "chapter": 2,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A02_ContinuousAssessmentKit_Chi/5A02_Test_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_1A_Quiz_C",
+      "label": "5A03_Section 1A Quiz_C",
+      "role": "question",
+      "md5": "496416598c36accd224a948d0dbbaaa8",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 1A Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_1A_Quiz_C_Marking",
+      "label": "5A03_Section 1A Quiz_C_Marking",
+      "role": "solution",
+      "md5": "066f1a1f21a7011cb776ee46d99ed80c",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 1A Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_1BC_Quiz_C",
+      "label": "5A03_Section 1BC Quiz_C",
+      "role": "question",
+      "md5": "0f1ecc9f66baedf2618dcc34a3212c51",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 1BC Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_1BC_Quiz_C_Marking",
+      "label": "5A03_Section 1BC Quiz_C_Marking",
+      "role": "solution",
+      "md5": "ec44487889bbba5f140858c90ebdf647",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 1BC Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_2_Quiz_C",
+      "label": "5A03_Section 2 Quiz_C",
+      "role": "question",
+      "md5": "d5cbff7909601aa31239e346a7870043",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 2 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_2_Quiz_C_Marking",
+      "label": "5A03_Section 2 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "568dea44d2df55fb1b27a8ad100a0f94",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 2 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_3_Quiz_C",
+      "label": "5A03_Section 3 Quiz_C",
+      "role": "question",
+      "md5": "17dc88f39eaeeb48e5842718d3da9d54",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 3 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_3_Quiz_C_Marking",
+      "label": "5A03_Section 3 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "ff878fe34378a781a6e92a6b171f27c3",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 3 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_4_Quiz_C",
+      "label": "5A03_Section 4 Quiz_C",
+      "role": "question",
+      "md5": "2733a91677da9b1ddf98dd9461a8dff9",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 4 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Section_4_Quiz_C_Marking",
+      "label": "5A03_Section 4 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "f8e3d5e1d34d917d4cab48f8c940255e",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Section 4 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Test_C",
+      "label": "5A03_Test_C",
+      "role": "question",
+      "md5": "48cd179ed634c523428c9fb5207f17e9",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Test_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A03_Test_C_Marking",
+      "label": "5A03_Test_C_Marking",
+      "role": "solution",
+      "md5": "8ccf81d14fadc09867e3e99afd32ab32",
+      "chapter": 3,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A03_ContinuousAssessmentKit_Chi/5A03_Test_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Section_1_Quiz_C",
+      "label": "5A04_Section 1 Quiz_C",
+      "role": "question",
+      "md5": "d02966e38840768e31e3fcb61e313306",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Section 1 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Section_1_Quiz_C_Marking",
+      "label": "5A04_Section 1 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "e0307039cea86063f885a1ddba5ea74a",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Section 1 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Section_2_Quiz_C",
+      "label": "5A04_Section 2 Quiz_C",
+      "role": "question",
+      "md5": "f899d901e51803a6f1291127880f90e9",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Section 2 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Section_2_Quiz_C_Marking",
+      "label": "5A04_Section 2 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "fb8d400b24a27bb26d768bb01b49c9ba",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Section 2 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Section_3_Quiz_C",
+      "label": "5A04_Section 3 Quiz_C",
+      "role": "question",
+      "md5": "d75c4cdea024d5144a77cc047bd69cc9",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Section 3 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Section_3_Quiz_C_Marking",
+      "label": "5A04_Section 3 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "eb2345eaae58ea4e706091667f606d00",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Section 3 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Section_4_Quiz_C",
+      "label": "5A04_Section 4 Quiz_C",
+      "role": "question",
+      "md5": "50967d7387be5b4a92803401e039cc86",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Section 4 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Section_4_Quiz_C_Marking",
+      "label": "5A04_Section 4 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "748d52e0f3e9ed5464670abf3685db51",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Section 4 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Test_C",
+      "label": "5A04_Test_C",
+      "role": "question",
+      "md5": "10d798004174182a072ad5ccfcf88472",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Test_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A04_Test_C_Marking",
+      "label": "5A04_Test_C_Marking",
+      "role": "solution",
+      "md5": "ab5f14c7b2520075bb4646c1df10c331",
+      "chapter": 4,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A04_ContinuousAssessmentKit_Chi/5A04_Test_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_1A_Quiz_C",
+      "label": "5A05_Section 1A Quiz_C",
+      "role": "question",
+      "md5": "8ddfc52b55680b6b23af37f46aaf1c48",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 1A Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_1A_Quiz_C_Marking",
+      "label": "5A05_Section 1A Quiz_C_Marking",
+      "role": "solution",
+      "md5": "cdbc5955f60c59a1f285877dced1e2b6",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 1A Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_1B_Quiz_C",
+      "label": "5A05_Section 1B Quiz_C",
+      "role": "question",
+      "md5": "bdab7e5fcb837eb6b78e49ff31edbbbf",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 1B Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_1B_Quiz_C_Marking",
+      "label": "5A05_Section 1B Quiz_C_Marking",
+      "role": "solution",
+      "md5": "77b8cf26669c776affc5e037e064b4c2",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 1B Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_2_Quiz_C",
+      "label": "5A05_Section 2 Quiz_C",
+      "role": "question",
+      "md5": "dae9a621c1bae7d363864262d8955111",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 2 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_2_Quiz_C_Marking",
+      "label": "5A05_Section 2 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "2140140cfa9d7077364c428aba0be5ac",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 2 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_3_Quiz_C",
+      "label": "5A05_Section 3 Quiz_C",
+      "role": "question",
+      "md5": "09f9dfb9543539e6ea8b3a0c65804503",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 3 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_3_Quiz_C_Marking",
+      "label": "5A05_Section 3 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "7892da2e01d9104bf4798097ea8ec5b6",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 3 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_4A_Quiz_C",
+      "label": "5A05_Section 4A Quiz_C",
+      "role": "question",
+      "md5": "7b4b08e83cf7ec717322bb0633d1386f",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 4A Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_4A_Quiz_C_Marking",
+      "label": "5A05_Section 4A Quiz_C_Marking",
+      "role": "solution",
+      "md5": "e61f616d70b27a168a3b0f0d52c74ff9",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 4A Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_4B_Quiz_C",
+      "label": "5A05_Section 4B Quiz_C",
+      "role": "question",
+      "md5": "5aa017ad1b4acacd0b4e3e39bbc29a26",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 4B Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Section_4B_Quiz_C_Marking",
+      "label": "5A05_Section 4B Quiz_C_Marking",
+      "role": "solution",
+      "md5": "ad5c5feb1cc6c504dde44e9e96454259",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Section 4B Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Test_C",
+      "label": "5A05_Test_C",
+      "role": "question",
+      "md5": "a8371189af431a4af703427abfeb8c10",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Test_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A05_Test_C_Marking",
+      "label": "5A05_Test_C_Marking",
+      "role": "solution",
+      "md5": "2d1666afb42339b60c8df2cce89e9b55",
+      "chapter": 5,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A05_ContinuousAssessmentKit_Chi/5A05_Test_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A06_Section_1_Quiz_C",
+      "label": "5A06_Section 1 Quiz_C",
+      "role": "question",
+      "md5": "9eed492a1c6d0b03de228ff0a793a384",
+      "chapter": 6,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi/5A06_Section 1 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A06_Section_1_Quiz_C_Marking",
+      "label": "5A06_Section 1 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "947be81324eeeadd0d3e39b54bd4ec2c",
+      "chapter": 6,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi/5A06_Section 1 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A06_Section_2_Quiz_C",
+      "label": "5A06_Section 2 Quiz_C",
+      "role": "question",
+      "md5": "cb264fca2377265e6979807c2e9a04d1",
+      "chapter": 6,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi/5A06_Section 2 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A06_Section_2_Quiz_C_Marking",
+      "label": "5A06_Section 2 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "427a39db98f99fc9ff3ab193b098e109",
+      "chapter": 6,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi/5A06_Section 2 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A06_Section_3_Quiz_C",
+      "label": "5A06_Section 3 Quiz_C",
+      "role": "question",
+      "md5": "dbff0028b95705886eb4ff2538e640c0",
+      "chapter": 6,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi/5A06_Section 3 Quiz_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A06_Section_3_Quiz_C_Marking",
+      "label": "5A06_Section 3 Quiz_C_Marking",
+      "role": "solution",
+      "md5": "28aa605cc5a3c3bc5725cfe1a8705bc2",
+      "chapter": 6,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi/5A06_Section 3 Quiz_C_Marking.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A06_Test_C",
+      "label": "5A06_Test_C",
+      "role": "question",
+      "md5": "9b2007b830e304ffaa09fa5c91dfbaa4",
+      "chapter": 6,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi/5A06_Test_C.docx"
+    },
+    {
+      "module": "cont_kit",
+      "key": "cont_kit_5A06_Test_C_Marking",
+      "label": "5A06_Test_C_Marking",
+      "role": "solution",
+      "md5": "a46b3463a451542e45596cc3d6af25e2",
+      "chapter": 6,
+      "sub_dir": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi",
+      "path": "25-評估資源-持續評核試卷套（最新）/HKDSE_MIA_3E_5A06_ContinuousAssessmentKit_Chi/5A06_Test_C_Marking.docx"
+    },
+    {
+      "module": "term_exam",
+      "key": "term_exam_HKDSE_MIA3E_5A_Term_Exam_PaperI_C",
+      "label": "HKDSE_MIA3E_5A_Term_Exam_PaperI_C",
+      "role": "question",
+      "md5": "c4beae963c33409060e9a8c4cedd91ba",
+      "chapter": null,
+      "sub_dir": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2024_Chi",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2024_Chi/HKDSE_MIA3E_5A_Term_Exam_PaperI_C.docx"
+    },
+    {
+      "module": "term_exam",
+      "key": "term_exam_HKDSE_MIA3E_5A_Term_Exam_PaperI_C_Marking",
+      "label": "HKDSE_MIA3E_5A_Term_Exam_PaperI_C_Marking",
+      "role": "solution",
+      "md5": "22c615aa1907eeca491a295ab628ffde",
+      "chapter": null,
+      "sub_dir": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2024_Chi",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2024_Chi/HKDSE_MIA3E_5A_Term_Exam_PaperI_C_Marking.docx"
+    },
+    {
+      "module": "term_exam",
+      "key": "term_exam_HKDSE_MIA3E_5A_Term_Exam_PaperII_C",
+      "label": "HKDSE_MIA3E_5A_Term_Exam_PaperII_C",
+      "role": "question",
+      "md5": "2b4b54ad09f41dc7b3a9276d39974e85",
+      "chapter": null,
+      "sub_dir": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2024_Chi",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2024_Chi/HKDSE_MIA3E_5A_Term_Exam_PaperII_C.docx"
+    },
+    {
+      "module": "term_exam",
+      "key": "term_exam_HKDSE_MIA3E_5A_Term_Exam_PaperII_C_Marking",
+      "label": "HKDSE_MIA3E_5A_Term_Exam_PaperII_C_Marking",
+      "role": "solution",
+      "md5": "6630718a97c6caa3f42e7601219c6ff2",
+      "chapter": null,
+      "sub_dir": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2024_Chi",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2024_Chi/HKDSE_MIA3E_5A_Term_Exam_PaperII_C_Marking.docx"
+    },
+    {
+      "module": "term_exam",
+      "key": "term_exam_HKDSE_MIA3E_5A_Term_Exam_PaperI_2025_C",
+      "label": "HKDSE_MIA3E_5A_Term_Exam_PaperI_2025_C",
+      "role": "question",
+      "md5": "1fc869f6004e2fba0f12ac74e36f4653",
+      "chapter": null,
+      "sub_dir": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2025_Chi",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2025_Chi/HKDSE_MIA3E_5A_Term_Exam_PaperI_2025_C.docx"
+    },
+    {
+      "module": "term_exam",
+      "key": "term_exam_HKDSE_MIA3E_5A_Term_Exam_PaperI_2025_C_Marking",
+      "label": "HKDSE_MIA3E_5A_Term_Exam_PaperI_2025_C_Marking",
+      "role": "solution",
+      "md5": "d3710e056803c2393173099d1aafd272",
+      "chapter": null,
+      "sub_dir": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2025_Chi",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2025_Chi/HKDSE_MIA3E_5A_Term_Exam_PaperI_2025_C_Marking.docx"
+    },
+    {
+      "module": "term_exam",
+      "key": "term_exam_HKDSE_MIA3E_5A_Term_Exam_PaperII_2025_C",
+      "label": "HKDSE_MIA3E_5A_Term_Exam_PaperII_2025_C",
+      "role": "question",
+      "md5": "36666ce07db8811d86ee363d3e48c69e",
+      "chapter": null,
+      "sub_dir": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2025_Chi",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2025_Chi/HKDSE_MIA3E_5A_Term_Exam_PaperII_2025_C.docx"
+    },
+    {
+      "module": "term_exam",
+      "key": "term_exam_HKDSE_MIA3E_5A_Term_Exam_PaperII_2025_C_Marking",
+      "label": "HKDSE_MIA3E_5A_Term_Exam_PaperII_2025_C_Marking",
+      "role": "solution",
+      "md5": "c2972c1835f1a5e9d112c2210449cee8",
+      "chapter": null,
+      "sub_dir": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2025_Chi",
+      "path": "26-評估資源-期中期末考试卷（更新至26年）/HKDSE_MIA3E_5A_Term-Exam_2025_Chi/HKDSE_MIA3E_5A_Term_Exam_PaperII_2025_C_Marking.docx"
+    },
+    {
+      "module": "qb",
+      "key": "qb_HKDSE_MIA_3E_QBW_5A01_Qs_SOL_CHI",
+      "label": "HKDSE_MIA_3E_QBW_5A01_Qs_SOL_CHI",
+      "role": "solution",
+      "md5": "d31608c2533b182c6b3bfe4802cb2b7f",
+      "chapter": 1,
+      "sub_dir": "27-評估資源-題目庫",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A01_Qs_SOL_CHI.docx"
+    },
+    {
+      "module": "qb",
+      "key": "qb_HKDSE_MIA_3E_QBW_5A02_Qs_SOL_CHI",
+      "label": "HKDSE_MIA_3E_QBW_5A02_Qs_SOL_CHI",
+      "role": "solution",
+      "md5": "c2224130566f4f5c236a0cb1d6b2e442",
+      "chapter": 2,
+      "sub_dir": "27-評估資源-題目庫",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A02_Qs_SOL_CHI.docx"
+    },
+    {
+      "module": "qb",
+      "key": "qb_HKDSE_MIA_3E_QBW_5A03_Qs_SOL_CHI",
+      "label": "HKDSE_MIA_3E_QBW_5A03_Qs_SOL_CHI",
+      "role": "solution",
+      "md5": "78abed2fc5f1b31af2c888b5e2a84761",
+      "chapter": 3,
+      "sub_dir": "27-評估資源-題目庫",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A03_Qs_SOL_CHI.docx"
+    },
+    {
+      "module": "qb",
+      "key": "qb_HKDSE_MIA_3E_QBW_5A04_Qs_SOL_CHI",
+      "label": "HKDSE_MIA_3E_QBW_5A04_Qs_SOL_CHI",
+      "role": "solution",
+      "md5": "7f7629a27610aa162b467e1d605b744b",
+      "chapter": 4,
+      "sub_dir": "27-評估資源-題目庫",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A04_Qs_SOL_CHI.docx"
+    },
+    {
+      "module": "qb",
+      "key": "qb_HKDSE_MIA_3E_QBW_5A05_Qs_SOL_CHI",
+      "label": "HKDSE_MIA_3E_QBW_5A05_Qs_SOL_CHI",
+      "role": "solution",
+      "md5": "7ea57d96c66dbd45fe2485919665988c",
+      "chapter": 5,
+      "sub_dir": "27-評估資源-題目庫",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A05_Qs_SOL_CHI.docx"
+    },
+    {
+      "module": "qb",
+      "key": "qb_HKDSE_MIA_3E_QBW_5A06_Qs_SOL_CHI",
+      "label": "HKDSE_MIA_3E_QBW_5A06_Qs_SOL_CHI",
+      "role": "solution",
+      "md5": "c2c0b9d77b994a5aa6454890ac4e5ed4",
+      "chapter": 6,
+      "sub_dir": "27-評估資源-題目庫",
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A06_Qs_SOL_CHI.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_74_Pyth-Theorem_TE_c",
+      "label": "RemedialWS_74_Pyth-Theorem_TE_c",
+      "role": "solution",
+      "md5": "ff578655c2e08bd2a3cada92c4806fbd",
+      "chapter": null,
+      "sub_dir": "重复文件/21-練習資源-補底工作紙/5A01 圓的基本性質",
+      "path": "重复文件/21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_74_Pyth-Theorem_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_106_Graphs-of-Quadratic-Functions_TE_c",
+      "label": "RemedialWS_106_Graphs-of-Quadratic-Functions_TE_c",
+      "role": "solution",
+      "md5": "eb1874dfbaad36c898636ede90d010d1",
+      "chapter": null,
+      "sub_dir": "重复文件/21-練習資源-補底工作紙/5A03 不等式",
+      "path": "重复文件/21-練習資源-補底工作紙/5A03 不等式/RemedialWS_106_Graphs-of-Quadratic-Functions_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_33_Linear-Inequalities_TE_c",
+      "label": "RemedialWS_33_Linear-Inequalities_TE_c",
+      "role": "solution",
+      "md5": "0668f713b6d4357cd750eefcfc819b7a",
+      "chapter": null,
+      "sub_dir": "重复文件/21-練習資源-補底工作紙/5A03 不等式",
+      "path": "重复文件/21-練習資源-補底工作紙/5A03 不等式/RemedialWS_33_Linear-Inequalities_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_20_Graphs-of-Linear-Equations_TE_c",
+      "label": "RemedialWS_20_Graphs-of-Linear-Equations_TE_c",
+      "role": "solution",
+      "md5": "4c7d3f9214919a5197a37c25cdd5b4f5",
+      "chapter": null,
+      "sub_dir": "重复文件/21-練習資源-補底工作紙/5A04 線性規書",
+      "path": "重复文件/21-練習資源-補底工作紙/5A04 線性規書/RemedialWS_20_Graphs-of-Linear-Equations_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_21_Solving-Simultaneous-Linear-Equations-I_TE_c",
+      "label": "RemedialWS_21_Solving-Simultaneous-Linear-Equations-I_TE_c",
+      "role": "solution",
+      "md5": "b80c8e9c70d162b5a233ae4043dd9ecc",
+      "chapter": null,
+      "sub_dir": "重复文件/21-練習資源-補底工作紙/5A04 線性規書",
+      "path": "重复文件/21-練習資源-補底工作紙/5A04 線性規書/RemedialWS_21_Solving-Simultaneous-Linear-Equations-I_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_KS4_156_Solving-Trigonometric-Equations_TE_c",
+      "label": "KS4_156_Solving-Trigonometric-Equations_TE_c",
+      "role": "solution",
+      "md5": "b75bf2e7648c23beb2631e6449df5e6f",
+      "chapter": null,
+      "sub_dir": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間",
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_156_Solving-Trigonometric-Equations_TE_c.docx"
+    },
+    {
+      "module": "remedial",
+      "key": "remedial_RemedialWS_83_Trigonometric-Ratios-I_TE_c",
+      "label": "RemedialWS_83_Trigonometric-Ratios-I_TE_c",
+      "role": "solution",
+      "md5": "488e5f384d0ce8284993e2274c5325e3",
+      "chapter": null,
+      "sub_dir": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間",
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/RemedialWS_83_Trigonometric-Ratios-I_TE_c.docx"
+    }
+  ],
+  "skipped": [
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_166_Terminology-of-Circles_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_167_Basic-Properties-of-Circles-I_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_168_Basic-Properties-of-Circles-II_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_169_Basic-Properties-of-Circles-III_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_170_Basic-Properties-of-Circles-IV_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_171_Basic-Properties-of-Circles-V_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_172_Basic-Properties-of-Circles-VI_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/KS4_173_Test-for-Concyclic-Points_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_52_Congruent-Triangles-I_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_53_Congruent-Triangles-II_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_54_Isosceles-Triangles_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_55_Similar-Triangles-I_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_56_Similar-Triangles-II_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_69_Angles-related-to-Lines-I_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_70_Angles-related-to-Lines-II_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_71_Angles-related-to-Lines-III_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_72_Angles-related-to-Triangles-I_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_73_Angles-related-to-Triangles-II_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_75_Converse-of-Pyth-Theorem_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A02 圓的切線/KS4_174_Tangents-to-Circles-I_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A02 圓的切線/KS4_175_Tangents-to-Circles-II_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A02 圓的切線/KS4_176_Tangents-to-Circles-III_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A02 圓的切線/RemedialWS_78_Centres-of-Triangles-I-NF_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A03 不等式/KS4_131_Solving-Compound-Linear-Inequalities-in-One-Unknown_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A03 不等式/KS4_132_Solving-Quadratic-Inequalities-in-One-Unknown-by-the-Graphical-Method_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A03 不等式/KS4_133_Solving-Quadratic-Inequalities-in-One-Unknown-by-the-Algebraic-Method_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A04 線性規書/KS4_134_Solving-a-Linear-Inequality-in-Two-Unknowns-Graphically_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A04 線性規書/KS4_135_Solving-Systems-of-Linear-Inequalities-in-Two-Unknowns-Graphically_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A04 線性規書/KS4_136_Linear-Programming_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_157_Applications-of-Trigonometry-IV_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_158_Applications-of-Trigonometry-V_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_159_Applications-of-Trigonometry-VI_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_160_Applications-of-Trigonometry-VII_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_162_Basic-Terminologies-in-3-dimensional-Problems-I_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_163_Basic-Terminologies-in-3-dimensional-Problems-II_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_164_Basic-Terminologies-in-3-dimensional-Problems-III_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/KS4_165_Trigonometric-Problems-in-Three-Dimensions_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/RemedialWS_87_Applications-of-Trigonometry-II_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用三維空間/RemedialWS_88_Applications-of-Trigonometry-III_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_161_More-Trigonometric-Problems-in-Two-Dimensions_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A01_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A01_01&02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A01_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A01_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A01_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A01_04c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A01_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A01_05c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A01_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A01_06c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A02_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A02_01c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A02_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A02_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A02_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A02_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A03_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A03_01Ac.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A03_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A03_01BCc.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A03_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A03_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A03_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A03_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A03_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A03_04c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A04_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A04_01c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A04_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A04_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A04_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A04_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A04_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A04_04c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A05_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A05_01Ac.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A05_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A05_01Bc.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A05_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A05_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A05_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A05_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A05_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A05_04Ac.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A05_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A05_04Bc.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A06_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A06_01c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A06_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A06_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_GuideLessonWS_5A06_CHI/HKDSE_MIA3E_[Guided]LessonWS_5A06_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_CHI/HKDSE_MIA3E_LessonWS_5A01_01&02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_CHI/HKDSE_MIA3E_LessonWS_5A01_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_CHI/HKDSE_MIA3E_LessonWS_5A01_04c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_CHI/HKDSE_MIA3E_LessonWS_5A01_05c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A01_CHI/HKDSE_MIA3E_LessonWS_5A01_06c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_CHI/HKDSE_MIA3E_LessonWS_5A02_01c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_CHI/HKDSE_MIA3E_LessonWS_5A02_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A02_CHI/HKDSE_MIA3E_LessonWS_5A02_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_CHI/HKDSE_MIA3E_LessonWS_5A03_01Ac.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_CHI/HKDSE_MIA3E_LessonWS_5A03_01BCc.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_CHI/HKDSE_MIA3E_LessonWS_5A03_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_CHI/HKDSE_MIA3E_LessonWS_5A03_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A03_CHI/HKDSE_MIA3E_LessonWS_5A03_04c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_CHI/HKDSE_MIA3E_LessonWS_5A04_01c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_CHI/HKDSE_MIA3E_LessonWS_5A04_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_CHI/HKDSE_MIA3E_LessonWS_5A04_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A04_CHI/HKDSE_MIA3E_LessonWS_5A04_04c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_CHI/HKDSE_MIA3E_LessonWS_5A05_01Ac.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_CHI/HKDSE_MIA3E_LessonWS_5A05_01Bc.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_CHI/HKDSE_MIA3E_LessonWS_5A05_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_CHI/HKDSE_MIA3E_LessonWS_5A05_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_CHI/HKDSE_MIA3E_LessonWS_5A05_04Ac.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A05_CHI/HKDSE_MIA3E_LessonWS_5A05_04Bc.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_CHI/HKDSE_MIA3E_LessonWS_5A06_01c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_CHI/HKDSE_MIA3E_LessonWS_5A06_02c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "24-練習資源-課堂工作紙/HKDSE_MIA3E_LessonWS_5A06_CHI/HKDSE_MIA3E_LessonWS_5A06_03c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A01_Qs_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A01_SOL_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A02_Qs_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A02_SOL_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A03_Qs_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A03_SOL_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A04_Qs_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A04_SOL_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A05_Qs_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A05_SOL_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A06_Qs_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "27-評估資源-題目庫/HKDSE_MIA_3E_QBW_5A06_SOL_CHI.docx",
+      "reason": "采用题解合一稿"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A01 圓的基本性質/RemedialWS_74_Pyth-Theorem_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_167_Basic-Properties-of-Circles-I_SE_c.docx",
+      "reason": "相同文件 KS4_167_Basic-Properties-of-Circles-I_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_167_Basic-Properties-of-Circles-I_TE_c.docx",
+      "reason": "相同文件 KS4_167_Basic-Properties-of-Circles-I_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_168_Basic-Properties-of-Circles-II_SE_c.docx",
+      "reason": "相同文件 KS4_168_Basic-Properties-of-Circles-II_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_168_Basic-Properties-of-Circles-II_TE_c.docx",
+      "reason": "相同文件 KS4_168_Basic-Properties-of-Circles-II_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_169_Basic-Properties-of-Circles-III_SE_c.docx",
+      "reason": "相同文件 KS4_169_Basic-Properties-of-Circles-III_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_169_Basic-Properties-of-Circles-III_TE_c.docx",
+      "reason": "相同文件 KS4_169_Basic-Properties-of-Circles-III_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_170_Basic-Properties-of-Circles-IV_SE_c.docx",
+      "reason": "相同文件 KS4_170_Basic-Properties-of-Circles-IV_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_170_Basic-Properties-of-Circles-IV_TE_c.docx",
+      "reason": "相同文件 KS4_170_Basic-Properties-of-Circles-IV_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_171_Basic-Properties-of-Circles-V_SE_c.docx",
+      "reason": "相同文件 KS4_171_Basic-Properties-of-Circles-V_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_171_Basic-Properties-of-Circles-V_TE_c.docx",
+      "reason": "相同文件 KS4_171_Basic-Properties-of-Circles-V_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_172_Basic-Properties-of-Circles-VI_SE_c.docx",
+      "reason": "相同文件 KS4_172_Basic-Properties-of-Circles-VI_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_172_Basic-Properties-of-Circles-VI_TE_c.docx",
+      "reason": "相同文件 KS4_172_Basic-Properties-of-Circles-VI_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_173_Test-for-Concyclic-Points_SE_c.docx",
+      "reason": "相同文件 KS4_173_Test-for-Concyclic-Points_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A02 圓的切線/KS4_173_Test-for-Concyclic-Points_TE_c.docx",
+      "reason": "相同文件 KS4_173_Test-for-Concyclic-Points_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A03 不等式/RemedialWS_106_Graphs-of-Quadratic-Functions_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A03 不等式/RemedialWS_33_Linear-Inequalities_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A04 線性規書/RemedialWS_20_Graphs-of-Linear-Equations_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A04 線性規書/RemedialWS_21_Solving-Simultaneous-Linear-Equations-I_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_156_Solving-Trigonometric-Equations_SE_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_157_Applications-of-Trigonometry-IV_SE_c.docx",
+      "reason": "相同文件 KS4_157_Applications-of-Trigonometry-IV_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_157_Applications-of-Trigonometry-IV_TE_c.docx",
+      "reason": "相同文件 KS4_157_Applications-of-Trigonometry-IV_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_158_Applications-of-Trigonometry-V_SE_c.docx",
+      "reason": "相同文件 KS4_158_Applications-of-Trigonometry-V_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_158_Applications-of-Trigonometry-V_TE_c.docx",
+      "reason": "相同文件 KS4_158_Applications-of-Trigonometry-V_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_159_Applications-of-Trigonometry-VI_SE_c.docx",
+      "reason": "相同文件 KS4_159_Applications-of-Trigonometry-VI_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_159_Applications-of-Trigonometry-VI_TE_c.docx",
+      "reason": "相同文件 KS4_159_Applications-of-Trigonometry-VI_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_160_Applications-of-Trigonometry-VII_SE_c.docx",
+      "reason": "相同文件 KS4_160_Applications-of-Trigonometry-VII_SE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/KS4_160_Applications-of-Trigonometry-VII_TE_c.docx",
+      "reason": "相同文件 KS4_160_Applications-of-Trigonometry-VII_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/RemedialWS_74_Pyth-Theorem_c.docx",
+      "reason": "相同文件 RemedialWS_74_Pyth-Theorem_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/RemedialWS_74_Pyth-Theorem_TE_c.docx",
+      "reason": "相同文件 RemedialWS_74_Pyth-Theorem_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/RemedialWS_83_Trigonometric-Ratios-I_c.docx",
+      "reason": "采用教师稿"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/RemedialWS_87_Applications-of-Trigonometry-II_c.docx",
+      "reason": "相同文件 RemedialWS_87_Applications-of-Trigonometry-II_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/RemedialWS_87_Applications-of-Trigonometry-II_TE_c.docx",
+      "reason": "相同文件 RemedialWS_87_Applications-of-Trigonometry-II_TE_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/RemedialWS_88_Applications-of-Trigonometry-III_c.docx",
+      "reason": "相同文件 RemedialWS_88_Applications-of-Trigonometry-III_c"
+    },
+    {
+      "path": "重复文件/21-練習資源-補底工作紙/5A05 三角學的應用二維空間/RemedialWS_88_Applications-of-Trigonometry-III_TE_c.docx",
+      "reason": "相同文件 RemedialWS_88_Applications-of-Trigonometry-III_TE_c"
+    }
+  ]
+}

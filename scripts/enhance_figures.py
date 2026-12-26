@@ -73,6 +73,9 @@ def _compute_target_size(
 ) -> Tuple[int, int, float]:
     """Compute crisp upscale dimensions without exceeding max_edge or max_scale."""
     long_edge = max(w, h)
+    if long_edge > max_edge:
+        scale = float(max_edge) / max(1, long_edge)
+        return int(round(w * scale)), int(round(h * scale)), scale
     if long_edge >= target_min_edge:
         return w, h, 1.0
     scale = min(float(max_scale), float(target_min_edge) / max(1, long_edge))
@@ -131,7 +134,7 @@ def enhance_image(
     w, h = rgb.size
     nw, nh, scale = _compute_target_size(w, h, target_min_edge, max_edge, max_scale)
 
-    if scale > 1.0:
+    if scale != 1.0:
         rgb = rgb.resize((nw, nh), Image.Resampling.LANCZOS)
         arr = np.array(rgb, dtype=np.float32)
     else:
@@ -211,6 +214,16 @@ def _process_one(args: tuple) -> dict:
                 new_bytes = _save_png_with_meta(down, path, mode, 1.0)
                 new_size = (w0, h0)
                 scale = 1.0
+            elif new_bytes > MAX_PNG_BYTES:
+                # Downscaled output still too large: shrink further until under cap
+                f = max(0.15, (MAX_PNG_BYTES / new_bytes) ** 0.5 * 0.95)
+                smaller = out.resize(
+                    (max(1, int(out.width * f)), max(1, int(out.height * f))),
+                    Image.Resampling.LANCZOS,
+                )
+                new_bytes = _save_png_with_meta(smaller, path, mode, scale * f)
+                new_size = smaller.size
+                scale = scale * f
         else:
             new_bytes = old_bytes
 

@@ -1,0 +1,247 @@
+# 培生 高中數學與生活【教师资源 英文版】 5A
+
+学科：DSE > 必修数学（`subject_id=9`）
+
+顶层版本含册次与语言，下级章节不重复 `5A`/`_E`/`_ENG` 或文件夹套娃名；章节与小节标题均直接从真实 docx 题头核实（Question Bank §标题、Section Quiz 标题行、LessonWS/BasicWS 抬头表）。Question Bank 按每章 §小节 + Level 3 & Exam-type + Multiple-choice 清晰拆分末级。
+已排除（skipped=499）：PDF 同名 docx 对 388 份、QB Qs 拆分本 6 份、QB SOL 拆分本 6 份、LessonWS 普通学生版 26 份、LessonWS Guided 版 26 份、Remedial SE 学生版 47 份、临时锁 0 份。
+
+- 01 Continuous Assessment Kit（206 题）
+  - 01.01 Section Quiz 1.2 Chords of a Circle（6 题）
+  - 01.02 Section Quiz 1.3 Angles in a Circle（7 题）
+  - 01.03 Section Quiz 1.4 Relationships among Arcs, Chords and Angles（7 题）
+  - 01.04 Section Quiz 1.5 Cyclic Quadrilaterals（6 题）
+  - 01.05 Section Quiz 1.6 Concyclic Points（7 题）
+  - 01.06 Chapter Test 1（9 题）
+  - 01.07 Section Quiz 2.1 Tangents to a Circle and their Properties（6 题）
+  - 01.08 Section Quiz 2.2 Tangents from an External Point（6 题）
+  - 01.09 Section Quiz 2.3 Angles in the Alternate Segment（5 题）
+  - 01.10 Chapter Test 2（9 题）
+  - 01.11 Section Quiz 3.1A Compound Linear Inequalities (and)（5 题）
+  - 01.12 Section Quiz 3.1BC Compound Linear Inequalities (and/or)（6 题）
+  - 01.13 Section Quiz 3.2 Quadratic Inequalities (Graphical)（7 题）
+  - 01.14 Section Quiz 3.3 Quadratic Inequalities (Algebraic)（6 题）
+  - 01.15 Section Quiz 3.4 Problems on Quadratic Inequalities（6 题）
+  - 01.16 Chapter Test 3（10 题）
+  - 01.17 Section Quiz 4.1 Linear Inequality in Two Unknowns（6 题）
+  - 01.18 Section Quiz 4.2 Systems of Linear Inequalities Graphically（6 题）
+  - 01.19 Section Quiz 4.3 Linear Programming（5 题）
+  - 01.20 Section Quiz 4.4 Applications of Linear Programming（4 题）
+  - 01.21 Chapter Test 4（8 题）
+  - 01.22 Section Quiz 5.1A Area of a Triangle (1/2 ab sin C)（6 题）
+  - 01.23 Section Quiz 5.1B Area of a Triangle (Heron's Formula)（5 题）
+  - 01.24 Section Quiz 5.2 The Sine Formula（6 题）
+  - 01.25 Section Quiz 5.3 The Cosine Formula（6 题）
+  - 01.26 Section Quiz 5.4A Angle of Elevation and Depression（6 题）
+  - 01.27 Section Quiz 5.4B True Bearing and Compass Bearing（6 题）
+  - 01.28 Chapter Test 5（10 题）
+  - 01.29 Section Quiz 6.1 Basic Terminologies in 3D Problems（5 题）
+  - 01.30 Section Quiz 6.2 More Examples on 3D Problems（4 题）
+  - 01.31 Section Quiz 6.3 Practical 3D Problems（5 题）
+  - 01.32 Chapter Test 6（10 题）
+- 02 Midterm and Final Exam Papers（98 题）
+  - 02.01 First Term Exam Paper 1（13 题）
+  - 02.02 First Term Exam Paper 2（36 题）
+  - 02.03 First Term Exam (2025) Paper 1（13 题）
+  - 02.04 First Term Exam (2025) Paper 2（36 题）
+- 03 Question Bank（2006 题）
+  - 03.01 Ch1 · 1.1 Basic Terms of a Circle（2 题）
+  - 03.02 Ch1 · 1.2 Chords of a Circle（53 题）
+  - 03.03 Ch1 · 1.3 Angles in a Circle（61 题）
+  - 03.04 Ch1 · 1.4 Relationships among Arcs, Chords and Angles（53 题）
+  - 03.05 Ch1 · 1.5 Cyclic Quadrilaterals（40 题）
+  - 03.06 Ch1 · 1.6 Concyclic Points（32 题）
+  - 03.07 Ch1 · Level 3 Questions（8 题）
+  - 03.08 Ch1 · Exam-type Questions（7 题）
+  - 03.09 Ch1 · Multiple Choice Questions（107 题）
+  - 03.10 Ch2 · 2.1 Tangents to a Circle and their Properties（74 题）
+  - 03.11 Ch2 · 2.2 Tangents from an External Point（60 题）
+  - 03.12 Ch2 · 2.3 Angles in the Alternate Segment（86 题）
+  - 03.13 Ch2 · Level 3 Questions（11 题）
+  - 03.14 Ch2 · Exam-type Questions（10 题）
+  - 03.15 Ch2 · Multiple Choice Questions（92 题）
+  - 03.16 Ch3 · 3.1A Compound Linear Inequalities (and)（67 题）
+  - 03.17 Ch3 · 3.1B Compound Linear Inequalities (or)（49 题）
+  - 03.18 Ch3 · 3.1C Problems Leading to Compound Linear Inequalities（38 题）
+  - 03.19 Ch3 · 3.2 Quadratic Inequalities (Graphical)（77 题）
+  - 03.20 Ch3 · 3.3 Quadratic Inequalities (Algebraic)（100 题）
+  - 03.21 Ch3 · 3.4 Problems on Quadratic Inequalities（58 题）
+  - 03.22 Ch3 · Level 3 Questions（12 题）
+  - 03.23 Ch3 · Exam-type Questions（11 题）
+  - 03.24 Ch3 · Multiple Choice Questions（90 题）
+  - 03.25 Ch4 · 4.1 Linear Inequality in Two Unknowns（40 题）
+  - 03.26 Ch4 · 4.2 Systems of Linear Inequalities Graphically（61 题）
+  - 03.27 Ch4 · 4.3 Linear Programming（50 题）
+  - 03.28 Ch4 · 4.4 Applications of Linear Programming（32 题）
+  - 03.29 Ch4 · Level 3 Questions（10 题）
+  - 03.30 Ch4 · Exam-type Questions（17 题）
+  - 03.31 Ch4 · Multiple Choice Questions（75 题）
+  - 03.32 Ch5 · 5.1A Area of a Triangle (1/2 ab sin C)（36 题）
+  - 03.33 Ch5 · 5.1B Area of a Triangle (Heron's Formula)（20 题）
+  - 03.34 Ch5 · 5.2 The Sine Formula（37 题）
+  - 03.35 Ch5 · 5.3 The Cosine Formula（63 题）
+  - 03.36 Ch5 · 5.4A Angle of Elevation and Depression（17 题）
+  - 03.37 Ch5 · 5.4B True Bearing and Compass Bearing（27 题）
+  - 03.38 Ch5 · Level 3 Questions（8 题）
+  - 03.39 Ch5 · Exam-type Questions（17 题）
+  - 03.40 Ch5 · Multiple Choice Questions（77 题）
+  - 03.41 Ch6 · 6.1 Basic Terminologies in 3D Problems（38 题）
+  - 03.42 Ch6 · 6.2 More Examples on 3D Problems（36 题）
+  - 03.43 Ch6 · 6.3 Practical 3D Problems（63 题）
+  - 03.44 Ch6 · Level 3 Questions（9 题）
+  - 03.45 Ch6 · Exam-type Questions（8 题）
+  - 03.46 Ch6 · Multiple Choice Questions（67 题）
+- 04 Advanced MCQ Training（114 题）
+  - 04.01 Chapter 1 Basic Properties of Circles（18 题）
+  - 04.02 Chapter 2 Tangents to Circles（18 题）
+  - 04.03 Chapter 3 Inequalities（30 题）
+  - 04.04 Chapter 4 Linear Programming（18 题）
+  - 04.05 Chapters 5 & 6 Applications of Trigonometry（30 题）
+- 05 Exam Focus Plus（69 题）
+  - 05.01 Chapter 1 Basic Properties of Circles（15 题）
+  - 05.02 Chapter 2 Tangents to Circles（15 题）
+  - 05.03 Chapter 3 Inequalities（12 题）
+  - 05.04 Chapter 4 Linear Programming（11 题）
+  - 05.05 Chapters 5 & 6 Applications of Trigonometry（16 题）
+- 06 Cross-topic MCQ Training（66 题）
+  - 06.01 Chapter 1 Basic Properties of Circles（12 题）
+  - 06.02 Chapter 2 Tangents to Circles（12 题）
+  - 06.03 Chapter 3 Inequalities（13 题）
+  - 06.04 Chapter 4 Linear Programming（9 题）
+  - 06.05 Chapters 5 & 6 Applications of Trigonometry（20 题）
+- 07 Additional Revision Exercises（313 题）
+  - 07.01 Chapter 1 Basic Properties of Circles（33 题）
+  - 07.02 Chapter 2 Tangents to Circles（51 题）
+  - 07.03 Chapter 3 Inequalities（62 题）
+  - 07.04 Chapter 4 Linear Programming（46 题）
+  - 07.05 Chapter 5 Application of Trigonometry in 2-dimensional Problems（72 题）
+  - 07.06 Chapter 6 Applications of Trigonometry in 3-dimensional Problems（49 题）
+- 08 Worksheets（442 题）
+  - 08.01 Basic · 1.2 Chords of a Circle（9 题）
+  - 08.02 Basic · 1.3 Angles in a Circle（9 题）
+  - 08.03 Basic · 1.4 Relationships among Arcs, Chords and Angles（10 题）
+  - 08.04 Basic · 1.5 Cyclic Quadrilaterals（9 题）
+  - 08.05 Basic · 1.6 Concyclic Points（7 题）
+  - 08.06 Basic · 2.1 Tangents to a Circle and their Properties（11 题）
+  - 08.07 Basic · 2.2 Tangents from an External Point（8 题）
+  - 08.08 Basic · 2.3 Angles in the Alternate Segment（9 题）
+  - 08.09 Basic · 3.1A Compound Linear Inequalities (and)（10 题）
+  - 08.10 Basic · 3.1BC Compound Linear Inequalities (and/or)（10 题）
+  - 08.11 Basic · 3.2 Quadratic Inequalities (Graphical)（10 题）
+  - 08.12 Basic · 3.3 Quadratic Inequalities (Algebraic)（13 题）
+  - 08.13 Basic · 3.4 Problems on Quadratic Inequalities（6 题）
+  - 08.14 Basic · 4.1 Linear Inequality in Two Unknowns（16 题）
+  - 08.15 Basic · 4.2 Systems of Linear Inequalities Graphically（10 题）
+  - 08.16 Basic · 4.3 Linear Programming（11 题）
+  - 08.17 Basic · 4.4 Applications of Linear Programming（6 题）
+  - 08.18 Basic · 5.1A Area of a Triangle (1/2 ab sin C)（11 题）
+  - 08.19 Basic · 5.1B Area of a Triangle (Heron's Formula)（6 题）
+  - 08.20 Basic · 5.2 The Sine Formula（10 题）
+  - 08.21 Basic · 5.3 The Cosine Formula（9 题）
+  - 08.22 Basic · 5.4A Angle of Elevation and Depression（5 题）
+  - 08.23 Basic · 5.4B True Bearing and Compass Bearing（7 题）
+  - 08.24 Basic · 6.1 Basic Terminologies in 3D Problems（14 题）
+  - 08.25 Basic · 6.2 More Examples on 3D Problems（5 题）
+  - 08.26 Basic · 6.3 Practical 3D Problems（7 题）
+  - 08.27 Enhanced · 1.2 Chords of a Circle（7 题）
+  - 08.28 Enhanced · 1.3 Angles in a Circle（8 题）
+  - 08.29 Enhanced · 1.4 Relationships among Arcs, Chords and Angles（12 题）
+  - 08.30 Enhanced · 1.5 Cyclic Quadrilaterals（7 题）
+  - 08.31 Enhanced · 1.6 Concyclic Points（7 题）
+  - 08.32 Enhanced · 2.1 Tangents to a Circle and their Properties（10 题）
+  - 08.33 Enhanced · 2.2 Tangents from an External Point（7 题）
+  - 08.34 Enhanced · 2.3 Angles in the Alternate Segment（8 题）
+  - 08.35 Enhanced · 3.1A Compound Linear Inequalities (and)（8 题）
+  - 08.36 Enhanced · 3.1BC Compound Linear Inequalities (and/or)（9 题）
+  - 08.37 Enhanced · 3.2 Quadratic Inequalities (Graphical)（9 题）
+  - 08.38 Enhanced · 3.3 Quadratic Inequalities (Algebraic)（12 题）
+  - 08.39 Enhanced · 3.4 Problems on Quadratic Inequalities（6 题）
+  - 08.40 Enhanced · 4.1 Linear Inequality in Two Unknowns（11 题）
+  - 08.41 Enhanced · 4.2 Systems of Linear Inequalities Graphically（13 题）
+  - 08.42 Enhanced · 4.3 Linear Programming（9 题）
+  - 08.43 Enhanced · 4.4 Applications of Linear Programming（5 题）
+  - 08.44 Enhanced · 5.1A Area of a Triangle (1/2 ab sin C)（9 题）
+  - 08.45 Enhanced · 5.1B Area of a Triangle (Heron's Formula)（7 题）
+  - 08.46 Enhanced · 5.2 The Sine Formula（1 题）
+  - 08.47 Enhanced · 5.3 The Cosine Formula（9 题）
+  - 08.48 Enhanced · 5.4A Angle of Elevation and Depression（5 题）
+  - 08.49 Enhanced · 5.4B True Bearing and Compass Bearing（5 题）
+  - 08.50 Enhanced · 6.1 Basic Terminologies in 3D Problems（11 题）
+  - 08.51 Enhanced · 6.2 More Examples on 3D Problems（4 题）
+  - 08.52 Enhanced · 6.3 Practical 3D Problems（5 题）
+- 09 Lesson Worksheets（160 题）
+  - 09.01 Worksheet 1.1 & 1.2（8 题）
+  - 09.02 Worksheet 1.3（8 题）
+  - 09.03 Worksheet 1.4（7 题）
+  - 09.04 Worksheet 1.5（5 题）
+  - 09.05 Worksheet 1.6（6 题）
+  - 09.06 Worksheet 2.1（6 题）
+  - 09.07 Worksheet 2.2（5 题）
+  - 09.08 Worksheet 2.3（7 题）
+  - 09.09 Worksheet 3.1A（6 题）
+  - 09.10 Worksheet 3.1BC（10 题）
+  - 09.11 Worksheet 3.2（6 题）
+  - 09.12 Worksheet 3.3（9 题）
+  - 09.13 Worksheet 3.4（4 题）
+  - 09.14 Worksheet 4.1（5 题）
+  - 09.15 Worksheet 4.2（5 题）
+  - 09.16 Worksheet 4.3（5 题）
+  - 09.17 Worksheet 4.4（5 题）
+  - 09.18 Worksheet 5.1A（9 题）
+  - 09.19 Worksheet 5.1B（4 题）
+  - 09.20 Worksheet 5.2（6 题）
+  - 09.21 Worksheet 5.3（5 题）
+  - 09.22 Worksheet 5.4A（3 题）
+  - 09.23 Worksheet 5.4B（4 题）
+  - 09.24 Worksheet 6.1（10 题）
+  - 09.25 Worksheet 6.2（5 题）
+  - 09.26 Worksheet 6.3（7 题）
+- 10 Remedial Worksheets（436 题）
+  - 10.01 Solving Compound Linear Inequalities in One Unknown（13 题）
+  - 10.02 Solving Quadratic Inequalities in One Unknown by the Graphical Method（13 题）
+  - 10.03 Solving Quadratic Inequalities in One Unknown by the Algebraic Method（11 题）
+  - 10.04 Solving a Linear Inequality in Two Unknowns Graphically（18 题）
+  - 10.05 Solving Systems of Linear Inequalities in Two Unknowns Graphically（13 题）
+  - 10.06 Linear Programming（8 题）
+  - 10.07 Solving Trigonometric Equations（7 题）
+  - 10.08 Applications of Trigonometry IV（12 题）
+  - 10.09 Applications of Trigonometry V（6 题）
+  - 10.10 Applications of Trigonometry VI（10 题）
+  - 10.11 Applications of Trigonometry VII（10 题）
+  - 10.12 More Trigonometric Problems in Two Dimensions（6 题）
+  - 10.13 Basic Terminologies in 3-dimensional Problems I（8 题）
+  - 10.14 Basic Terminologies in 3-dimensional Problems II（6 题）
+  - 10.15 Basic Terminologies in 3-dimensional Problems III（7 题）
+  - 10.16 Trigonometric Problems in Three Dimensions（6 题）
+  - 10.17 Terminology of Circles（4 题）
+  - 10.18 Basic Properties of Circles I（10 题）
+  - 10.19 Basic Properties of Circles II（14 题）
+  - 10.20 Basic Properties of Circles III（10 题）
+  - 10.21 Basic Properties of Circles IV（10 题）
+  - 10.22 Basic Properties of Circles V（9 题）
+  - 10.23 Basic Properties of Circles VI（9 题）
+  - 10.24 Test for Concyclic Points（6 题）
+  - 10.25 Tangents to Circles I（12 题）
+  - 10.26 Tangents to Circles II（8 题）
+  - 10.27 Tangents to Circles III（10 题）
+  - 10.28 Graphs of Linear Equations（9 题）
+  - 10.29 Solving Simultaneous Linear Equations I（10 题）
+  - 10.30 Linear Inequalities（17 题）
+  - 10.31 Congruent Triangles I（7 题）
+  - 10.32 Congruent Triangles II（6 题）
+  - 10.33 Isosceles Triangles（6 题）
+  - 10.34 Similar Triangles I（6 题）
+  - 10.35 Similar Triangles II（6 题）
+  - 10.36 Angles related to Lines I（10 题）
+  - 10.37 Angles related to Lines II（10 题）
+  - 10.38 Angles related to Lines III（10 题）
+  - 10.39 Angles related to Triangles I（10 题）
+  - 10.40 Angles related to Triangles II（10 题）
+  - 10.41 Pythagoras' Theorem（9 题）
+  - 10.42 Converse of Pythagoras' Theorem（10 题）
+  - 10.43 Centres of Triangles I（9 题）
+  - 10.44 Trigonometric Ratios I（11 题）
+  - 10.45 Applications of Trigonometry II（7 题）
+  - 10.46 Applications of Trigonometry III（9 题）
+  - 10.47 Graphs of Quadratic Functions（8 题）
+
+合计：**10 个一级模块，228 个末级叶子，3910 道题**。

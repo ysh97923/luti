@@ -1,0 +1,160 @@
+{
+  "cont_assess_cont_assess_02_03": {
+    "source": "cont_assess p.8 (4A01 Section 2 Quiz Marking, misnumbered as 2.)",
+    "whole": {"answer": "$x = 2$ 或 $x = 5$"}
+  },
+  "cont_assess_cont_assess_03_06": {
+    "source": "cont_assess p.12 (4A01 Section 3 Quiz Marking Q6)",
+    "whole": {"answer": "沒有實根"}
+  },
+  "cont_assess_cont_assess_04_04": {
+    "source": "cont_assess p.15 (4A01 Section 4 Quiz Marking Q4)",
+    "parts": {
+      "a": {"answer": "$y$: $7, 3, 1, 1, 3, 7$"},
+      "b": {"answer": "作圖見解析；方程 $-x^2 - x = 1$ 沒有實根"}
+    }
+  },
+  "cont_assess_cont_assess_11_06": {
+    "source": "cont_assess p.53 (4A02 Test Marking Q6(b))",
+    "parts": {
+      "b": {"answer": "$k = -8$ 或 $k = 8$"}
+    }
+  },
+  "qb_qb_02_41": {
+    "source": "qb p.132 (4A01A053)",
+    "parts": {"b": {"answer": "$-11$"}}
+  },
+  "qb_qb_02_43": {
+    "source": "qb p.133 (4A01A055)",
+    "parts": {"b": {"answer": "$x^2 - 15x + 56 = 0$；另一個根是 $8$"}}
+  },
+  "qb_qb_06_102": {
+    "source": "qb p.634 (4A02B053)",
+    "parts": {"a": {"answer": "$\\frac{9}{32}$"}}
+  },
+  "qb_qb_09_102": {
+    "source": "qb p.802 (4A02D003)",
+    "parts": {
+      "b": {"answer": "(i) $15$；(ii) $76$"},
+      "c": {"answer": "$x^2 - 76x - 1 = 0$"}
+    }
+  },
+  "qb_qb_10_25": {
+    "source": "qb p.1170 (4A03B009)",
+    "parts": {
+      "b": {"answer": "$80$"},
+      "c": {"answer": "$177, 178, 179, 180$"}
+    }
+  },
+  "qb_qb_10_27": {
+    "source": "qb p.1172 (4A03B011)",
+    "parts": {"b": {"answer": "否（見解析）"}}
+  },
+  "qb_qb_11_22": {
+    "source": "qb p.1104-1105 (4A03A038)",
+    "parts": {
+      "a": {"answer": "$-\\frac{1}{2}$"},
+      "b": {"answer": "$\\frac{3}{4}$"},
+      "c": {"answer": "$\\frac{1}{4}$"}
+    }
+  },
+  "qb_qb_11_29": {
+    "source": "qb p.1108 (4A03A045)",
+    "parts": {"a": {"answer": "$3$"}}
+  },
+  "qb_qb_11_30": {
+    "source": "qb p.1108 (4A03A046)",
+    "parts": {"a": {"answer": "$-2$"}}
+  },
+  "qb_qb_12_18": {
+    "source": "qb p.1197 (4A03B043)",
+    "parts": {"a": {"answer": "(i) $x = 4$；(ii) $x = 0$；(iii) $x = -2$"}}
+  },
+  "qb_qb_12_21": {
+    "source": "qb p.1201 (4A03B046)",
+    "parts": {"b": {"answer": "作圖見解析"}}
+  },
+  "qb_qb_13_130": {
+    "source": "qb p.1295 (4A03D010)",
+    "parts": {
+      "b": {"answer": "(i) 證明見解析；(ii) $a = 6$"},
+      "c": {"answer": "$k = 10$"}
+    }
+  },
+  "qb_qb_15_07": {
+    "source": "qb p.1563 (4A04A018)",
+    "parts": {"a": {"answer": "$x + 2y - 4 = 0$"}}
+  },
+  "qb_qb_16_04": {
+    "source": "qb p.1595 (4A04A067)",
+    "parts": {
+      "a": {"answer": "斜率 $= -\\frac{5}{3}$，$x$ 截距 $= 3$，$y$ 截距 $= 5$"},
+      "b": {"answer": "斜率 $= \\frac{4}{7}$，$x$ 截距 $= -14$，$y$ 截距 $= 8$"},
+      "c": {"answer": "斜率 $= -\\frac{3}{2}$，$x$ 截距 $= -\\frac{11}{6}$，$y$ 截距 $= -\\frac{11}{4}$"}
+    }
+  },
+  "qb_qb_16_17": {
+    "source": "qb p.1604 (4A04A080)",
+    "parts": {
+      "a": {"answer": "$x - y - 1 = 0$"},
+      "b": {"answer": "$x - 3y + 2 = 0$"}
+    }
+  },
+  "qb_qb_17_51": {
+    "source": "qb p.1802 (4A04B082)",
+    "parts": {"a": {"answer": "$k = 3$"}}
+  },
+  "qb_qb_23_88": {
+    "source": "qb p.2312 (4A05C011)",
+    "parts": {"a": {"answer": "$n$"}}
+  },
+  "add_rev_add_rev_01_20": {
+    "source": "add_rev p.1 / p.5 (Add_Rev_4A01 Q20(a))",
+    "parts": {"a": {"answer": "作圖見解析"}}
+  },
+  "add_rev_add_rev_01_21": {
+    "source": "add_rev p.1 / p.5 (Add_Rev_4A01 Q21(a))",
+    "parts": {"a": {"answer": "作圖見解析"}}
+  },
+  "add_rev_add_rev_01_54": {
+    "source": "add_rev p.2 / p.9 (Add_Rev_4A01 Q54(a))",
+    "parts": {"a": {"answer": "作圖見解析"}}
+  },
+  "basic_enhanced_basic_enhanced_10_05": {
+    "source": "basic_enhanced BasicWS 3.1 Q5",
+    "whole": {"answer": "$A = \\frac{1}{2}x(x + 3)$"}
+  },
+  "basic_enhanced_basic_enhanced_17_01": {
+    "source": "basic_enhanced p.84 (BasicWS 4.4 Ans Q1)",
+    "parts": {
+      "a": {"answer": "$(0, 5)$"},
+      "b": {"answer": "$(2, 2)$"},
+      "c": {"answer": "$(1, -2)$"},
+      "d": {"answer": "$(-1, 1)$"}
+    }
+  },
+  "basic_enhanced_basic_enhanced_21_01": {
+    "source": "basic_enhanced p.113 (BasicWS 5.4 Ans Q1)",
+    "parts": {"a": {"answer": "否"}, "b": {"answer": "是"}}
+  },
+  "basic_enhanced_basic_enhanced_44_01": {
+    "source": "basic_enhanced p.262 (EnhancedWS 5.4 Ans Q1)",
+    "parts": {"a": {"answer": "$-14$"}, "b": {"answer": "$-14$"}}
+  },
+  "lesson_ws_lesson_ws_10_04": {
+    "source": "lesson_ws p.68 / p.73 (LessonWS 3.1 Q4(c))",
+    "parts": {"c": {"answer": "作圖見解析"}}
+  },
+  "remedial_remedial_01_01": {
+    "source": "remedial p.1 (RemedialWS 6 Q1)",
+    "whole": {"answer": "同類項：$5, -3$；$m, -\\frac{m}{2}$；$2x^3, -5x^3$；$3pq, 2pq$；$-5mn, 2nm$（✓）；其餘為異類項（✗）"}
+  },
+  "remedial_remedial_47_01": {
+    "source": "remedial p.110 (RemedialWS 145 Q1)",
+    "parts": {
+      "a": {"answer": "$q$"},
+      "b": {"answer": "$q$"},
+      "c": {"answer": "$q$"}
+    }
+  }
+}

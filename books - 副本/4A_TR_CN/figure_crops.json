@@ -1,0 +1,215 @@
+{
+  "term_exam_term_exam_01_08": {
+    "file": "vec_term_exam_term_exam_01_08.png",
+    "role": "stem",
+    "page": 4,
+    "bbox_norm": [635, 448, 912, 608],
+    "width": "260px",
+    "evidence": "AI visual grid verification on term_exam/grid_pages/grid_p004.png (Q8 parabola y=x^2+bx+c)"
+  },
+  "term_exam_term_exam_02_05": {
+    "file": "vec_term_exam_term_exam_02_05.png",
+    "role": "stem",
+    "page": 20,
+    "bbox_norm": [600, 310, 825, 422],
+    "width": "260px",
+    "evidence": "AI visual grid verification on term_exam/grid_pages/grid_p020.png (Q5 downward parabola)"
+  },
+  "term_exam_term_exam_02_06": {
+    "file": "vec_term_exam_term_exam_02_06.png",
+    "role": "stem",
+    "page": 20,
+    "bbox_norm": [595, 466, 845, 604],
+    "width": "260px",
+    "evidence": "AI visual grid verification on term_exam/grid_pages/grid_p020.png (Q6 shaded triangle ABC inside parabola)"
+  },
+  "term_exam_term_exam_02_15": [
+    {"file": "opt_term_exam_02_15_A.png", "role": "opt:A", "page": 22, "bbox_norm": [155, 502, 310, 615], "width": "135px", "evidence": "term_exam/grid_pages/grid_p022.png Q15 Opt A"},
+    {"file": "opt_term_exam_02_15_B.png", "role": "opt:B", "page": 22, "bbox_norm": [336, 502, 492, 615], "width": "135px", "evidence": "term_exam/grid_pages/grid_p022.png Q15 Opt B"},
+    {"file": "opt_term_exam_02_15_C.png", "role": "opt:C", "page": 22, "bbox_norm": [522, 502, 678, 615], "width": "135px", "evidence": "term_exam/grid_pages/grid_p022.png Q15 Opt C"},
+    {"file": "opt_term_exam_02_15_D.png", "role": "opt:D", "page": 22, "bbox_norm": [710, 502, 858, 615], "width": "135px", "evidence": "term_exam/grid_pages/grid_p022.png Q15 Opt D"}
+  ],
+  "term_exam_term_exam_02_23": [
+    {"file": "opt_term_exam_02_23_A.png", "role": "opt:A", "page": 24, "bbox_norm": [156, 588, 294, 692], "width": "135px", "evidence": "term_exam/grid_pages/grid_p024.png Q23 Opt A"},
+    {"file": "opt_term_exam_02_23_B.png", "role": "opt:B", "page": 24, "bbox_norm": [316, 588, 456, 692], "width": "135px", "evidence": "term_exam/grid_pages/grid_p024.png Q23 Opt B"},
+    {"file": "opt_term_exam_02_23_C.png", "role": "opt:C", "page": 24, "bbox_norm": [478, 588, 618, 692], "width": "135px", "evidence": "term_exam/grid_pages/grid_p024.png Q23 Opt C"},
+    {"file": "opt_term_exam_02_23_D.png", "role": "opt:D", "page": 24, "bbox_norm": [642, 588, 780, 692], "width": "135px", "evidence": "term_exam/grid_pages/grid_p024.png Q23 Opt D"}
+  ],
+  "term_exam_term_exam_03_11": {
+    "file": "vec_term_exam_term_exam_03_11.png",
+    "role": "stem",
+    "page": 47,
+    "bbox_norm": [642, 88, 902, 238],
+    "width": "260px",
+    "evidence": "AI visual grid verification on term_exam/grid_pages/grid_p047.png (Q11 right triangle ABC with PBQR)"
+  },
+  "term_exam_term_exam_04_23": [
+    {"file": "opt_term_exam_04_23_A.png", "role": "opt:A", "page": 67, "bbox_norm": [156, 790, 294, 892], "width": "135px", "evidence": "term_exam/grid_pages/grid_p067.png Q23 Opt A"},
+    {"file": "opt_term_exam_04_23_B.png", "role": "opt:B", "page": 67, "bbox_norm": [316, 790, 456, 892], "width": "135px", "evidence": "term_exam/grid_pages/grid_p067.png Q23 Opt B"},
+    {"file": "opt_term_exam_04_23_C.png", "role": "opt:C", "page": 67, "bbox_norm": [478, 790, 618, 892], "width": "135px", "evidence": "term_exam/grid_pages/grid_p067.png Q23 Opt C"},
+    {"file": "opt_term_exam_04_23_D.png", "role": "opt:D", "page": 67, "bbox_norm": [642, 790, 780, 892], "width": "135px", "evidence": "term_exam/grid_pages/grid_p067.png Q23 Opt D"}
+  ],
+  "term_exam_term_exam_05_11": {
+    "file": "vec_term_exam_term_exam_05_11.png",
+    "role": "stem",
+    "page": 97,
+    "bbox_norm": [536, 110, 912, 290],
+    "width": "320px",
+    "evidence": "AI visual grid verification on term_exam/grid_pages/grid_p097.png (Q11 rectangle ABCD)"
+  },
+  "term_exam_term_exam_06_06": {
+    "file": "vec_term_exam_term_exam_06_06.png",
+    "role": "stem",
+    "page": 115,
+    "bbox_norm": [585, 476, 908, 675],
+    "width": "280px",
+    "evidence": "AI visual grid verification on term_exam/grid_pages/grid_p115.png (Q6 parabola + rectangle OABC)"
+  },
+  "adv_mcq_adv_mcq_03_18": {
+    "file": "vec_adv_mcq_adv_mcq_03_18.png",
+    "role": "stem",
+    "page": 56,
+    "bbox_norm": [146, 202, 424, 386],
+    "width": "240px",
+    "evidence": "AI visual grid verification on adv_mcq/grid_pages/grid_p056.png (Q18 parabola + square OMRN)"
+  },
+  "adv_mcq_adv_mcq_04_03": {
+    "file": "vec_adv_mcq_adv_mcq_04_03.png",
+    "role": "stem",
+    "page": 80,
+    "bbox_norm": [188, 560, 472, 740],
+    "width": "240px",
+    "evidence": "AI visual grid verification on adv_mcq/grid_pages/grid_p080.png (Q3 lines L1, L2 with angle theta)"
+  },
+  "adv_mcq_adv_mcq_04_05": {
+    "file": "vec_adv_mcq_adv_mcq_04_05.png",
+    "role": "stem",
+    "page": 81,
+    "bbox_norm": [168, 464, 484, 628],
+    "width": "250px",
+    "evidence": "AI visual grid verification on adv_mcq/grid_pages/grid_p081.png (Q5 line ax+by+1=0)"
+  },
+  "adv_mcq_adv_mcq_04_06": {
+    "file": "vec_adv_mcq_adv_mcq_04_06.png",
+    "role": "stem",
+    "page": 82,
+    "bbox_norm": [172, 132, 456, 294],
+    "width": "250px",
+    "evidence": "AI visual grid verification on adv_mcq/grid_pages/grid_p082.png (Q6 lines L1 and L2)"
+  },
+  "adv_mcq_adv_mcq_04_07": [
+    {"file": "opt_adv_mcq_04_07_A.png", "role": "opt:A", "page": 82, "bbox_norm": [190, 534, 382, 672], "width": "150px", "evidence": "adv_mcq/grid_pages/grid_p082.png Q7 Opt A"},
+    {"file": "opt_adv_mcq_04_07_B.png", "role": "opt:B", "page": 82, "bbox_norm": [190, 674, 382, 808], "width": "150px", "evidence": "adv_mcq/grid_pages/grid_p082.png Q7 Opt B"},
+    {"file": "opt_adv_mcq_04_07_C.png", "role": "opt:C", "page": 83, "bbox_norm": [196, 86, 386, 224], "width": "150px", "evidence": "adv_mcq/grid_pages/grid_p083.png Q7 Opt C"},
+    {"file": "opt_adv_mcq_04_07_D.png", "role": "opt:D", "page": 83, "bbox_norm": [196, 228, 386, 362], "width": "150px", "evidence": "adv_mcq/grid_pages/grid_p083.png Q7 Opt D"}
+  ],
+  "adv_mcq_adv_mcq_04_20": {
+    "file": "vec_adv_mcq_adv_mcq_04_20.png",
+    "role": "stem",
+    "page": 86,
+    "bbox_norm": [172, 658, 504, 836],
+    "width": "260px",
+    "evidence": "AI visual grid verification on adv_mcq/grid_pages/grid_p086.png (Q20 lines L1, L2 with OABD & ODC)"
+  },
+  "add_rev_add_rev_01_23": {
+    "file": "vec_add_rev_add_rev_01_23.png",
+    "role": "stem",
+    "page": 15,
+    "bbox_norm": [682, 550, 896, 745],
+    "width": "220px",
+    "evidence": "AI visual grid verification on add_rev/grid_pages/grid_p015.png (Q23 parabola passing C(1,3))"
+  },
+  "lesson_ws_lesson_ws_04_01": {
+    "file": "vec_lesson_ws_lesson_ws_04_01.png",
+    "role": "stem",
+    "page": 19,
+    "bbox_norm": [168, 488, 412, 682],
+    "width": "240px",
+    "evidence": "AI visual grid verification on lesson_ws/grid_pages/grid_p019.png (Q1 y=x^2+2x grid graph)"
+  },
+  "lesson_ws_lesson_ws_04_02": {
+    "file": "vec_lesson_ws_lesson_ws_04_02.png",
+    "role": "stem",
+    "page": 19,
+    "bbox_norm": [572, 488, 845, 682],
+    "width": "240px",
+    "evidence": "AI visual grid verification on lesson_ws/grid_pages/grid_p019.png (Q2 y=2x^2-5x+2 grid graph)"
+  },
+  "lesson_ws_lesson_ws_15_02": {
+    "file": "vec_lesson_ws_lesson_ws_15_02.png",
+    "role": "stem",
+    "page": 114,
+    "bbox_norm": [545, 300, 795, 464],
+    "width": "250px",
+    "evidence": "AI visual grid verification on lesson_ws/grid_pages/grid_p114.png (做一做 5 L1 and L2 graph)"
+  },
+  "remedial_remedial_23_09": {
+    "file": "vec_remedial_remedial_23_09.png",
+    "role": "stem",
+    "page": 44,
+    "bbox_norm": [710, 90, 912, 212],
+    "width": "220px",
+    "evidence": "AI visual grid verification on remedial/grid_pages/grid_p044.png (Q9 triangle ABC)"
+  },
+  "remedial_remedial_24_02": [
+    {"file": "vec_remedial_24_02_a.png", "role": "stem", "page": 45, "bbox_norm": [168, 622, 434, 755], "width": "220px", "evidence": "remedial/grid_pages/grid_p045.png Q2(a)"},
+    {"file": "vec_remedial_24_02_b.png", "role": "stem", "page": 45, "bbox_norm": [556, 622, 822, 755], "width": "220px", "evidence": "remedial/grid_pages/grid_p045.png Q2(b)"}
+  ],
+  "remedial_remedial_26_02": [
+    {"file": "vec_remedial_26_02_a.png", "role": "stem", "page": 49, "bbox_norm": [168, 656, 392, 794], "width": "210px", "evidence": "remedial/grid_pages/grid_p049.png Q2(a)"},
+    {"file": "vec_remedial_26_02_b.png", "role": "stem", "page": 49, "bbox_norm": [558, 656, 764, 794], "width": "210px", "evidence": "remedial/grid_pages/grid_p049.png Q2(b)"}
+  ],
+  "remedial_remedial_27_01": {
+    "file": "vec_remedial_remedial_27_01.png",
+    "role": "stem",
+    "page": 53,
+    "bbox_norm": [128, 418, 378, 560],
+    "width": "220px",
+    "evidence": "remedial/grid_pages/grid_p053.png Q1 midpoint"
+  },
+  "remedial_remedial_27_02": {
+    "file": "vec_remedial_remedial_27_02.png",
+    "role": "stem",
+    "page": 53,
+    "bbox_norm": [548, 418, 776, 560],
+    "width": "220px",
+    "evidence": "remedial/grid_pages/grid_p053.png Q2 midpoint"
+  },
+  "remedial_remedial_27_07": {
+    "file": "vec_remedial_remedial_27_07.png",
+    "role": "stem",
+    "page": 54,
+    "bbox_norm": [128, 276, 378, 412],
+    "width": "220px",
+    "evidence": "remedial/grid_pages/grid_p054.png Q7 midpoint"
+  },
+  "remedial_remedial_27_08": {
+    "file": "vec_remedial_remedial_27_08.png",
+    "role": "stem",
+    "page": 54,
+    "bbox_norm": [548, 276, 795, 412],
+    "width": "220px",
+    "evidence": "remedial/grid_pages/grid_p054.png Q8 midpoint"
+  },
+  "remedial_remedial_28_07": {
+    "file": "vec_remedial_remedial_28_07.png",
+    "role": "stem",
+    "page": 56,
+    "bbox_norm": [128, 592, 368, 730],
+    "width": "220px",
+    "evidence": "remedial/grid_pages/grid_p056.png Q7 section formula"
+  },
+  "remedial_remedial_28_08": {
+    "file": "vec_remedial_remedial_28_08.png",
+    "role": "stem",
+    "page": 56,
+    "bbox_norm": [548, 592, 786, 725],
+    "width": "220px",
+    "evidence": "remedial/grid_pages/grid_p056.png Q8 section formula"
+  },
+  "remedial_remedial_47_01": [
+    {"file": "vec_remedial_47_01_a.png", "role": "stem", "page": 110, "bbox_norm": [168, 392, 368, 526], "width": "180px", "evidence": "remedial/grid_pages/grid_p110.png Q1(a)"},
+    {"file": "vec_remedial_47_01_b.png", "role": "stem", "page": 110, "bbox_norm": [454, 392, 654, 526], "width": "180px", "evidence": "remedial/grid_pages/grid_p110.png Q1(b)"},
+    {"file": "vec_remedial_47_01_c.png", "role": "stem", "page": 110, "bbox_norm": [736, 392, 898, 526], "width": "180px", "evidence": "remedial/grid_pages/grid_p110.png Q1(c)"}
+  ]
+}

@@ -40,10 +40,67 @@ NS = {
 # 1. Pure-Python CFBF OLE Reader -> Equation Native -> MTEF v5 -> LaTeX
 # ============================================================================
 
+_GDI_PS = r"""
+Add-Type -AssemblyName System.Drawing
+$inp=$args[0]; $outp=$args[1]
+$mf=New-Object System.Drawing.Imaging.Metafile($inp)
+$b=$mf.GetBounds([ref][System.Drawing.GraphicsUnit]::Pixel)
+$scale=1400.0/[Math]::Max($b.Width,$b.Height)
+$W=[Math]::Max(10,[int]($b.Width*$scale)); $H=[Math]::Max(10,[int]($b.Height*$scale))
+$bmp=New-Object System.Drawing.Bitmap($W,$H)
+$g=[System.Drawing.Graphics]::FromImage($bmp)
+$g.Clear([System.Drawing.Color]::White)
+$g.SmoothingMode=[System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+$g.InterpolationMode=[System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+$rect=New-Object System.Drawing.RectangleF(0,0,$W,$H)
+$g.DrawImage($mf,$rect)
+$g.Dispose(); $mf.Dispose()
+$bmp.Save($outp,[System.Drawing.Imaging.ImageFormat]::Png)
+$bmp.Dispose()
+"""
+
+
+def _render_wmf_via_gdi(data: bytes, suffix: str):
+    """Render WMF/EMF via Windows GDI+ (faithful playback). PIL's WMF renderer
+    garbles many MathType previews (ExtTextOut DXArray scaling), so prefer GDI+
+    on win32 and fall back to PIL on any failure."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        inp = os.path.join(td, "in" + (suffix or ".wmf"))
+        outp = os.path.join(td, "out.png")
+        ps1 = os.path.join(td, "render.ps1")
+        with open(inp, "wb") as f:
+            f.write(data)
+        with open(ps1, "w", encoding="utf-8") as f:
+            f.write(_GDI_PS)
+        r = subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps1, inp, outp],
+            capture_output=True, timeout=180,
+        )
+        if r.returncode != 0 or not os.path.exists(outp):
+            raise RuntimeError(f"GDI+ render failed rc={r.returncode}: {r.stderr[:200]!r}")
+        from PIL import Image
+        with Image.open(outp) as im:
+            return im.convert("RGB").copy()
+
+
 def render_original_media(data: bytes):
     """Render original media, retaining WMF's declared coordinate extent."""
     import io
     from PIL import Image
+    _fmt = None
+    try:
+        _probe = Image.open(io.BytesIO(data))
+        _fmt = _probe.format
+        _probe.close()
+    except Exception:
+        _fmt = None
+    if _fmt in ('WMF', 'EMF'):
+        try:
+            return _render_wmf_via_gdi(data, '.emf' if _fmt == 'EMF' else '.wmf')
+        except Exception:
+            pass
     if data[:6] in (b'\x01\x00\x09\x00\x00\x03', b'\x02\x00\x09\x00\x00\x03'):
         position=18;origin=(0,0);extent=None
         while position+6<=len(data):
@@ -148,6 +205,7 @@ def parse_ole_streams(data: bytes) -> dict[str, bytes]:
 
 
 MTCODE_MAP = {
+    0xFE35: "⌢",
     0x00B0: r"^\circ",
     0x00B1: r"\pm ",
     0x00D7: r"\times ",
@@ -293,8 +351,8 @@ class MTEF5Parser:
                     self.skip_nudge()
                 if opts & 0x04:
                     self.u16()  # line spacing
-                if opts & 0x10:
-                    self.read_object_list()  # ruler
+                if opts & 0x02:
+                    self.skip_inline_ruler()
                 if not (opts & 0x01):  # not NULL
                     parts.append(self.read_object_list())
             elif rec == 2:  # CHAR (MTEF v5 spec bit flags)
@@ -331,8 +389,8 @@ class MTEF5Parser:
                     self.skip_nudge()
                 _halign = self.u8()
                 _valign = self.u8()
-                if opts & 0x10:
-                    self.read_object_list()  # ruler
+                if opts & 0x02:
+                    self.skip_inline_ruler()
                 lines = self.read_slot_list()
                 parts.append(r" \\ ".join(x for x in lines if x))
             elif rec == 5:  # MATRIX
@@ -407,6 +465,12 @@ class MTEF5Parser:
                         self.u8()
             elif rec == 19:  # ENCODING_DEF
                 self.cstr()
+            elif rec == 102:  # MathType length-prefixed TeX metadata before equation
+                size = self.read_unsigned_int()
+                if size > self.n - self.pos:
+                    self.uncertain = True
+                    break
+                self.pos += size
             elif rec >= 100:  # future record
                 break
             else:
@@ -438,8 +502,8 @@ class MTEF5Parser:
                     self.skip_nudge()
                 if opts & 0x04:
                     self.u16()
-                if opts & 0x10:
-                    self.read_object_list()
+                if opts & 0x02:
+                    self.skip_inline_ruler()
                 if opts & 0x01:
                     slots.append("")
                 else:
@@ -450,8 +514,8 @@ class MTEF5Parser:
                     self.skip_nudge()
                 self.u8()
                 self.u8()
-                if opts & 0x10:
-                    self.read_object_list()
+                if opts & 0x02:
+                    self.skip_inline_ruler()
                 lines = self.read_slot_list()
                 slots.append(r" \\ ".join(x for x in lines if x))
             elif rec == 2:  # CHAR (fence char inside TMPL!)
@@ -468,6 +532,8 @@ class MTEF5Parser:
                     self.read_object_list()
                 # Fence chars are handled by template selector, ignore or store
                 slots.append("__FENCE:" + self._mtcode_to_tex(mtcode, typeface))
+            elif rec == 15:  # COLOR between slots: transparent, keep reading slots
+                self.read_unsigned_int()
             else:
                 # Rewind 1 byte and parse remaining as generic object
                 self.pos -= 1
@@ -475,7 +541,16 @@ class MTEF5Parser:
                 break
         return slots
 
+    def skip_inline_ruler(self):
+        # LINE and PILE encode a count followed by (type, offset) triples.
+        stops = self.u8()
+        for _ in range(stops):
+            self.u8()
+            self.u16()
+
     def _mtcode_to_tex(self, code: int, typeface: int) -> str:
+        if code == 9:
+            return " "
         if code == 0:
             return ""
         if code in MTCODE_MAP:
@@ -487,7 +562,7 @@ class MTEF5Parser:
             if ch == "$":
                 return r"\$"
             return ch
-        if 0x00A0 <= code <= 0x2FFF:
+        if 0x00A0 <= code <= 0x9FFF or 0xFF00 <= code <= 0xFFEF:
             return chr(code)
         self.uncertain = True
         return ""
@@ -512,7 +587,15 @@ class MTEF5Parser:
         s2 = slots[2] if len(slots) > 2 else ""
 
         # Common MTEF v5 template selectors
-        if sel == 0:  # ANGLE
+        if sel == 23 and s1 in ("⌢", "︵"):
+            return rf"\overset{{\frown}}{{{s0}}}"
+        if sel == 0:  # ANGLE (or generic container whose CHAR slots are content)
+            _fences = [s[len("__FENCE:"):] for s in raw_slots if s.startswith("__FENCE:")]
+            if _fences and all(re.fullmatch(r"[A-Za-z0-9=Cc.+*/-]", f or " ") for f in _fences):
+                # CHAR records at slot level are literal content (e.g. leading
+                # digits `216` of `216^{-2/3}=...`), not fence glyphs.
+                _content = "".join(x for x in raw_slots if not x.startswith("__FENCE:"))
+                return "".join(_fences) + _content
             return rf"\langle {s0} \rangle"
         if sel == 1:  # PAREN
             return rf"({s0})"
@@ -726,7 +809,7 @@ class MTEF3Parser:
         if 0x20 <= code <= 0x7E:
             ch = chr(code)
             return r"\%" if ch == "%" else (r"\$" if ch == "$" else ch)
-        if 0x00A0 <= code <= 0x2FFF:
+        if 0x00A0 <= code <= 0x9FFF or 0xFF00 <= code <= 0xFFEF:
             return chr(code)
         self.uncertain = True
         return ""
@@ -734,6 +817,8 @@ class MTEF3Parser:
     def _fmt_tmpl(self, sel: int, slots: list[str]) -> str:
         s0 = slots[0] if len(slots) > 0 else ""
         s1 = slots[1] if len(slots) > 1 else ""
+        if sel == 39 and s1 in ("⌢", "︵"):
+            return rf"\overset{{\frown}}{{{s0}}}"
         if sel == 1:
             return f"({s0})"
         if sel == 3:

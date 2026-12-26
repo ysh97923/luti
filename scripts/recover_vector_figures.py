@@ -145,15 +145,68 @@ def _is_prose_line(t: str) -> bool:
     return len(t) >= 14 and " " in t
 
 
-def _char_boxes(pg: fitz.Page) -> list[tuple[fitz.Rect, str]]:
+def _is_red_ink(d: dict) -> bool:
+    """Exclude teacher-edition red ink strokes/fills (answers/annotations in TE PDFs)."""
+    for k in ("color", "fill"):
+        c = d.get(k)
+        if isinstance(c, (tuple, list)) and len(c) >= 3:
+            if c[0] > 0.55 and c[1] < 0.35 and c[2] < 0.35:
+                return True
+    return False
+
+
+_BADGE_TEXT_RE = re.compile(
+    r"(?:\b(?:NF|DSE|EYA|Proof|Non-foundation|New in 3rd edition|Cross-topic|"
+    r"Key Points?|Quick Practice|Further Practice|Level\s*\d|HKDSE|HKCEE|"
+    r"Exam-type|Challenge|Junior Sec|Bridge|Objectives?|Do you remember|"
+    r"Let's try the Further Practice|Condition for|Factorize)\b|~\s*Example)",
+    re.I,
+)
+
+
+def _is_badge_box(r: fitz.Rect, lines) -> bool:
+    """Exclude Pearson metadata badge frames (NF, DSE, EYA, Proof, Non-foundation, Further Practice, etc.)."""
+    if r.height <= 34 and r.width <= 180:
+        pad = fitz.Rect(r.x0 - 2, r.y0 - 2, r.x1 + 2, r.y1 + 2)
+        for lr, txt in lines:
+            if pad.intersects(lr) and _BADGE_TEXT_RE.search(txt):
+                return True
+    if r.width >= 100 and r.height >= 20:
+        for lr, txt in lines:
+            if r.intersects(lr) and re.search(
+                r"Let's try the Further Practice|Key Points|Objectives?:|Do you remember\?|Condition for|"
+                r"Method of factor|Method of tabulation|Solve each inequality separately",
+                txt,
+                re.I,
+            ):
+                return True
+    return False
+
+
+def _is_small_checkbox(d: dict, r: fitz.Rect) -> bool:
+    """Exclude small square MCQ/Yes-No answer checkboxes (□) — both white-filled and stroke-only."""
+    if 6.0 <= r.width <= 26.0 and 6.0 <= r.height <= 26.0 and abs(r.width - r.height) <= 3.5:
+        items = d.get("items") or []
+        # Pure rectangle / 4-line square (not a complex multi-stroke diagram)
+        if len(items) <= 5:
+            fill = d.get("fill")
+            if fill is None or (isinstance(fill, (tuple, list)) and len(fill) >= 3 and min(fill[:3]) >= 0.90):
+                return True
+    return False
+
+
+def _char_boxes(pg: fitz.Page) -> list[tuple[fitz.Rect, str, bool]]:
     boxes = []
     for blk in pg.get_text("rawdict").get("blocks", []):
         if blk.get("type") != 0:
             continue
         for ln in blk.get("lines", []):
             for sp in ln.get("spans", []):
+                col = sp.get("color", 0)
+                cr, cg, cb_v = (col >> 16) & 255, (col >> 8) & 255, col & 255
+                is_red = (cr > 150 and cg < 80 and cb_v < 80)
                 for ch in sp.get("chars", []):
-                    boxes.append((fitz.Rect(ch["bbox"]), ch.get("c", "")))
+                    boxes.append((fitz.Rect(ch["bbox"]), ch.get("c", ""), is_red))
     return boxes
 
 
@@ -363,6 +416,11 @@ def crop_vector_diagram_from_band(pg: fitz.Page, lines, band, out_path: str, is_
         r = fitz.Rect(d["rect"])
         if r.is_empty or _is_answer_checkbox_or_rule(r, pw, ph) or _is_text_banner(d, r, cjk_boxes) or _is_border_rect(r, pw):
             continue
+        if _is_red_ink(d) or _is_badge_box(r, lines) or _is_small_checkbox(d, r):
+            continue
+        # Exclude running-header horizontal divider lines near top of page (y < 95)
+        if r.y1 < 95 and r.height < 6 and r.width > pw * 0.35:
+            continue
         if r.y1 < y_lo - 4 or r.y0 > y_hi + 4:
             continue
         # Exclude drawings that extend massively outside this question band (page borders / big tables)
@@ -392,6 +450,10 @@ def crop_vector_diagram_from_band(pg: fitz.Page, lines, band, out_path: str, is_
                 r = fitz.Rect(d["rect"])
                 if r.is_empty or _is_answer_checkbox_or_rule(r, pw, ph) or _is_text_banner(d, r, cjk_boxes) or _is_border_rect(r, pw):
                     continue
+                if _is_red_ink(d) or _is_badge_box(r, lines) or _is_small_checkbox(d, r):
+                    continue
+                if r.y1 < 95 and r.height < 6 and r.width > pw * 0.35:
+                    continue
                 if r.y1 < q_y0 - 4 or r.y0 > q_y1 + 4:
                     continue
                 if r.y0 < q_y0 - 60 or r.y1 > q_y1 + 60:
@@ -410,6 +472,10 @@ def crop_vector_diagram_from_band(pg: fitz.Page, lines, band, out_path: str, is_
         r = fitz.Rect(d["rect"])
         if r.is_empty or _is_answer_checkbox_or_rule(r, pw, ph) or _is_text_banner(d, r, cjk_boxes) or _is_border_rect(r, pw):
             continue
+        if _is_red_ink(d) or _is_badge_box(r, lines) or _is_small_checkbox(d, r):
+            continue
+        if r.y1 < 95 and r.height < 6 and r.width > pw * 0.35:
+            continue
         if _is_thin_rule(d, r, is_numline) or _is_text_drawing(r, lines):
             continue
         all_page_drawings.append(r)
@@ -423,21 +489,62 @@ def crop_vector_diagram_from_band(pg: fitz.Page, lines, band, out_path: str, is_
                 continue
             all_page_drawings.append(ir)
 
-    u = fitz.Rect(raw_drawings[0])
-    for r in raw_drawings[1:]:
-        u |= r
+    # Cluster raw_drawings into connected components (gap=10pt) so stray badges/checkboxes/rules
+    # NEVER bridge across whitespace to swallow stem prose or options!
+    comps: list[tuple[fitz.Rect, int]] = []
+    for r in raw_drawings:
+        comps.append((fitz.Rect(r), 1))
+    merged_any = True
+    while merged_any:
+        merged_any = False
+        new_comps: list[tuple[fitz.Rect, int]] = []
+        for rect_c, cnt_c in comps:
+            hit_idx = None
+            grow_c = fitz.Rect(rect_c.x0 - 10.0, rect_c.y0 - 10.0, rect_c.x1 + 10.0, rect_c.y1 + 10.0)
+            for idx_n, (nr, ncnt) in enumerate(new_comps):
+                if grow_c.intersects(nr):
+                    hit_idx = idx_n
+                    break
+            if hit_idx is None:
+                new_comps.append((rect_c, cnt_c))
+            else:
+                nr, ncnt = new_comps[hit_idx]
+                new_comps[hit_idx] = (nr | rect_c, ncnt + cnt_c)
+                merged_any = True
+        comps = new_comps
 
-    # Iteratively grow `u` to absorb directly connected strokes & shaded bodies (within 12pt)
-    for _ in range(8):
-        grow = fitz.Rect(u.x0 - 12.0, u.y0 - 12.0, u.x1 + 12.0, u.y1 + 12.0)
+    # Score each component: prefer rich multi-stroke diagram components, skip isolated tiny boxes or wide prose frames
+    valid_comps = []
+    for rc, cnt in comps:
+        if rc.width < 22 or rc.height < (4 if is_numline else 18):
+            continue
+        if rc.height > 440:
+            continue
+        # Reject single-rectangle empty boxes (e.g. stray answer box or badge frame)
+        if cnt == 1 and rc.width < 60 and rc.height < 60:
+            continue
+        # Reject components whose interior contains long prose banners (Key Points / Solution / Hint)
+        box_txt = pg.get_textbox(rc).strip()
+        if box_txt and re.search(r"Key Points|Further Practice|Objectives?:|Do you remember|Suggested solutions", box_txt, re.I):
+            continue
+        valid_comps.append((rc, cnt))
+    if not valid_comps:
+        return None
+    # Pick best component (multi-stroke count + area, preferring genuine diagrams over isolated single rules)
+    valid_comps.sort(key=lambda x: (min(x[1], 40) * 150.0 + x[0].width * x[0].height), reverse=True)
+    u = fitz.Rect(valid_comps[0][0])
+
+    # Iteratively grow `u` to absorb directly connected strokes & shaded bodies (within 7pt)
+    for _ in range(6):
+        grow = fitz.Rect(u.x0 - 7.0, u.y0 - 7.0, u.x1 + 7.0, u.y1 + 7.0)
         added = False
         for r in all_page_drawings:
             if u.contains(r):
                 continue
             if grow.intersects(r):
                 cand = fitz.Rect(u) | r
-                # Don't explode vertically past 380pt or invade header/footer
-                if cand.height <= 380 and cand.y0 >= 52 and cand.y1 <= ph - 46:
+                # Don't explode vertically past 360pt or invade header/footer
+                if cand.height <= 360 and cand.y0 >= 52 and cand.y1 <= ph - 46:
                     u = cand
                     added = True
         if not added:
@@ -518,8 +625,11 @@ def crop_vector_diagram_from_band(pg: fitz.Page, lines, band, out_path: str, is_
 
     keep = fitz.Rect(u.x0 - 2.0, u.y0 - 2.0, u.x1 + 2.0, u.y1 + 2.0)
     erase = []
-    for cb, ch in _char_boxes(pg):
+    for cb, ch, is_red in _char_boxes(pg):
         if cb.is_empty or not clip.intersects(cb):
+            continue
+        if is_red:
+            erase.append(cb)
             continue
         if keep.intersects(cb):
             if re.match(r"[\u4e00-\u9fff]", ch) and not any(r.intersects(cb) for r in all_page_drawings):
@@ -1282,6 +1392,7 @@ def main():
     ap.add_argument("--gallery", default="", help="Save contact sheet of recovered crops")
     ap.add_argument("--answers", action="store_true", help="Recover ANS_VECTOR_CHECK answer drawings from solution pages")
     ap.add_argument("--options", action="store_true", help="Recover empty MC option figures (graphs) from question pages")
+    ap.add_argument("--exclude", default="", help="JSON list or dict of item ids to skip (rejected by review)")
     args = ap.parse_args()
 
     ws_dir = os.path.join(ROOT, "workspaces", args.book)
@@ -1292,6 +1403,7 @@ def main():
     items = full["items"]
     mod_filter = {x.strip() for x in args.modules.split(",") if x.strip()}
     sec_sub = args.section_contains.lower().strip()
+    exclude_ids = set(json.load(open(args.exclude, encoding="utf-8"))) if args.exclude else set()
 
     if args.answers:
         run_answer_mode(args, ws_dir, full, items, full_path, mcp_path)
@@ -1326,6 +1438,8 @@ def main():
         m = it["_meta"]
         if has_image(it):
             continue
+        if it["id"] in exclude_ids or m.get("figure_not_required"):
+            continue
         # Derive module key from page_base `/workspaces/<book>/<mod>/pages_3x`
         pb = m.get("page_base", "")
         parts = pb.strip("/").split("/")
@@ -1337,6 +1451,13 @@ def main():
         has_vec_flag = "VECTOR_DRAWING_CHECK" in (m.get("flags") or [])
         raw_item_txt = item_full_text(it)
         if not has_vec_flag and not CUE_RE.search(raw_item_txt):
+            continue
+        # Skip pure pipe-table questions (already rendered as text tables, no diagram cue)
+        if "|" in raw_item_txt and not re.search(
+            r"in the figure|the figure|following (?:plane )?figures?|diagram|graph|chart|number line|solid\b|histogram|stem-and-leaf|圖中|下圖|附圖",
+            raw_item_txt,
+            re.I,
+        ):
             continue
         if args.limit and processed >= args.limit:
             break

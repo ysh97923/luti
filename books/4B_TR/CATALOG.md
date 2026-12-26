@@ -1,0 +1,199 @@
+# 培生 高中數學與生活【教师资源 英文版】 4B
+
+学科：必修数学（`subject_id=9`）
+
+以下为拟录题完整两级章节目录（顶层版本已含册次与语言，下级章节不含 `4B` / 文件夹套娃名）。Question Bank 按小节合并 Level 1–3（MCQ 每章独立），解析时按 § 小节再分末级。
+已排除：Guided LessonWS（21 份，与普通 LessonWS 同题的引导版）、全部 PDF 孪生件（336 份，均有同名 docx）。「重复文件」文件夹内补底主题 22/23/100/102 为唯一内容（非重复），已纳入 Remedial Worksheets。
+
+- 01 Continuous Assessment Kit
+  - 01.01 Section Quiz 6.1 Laws of Rational Indices
+  - 01.02 Section Quiz 6.2 Exponential Equations
+  - 01.03 Section Quiz 6.3 Exponential Functions and their Graphs
+  - 01.04 Chapter Test 6
+  - 01.05 Section Quiz 7.1A&B Definitions & Properties of Common Logs
+  - 01.06 Section Quiz 7.1C Logarithmic Equations
+  - 01.07 Section Quiz 7.2 Applications of Common Logarithms
+  - 01.08 Section Quiz 7.3 Logarithms to an Arbitrary Base
+  - 01.09 Section Quiz 7.4 Graphs of Logarithmic Functions
+  - 01.10 Chapter Test 7
+  - 01.11 Section Quiz 8.1 Simultaneous Equations: Algebraic Method
+  - 01.12 Section Quiz 8.2 Simultaneous Equations: Graphical Method
+  - 01.13 Section Quiz 8.3 Equations Reducible to Quadratic Equations
+  - 01.14 Section Quiz 8.4 Problems Leading to Quadratic Equations
+  - 01.15 Chapter Test 8
+  - 01.16 Section Quiz 9.2 Direct Variation
+  - 01.17 Section Quiz 9.3 Inverse Variation
+  - 01.18 Section Quiz 9.4 Joint Variation
+  - 01.19 Section Quiz 9.5 Partial Variation
+  - 01.20 Chapter Test 9
+  - 01.21 Section Quiz 10.1&10.2 Angles of Rotation & Any-Angle Ratios
+  - 01.22 Section Quiz 10.3 Graphs of Trigonometric Functions
+  - 01.23 Section Quiz 10.4 Graphical Solutions of Trig. Equations
+  - 01.24 Section Quiz 10.5 Trigonometric Identities
+  - 01.25 Section Quiz 10.6 Solving Trigonometric Equations
+  - 01.26 Chapter Test 10
+- 02 Final Exam Papers
+  - 02.01 Final Exam 2024 Paper I
+  - 02.02 Final Exam 2024 Paper II
+  - 02.03 Final Exam 2025 Paper I
+  - 02.04 Final Exam 2025 Paper II
+  - 02.05 Final Exam 2026 Paper I
+  - 02.06 Final Exam 2026 Paper II
+- 03 Question Bank
+  - 03.01 6.1 Laws of Rational Indices
+  - 03.02 6.2 Exponential Equations
+  - 03.03 6.3 Exponential Functions and their Graphs
+  - 03.04 Chapter 6 Multiple-choice Questions
+  - 03.05 7.1 Common Logarithms
+  - 03.06 7.2 Applications of Common Logarithms
+  - 03.07 7.3 Logarithms to an Arbitrary Base and their Applications
+  - 03.08 7.4 Graphs of Logarithmic Functions and their Features
+  - 03.09 Chapter 7 Multiple-choice Questions
+  - 03.10 8.1 Solving Simultaneous Equations by the Algebraic Method
+  - 03.11 8.2 Solving Simultaneous Equations by the Graphical Method
+  - 03.12 8.3 Equations Reducible to Quadratic Equations
+  - 03.13 8.4 Practical Problems Leading to Quadratic Equations
+  - 03.14 Chapter 8 Multiple-choice Questions
+  - 03.15 9.2 Direct Variation
+  - 03.16 9.3 Inverse Variation
+  - 03.17 9.4 Joint Variation
+  - 03.18 9.5 Partial Variation
+  - 03.19 Chapter 9 Multiple-choice Questions
+  - 03.20 10.2 Trigonometric Ratios of Any Angle
+  - 03.21 10.3 Graphs of Trigonometric Functions
+  - 03.22 10.4 Graphical Solutions of Trigonometric Equations
+  - 03.23 10.5 Trigonometric Identities
+  - 03.24 10.6 Solving Trigonometric Equations by Algebraic Methods
+  - 03.25 Chapter 10 Multiple-choice Questions
+- 04 Advanced MCQ Training
+  - 04.01 Chapter 6 Exponential Functions
+  - 04.02 Chapter 7 Logarithmic Functions
+  - 04.03 Chapter 8 More about Equations
+  - 04.04 Chapter 9 Variations
+  - 04.05 Chapter 10 More about Trigonometry
+- 05 Cross-topic MCQ Training
+  - 05.01 Chapter 6 Exponential Functions
+  - 05.02 Chapter 7 Logarithmic Functions
+  - 05.03 Chapter 8 More about Equations
+  - 05.04 Chapter 9 Variations
+  - 05.05 Chapter 10 More about Trigonometry
+- 06 Exam Focus Plus
+  - 06.01 Chapter 6 Exponential Functions
+  - 06.02 Chapter 7 Logarithmic Functions
+  - 06.03 Chapter 8 More about Equations
+  - 06.04 Chapter 9 Variations
+  - 06.05 Chapter 10 More about Trigonometry
+- 07 Additional Revision Exercises
+  - 07.01 Chapter 6 Exponential Functions
+  - 07.02 Chapter 7 Logarithmic Functions
+  - 07.03 Chapter 8 More about Equations
+  - 07.04 Chapter 9 Variations
+  - 07.05 Chapter 10 More about Trigonometry
+- 08 Basic and Enhanced Worksheets
+  - 08.01 6.1 Laws of Rational Indices (Basic)
+  - 08.02 6.2 Exponential Equations (Basic)
+  - 08.03 6.3 Exponential Functions and their Graphs (Basic)
+  - 08.04 7.1A&B Definitions & Properties of Common Logs (Basic)
+  - 08.05 7.1C Logarithmic Equations (Basic)
+  - 08.06 7.2 Applications of Common Logarithms (Basic)
+  - 08.07 7.3 Logarithms to an Arbitrary Base (Basic)
+  - 08.08 7.4 Graphs of Logarithmic Functions (Basic)
+  - 08.09 8.1 Simultaneous Equations: Algebraic Method (Basic)
+  - 08.10 8.2 Simultaneous Equations: Graphical Method (Basic)
+  - 08.11 8.3 Equations Reducible to Quadratic Equations (Basic)
+  - 08.12 8.4 Problems Leading to Quadratic Equations (Basic)
+  - 08.13 9.2 Direct Variation (Basic)
+  - 08.14 9.3 Inverse Variation (Basic)
+  - 08.15 9.4 Joint Variation (Basic)
+  - 08.16 9.5 Partial Variation (Basic)
+  - 08.17 10.1&10.2 Angles of Rotation & Any-Angle Ratios (Basic)
+  - 08.18 10.3 Graphs of Trigonometric Functions (Basic)
+  - 08.19 10.4 Graphical Solutions of Trig. Equations (Basic)
+  - 08.20 10.5 Trigonometric Identities (Basic)
+  - 08.21 10.6 Solving Trigonometric Equations (Basic)
+  - 08.22 6.1 Laws of Rational Indices (Enhanced)
+  - 08.23 6.2 Exponential Equations (Enhanced)
+  - 08.24 6.3 Exponential Functions and their Graphs (Enhanced)
+  - 08.25 7.1A&B Definitions & Properties of Common Logs (Enhanced)
+  - 08.26 7.1C Logarithmic Equations (Enhanced)
+  - 08.27 7.2 Applications of Common Logarithms (Enhanced)
+  - 08.28 7.3 Logarithms to an Arbitrary Base (Enhanced)
+  - 08.29 7.4 Graphs of Logarithmic Functions (Enhanced)
+  - 08.30 8.1 Simultaneous Equations: Algebraic Method (Enhanced)
+  - 08.31 8.2 Simultaneous Equations: Graphical Method (Enhanced)
+  - 08.32 8.3 Equations Reducible to Quadratic Equations (Enhanced)
+  - 08.33 8.4 Problems Leading to Quadratic Equations (Enhanced)
+  - 08.34 9.2 Direct Variation (Enhanced)
+  - 08.35 9.3 Inverse Variation (Enhanced)
+  - 08.36 9.4 Joint Variation (Enhanced)
+  - 08.37 9.5 Partial Variation (Enhanced)
+  - 08.38 10.1&10.2 Angles of Rotation & Any-Angle Ratios (Enhanced)
+  - 08.39 10.3 Graphs of Trigonometric Functions (Enhanced)
+  - 08.40 10.4 Graphical Solutions of Trig. Equations (Enhanced)
+  - 08.41 10.5 Trigonometric Identities (Enhanced)
+  - 08.42 10.6 Solving Trigonometric Equations (Enhanced)
+- 09 Lesson Worksheets
+  - 09.01 6.1 Laws of Rational Indices
+  - 09.02 6.2 Exponential Equations
+  - 09.03 6.3 Exponential Functions and their Graphs
+  - 09.04 7.1A&B Definitions & Properties of Common Logs
+  - 09.05 7.1C Logarithmic Equations
+  - 09.06 7.2 Applications of Common Logarithms
+  - 09.07 7.3 Logarithms to an Arbitrary Base
+  - 09.08 7.4 Graphs of Logarithmic Functions
+  - 09.09 8.1 Simultaneous Equations: Algebraic Method
+  - 09.10 8.2 Simultaneous Equations: Graphical Method
+  - 09.11 8.3 Equations Reducible to Quadratic Equations
+  - 09.12 8.4 Problems Leading to Quadratic Equations
+  - 09.13 9.2 Direct Variation
+  - 09.14 9.3 Inverse Variation
+  - 09.15 9.4 Joint Variation
+  - 09.16 9.5 Partial Variation
+  - 09.17 10.1&10.2 Angles of Rotation & Any-Angle Ratios
+  - 09.18 10.3 Graphs of Trigonometric Functions
+  - 09.19 10.4 Graphical Solutions of Trig. Equations
+  - 09.20 10.5 Trigonometric Identities
+  - 09.21 10.6 Solving Trigonometric Equations
+- 10 Remedial Worksheets
+  - 10.01 21 Simultaneous Linear Equations (I)
+  - 10.02 22 Simultaneous Linear Equations (II)
+  - 10.03 23 Simultaneous Linear Equations (III)
+  - 10.04 24 Laws of Integral Indices (I)
+  - 10.05 25 Laws of Integral Indices (II)
+  - 10.06 26 Laws of Integral Indices (III)
+  - 10.07 27 Zero and Negative Integral Indices
+  - 10.08 34 Rate
+  - 10.09 35 Ratio
+  - 10.10 36 Proportions (I)
+  - 10.11 37 Proportions (II)
+  - 10.12 38 Percentages (IV)
+  - 10.13 74 Pythagoras' Theorem
+  - 10.14 83 Trigonometric Ratios (I)
+  - 10.15 85 Trigonometric Identities (I)
+  - 10.16 100 Solving Quadratic Equations (I)
+  - 10.17 102 Solving Quadratic Equations (III)
+  - 10.18 115 Laws of Rational Indices
+  - 10.19 116 Exponential Equations
+  - 10.20 117 Common Logarithms
+  - 10.21 118 Properties of Common Logarithms
+  - 10.22 119 Logarithms to an Arbitrary Base
+  - 10.23 120 Properties of Logarithms to an Arbitrary Base
+  - 10.24 121 Logarithmic Equations
+  - 10.25 122 Simultaneous Equations: Linear & Quadratic (I)
+  - 10.26 123 Simultaneous Equations: Linear & Quadratic (II)
+  - 10.27 124 Intersections: Line and Quadratic Curve
+  - 10.28 125 Equations Reducible to Quadratics (I)
+  - 10.29 126 Equations Reducible to Quadratics (II)
+  - 10.30 127 Variations (I)
+  - 10.31 128 Variations (II)
+  - 10.32 129 Variations (III)
+  - 10.33 130 Variations (IV)
+  - 10.34 150 Trigonometric Ratio of Any Angles
+  - 10.35 151 Trigonometric Identities (II)
+  - 10.36 152 Trigonometric Identities (III)
+  - 10.37 153 Trigonometric Identities (IV)
+  - 10.38 154 Trigonometric Identities (V)
+  - 10.39 155 Optimal Values of Trigonometric Functions
+  - 10.40 156 Solving Trigonometric Equations
+
+合计：**10 个一级模块，180 个末级节点**。

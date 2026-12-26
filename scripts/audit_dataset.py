@@ -151,9 +151,12 @@ def run_real_katex_check(items_json_path: str) -> tuple[bool, str]:
 
 
 def _scan_pt_blocks(blocks, qid: str, loc: str, out: dict):
-    """Deep Portable Text block scan: PUA chars, broken $ math, em+$, pipe-in-latex, leaked headers."""
+    """Deep Portable Text block scan: PUA chars, broken $ math, em+$, pipe-in-latex, leaked headers, MD pipe tables."""
     if not isinstance(blocks, list):
         return
+    pipe_row_cnt = 0
+    has_pipe_sep = False
+    first_pipe_sample = ""
     for b in blocks:
         if not isinstance(b, dict):
             continue
@@ -166,6 +169,16 @@ def _scan_pt_blocks(blocks, qid: str, loc: str, out: dict):
         bplain = "".join(c.get("text", "") for c in ch if c.get("_type") == "span").strip()
         if re.match(r"^Refer to HK(?:DSE|CEE)\b", bplain, re.I):
             out["leaked_headers"].append((qid, loc, bplain[:70]))
+        bfull = "".join(
+            c.get("text", "") if c.get("_type") == "span" else (c.get("latex", "") if c.get("_type") == "latexFormula" else "")
+            for c in ch
+        ).strip()
+        if bfull.startswith("|") and bfull.endswith("|") and bfull.count("|") >= 2:
+            pipe_row_cnt += 1
+            if not first_pipe_sample:
+                first_pipe_sample = bfull[:70]
+            if re.search(r"\|\s*:?-{2,}:?\s*\|", bfull):
+                has_pipe_sep = True
         for c in ch:
             ct = c.get("_type")
             if ct == "image":
@@ -181,6 +194,8 @@ def _scan_pt_blocks(blocks, qid: str, loc: str, out: dict):
                 if 0xF000 <= ord(ch_c) <= 0xF8FF:
                     out["pua_chars"].append((qid, loc, hex(ord(ch_c)), t[:50]))
                     break
+    if has_pipe_sep or pipe_row_cnt >= 2:
+        out["pipe_table_text"].append((qid, loc, first_pipe_sample))
 
 
 def audit_items(
@@ -218,13 +233,14 @@ def audit_items(
     sc_cnt = 0
     mc_cnt = 0
 
-    # 14-dimension deep QA buckets (battle-tested from 2B_TR full audit)
+    # 15-dimension deep QA buckets (battle-tested from 2B_TR / 3A_TR_CN full audit)
     deep = {
         "opt_placeholder": [],
         "opt_empty_no_img": [],
         "opt_same_text": [],
         "sol_skipped": [],
         "skip_no_sol": [],
+        "pipe_table_text": [],
         "pua_chars": [],
         "broken_dollar_math": [],
         "em_dollar": [],
@@ -252,6 +268,8 @@ def audit_items(
             mc_cnt += 1
 
         il_list = x["exercise"].get("item_list", [])
+        if not il_list:
+            empty_sq.append((qid, 0, "EMPTY_ITEM_LIST"))
         top_txt = extract_text(x.get("content", []))
         il_txts = [il.get("plain_text") or extract_text(il.get("text", [])) for il in il_list]
         all_stem_txt = (top_txt + "\n" + "\n".join(il_txts)).strip()
@@ -284,6 +302,7 @@ def audit_items(
                 unsplit_2col.append(qid)
             if (
                 qt == "short_answer"
+                and not meta.get("allow_ans_collision")
                 and re.search(r"[（(]a[）)]", an_txt)
                 and not re.search(r"[（(]a[）)]", st_txt)
                 and not re.search(r"[（(]a[）)]", al_txt)
@@ -402,17 +421,18 @@ def audit_items(
     if repeated_figs:
         print(f"  [WARN] repeated_figs(>=4x, inspect for icons/cross-page crops)={len(repeated_figs)} {repeated_figs[:8]}")
     print(f"  cue_no_fig={len(cue_no_fig)} {cue_no_fig[:10]}")
-    # Print deep 14-dimension QA lines
+    # Print deep 15-dimension QA lines
     print(
         f"  deep_qa: opt_placeholder={len(deep['opt_placeholder'])}, opt_empty={len(deep['opt_empty_no_img'])}, "
         f"sol_skipped={len(deep['sol_skipped'])}, skip_no_sol={len(deep['skip_no_sol'])}, "
+        f"pipe_table_text={len(deep['pipe_table_text'])}, "
         f"pua={len(deep['pua_chars'])}, broken_$={len(deep['broken_dollar_math'])}, "
         f"em_$={len(deep['em_dollar'])}, pipe_latex={len(deep['pipe_in_latex'])}, "
         f"hdr_leaks={len(deep['leaked_headers'])}, flat_stem_leaf={len(deep['flattened_stem_leaf'])}"
     )
     for k in (
         "opt_placeholder", "opt_empty_no_img", "sol_skipped", "skip_no_sol",
-        "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
+        "pipe_table_text", "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
         "leaked_headers", "flattened_stem_leaf",
     ):
         if deep[k]:
@@ -432,7 +452,7 @@ def audit_items(
         deep[k]
         for k in (
             "opt_placeholder", "opt_empty_no_img", "sol_skipped", "skip_no_sol",
-            "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
+            "pipe_table_text", "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
             "leaked_headers", "flattened_stem_leaf",
         )
     )

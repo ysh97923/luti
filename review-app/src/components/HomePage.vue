@@ -1,64 +1,69 @@
 <template>
   <div class="home-shell">
-    <!-- Top Header Bar -->
-    <header class="home-header">
-      <div class="hh-inner">
-        <div class="hh-brand">
-          <div class="hh-logo">题库</div>
-          <div>
-            <h1 class="hh-title">威学题库 · 录题与核对首页</h1>
-            <p class="hh-sub">每录入一份文档自动生成一个独立入口，点击进入「原题 / 答案 / 章节」三栏联动核对台</p>
+    <div class="home-sticky-top">
+      <!-- Top Header Bar -->
+      <header class="home-header">
+        <div class="hh-inner">
+          <div class="hh-brand">
+            <div class="hh-logo">题库</div>
+            <div>
+              <h1 class="hh-title">威学题库 · 录题与核对首页</h1>
+              <p class="hh-sub">每录入一份文档自动生成一个独立入口，点击进入「原题 / 答案 / 章节」三栏联动核对台</p>
+            </div>
+          </div>
+          <div class="hh-kpis">
+            <div class="kpi-box">
+              <span class="kpi-num">{{ documentList.length }}</span>
+              <span class="kpi-label">已录文档</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-num">{{ totalQuestions }}</span>
+              <span class="kpi-label">累计题数</span>
+            </div>
+            <div class="kpi-box ok">
+              <span class="kpi-num">{{ totalOnline }}</span>
+              <span class="kpi-label">已入库</span>
+            </div>
+            <div class="kpi-box muted">
+              <span class="kpi-num">{{ pendingGroups.length }}</span>
+              <span class="kpi-label">待录目录</span>
+            </div>
           </div>
         </div>
-        <div class="hh-kpis">
-          <div class="kpi-box">
-            <span class="kpi-num">{{ documentList.length }}</span>
-            <span class="kpi-label">已录文档</span>
+      </header>
+
+      <!-- Search & Filter Bar -->
+      <div class="home-toolbar-bar">
+        <div class="home-toolbar">
+          <div class="ht-left">
+            <h2 class="sec-heading">已录文档入口（{{ filteredDocs.length }}）</h2>
+            <div v-if="categories.length > 1" class="cat-pills">
+              <button
+                v-for="cat in ['全部', ...categories]"
+                :key="cat"
+                type="button"
+                class="cat-pill"
+                :class="{ active: fCategory === cat }"
+                @click="fCategory = cat"
+              >
+                {{ cat }}
+              </button>
+            </div>
           </div>
-          <div class="kpi-box">
-            <span class="kpi-num">{{ totalQuestions }}</span>
-            <span class="kpi-label">累计题数</span>
-          </div>
-          <div class="kpi-box ok">
-            <span class="kpi-num">{{ totalOnline }}</span>
-            <span class="kpi-label">已入库</span>
-          </div>
-          <div class="kpi-box muted">
-            <span class="kpi-num">{{ pendingGroups.length }}</span>
-            <span class="kpi-label">待录目录</span>
+          <div class="ht-right">
+            <el-input
+              v-model="search"
+              clearable
+              style="width: 280px"
+              placeholder="搜索教材/试卷名称、学科、系列..."
+            />
+            <el-button @click="emit('reload')">刷新清单</el-button>
           </div>
         </div>
       </div>
-    </header>
+    </div>
 
     <main class="home-main">
-      <!-- Search & Filter Bar -->
-      <div class="home-toolbar">
-        <div class="ht-left">
-          <h2 class="sec-heading">已录文档入口（{{ filteredDocs.length }}）</h2>
-          <div v-if="categories.length > 1" class="cat-pills">
-            <button
-              v-for="cat in ['全部', ...categories]"
-              :key="cat"
-              type="button"
-              class="cat-pill"
-              :class="{ active: fCategory === cat }"
-              @click="fCategory = cat"
-            >
-              {{ cat }}
-            </button>
-          </div>
-        </div>
-        <div class="ht-right">
-          <el-input
-            v-model="search"
-            clearable
-            style="width: 280px"
-            placeholder="搜索教材/试卷名称、学科、系列..."
-          />
-          <el-button @click="emit('reload')">刷新清单</el-button>
-        </div>
-      </div>
 
       <!-- Recorded Document Cards Grid -->
       <div v-if="filteredDocs.length" class="doc-grid">
@@ -391,6 +396,13 @@ async function copyCommand(relPath: string) {
   display: flex;
   flex-direction: column;
 }
+.home-sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #f4f6f9;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
 .home-header {
   background: #fff;
   border-bottom: 1px solid #e5e7eb;
@@ -471,19 +483,26 @@ async function copyCommand(relPath: string) {
   margin-top: 2px;
 }
 
+.home-toolbar-bar {
+  background: rgba(244, 246, 249, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 28px;
+}
 .home-main {
   max-width: 1360px;
   width: 100%;
   margin: 0 auto;
-  padding: 22px 28px 40px;
+  padding: 18px 28px 40px;
 }
 .home-toolbar {
+  max-width: 1360px;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
 }
 .ht-left {
   display: flex;

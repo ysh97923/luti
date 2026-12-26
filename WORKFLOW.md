@@ -52,6 +52,7 @@ python scripts/docx_extract.py --manifest books/<book_id>/sources.json
   - 读取各模块 `merged_source.pdf` 文本层，自动回填每题精确 `page`、`answer_page`、`analysis_page`；
   - 根据 `<wp:extent>`（按 ~1.35× 换算，宽 `84px–440px`、高 `≤ 250px`；3x 矢量精裁图按 `自然宽 / 2.6`）写入图片节点的 `width` 与 `styles.width`，兼顾 Retina 锐利度与正常阅读尺寸；
   - 含大量 Word 矢量组合图形的模块（如 `Workbook Ch6`）结合 0–1000 网格 + `crop_3x_tool.py` + AI 目视复核精裁；
+  - **严禁保留 Markdown `| ... |` 管线表格文本**：题干、小问、选项、答案、解析任意字段均不得保留 `| ... |` / `| --- |` 表格文本，凡无法用原生表格表达的表格一律转为高清纯图片（优先原卷 3x 截图 `tbl_*.png`，兜底高清表格图），由 `audit_dataset.py` `pipe_table_text=0` 硬门禁强制校验；
   - 同步产出 `full_book_items.json` 与 `full_book_mcp_import.json`。
 
 ### Step D5：无膨胀高清配图修复

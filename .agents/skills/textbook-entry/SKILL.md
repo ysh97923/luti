@@ -74,11 +74,10 @@ Automatically handles:
 3. **Recover ALL Solution Vector Diagrams (`skip_no_sol = 0`)**:
    - Never leave `(The answer is skipped.)` subquestions with completely empty `analysis` when `_Sol.docx` contains a vector compass construction, 3D sketch, or completed frequency/cumulative polygon!
    - Render 0–1000 grid pages of the `_Sol` pages, visually read exact solution-diagram bboxes into `books/<book_id>/precise_sol_bboxes.json`, 3x crop into `sol_<qid>_sq<sort>.png`, inject into `sq["analysis"]`, update `_meta.analysis_page` to the exact visually verified solution page, and verify all solution crops via contact sheets (`sol_figs_verify_p*.png`). (If the publisher genuinely printed only a text note with no diagram, record the exact publisher text note.)
-4. **Pipe-Table vs `vec_` Deduplication & Flattened Stem-and-Leaf Repair**:
-   - Scan all items containing BOTH `|` pipe-table text AND a `vec_` image; build a visual contact sheet of their `vec_` images and inspect via `read_file`:
-     - If `vec_*.png` already renders the exact table/stem-and-leaf cleanly, strip the redundant pipe-table text blocks from the stem!
-     - If `vec_*.png` is a separate blank grid/chart and the pipe table is the dataset (e.g. `qb_qb_31_09`), KEEP both and set `_meta.allow_pipe_plus_vec = True`.
-   - Detect and unflatten any single-line stem-and-leaf pipe row (`4 5 6 7 | 6 8 ...`) into proper multi-row lines verified against the source PDF.
+4. **Zero Markdown Pipe Tables (`pipe_table_text = 0` — Pure Images Only)**:
+   - **NEVER leave `| ... |` / `| --- |` Markdown pipe-table text in ANY field** (`content`, `sq.text`, `options`, `answer`, `analysis`)! Portable Text does not render Markdown tables and will show raw pipe characters to users.
+   - Convert **EVERY** table across stems, sub-questions, options, answers, AND analyses into crisp pure PNG images (prefer 3x source-page screenshot crops `tbl_*.png`; fallback to crisp rendered table PNG when source page cannot be uniquely cropped), and remove any redundant `vec_` duplicate of the same table.
+   - Never leave flattened single-line stem-and-leaf pipe rows (`4 5 6 7 | 6 8 ...`) — crop the source stem-and-leaf diagram as a pure image.
 5. **Recover Embedded `.bmp`/`.tif`/`.webp` Bitmaps & Visually Audit `unused_figs`**:
    - Scan every `.docx` zip for `word/media/*.{bmp,tif,tiff,webp}` and extract losslessly to `raw_media/` as `{doc_label}__{stem}.png`.
    - **Never blindly delete `unused_figs`!** Build a contact sheet and inspect them via `read_file` first — unused native PNGs often turn out to be unattached solution charts!
@@ -101,7 +100,7 @@ Automatically handles:
   7. **Decorative/QR icon gallery audit**: generate a contact sheet of repeated/small images (by content MD5) and visually inspect via `read_file` to blacklist cartoon avatars, exclamation badges, pushpins, and QR player frames before final build.
 - Run `python scripts/audit_dataset.py --workspace "workspaces/<book_id>"` (add `--strict-deep` for zero-tolerance on `opt_same_text` & `pipe_table_plus_vec`) and confirm ALL invariants pass:
   - Standard gates: `gaps=[]`, `stubs=0`, `bad_markers=[]`, `empty_sq=0`, `waf_leaks=0`, `bare_pct_latex=0`, `unsplit_2col=0`, `ans_collisions=0`, `missing_files=0`, `unused_figs=0`, `dark_figs=0`, `mcp_import_sync` exact parity.
-  - 14-dim deep gates: `opt_placeholder=0`, `opt_empty=0`, `sol_skipped=0`, `skip_no_sol=0`, `pua=0`, `broken_$=0`, `em_$=0`, `pipe_latex=0`, `hdr_leaks=0`, `flat_stem_leaf=0`.
+  - 15-dim deep gates: `opt_placeholder=0`, `opt_empty=0`, `sol_skipped=0`, `skip_no_sol=0`, `pipe_table_text=0`, `pua=0`, `broken_$=0`, `em_$=0`, `pipe_latex=0`, `hdr_leaks=0`, `flat_stem_leaf=0`.
   - **Real KaTeX engine gate**: `real_katex_engine: katex_errors=0/<total> (PASS)` via `scripts/check_katex.js` (if running inside a sandbox where symlinked `node_modules` causes `SKIPPED`, re-run `node scripts/check_katex.js workspaces/<book_id>/full_book_items.json` directly to confirm `0` real KaTeX errors!).
   - Visually inspect any `[WARN]` (`repeated_figs`, `HIGH MC RATIO`, `cue_no_fig`, `opt_same_text`, `pipe_table_plus_vec`).
 - Preview in `review-app` (`http://127.0.0.1:5501/?doc=<book_id>_full`): verify left-pane single-page flip viewer, 3-way linkage (`题目文档` / `答案文档` / `解析文档`), sticky `.topic-header`, logical figure widths, zero raw `$ ... $`/red KaTeX errors, and hard-refresh after any rebuild.

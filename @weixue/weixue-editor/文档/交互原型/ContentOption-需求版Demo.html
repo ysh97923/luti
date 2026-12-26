@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContentOption 需求版 Demo</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --paper: #ffffff;
+      --text: #202733;
+      --muted: #697386;
+      --line: #d9dee8;
+      --line-strong: #aab4c5;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --green-line: #86efac;
+      --gray-soft: #f1f5f9;
+      --gray-line: #cbd5e1;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .page-header {
+      margin-bottom: 14px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 750;
+    }
+
+    .page-header p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .editor-shell,
+    .data-panel,
+    .check-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .editor-shell {
+      position: relative;
+      overflow: visible;
+    }
+
+    .toolbar {
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .toolbar-title {
+      min-width: 0;
+      font-weight: 700;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn,
+    .btn,
+    .mini-btn {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .icon-btn:hover,
+    .btn:hover,
+    .mini-btn:hover {
+      border-color: var(--line-strong);
+      background: #f8fafc;
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn {
+      min-height: 32px;
+      padding: 0 12px;
+    }
+
+    .btn.primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn.ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn.danger {
+      border-color: #fecaca;
+      background: #fff7f7;
+      color: var(--red);
+    }
+
+    .mini-btn {
+      min-height: 26px;
+      padding: 0 8px;
+      font-size: 12px;
+    }
+
+    .editor-wrap {
+      padding: 20px;
+      background: #f8fafc;
+    }
+
+    .editor {
+      min-height: 420px;
+      padding: 28px 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      outline: none;
+      line-height: 2.08;
+      font-size: 16px;
+      white-space: pre-wrap;
+      user-select: text;
+    }
+
+    .editor:focus {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+
+    .editor::selection,
+    .editor *::selection {
+      background: #bfdbfe;
+    }
+
+    .text-run {
+      white-space: pre-wrap;
+    }
+
+    .group-region {
+      position: relative;
+      display: inline;
+      padding: 1px 0 2px;
+      background:
+        linear-gradient(to top, var(--region-line, #93c5fd) 0 2px, transparent 2px),
+        var(--region-bg, rgba(219, 234, 254, 0.24));
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .tag-chip {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      max-width: 210px;
+      min-height: 24px;
+      align-items: center;
+      gap: 5px;
+      padding: 0 7px;
+      border: 1px solid var(--tag-line, #93c5fd);
+      border-radius: 6px;
+      background: var(--tag-bg, #dbeafe);
+      color: var(--tag-text, #1d4ed8);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+      vertical-align: 1px;
+    }
+
+    .tag-chip .tag-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag-delete {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      color: inherit;
+      font-size: 13px;
+      line-height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .tag-delete:hover {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--red);
+    }
+
+    .group-popover {
+      position: absolute;
+      z-index: 35;
+      display: none;
+      width: max-content;
+      max-width: min(300px, calc(100% - 24px));
+      padding: 6px;
+      gap: 5px;
+      align-items: flex-start;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18);
+      user-select: none;
+    }
+
+    .group-popover.open {
+      display: inline-flex;
+    }
+
+    .group-popover .tag-chip {
+      max-width: 276px;
+      min-width: 0;
+    }
+
+    .group-popover::after {
+      content: "";
+      position: absolute;
+      left: var(--arrow-left, 18px);
+      width: 12px;
+      height: 12px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+      transform: rotate(45deg);
+    }
+
+    .group-popover::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: none;
+      height: 0;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .group-popover[data-placement="top"]::before {
+      bottom: 0;
+    }
+
+    .group-popover[data-placement="bottom"]::before {
+      top: 0;
+    }
+
+    .group-popover[data-placement="top"]::after {
+      bottom: -7px;
+    }
+
+    .group-popover[data-placement="bottom"]::after {
+      top: -7px;
+      transform: rotate(225deg);
+    }
+
+    .editor-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      background: #fbfcfe;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .summary {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      min-height: 22px;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eef2f7;
+      color: #475569;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .badge.blue {
+      background: var(--blue-soft);
+      color: #1d4ed8;
+    }
+
+    .badge.green {
+      background: var(--green-soft);
+      color: #166534;
+    }
+
+    .badge.amber {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    .badge.red {
+      background: var(--red-soft);
+      color: #991b1b;
+    }
+
+    .hint {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(15, 23, 42, 0.46);
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(1040px, 96vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 750;
+    }
+
+    .modal-header p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .modal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 370px minmax(0, 1fr);
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .modal-left,
+    .modal-right {
+      min-height: 0;
+      overflow: auto;
+      padding: 16px;
+    }
+
+    .modal-left {
+      border-right: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input {
+      min-height: 34px;
+      padding: 7px 9px;
+    }
+
+    .field textarea {
+      min-height: 74px;
+      max-height: 120px;
+      resize: vertical;
+      padding: 8px 9px;
+      line-height: 1.5;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .segmented {
+      display: flex;
+      width: 100%;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .segmented button {
+      flex: 1;
+      min-height: 28px;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .segmented button.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .option-list-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin: 4px 0 8px;
+    }
+
+    .option-list-title strong {
+      font-size: 13px;
+    }
+
+    .option-list {
+      max-height: 270px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
+    }
+
+    .option-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 56px;
+      gap: 8px;
+      align-items: start;
+      padding: 8px;
+      border: 1px solid var(--gray-line);
+      border-radius: 7px;
+      background: #ffffff;
+    }
+
+    .option-row.is-right {
+      border-color: var(--green-line);
+      background: #f0fdf4;
+    }
+
+    .option-id {
+      color: #475569;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .option-text {
+      min-width: 0;
+      color: #334155;
+      font-size: 12px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+
+    .right-toggle {
+      justify-self: end;
+      border-color: var(--gray-line);
+      background: #ffffff;
+      color: #64748b;
+    }
+
+    .right-toggle.active {
+      border-color: var(--green-line);
+      background: var(--green-soft);
+      color: #166534;
+      font-weight: 700;
+    }
+
+    .preview-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .preview-title h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .preview-range {
+      margin-bottom: 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fbfcfe;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.6;
+      max-height: 92px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .preview-box {
+      min-height: 330px;
+      max-height: 54vh;
+      overflow: auto;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      line-height: 1.95;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-chip {
+      display: inline;
+      margin: 0 3px;
+      padding: 3px 8px 3px 30px;
+      border: 1px solid var(--gray-line);
+      border-radius: 6px;
+      background: var(--gray-soft);
+      color: #475569;
+      cursor: pointer;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: border-color 0.14s, background 0.14s, color 0.14s;
+    }
+
+    .preview-chip::before {
+      content: attr(data-id);
+      display: inline-flex;
+      min-width: 56px;
+      height: 20px;
+      align-items: center;
+      justify-content: center;
+      margin: 0 7px 0 -24px;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: #e2e8f0;
+      color: #475569;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 20px;
+      vertical-align: 1px;
+      user-select: none;
+    }
+
+    .preview-chip:hover {
+      border-color: var(--line-strong);
+      background: #e8edf5;
+    }
+
+    .preview-chip.is-right {
+      border-color: var(--green-line);
+      background: var(--green-soft);
+      color: #166534;
+      font-weight: 650;
+    }
+
+    .preview-chip.is-right::before {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .modal-error {
+      color: var(--red);
+      font-size: 12px;
+      min-height: 18px;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .check-panel,
+    .data-panel {
+      margin-top: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .panel-header strong {
+      font-size: 14px;
+    }
+
+    .panel-header span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .check-item {
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .check-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .check-item span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .check-item.ok {
+      border-color: var(--green-line);
+      background: #f0fdf4;
+    }
+
+    .check-item.warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .check-item.error {
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    pre {
+      margin: 0;
+      max-height: 330px;
+      overflow: auto;
+      padding: 14px;
+      background: #0f172a;
+      color: #dbeafe;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 900px) {
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-left {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .check-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        padding: 12px;
+      }
+
+      .toolbar,
+      .editor-status,
+      .modal-footer,
+      .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .editor-wrap {
+        padding: 12px;
+      }
+
+      .editor {
+        padding: 20px;
+      }
+
+      .control-grid,
+      .check-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>ContentOption 需求版 Demo</h1>
+      <p>框选编辑器正文后点击工具栏图标创建内容组；内容组在正文中以浅底和下划线标记，鼠标移入范围后通过浮层编辑或删除。</p>
+    </header>
+
+    <section class="editor-shell">
+      <div class="toolbar">
+        <div class="toolbar-title">编辑器正文</div>
+        <div class="toolbar-actions">
+          <button class="icon-btn" id="contentOptionIcon" title="创建 ContentOption 内容组" aria-label="创建 ContentOption 内容组">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <path d="M20 4 8.1 15.9"></path>
+              <path d="M14.5 14.5 20 20"></path>
+              <path d="M8.1 8.1 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-wrap">
+        <article class="editor" id="editor" tabindex="0" aria-label="编辑器正文"></article>
+      </div>
+
+      <div class="editor-status">
+        <div class="summary" id="editorSummary"></div>
+        <span id="editorHint">先框选正文内容，再点击右上角 ContentOption 图标。</span>
+      </div>
+
+      <div class="group-popover" id="groupPopover" data-placement="top"></div>
+    </section>
+
+    <div class="hint">
+      Demo 支持内容组重叠：同一段文字可以重复框选成多个内容组；重叠片段 hover 后会在浮层中显示多个彩色标签，每个标签都能独立编辑或删除。
+    </div>
+
+    <section class="check-panel">
+      <div class="panel-header">
+        <strong>功能与需求满足检查</strong>
+        <span>根据当前编辑器数据实时检查</span>
+      </div>
+      <div class="check-list" id="checkList"></div>
+    </section>
+
+    <section class="data-panel">
+      <div class="panel-header">
+        <strong>数据结构预览</strong>
+        <span>多个内容组时用数组承载；单个内容组对象字段与需求第 4 点一致。</span>
+      </div>
+      <pre id="dataPreview"></pre>
+    </section>
+  </main>
+
+  <div class="modal-mask" id="modalMask" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">创建内容组</h2>
+          <p id="modalSubTitle">根据当前框选内容生成 ContentOption。</p>
+        </div>
+        <button class="btn ghost" id="closeModalBtn">关闭</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-left">
+          <div class="field">
+            <label for="groupName">内容组名称</label>
+            <input id="groupName" maxlength="80" placeholder="例如：Biochemical systems theory....molecules within cells" />
+          </div>
+
+          <div class="field">
+            <label for="groupDesc">内容组描述</label>
+            <textarea id="groupDesc" maxlength="180" placeholder="例如：让学生选择说明准确数据重要性的句子。"></textarea>
+          </div>
+
+          <div class="control-grid">
+            <div class="field">
+              <label>切片粒度</label>
+              <div class="segmented" id="granularityControl">
+                <button class="active" data-value="sentence">按句子</button>
+                <button data-value="word">按单词</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>作答模式</label>
+              <div class="segmented" id="modeControl">
+                <button class="active" data-value="single">单选</button>
+                <button data-value="multiple">多选</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-list-title">
+            <strong>内容组选项</strong>
+            <span class="badge" id="optionCountBadge">0 项</span>
+          </div>
+          <div class="option-list" id="optionList"></div>
+        </div>
+
+        <div class="modal-right">
+          <div class="preview-title">
+            <h3>选项预览</h3>
+            <span class="badge blue" id="previewModeBadge">单选 · 按句子</span>
+          </div>
+          <div class="preview-range" id="rangePreview"></div>
+          <div class="preview-box" id="optionPreview"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-error" id="modalError"></div>
+        <div class="footer-actions">
+          <button class="btn danger" id="deleteCurrentGroupBtn">删除内容组</button>
+          <button class="btn" id="cancelModalBtn">取消</button>
+          <button class="btn primary" id="saveModalBtn">保存内容组</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const rawText = `Biochemical systems theory, a potent framework for simulating biochemical processes, hinges on mathematical models for predicting the interactions of molecules within cells.
+
+While the theory enables simulations of complex cellular behavior, it is reliant on precise data inputs. Erroneous data can skew predictions, underscoring the delicate balance between mathematics and biology. Researchers therefore validate each dataset before it is used in a model.
+
+In classroom reading tasks, the selected sentence or word should be stable enough to render as an answer option and clear enough for students to understand the target.`;
+
+    const tagColors = [
+      { bg: "#dbeafe", line: "#93c5fd", text: "#1d4ed8", region: "rgba(219, 234, 254, 0.34)" },
+      { bg: "#dcfce7", line: "#86efac", text: "#166534", region: "rgba(220, 252, 231, 0.34)" },
+      { bg: "#fef3c7", line: "#fcd34d", text: "#92400e", region: "rgba(254, 243, 199, 0.4)" },
+      { bg: "#fce7f3", line: "#f9a8d4", text: "#be185d", region: "rgba(252, 231, 243, 0.38)" },
+      { bg: "#ede9fe", line: "#c4b5fd", text: "#6d28d9", region: "rgba(237, 233, 254, 0.38)" }
+    ];
+
+    const state = {
+      groups: [],
+      draft: null,
+      optionNo: 1,
+      hoverHideTimer: null,
+      hoverShowTimer: null,
+      isSelecting: false,
+      activePopoverKeys: ""
+    };
+
+    const els = {
+      editor: document.getElementById("editor"),
+      icon: document.getElementById("contentOptionIcon"),
+      groupPopover: document.getElementById("groupPopover"),
+      summary: document.getElementById("editorSummary"),
+      hint: document.getElementById("editorHint"),
+      modalMask: document.getElementById("modalMask"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalSubTitle: document.getElementById("modalSubTitle"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      cancelModalBtn: document.getElementById("cancelModalBtn"),
+      saveModalBtn: document.getElementById("saveModalBtn"),
+      deleteCurrentGroupBtn: document.getElementById("deleteCurrentGroupBtn"),
+      groupName: document.getElementById("groupName"),
+      groupDesc: document.getElementById("groupDesc"),
+      granularityControl: document.getElementById("granularityControl"),
+      modeControl: document.getElementById("modeControl"),
+      optionList: document.getElementById("optionList"),
+      optionCountBadge: document.getElementById("optionCountBadge"),
+      previewModeBadge: document.getElementById("previewModeBadge"),
+      rangePreview: document.getElementById("rangePreview"),
+      optionPreview: document.getElementById("optionPreview"),
+      modalError: document.getElementById("modalError"),
+      dataPreview: document.getElementById("dataPreview"),
+      checkList: document.getElementById("checkList")
+    };
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function makeKey() {
+      return Math.random().toString(16).slice(2, 10).padEnd(8, "0").slice(0, 8);
+    }
+
+    function normalizeRange(start, end) {
+      const safeStart = Math.max(0, Math.min(start, rawText.length));
+      const safeEnd = Math.max(0, Math.min(end, rawText.length));
+      return {
+        start: Math.min(safeStart, safeEnd),
+        end: Math.max(safeStart, safeEnd)
+      };
+    }
+
+    function normalizeContent(text) {
+      return text.trim().replace(/\s+/g, " ");
+    }
+
+    function getDefaultGroupName(range) {
+      const text = normalizeContent(rawText.slice(range.start, range.end));
+      const tokens = text
+        .split(/\s+/)
+        .map((token) => token.replace(/^[^A-Za-z0-9\u4e00-\u9fa5]+|[^A-Za-z0-9\u4e00-\u9fa5]+$/g, ""))
+        .filter(Boolean);
+      if (!tokens.length) return "内容组";
+      if (tokens.length <= 6) return tokens.join(" ");
+      return `${tokens.slice(0, 3).join(" ")}....${tokens.slice(-3).join(" ")}`;
+    }
+
+    function nextOptionId() {
+      let id = `copt-${String(state.optionNo).padStart(3, "0")}`;
+      const used = new Set(state.groups.flatMap((group) => group.options.map((option) => option.id)));
+      while (used.has(id)) {
+        state.optionNo += 1;
+        id = `copt-${String(state.optionNo).padStart(3, "0")}`;
+      }
+      state.optionNo += 1;
+      return id;
+    }
+
+    function reserveOptionIds(count, reusable = []) {
+      const ids = [];
+      const usedOutsideDraft = new Set(
+        state.groups
+          .filter((group) => !state.draft || group._key !== state.draft.editingKey)
+          .flatMap((group) => group.options.map((option) => option.id))
+      );
+
+      for (let i = 0; i < count; i += 1) {
+        const candidate = reusable[i];
+        if (candidate && !usedOutsideDraft.has(candidate) && !ids.includes(candidate)) {
+          ids.push(candidate);
+        } else {
+          let next = `copt-${String(state.optionNo).padStart(3, "0")}`;
+          while (usedOutsideDraft.has(next) || ids.includes(next)) {
+            state.optionNo += 1;
+            next = `copt-${String(state.optionNo).padStart(3, "0")}`;
+          }
+          ids.push(next);
+          state.optionNo += 1;
+        }
+      }
+      return ids;
+    }
+
+    function getGroupColor(index) {
+      return tagColors[index % tagColors.length];
+    }
+
+    function getSelectionRange() {
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount || selection.isCollapsed) return null;
+      if (!els.editor.contains(selection.anchorNode) || !els.editor.contains(selection.focusNode)) return null;
+
+      const start = pointToRawOffset(selection.anchorNode, selection.anchorOffset);
+      const end = pointToRawOffset(selection.focusNode, selection.focusOffset);
+      if (start === null || end === null) return null;
+
+      const range = normalizeRange(start, end);
+      if (range.start === range.end) return null;
+      return range;
+    }
+
+    function pointToRawOffset(node, offset) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const run = node.parentElement && node.parentElement.closest(".text-run");
+        if (!run) return null;
+        const runStart = Number(run.dataset.start || 0);
+        return runStart + offset;
+      }
+
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        const child = node.childNodes[offset] || node.childNodes[offset - 1];
+        if (!child) return null;
+        if (child.nodeType === Node.TEXT_NODE) return pointToRawOffset(child, offset === 0 ? 0 : child.textContent.length);
+        const textRun = child.nodeType === Node.ELEMENT_NODE ? child.closest(".text-run") || child.querySelector(".text-run") : null;
+        if (textRun) {
+          return Number(textRun.dataset.start || 0) + (offset === 0 ? 0 : textRun.textContent.length);
+        }
+      }
+      return null;
+    }
+
+    function sliceOptions(range, granularity, reusableIds = [], oldRightsById = {}) {
+      const selectedText = rawText.slice(range.start, range.end);
+      const slices = [];
+
+      if (granularity === "word") {
+        const wordRegex = /[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*|[\u4e00-\u9fa5]+/g;
+        for (const match of selectedText.matchAll(wordRegex)) {
+          slices.push({
+            start: range.start + match.index,
+            end: range.start + match.index + match[0].length,
+            text: match[0]
+          });
+        }
+      } else {
+        const sentenceRegex = /[^.!?。？！]+[.!?。？！]?/g;
+        for (const match of selectedText.matchAll(sentenceRegex)) {
+          const full = match[0];
+          const text = full.trim();
+          if (!text || !/[A-Za-z0-9\u4e00-\u9fa5]/.test(text)) continue;
+          const lead = full.length - full.trimStart().length;
+          const start = range.start + match.index + lead;
+          slices.push({
+            start,
+            end: start + text.length,
+            text
+          });
+        }
+      }
+
+      const ids = reserveOptionIds(slices.length, reusableIds);
+      return slices.map((slice, index) => ({
+        id: ids[index],
+        text: slice.text,
+        start: slice.start,
+        end: slice.end,
+        is_right: Boolean(oldRightsById[ids[index]])
+      }));
+    }
+
+    function openCreateModal(range) {
+      state.draft = {
+        editingKey: null,
+        _key: makeKey(),
+        name: getDefaultGroupName(range),
+        desc: "",
+        mode: "single",
+        granularity: "sentence",
+        range,
+        options: []
+      };
+      state.draft.options = sliceOptions(range, state.draft.granularity);
+      renderModal();
+      showModal();
+    }
+
+    function openEditModal(key) {
+      const group = state.groups.find((item) => item._key === key);
+      if (!group) return;
+
+      state.draft = {
+        editingKey: key,
+        _key: group._key,
+        name: group.name,
+        desc: group.desc,
+        mode: group.mode,
+        granularity: group.granularity,
+        range: { ...group.range },
+        options: group.options.map((option) => ({ ...option }))
+      };
+      renderModal();
+      showModal();
+    }
+
+    function showModal() {
+      els.modalMask.classList.add("open");
+      els.modalMask.setAttribute("aria-hidden", "false");
+      setTimeout(() => els.groupName.focus(), 0);
+    }
+
+    function closeModal() {
+      els.modalMask.classList.remove("open");
+      els.modalMask.setAttribute("aria-hidden", "true");
+      els.modalError.textContent = "";
+      state.draft = null;
+    }
+
+    function renderModal() {
+      const draft = state.draft;
+      if (!draft) return;
+
+      els.modalTitle.textContent = draft.editingKey ? "编辑内容组" : "创建内容组";
+      els.modalSubTitle.textContent = `${draft._key} · ${draft.range.start}-${draft.range.end}`;
+      els.deleteCurrentGroupBtn.style.visibility = draft.editingKey ? "visible" : "hidden";
+      els.groupName.value = draft.name;
+      els.groupDesc.value = draft.desc;
+
+      setSegmentedValue(els.granularityControl, draft.granularity);
+      setSegmentedValue(els.modeControl, draft.mode);
+
+      els.optionCountBadge.textContent = `${draft.options.length} 项`;
+      els.previewModeBadge.textContent = `${draft.mode === "single" ? "单选" : "多选"} · ${draft.granularity === "sentence" ? "按句子" : "按单词"}`;
+      els.rangePreview.textContent = normalizeContent(rawText.slice(draft.range.start, draft.range.end));
+
+      renderOptionList();
+      renderOptionPreview();
+      validateDraft(false);
+    }
+
+    function setSegmentedValue(container, value) {
+      container.querySelectorAll("button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.value === value);
+      });
+    }
+
+    function renderOptionList() {
+      const draft = state.draft;
+      if (!draft) return;
+      if (!draft.options.length) {
+        els.optionList.innerHTML = `<div class="badge red">当前内容无法切出选项</div>`;
+        return;
+      }
+
+      els.optionList.innerHTML = draft.options.map((option) => `
+        <div class="option-row ${option.is_right ? "is-right" : ""}">
+          <div class="option-id" title="${escapeHtml(option.id)}">${escapeHtml(option.id)}</div>
+          <div class="option-text" title="${escapeHtml(option.text)}">${escapeHtml(option.text)}</div>
+          <button class="mini-btn right-toggle ${option.is_right ? "active" : ""}" data-right-id="${escapeHtml(option.id)}">${option.is_right ? "答案" : "设为"}</button>
+        </div>
+      `).join("");
+    }
+
+    function renderOptionPreview() {
+      const draft = state.draft;
+      if (!draft) return;
+      if (!draft.options.length) {
+        els.optionPreview.innerHTML = `<span style="color: var(--red);">当前内容无法切出选项，请调整框选范围或切片粒度。</span>`;
+        return;
+      }
+
+      let cursor = draft.range.start;
+      let html = "";
+      draft.options.forEach((option) => {
+        html += escapeHtml(rawText.slice(cursor, option.start));
+        html += `<span class="preview-chip ${option.is_right ? "is-right" : ""}" data-preview-id="${escapeHtml(option.id)}" data-id="${escapeHtml(option.id)}">${escapeHtml(option.text)}</span>`;
+        cursor = option.end;
+      });
+      html += escapeHtml(rawText.slice(cursor, draft.range.end));
+      els.optionPreview.innerHTML = html;
+    }
+
+    function updateDraftOptions(granularity) {
+      const draft = state.draft;
+      if (!draft) return;
+      const reusableIds = draft.options.map((option) => option.id);
+      const oldRightsById = Object.fromEntries(draft.options.map((option) => [option.id, option.is_right]));
+      draft.granularity = granularity;
+      draft.options = sliceOptions(draft.range, granularity, reusableIds, oldRightsById);
+      if (draft.mode === "single") keepSingleRight(draft);
+      renderModal();
+    }
+
+    function keepSingleRight(draft) {
+      let found = false;
+      draft.options.forEach((option) => {
+        if (option.is_right && !found) {
+          found = true;
+        } else {
+          option.is_right = false;
+        }
+      });
+    }
+
+    function toggleRight(optionId) {
+      const draft = state.draft;
+      if (!draft) return;
+      const option = draft.options.find((item) => item.id === optionId);
+      if (!option) return;
+
+      const next = !option.is_right;
+      if (draft.mode === "single" && next) {
+        draft.options.forEach((item) => {
+          item.is_right = false;
+        });
+      }
+      option.is_right = next;
+      renderModal();
+    }
+
+    function validateDraft(showError = true) {
+      const draft = state.draft;
+      if (!draft) return false;
+      const errors = [];
+      const ids = draft.options.map((option) => option.id);
+      const uniqueIds = new Set(ids);
+      const rightCount = draft.options.filter((option) => option.is_right).length;
+
+      if (!draft.name.trim()) errors.push("请填写内容组名称。");
+      if (!draft.options.length) errors.push("当前内容没有生成任何选项。");
+      if (ids.length !== uniqueIds.size) errors.push("选项 ID 存在重复。");
+      if (draft.mode === "single" && rightCount > 1) errors.push("单选模式只能设置一个正确答案。");
+
+      els.modalError.textContent = showError ? errors[0] || "" : "";
+      return errors.length === 0;
+    }
+
+    function saveDraft() {
+      const draft = state.draft;
+      if (!draft) return;
+      draft.name = els.groupName.value.trim();
+      draft.desc = els.groupDesc.value.trim();
+
+      if (!validateDraft(true)) return;
+
+      const group = {
+        _type: "contentOption",
+        _key: draft._key,
+        name: draft.name,
+        desc: draft.desc,
+        mode: draft.mode,
+        granularity: draft.granularity,
+        range: { ...draft.range },
+        range_content: normalizeContent(rawText.slice(draft.range.start, draft.range.end)),
+        options: draft.options.map((option) => ({
+          id: option.id,
+          text: option.text,
+          start: option.start,
+          end: option.end,
+          is_right: option.is_right
+        }))
+      };
+
+      if (draft.editingKey) {
+        const index = state.groups.findIndex((item) => item._key === draft.editingKey);
+        if (index >= 0) state.groups.splice(index, 1, group);
+      } else {
+        state.groups.push(group);
+      }
+
+      window.getSelection().removeAllRanges();
+      closeModal();
+      renderAll();
+    }
+
+    function deleteGroup(key) {
+      state.groups = state.groups.filter((group) => group._key !== key);
+      renderAll();
+    }
+
+    function deleteCurrentDraftGroup() {
+      if (!state.draft || !state.draft.editingKey) return;
+      deleteGroup(state.draft.editingKey);
+      closeModal();
+    }
+
+    function renderEditor() {
+      if (!state.groups.length) {
+        els.editor.innerHTML = renderTextRun(0, rawText.length);
+        return;
+      }
+
+      const boundaries = new Set([0, rawText.length]);
+      state.groups.forEach((group) => {
+        boundaries.add(group.range.start);
+        boundaries.add(group.range.end);
+      });
+
+      const points = [...boundaries].sort((a, b) => a - b);
+      let html = "";
+
+      for (let i = 0; i < points.length - 1; i += 1) {
+        const start = points[i];
+        const end = points[i + 1];
+        if (end <= start) continue;
+
+        const covers = state.groups.filter((group) => group.range.start <= start && group.range.end >= end);
+        if (!covers.length) {
+          html += renderTextRun(start, end);
+          continue;
+        }
+
+        const style = getCoverageStyle(covers);
+        html += `<span class="group-region" data-group-keys="${escapeHtml(covers.map((group) => group._key).join(","))}" style="--region-bg:${style.bg};--region-line:${style.line};">${renderTextRun(start, end)}</span>`;
+      }
+
+      els.editor.innerHTML = html;
+    }
+
+    function getCoverageStyle(covers) {
+      if (covers.length === 1) {
+        const index = state.groups.findIndex((group) => group._key === covers[0]._key);
+        const color = getGroupColor(index);
+        return { bg: color.region, line: color.line };
+      }
+
+      const first = getGroupColor(state.groups.findIndex((group) => group._key === covers[0]._key));
+      const second = getGroupColor(state.groups.findIndex((group) => group._key === covers[1]._key));
+      return {
+        bg: `repeating-linear-gradient(135deg, ${first.region} 0, ${first.region} 8px, ${second.region} 8px, ${second.region} 16px)`,
+        line: first.line
+      };
+    }
+
+    function renderGroupTag(group) {
+      const index = state.groups.findIndex((item) => item._key === group._key);
+      const color = getGroupColor(index);
+      return `<button class="tag-chip" data-edit-key="${escapeHtml(group._key)}" title="编辑内容组：${escapeHtml(group.name)}" style="--tag-bg:${color.bg};--tag-line:${color.line};--tag-text:${color.text};"><span class="tag-name">${escapeHtml(group.name)}</span><span class="tag-delete" data-delete-key="${escapeHtml(group._key)}" title="删除内容组">x</span></button>`;
+    }
+
+    function showGroupPopover(region, pointerEvent) {
+      const keys = (region.dataset.groupKeys || "").split(",").filter(Boolean);
+      const groups = keys.map((key) => state.groups.find((group) => group._key === key)).filter(Boolean);
+      if (!groups.length) return;
+      if (state.isSelecting || hasTextSelection()) return;
+
+      clearPopoverHideTimer();
+      state.activePopoverKeys = keys.join(",");
+      els.groupPopover.innerHTML = groups.map(renderGroupTag).join("");
+      els.groupPopover.classList.add("open");
+
+      const anchor = {
+        x: pointerEvent.clientX,
+        y: pointerEvent.clientY
+      };
+      requestAnimationFrame(() => positionGroupPopover(region, anchor));
+    }
+
+    function schedulePopoverShow(region, pointerEvent) {
+      if (state.isSelecting || hasTextSelection()) return;
+      clearPopoverShowTimer();
+      const anchor = {
+        clientX: pointerEvent.clientX,
+        clientY: pointerEvent.clientY
+      };
+      state.hoverShowTimer = setTimeout(() => {
+        showGroupPopover(region, anchor);
+      }, 220);
+    }
+
+    function hideGroupPopover() {
+      clearPopoverHideTimer();
+      clearPopoverShowTimer();
+      els.groupPopover.classList.remove("open");
+      state.activePopoverKeys = "";
+    }
+
+    function positionGroupPopover(region, anchor) {
+      if (!els.groupPopover.classList.contains("open")) return;
+
+      const shellRect = document.querySelector(".editor-shell").getBoundingClientRect();
+      const regionRect = region.getBoundingClientRect();
+      const lineRect = getHoverLineRect(region, anchor);
+      const popRect = els.groupPopover.getBoundingClientRect();
+      const padding = 12;
+      const safeGap = 8;
+      const anchorX = Math.max(lineRect.left, Math.min(anchor.x, lineRect.right));
+      const preferredLeft = anchorX - shellRect.left - popRect.width / 2;
+      const maxLeft = shellRect.width - popRect.width - padding;
+      const left = Math.max(padding, Math.min(preferredLeft, maxLeft));
+      const topCandidate = lineRect.top - shellRect.top - popRect.height - safeGap;
+      const showBelow = topCandidate < padding;
+      const top = showBelow
+        ? lineRect.bottom - shellRect.top + safeGap
+        : topCandidate;
+      const arrowLeft = Math.max(14, Math.min(anchorX - shellRect.left - left - 6, popRect.width - 24));
+
+      els.groupPopover.style.left = `${left}px`;
+      els.groupPopover.style.top = `${top}px`;
+      els.groupPopover.style.setProperty("--arrow-left", `${arrowLeft}px`);
+      els.groupPopover.dataset.placement = showBelow ? "bottom" : "top";
+    }
+
+    function getHoverLineRect(region, anchor) {
+      const rects = Array.from(region.getClientRects()).filter((rect) => rect.width > 0 && rect.height > 0);
+      if (!rects.length) return region.getBoundingClientRect();
+
+      const containing = rects.find((rect) => anchor.y >= rect.top - 2 && anchor.y <= rect.bottom + 2);
+      if (containing) return containing;
+
+      return rects.reduce((nearest, rect) => {
+        const nearestDistance = Math.min(Math.abs(anchor.y - nearest.top), Math.abs(anchor.y - nearest.bottom));
+        const rectDistance = Math.min(Math.abs(anchor.y - rect.top), Math.abs(anchor.y - rect.bottom));
+        return rectDistance < nearestDistance ? rect : nearest;
+      }, rects[0]);
+    }
+
+    function schedulePopoverHide() {
+      clearPopoverHideTimer();
+      state.hoverHideTimer = setTimeout(() => {
+        els.groupPopover.classList.remove("open");
+        state.activePopoverKeys = "";
+      }, 450);
+    }
+
+    function clearPopoverHideTimer() {
+      if (state.hoverHideTimer) {
+        clearTimeout(state.hoverHideTimer);
+        state.hoverHideTimer = null;
+      }
+    }
+
+    function clearPopoverShowTimer() {
+      if (state.hoverShowTimer) {
+        clearTimeout(state.hoverShowTimer);
+        state.hoverShowTimer = null;
+      }
+    }
+
+    function hasTextSelection() {
+      const selection = window.getSelection();
+      return Boolean(selection && !selection.isCollapsed && selection.toString().trim());
+    }
+
+    function renderTextRun(start, end) {
+      if (end <= start) return "";
+      return `<span class="text-run" data-start="${start}" data-end="${end}">${escapeHtml(rawText.slice(start, end))}</span>`;
+    }
+
+    function exportGroups() {
+      return state.groups.map((group) => ({
+        _type: "contentOption",
+        _key: group._key,
+        name: group.name,
+        desc: group.desc,
+        mode: group.mode,
+        range_content: group.range_content,
+        options: group.options.map((option) => ({
+          id: option.id,
+          text: option.text,
+          is_right: option.is_right
+        }))
+      }));
+    }
+
+    function renderDataPreview() {
+      const exported = exportGroups();
+      els.dataPreview.textContent = JSON.stringify(
+        exported.length === 1 ? exported[0] : exported,
+        null,
+        2
+      );
+    }
+
+    function renderSummary() {
+      const groupCount = state.groups.length;
+      const optionCount = state.groups.reduce((sum, group) => sum + group.options.length, 0);
+      const rightCount = state.groups.reduce((sum, group) => sum + group.options.filter((option) => option.is_right).length, 0);
+      els.summary.innerHTML = `
+        <span class="badge blue">${groupCount} 个内容组</span>
+        <span class="badge">${optionCount} 个选项</span>
+        <span class="badge green">${rightCount} 个正确答案</span>
+      `;
+      els.hint.textContent = groupCount
+        ? "鼠标移到正文高亮范围上会显示内容组浮层；点击名称编辑，点击 x 删除。"
+        : "先框选正文内容，再点击右上角 ContentOption 图标。";
+    }
+
+    function renderChecks() {
+      const exported = exportGroups();
+      const allIds = exported.flatMap((group) => group.options.map((option) => option.id));
+      const duplicateIds = allIds.length !== new Set(allIds).size;
+      const singleInvalid = state.groups.some((group) => group.mode === "single" && group.options.filter((option) => option.is_right).length > 1);
+      const rightCount = state.groups.reduce((sum, group) => sum + group.options.filter((option) => option.is_right).length, 0);
+      const overlapCount = countOverlaps();
+      const shapeOk = exported.every((group) =>
+        group._type === "contentOption" &&
+        group._key &&
+        typeof group.name === "string" &&
+        typeof group.desc === "string" &&
+        ["single", "multiple"].includes(group.mode) &&
+        typeof group.range_content === "string" &&
+        Array.isArray(group.options) &&
+        group.options.every((option) => option.id && typeof option.text === "string" && typeof option.is_right === "boolean")
+      );
+
+      const checks = [
+        {
+          title: "数据结构",
+          ok: !exported.length || shapeOk,
+          emptyText: "暂无内容组，创建后检查。",
+          text: shapeOk ? "字段符合第 4 点结构。" : "存在字段缺失或类型不符。"
+        },
+        {
+          title: "选项 ID",
+          ok: !duplicateIds,
+          text: duplicateIds ? "存在重复 copt ID。" : "当前没有重复 ID。"
+        },
+        {
+          title: "作答模式",
+          ok: !singleInvalid,
+          text: singleInvalid ? "单选组存在多个答案。" : "单选/多选答案数量合法。"
+        },
+        {
+          title: "答案设置",
+          ok: true,
+          text: `正确答案非必选；当前已设置 ${rightCount} 个答案。`
+        },
+        {
+          title: "重叠支持",
+          ok: true,
+          text: overlapCount ? `检测到 ${overlapCount} 组重叠，已允许重复框选。` : "当前无重叠；可重复框选同一段内容测试。"
+        }
+      ];
+
+      els.checkList.innerHTML = checks.map((check) => {
+        const cls = check.ok ? "ok" : check.warn ? "warn" : "error";
+        const text = !exported.length && check.emptyText ? check.emptyText : check.text;
+        return `<div class="check-item ${cls}"><strong>${escapeHtml(check.title)}</strong><span>${escapeHtml(text)}</span></div>`;
+      }).join("");
+    }
+
+    function countOverlaps() {
+      let count = 0;
+      for (let i = 0; i < state.groups.length; i += 1) {
+        for (let j = i + 1; j < state.groups.length; j += 1) {
+          const a = state.groups[i].range;
+          const b = state.groups[j].range;
+          if (a.start < b.end && b.start < a.end) count += 1;
+        }
+      }
+      return count;
+    }
+
+    function renderAll() {
+      renderEditor();
+      hideGroupPopover();
+      renderSummary();
+      renderDataPreview();
+      renderChecks();
+    }
+
+    els.icon.addEventListener("click", () => {
+      const range = getSelectionRange();
+      if (!range) {
+        alert("请先在编辑器正文中框选一段内容。");
+        return;
+      }
+      openCreateModal(range);
+    });
+
+    els.editor.addEventListener("click", (event) => {
+      const deleteTarget = event.target.closest("[data-delete-key]");
+      if (deleteTarget) {
+        event.preventDefault();
+        event.stopPropagation();
+        deleteGroup(deleteTarget.dataset.deleteKey);
+        return;
+      }
+
+      const editTarget = event.target.closest("[data-edit-key]");
+      if (editTarget) {
+        event.preventDefault();
+        event.stopPropagation();
+        openEditModal(editTarget.dataset.editKey);
+      }
+    });
+
+    els.editor.addEventListener("mousedown", () => {
+      state.isSelecting = true;
+      hideGroupPopover();
+    });
+
+    els.editor.addEventListener("mouseover", (event) => {
+      const region = event.target.closest(".group-region");
+      if (!region || !els.editor.contains(region)) return;
+      if (state.isSelecting || hasTextSelection()) return;
+      if (region.dataset.groupKeys === state.activePopoverKeys && els.groupPopover.classList.contains("open")) {
+        clearPopoverHideTimer();
+        return;
+      }
+      schedulePopoverShow(region, event);
+    });
+
+    els.editor.addEventListener("mouseout", (event) => {
+      const region = event.target.closest(".group-region");
+      if (!region || !els.editor.contains(region)) return;
+      clearPopoverShowTimer();
+      const next = event.relatedTarget;
+      if (next && (region.contains(next) || els.groupPopover.contains(next))) return;
+      schedulePopoverHide();
+    });
+
+    els.groupPopover.addEventListener("mouseenter", clearPopoverHideTimer);
+    els.groupPopover.addEventListener("mouseleave", schedulePopoverHide);
+
+    els.groupPopover.addEventListener("click", (event) => {
+      const deleteTarget = event.target.closest("[data-delete-key]");
+      if (deleteTarget) {
+        event.preventDefault();
+        event.stopPropagation();
+        deleteGroup(deleteTarget.dataset.deleteKey);
+        return;
+      }
+
+      const editTarget = event.target.closest("[data-edit-key]");
+      if (editTarget) {
+        event.preventDefault();
+        event.stopPropagation();
+        els.groupPopover.classList.remove("open");
+        state.activePopoverKeys = "";
+        openEditModal(editTarget.dataset.editKey);
+      }
+    });
+
+    document.addEventListener("mouseup", () => {
+      state.isSelecting = false;
+      if (hasTextSelection()) hideGroupPopover();
+    });
+
+    document.addEventListener("selectionchange", () => {
+      if (hasTextSelection()) hideGroupPopover();
+    });
+
+    els.granularityControl.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-value]");
+      if (!button || !state.draft) return;
+      updateDraftOptions(button.dataset.value);
+    });
+
+    els.modeControl.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-value]");
+      if (!button || !state.draft) return;
+      state.draft.mode = button.dataset.value;
+      if (state.draft.mode === "single") keepSingleRight(state.draft);
+      renderModal();
+    });
+
+    els.optionList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-right-id]");
+      if (!button) return;
+      toggleRight(button.dataset.rightId);
+    });
+
+    els.optionPreview.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-preview-id]");
+      if (!chip) return;
+      toggleRight(chip.dataset.previewId);
+    });
+
+    els.groupName.addEventListener("input", () => {
+      if (state.draft) state.draft.name = els.groupName.value;
+      validateDraft(false);
+    });
+
+    els.groupDesc.addEventListener("input", () => {
+      if (state.draft) state.draft.desc = els.groupDesc.value;
+    });
+
+    els.saveModalBtn.addEventListener("click", saveDraft);
+    els.deleteCurrentGroupBtn.addEventListener("click", deleteCurrentDraftGroup);
+    els.closeModalBtn.addEventListener("click", closeModal);
+    els.cancelModalBtn.addEventListener("click", closeModal);
+    els.modalMask.addEventListener("click", (event) => {
+      if (event.target === els.modalMask) closeModal();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

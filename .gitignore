@@ -64,3 +64,8 @@ _archive/
 .DS_Store
 Thumbs.db
 *.log
+# weixue-editor 服务端本地环境变量（含真实密钥禁止提交，仅追踪 example 模板）
+@weixue/weixue-editor/server/.env
+@weixue/weixue-editor/server/.env.development
+@weixue/weixue-editor/server/.env.production
+!@weixue/weixue-editor/server/.env.example

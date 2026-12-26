@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  vue-tiptap:
+    build: .
+    ports:
+      - "5175:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    command: pnpm dev --host

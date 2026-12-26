@@ -1,0 +1,44 @@
+[Unit]
+Description=Weixue Editor Server instance %i
+Documentation=file:///opt/weixue-editor-server/README.md
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/weixue-editor-server
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/weixue-editor-server/.env.production
+EnvironmentFile=/etc/weixue-editor-server/%i.env
+ExecStartPre=/usr/bin/test -r /opt/weixue-editor-server/dist/index.js
+ExecStart=/usr/local/bin/weixue-editor-node --enable-source-maps /opt/weixue-editor-server/dist/index.js
+
+Restart=always
+RestartSec=5s
+TimeoutStopSec=20s
+KillSignal=SIGTERM
+SuccessExitStatus=143
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=full
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0027
+
+LimitNOFILE=65535
+TasksMax=256
+MemoryMax=1G
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target

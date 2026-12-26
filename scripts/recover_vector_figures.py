@@ -484,7 +484,7 @@ def crop_vector_diagram_from_band(pg: fitz.Page, lines, band, out_path: str, is_
 
     # Clamp tightly to valid page content bounds + clean white pad
     # Only enforce stem_max_y1 floor when the drawing actually sits BELOW the stem (never slice side-by-side or expanded prisms!)
-    pad = 7.0
+    pad = float(os.environ.get("STEM_CROP_PAD", "7.0"))
     y0_floor = 50.0
     if u.y0 >= stem_max_y1 - 2.0:
         y0_floor = max(y0_floor, stem_max_y1 + 0.5)

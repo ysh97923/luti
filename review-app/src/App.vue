@@ -556,13 +556,18 @@ function selectSection(chName: string, secName: string) {
   writeRouteToUrl({ doc: currentDatasetId.value, chapter: chName, section: secName }, true)
 }
 
+// Having a figure is informational; it does not require another review.
+function hasReviewIssue(item: any) {
+  return (item._meta?.flags || []).some((flag: string) => flag !== 'HAS_FIGURE')
+}
+
 const stats = computed(() => {
   const arr = items.value
   return {
     approved: arr.filter((i) => i._meta?.status === 'approved').length,
     needsEdit: arr.filter((i) => i._meta?.status === 'needs_edit').length,
     skipped: arr.filter((i) => i._meta?.status === 'skipped').length,
-    flagged: arr.filter((i) => (i._meta?.flags || []).length > 0).length,
+    flagged: arr.filter(hasReviewIssue).length,
     fig: arr.filter((i) => Boolean(i._meta?.figure)).length,
     dup: arr.filter((i) => Boolean(i._meta?.dedup?.is_duplicated)).length,
   }
@@ -577,7 +582,7 @@ const filteredItems = computed(() => {
     if (fChapter.value !== 'all' && chName !== fChapter.value) return false
     if (fSectionKey.value !== 'all' && `${chName}::${secName}` !== fSectionKey.value) return false
     if (fType.value !== 'all' && it.type !== fType.value) return false
-    if (fRisk.value === 'flagged' && !(m.flags || []).length) return false
+    if (fRisk.value === 'flagged' && !hasReviewIssue(it)) return false
     if (fRisk.value === 'fig' && !m.figure) return false
     if (fRisk.value === 'dup' && !m.dedup?.is_duplicated) return false
     if (fStatus.value !== 'all' && m.status !== fStatus.value) return false

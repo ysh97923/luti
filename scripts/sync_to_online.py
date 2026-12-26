@@ -333,6 +333,7 @@ def main():
     parser.add_argument("--qnum-parent-id", type=int, default=2138)
     parser.add_argument("--ensure-catalog", action="store_true", help="Create missing chapter_version, chapter tree, and qnum tags online")
     parser.add_argument("--skip-updates", action="store_true", help="Skip updating already-matched online exercises (fast resume for creates only)")
+    parser.add_argument("--only-ids-file", default=None, help="JSON file containing list of local_ids to restrict online updates to")
     parser.add_argument("--execute", action="store_true", help="Actually perform online updates & imports (default is dry-run plan only)")
     args = parser.parse_args()
 
@@ -417,6 +418,12 @@ def main():
             raise RuntimeError(f"Online item {o['id']} ({o['type']}) exceeds local count for that type!")
         updates[o["id"]] = target
         used_rb.add(target)
+
+    if args.only_ids_file:
+        with open(args.only_ids_file, "r", encoding="utf-8") as f:
+            only_ids = set(json.load(f))
+        updates = {oid_num: ridx for oid_num, ridx in updates.items() if book_data["items"][ridx]["id"] in only_ids}
+        print(f"[Filter] --only-ids-file restricted updates to {len(updates)} / {len(only_ids)} target local_ids", flush=True)
 
     creates = [i for i in range(len(mcp_online["list"])) if i not in used_rb]
     print(f"[Plan] online_existing={len(online_items)} -> updates={len(updates)} (reassigned={len(leftover)}), creates={len(creates)}, target_total={len(mcp_online['list'])}")

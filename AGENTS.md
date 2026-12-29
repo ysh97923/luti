@@ -7,8 +7,8 @@ summary: Project rules, directory layout, and zero-context textbook question-ent
 本仓库用于将 `docs/` 下的教材/试卷 PDF（扫描件或电子版）以及教师资源 `.docx` 文档包通过 **PDF / DOCX 双分支标准化流水线** 解析、精修配图、核对台验收并幂等同步至威学线上题库。
 
 ## 一、核心目录约定
-- **受 Git 追踪**：`AGENTS.md`、`.agents/skills/`、`.agents/mcp/weixue-textbook-entry.example.json`、`08-教材录题与章节标签规范.md`、`README.md`、`WORKFLOW.md`、`scripts/`、`review-app/`，以及目录占位说明 `books/README.md`、`docs/README.md`、`workspaces/README.md`
-- **Git 忽略（严禁提交到版本库）**：`books/*`（各本教材专属解析配方/目录/补丁，仅保留 `books/README.md` 占位）、`docs/*`（原文档及附件，仅保留 `docs/README.md` 占位）、`workspaces/*`（`pages_3x/`、`grid_pages/`、`figures/`、`verify_sheets/`、`docx_pdfs/`、`docx_draft/`、生成 JSON、`sync/` 同步缓存，仅保留 `workspaces/README.md` 占位）、`.agents/mcp/weixue-textbook-entry.json`（含本地鉴权 Token）、`_archive/`、`node_modules/`
+- **受 Git 追踪**：`AGENTS.md`、`.agents/skills/`、`.agents/rules/`、`.agents/mcp/weixue-textbook-entry.example.json`、`.agents/submodel.example.jsonc`、`08-教材录题与章节标签规范.md`、`README.md`、`WORKFLOW.md`、`scripts/`、`review-app/`，以及目录占位说明 `books/README.md`、`docs/README.md`、`workspaces/README.md`
+- **Git 忽略（严禁提交到版本库）**：`books/*`（各本教材专属解析配方/目录/补丁，仅保留 `books/README.md` 占位）、`docs/*`（原文档及附件，仅保留 `docs/README.md` 占位）、`workspaces/*`（`pages_3x/`、`grid_pages/`、`figures/`、`verify_sheets/`、`docx_pdfs/`、`docx_draft/`、生成 JSON、`sync/` 同步缓存，仅保留 `workspaces/README.md` 占位）、`.agents/mcp/weixue-textbook-entry.json`（含本地鉴权 Token）、`.agents/submodel.local.jsonc`（含本地子模型 API Key）、`_archive/`、`node_modules/`
 
 ## 二、录题铁律（任何新对话必须遵守）
 0. **【最高红线】严禁擅自上线/入库（必须等用户明确声明「可以上线」才允许执行）**：
@@ -37,3 +37,8 @@ summary: Project rules, directory layout, and zero-context textbook question-ent
    - **重建防丢绑定**：后续对已入库教材做任何本地修图、改公式或数据重建时，必须通过 `weixue_builder.sync_book_outputs()` 落盘（内置从 `sync/online_id_map.json` 自动回填 `_meta.online_id`），严禁重建覆盖导致本地缓存丢失线上 ID。
    - **按线上 ID 快速定位与定向热修**：用户审查线上题目反馈某 `online_id` 问题时，先用 `python scripts/backbind_online_ids.py --find <online_id>`（或在 `review-app` 首页「输入线上ID快速定位」/书内搜索框/直达链接 `/?doc=<book_id>_full&q=<online_id>`）秒定位对应教材、`local_id` 与原书页码；本地修复验收后，**仍须遵守铁律 0 等用户明确确认上线**，再执行 `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --only-online-ids <id1,id2>` 先干跑后 `--execute` 定向热修单题/指定题。
 6. **代码复用与统一步落盘**：复用 `scripts/` 公共工具（`weixue_builder.sync_book_outputs`、`weixue_builder.backbind_online_ids`、`backbind_online_ids.py`、`audit_dataset.py`、`check_katex.js`）与 `books/1A/`、`books/2B_TR/` 参考配方；不将一次性调试脚本留在仓库根目录，临时产物与同步状态统一写入 `workspaces/<book_id>/`。
+7. **理科结构题（`structured`）协议规范**：
+   - 独立选择题继续用 `single_choice`/`multiple_choice`；凡 DSE/IGCSE 等带 `(a)(b)(i)(ii)` 层级小问或中间共用素材的大题，使用 `type="structured"` 并通过 `ChapterBuilder.add_structured()` 构建（`type_id` 严禁写死，由 `scripts/sync_to_online.py` 按 `code="structured"` 动态查询线上回填）。
+   - 支持不计题容器 `question_stem`（最多 2 层嵌套 `(a)(ii)(1)`，`item_key`+`parent_key`/`parent_id`，有标号时 `text` 可空，无标号分组不占层级）与顶层不计题素材 `material`（`item_key`+`material_keys`/`material_item_ids`，须排在引用题前）；两者均**严禁**携带 `relationTags`、`options`、`blanks`、`answer`、`analysis`、`full_score`、`marking_points`（`material` 亦不可带 `label`）。
+   - 小问支持 `single_choice`/`multiple_choice`/`fill_blank`/`short_answer`，独立字段传 `label`（≤10 字符、同级不重，不写进题干）、`full_score`（正数，非字符串）、`marking_points`（仅 `short_answer`）；大题级支持 `exercise.attribute.source_question_range`（原卷题号，跨度须与标号一致）与 `instruction_json`/`instruction_text`（可用 `[[QSEQ:range]]`/`[[QSEQ:single]]` 生成 `questionSequence` 占位）。
+   - 计题口径统一按 `weixue_builder.count_countable_items()` 排除 `question_stem`/`material`，并经 `audit_dataset.py` 的 `structured_errors=0` 门禁验收。

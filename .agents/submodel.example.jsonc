@@ -1,0 +1,10 @@
+{
+  // 子模型 OpenAI 兼容接口配置模板（复制为 .agents/submodel.local.jsonc 并填入真实 Key）
+  "base_url": "https://opencode.ai/inference/go/openai/v1",
+  "model": "muse-ember-1.1",
+
+  // 当前启用的 API Key（切换账号时只需注释当前行，取消目标行的注释即可）
+  "api_key": "YOUR_API_KEY_HERE" // 账号1（当前启用）
+  // "api_key": "YOUR_BACKUP_KEY_1" // 账号2
+  // "api_key": "YOUR_BACKUP_KEY_2" // 账号3
+}

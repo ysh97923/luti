@@ -5,11 +5,32 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Note: italic `*...*` excludes `$` so `*Perpendicular bisector of $AB$*` never swallows inline math!
-TOKEN_RE = re.compile(r"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\])+\$|\\\$|\*[^*$\n]+\*)")
+TOKEN_RE = re.compile(r"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\])+\$|\\\$|\[\[QSEQ:(?:range|single)\]\]|\*[^*$\n]+\*)")
 PART_RE = re.compile(r"(?:^|(?<=\s))\(([a-f])\)\s*(?=\S)")
 LINE_PART_RE = re.compile(r"^\(([a-f])\)\s+(?=\S)", re.MULTILINE)
 FIG_TAG_RE = re.compile(r"\[\[FIG:([^\]]+)\]\]")
 IMG_RAW_TAG_RE = re.compile(r"\[\[IMG:([^\]]+)\]\]")
+QSEQ_TAG_RE = re.compile(r"\[\[QSEQ:(range|single)\]\]")
+
+NON_ANSWERABLE_ITEM_TYPES = frozenset({"question_stem", "material"})
+STRUCTURED_SUB_TYPES = frozenset({"single_choice", "multiple_choice", "fill_blank", "short_answer"})
+
+
+def is_countable_item(sq: dict) -> bool:
+    """Return True if an item_list entry counts as an answerable sub-question."""
+    if not isinstance(sq, dict):
+        return False
+    if sq.get("type_code") in NON_ANSWERABLE_ITEM_TYPES:
+        return False
+    qc = sq.get("question_count")
+    if qc is not None and int(qc) <= 0:
+        return False
+    return True
+
+
+def count_countable_items(item_list) -> int:
+    """Count answerable sub-questions in item_list (excluding question_stem and material)."""
+    return sum(1 for sq in (item_list or []) if is_countable_item(sq))
 
 
 def _fig_meta(fig):
@@ -211,6 +232,9 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
                 children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[2:-2].strip()), "displayMode": "block", "subject": "math", "title": "", "source": "markdown", "styles": {}})
             elif tok.startswith("$"):
                 children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[1:-1].strip()), "displayMode": "inline", "subject": "math", "title": "", "source": "markdown", "styles": {}})
+            elif tok.startswith("[[QSEQ:"):
+                variant = tok[7:-2]
+                children.append({"_type": "questionSequence", "_key": f"{bkey}-{ci}", "variant": variant})
             elif tok.startswith("*"):
                 children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": tok[1:-1], "marks": ["em"]})
             ci += 1
@@ -284,6 +308,7 @@ def to_plain(text: str) -> str:
         return ""
     s = FIG_TAG_RE.sub("", text)
     s = IMG_RAW_TAG_RE.sub("", s)
+    s = QSEQ_TAG_RE.sub("", s)
     s = re.sub(r"[ \t]+\n", "\n", s)
     s = re.sub(r"\n{3,}", "\n\n", s)
     return s.replace(r"\$", "$").replace("$", "").strip()
@@ -554,6 +579,261 @@ class ChapterBuilder:
             },
         })
 
+    def add_structured(
+        self,
+        section_key,
+        node_name,
+        qnum,
+        page,
+        level,
+        items,
+        stem="",
+        figure=None,
+        instruction="",
+        title="",
+        source_question_range=None,
+        type_id=None,
+        flags=None,
+        answer_page=None,
+    ):
+        """
+        Add a `structured` (理科结构题) exercise aligned with design.md & weixue_super_system_admin.
+
+        `items` can be a flat list (with `item_key`/`parent_key`/`parent_id`) OR a nested list where
+        `question_stem` dicts carry a `children` list (up to 2 levels of stem nesting: (a)(ii)(1)).
+        Each node dict supports:
+          - type_code: 'material' | 'question_stem' | 'single_choice' | 'multiple_choice' | 'fill_blank' | 'short_answer'
+          - item_key, parent_key, parent_id
+          - material_keys, material_item_ids
+          - label (str, optional, omitted on material), full_score (number, optional)
+          - text (str or Portable Text list), figure (str/dict/list)
+          - options (list of str or dict), correct (1-based int or list of ints), option_figures
+          - answer (str or Portable Text list), answer_figure
+          - analysis (str or Portable Text list), analysis_figure
+          - marking_points (list of {'key', 'text', 'score'} for short_answer)
+          - blanks, instruction (for fill_blank)
+        """
+        seq = f"{qnum:02d}"
+        qid = f"{self.ws_sub}_{section_key}_{seq}"
+        fl = list(flags or [])
+        if figure:
+            fl.append("HAS_FIGURE")
+
+        def _ensure_pt(val, seed, fig=None):
+            if isinstance(val, list):
+                return val
+            if val or fig:
+                return text_to_pt(str(val or ""), seed, figure=fig, fig_url_prefix=self.fig_url_prefix)
+            return []
+
+        content = _ensure_pt(stem, f"{qid}_content", fig=figure)
+        instruction_json = _ensure_pt(instruction, f"{qid}_instr")
+        instruction_text = to_plain(instruction) if isinstance(instruction, str) else ""
+
+        flat_nodes = []
+        auto_key_idx = 0
+
+        def _flatten(node_list, inherited_parent_key=None, inherited_parent_id=None):
+            nonlocal auto_key_idx
+            for raw in node_list or []:
+                node = dict(raw)
+                children = node.pop("children", None)
+                tc = node.get("type_code", "short_answer")
+                if inherited_parent_id and not node.get("parent_id") and not node.get("parent_key"):
+                    node["parent_id"] = inherited_parent_id
+                elif inherited_parent_key and not node.get("parent_key") and not node.get("parent_id"):
+                    node["parent_key"] = inherited_parent_key
+                if tc == "question_stem" and children is not None:
+                    if not node.get("id") and not node.get("item_key"):
+                        auto_key_idx += 1
+                        node["item_key"] = f"stem-{auto_key_idx}"
+                flat_nodes.append(node)
+                if tc == "question_stem" and children:
+                    _flatten(
+                        children,
+                        inherited_parent_key=None if node.get("id") else node.get("item_key"),
+                        inherited_parent_id=node.get("id"),
+                    )
+
+        _flatten(items)
+
+        item_list = []
+        for idx, node in enumerate(flat_nodes, start=1):
+            tc = node.get("type_code", "short_answer")
+            raw_text = node.get("text", "")
+            node_fig = node.get("figure")
+            pt_text = _ensure_pt(raw_text, f"{qid}_sq{idx}", fig=node_fig)
+            plain = to_plain(raw_text) if isinstance(raw_text, str) else (node.get("plain_text") or "")
+
+            if tc == "material":
+                mat_key = node.get("item_key") or f"mat-{idx}"
+                entry = {
+                    "sort": idx,
+                    "type_code": "material",
+                    "question_count": 0,
+                    "text": pt_text,
+                    "text_is_rich": True,
+                    "search_text": node.get("search_text") or plain,
+                    "plain_text": plain,
+                }
+                if node.get("id"):
+                    entry["id"] = int(node["id"])
+                else:
+                    entry["item_key"] = str(mat_key)
+                item_list.append(entry)
+                continue
+
+            if tc == "question_stem":
+                stem_key = node.get("item_key") or f"part-{idx}"
+                entry = {
+                    "sort": idx,
+                    "type_code": "question_stem",
+                    "question_count": 0,
+                    "label": str(node.get("label") or "").strip(),
+                    "text": pt_text,
+                    "text_is_rich": True,
+                    "search_text": node.get("search_text") or plain,
+                    "plain_text": plain,
+                }
+                if node.get("id"):
+                    entry["id"] = int(node["id"])
+                else:
+                    entry["item_key"] = str(stem_key)
+                if node.get("parent_id"):
+                    entry["parent_id"] = int(node["parent_id"])
+                elif node.get("parent_key"):
+                    entry["parent_key"] = str(node["parent_key"])
+                if node.get("material_item_ids"):
+                    entry["material_item_ids"] = [int(x) for x in node["material_item_ids"]]
+                if node.get("material_keys"):
+                    entry["material_keys"] = [str(x) for x in node["material_keys"]]
+                item_list.append(entry)
+                continue
+
+            # Answerable sub-question: single_choice | multiple_choice | fill_blank | short_answer
+            entry = {
+                "id": int(node["id"]) if node.get("id") else 0,
+                "sort": idx,
+                "type_code": tc,
+                "question_count": 1,
+                "label": str(node.get("label") or "").strip(),
+                "text": pt_text,
+                "plain_text": plain,
+                "search_text": node.get("search_text") or plain,
+                "text_is_rich": True,
+                "analysis": _ensure_pt(node.get("analysis", ""), f"{qid}_ana{idx}", fig=node.get("analysis_figure")),
+                "relationTags": [{"subject": {"id": self.subject_id, "name": self.subject_name}, "subject_tag": [{"node_id": 0, "node_name": node_name}]}],
+            }
+            if node.get("parent_id"):
+                entry["parent_id"] = int(node["parent_id"])
+            elif node.get("parent_key"):
+                entry["parent_key"] = str(node["parent_key"])
+            if node.get("material_item_ids"):
+                entry["material_item_ids"] = [int(x) for x in node["material_item_ids"]]
+            if node.get("material_keys"):
+                entry["material_keys"] = [str(x) for x in node["material_keys"]]
+            if node.get("full_score") is not None:
+                fs = float(node["full_score"])
+                entry["full_score"] = int(fs) if fs.is_integer() else fs
+
+            if tc in ("single_choice", "multiple_choice"):
+                raw_opts = node.get("options") or []
+                correct = node.get("correct")
+                if correct is None and isinstance(node.get("answer"), str):
+                    _letters = [s.strip().upper() for s in node["answer"].replace(",", " ").split() if s.strip().upper() in "ABCDEFGH"]
+                    if _letters:
+                        correct = [ord(ch) - ord("A") + 1 for ch in _letters]
+                cset = set(correct) if isinstance(correct, (list, set, tuple)) else ({correct} if correct is not None else set())
+                opt_figs = node.get("option_figures") or [None] * len(raw_opts)
+                opts = []
+                for oidx, opt in enumerate(raw_opts, start=1):
+                    if isinstance(opt, dict):
+                        ot = opt.get("text", "")
+                        ofig = opt.get("figure") or (opt_figs[oidx - 1] if oidx - 1 < len(opt_figs) else None)
+                        opt_pt = _ensure_pt(ot, f"{qid}_sq{idx}_opt{oidx}", fig=ofig)
+                        is_r = bool(opt.get("is_right")) if "is_right" in opt else (oidx in cset)
+                        stxt = opt.get("search_text") or (to_plain(ot) if isinstance(ot, str) else "")
+                        opt_obj = {
+                            "id": int(opt["id"]) if opt.get("id") else 0,
+                            "text": opt_pt,
+                            "text_json": opt_pt,
+                            "text_is_rich": True,
+                            "search_text": stxt,
+                            "is_right": is_r,
+                        }
+                    else:
+                        ofig = opt_figs[oidx - 1] if oidx - 1 < len(opt_figs) else None
+                        opt_pt = _ensure_pt(opt, f"{qid}_sq{idx}_opt{oidx}", fig=ofig)
+                        opt_obj = {
+                            "id": 0,
+                            "text": opt_pt,
+                            "text_json": opt_pt,
+                            "text_is_rich": True,
+                            "search_text": to_plain(str(opt)),
+                            "is_right": oidx in cset,
+                        }
+                    opts.append(opt_obj)
+                entry["options"] = opts
+            elif tc == "fill_blank":
+                if node.get("blanks") is not None:
+                    entry["blanks"] = node["blanks"]
+                if node.get("instruction"):
+                    entry["instruction"] = node["instruction"]
+                if node.get("answer") is not None:
+                    entry["answer"] = _ensure_pt(node.get("answer", ""), f"{qid}_ans{idx}", fig=node.get("answer_figure"))
+            else:
+                # short_answer
+                entry["answer"] = _ensure_pt(node.get("answer", ""), f"{qid}_ans{idx}", fig=node.get("answer_figure"))
+                if node.get("marking_points"):
+                    entry["marking_points"] = [
+                        {
+                            "key": str(mp.get("key") or f"mp-{mi}"),
+                            "text": str(mp.get("text") or "").strip(),
+                            "score": int(float(mp["score"])) if float(mp["score"]).is_integer() else float(mp["score"]),
+                        }
+                        for mi, mp in enumerate(node["marking_points"], start=1)
+                    ]
+            item_list.append(entry)
+
+        exercise_obj = {
+            "title": str(title or ""),
+            "subject_id": [self.subject_id],
+            "type_id": type_id,
+            "type": "structured",
+            "item_list": item_list,
+            "tag": [{"subject_id": self.subject_id, "tag_node_ids": []}],
+            "business_title_map": [{"subject_id": self.subject_id, "title": seq}],
+        }
+        if source_question_range is not None:
+            exercise_obj["attribute"] = {"source_question_range": source_question_range}
+
+        rec = {
+            "id": qid,
+            "type": "structured",
+            "content": content,
+            "exercise": exercise_obj,
+            "_meta": {
+                "id": qid,
+                "section_key": section_key,
+                "node_name": node_name,
+                "seq": seq,
+                "qnum": qnum,
+                "page": page,
+                "answer_page": answer_page,
+                "level": level,
+                "flags": fl,
+                "dedup": None,
+                "status": "pending",
+                "note": "",
+                "figure": figure,
+                "page_base": self.page_base,
+            },
+        }
+        if instruction_json or instruction_text:
+            rec["instruction_json"] = instruction_json
+            rec["instruction_text"] = instruction_text
+        self.items.append(rec)
+
     def save(self, label: str, update_manifest: bool = True):
         items_path = os.path.join(self.ws_dir, "items.json")
         mcp_path = os.path.join(self.ws_dir, "mcp_import.json")
@@ -591,17 +871,7 @@ class ChapterBuilder:
             json.dump({
                 "schema_target": "weixue-question-bank-线上 / question_import_submit",
                 "tag_tree": tag_tree,
-                "list": [
-                    {
-                        "type": it["type"],
-                        "content": it["content"],
-                        "exercise": {
-                            **it["exercise"],
-                            "item_list": [{k: v for k, v in sq.items() if k != "relationTags"} for sq in it["exercise"]["item_list"]],
-                        },
-                    }
-                    for it in self.items
-                ],
+                "list": [_to_mcp_record(it) for it in self.items],
             }, f, ensure_ascii=False, indent=2)
 
         ds_id = f"{self.book_prefix}_{self.ws_sub}"
@@ -625,7 +895,7 @@ class ChapterBuilder:
             with open(m_path, "w", encoding="utf-8") as f:
                 json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-        subq_total = sum(len(it["exercise"]["item_list"]) for it in self.items)
+        subq_total = sum(count_countable_items(it["exercise"]["item_list"]) for it in self.items)
         print(f"[{ds_id}] Saved {len(self.items)} items ({subq_total} sub-questions) -> {items_path}")
 
 
@@ -707,18 +977,47 @@ def register_book_manifest(
     return m_path
 
 
+def _clean_mcp_sub_item(sq: dict) -> dict:
+    """Strip local-only fields and forbidden fields on non-answerable structured items."""
+    tc = sq.get("type_code")
+    if tc == "material":
+        forbidden = {
+            "relationTags", "label", "options", "blanks", "answer", "analysis",
+            "full_score", "marking_points", "material_item_ids", "material_keys",
+            "parent_id", "parent_key", "question_count", "answer_provenance",
+        }
+        out = {k: v for k, v in sq.items() if k not in forbidden}
+        if not out.get("id"):
+            out.pop("id", None)
+        return out
+    if tc == "question_stem":
+        forbidden = {
+            "relationTags", "options", "blanks", "answer", "analysis",
+            "full_score", "marking_points", "question_count", "answer_provenance",
+        }
+        out = {k: v for k, v in sq.items() if k not in forbidden}
+        if not out.get("id"):
+            out.pop("id", None)
+        return out
+    return {k: v for k, v in sq.items() if k not in ("relationTags", "question_count")}
+
+
 def _to_mcp_record(it: dict) -> dict:
-    return {
+    rec = {
         "type": it["type"],
         "content": it["content"],
         "exercise": {
             **it["exercise"],
-            "item_list": [
-                {k: v for k, v in sq.items() if k != "relationTags"}
-                for sq in it["exercise"]["item_list"]
-            ],
+            "item_list": [_clean_mcp_sub_item(sq) for sq in it["exercise"]["item_list"]],
         },
     }
+    if it.get("instruction_json"):
+        rec["instruction_json"] = it["instruction_json"]
+    if it.get("instruction_text"):
+        rec["instruction_text"] = it["instruction_text"]
+    if it.get("material_title"):
+        rec["material_title"] = it["material_title"]
+    return rec
 
 
 def _load_sync_maps(ws_abs: str):

@@ -6,6 +6,255 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NON_ANSWERABLE_TYPES = frozenset({"question_stem", "material"})
+STRUCTURED_SUB_TYPES = frozenset({"single_choice", "multiple_choice", "fill_blank", "short_answer"})
+STRUCTURED_ONLY_FIELDS = ("label", "full_score", "marking_points", "material_item_ids", "material_keys")
+MAX_STEM_DEPTH = 2
+
+
+def _has_rich_content(val) -> bool:
+    if not val:
+        return False
+    if isinstance(val, str):
+        return bool(val.strip())
+    if isinstance(val, list):
+        if extract_text(val).strip():
+            return True
+        imgs = []
+        collect_images(val, imgs)
+        if imgs:
+            return True
+        ltx = []
+        _collect_latex_nodes(val, ltx)
+        return bool(ltx)
+    return False
+
+
+def _is_positive_number(val) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and val > 0
+
+
+def validate_structured_exercise(x: dict) -> list:
+    """Validate structured exercise rules per design.md §4.4 and admin structuredValidation.ts."""
+    qid = x.get("id", "?")
+    qt = x.get("type", "")
+    ex = x.get("exercise") or {}
+    il_list = ex.get("item_list") or []
+    errs = []
+
+    if qt != "structured":
+        for idx, il in enumerate(il_list):
+            tc = il.get("type_code", "")
+            if tc in NON_ANSWERABLE_TYPES:
+                errs.append((qid, f"non-structured exercise cannot contain {tc} at idx {idx}"))
+            for f in STRUCTURED_ONLY_FIELDS:
+                if f in il and il[f] not in (None, "", []):
+                    errs.append((qid, f"non-structured exercise cannot set '{f}' at idx {idx}"))
+        return errs
+
+    # Index all materials first for existence check, and track seen materials for order check
+    all_mat_ids = set()
+    all_mat_keys = set()
+    for il in il_list:
+        if il.get("type_code") == "material":
+            if il.get("id"):
+                all_mat_ids.add(int(il["id"]))
+            if il.get("item_key"):
+                all_mat_keys.add(str(il["item_key"]))
+
+    seen_mat_ids = set()
+    seen_mat_keys = set()
+    stem_by_id = {}
+    stem_by_key = {}
+    stem_depth = {}
+    stem_children_countable = {}
+    stem_full_label = {}
+    scope_labels = {}  # scope_key -> set of labels
+    active_stem_stack = []  # enforce contiguity: children immediately follow parent stem
+    countable_cnt = 0
+    any_full_label = False
+
+    def _ref_parent(il):
+        pid = il.get("parent_id")
+        if pid is not None and int(pid) > 0:
+            return ("id", int(pid))
+        pk = il.get("parent_key")
+        if pk:
+            return ("key", str(pk))
+        return None
+
+    def _get_stem_token(il):
+        if il.get("id"):
+            return ("id", int(il["id"]))
+        if il.get("item_key"):
+            return ("key", str(il["item_key"]))
+        return ("idx", id(il))
+
+    def _check_mat_refs(il, loc):
+        for mid in il.get("material_item_ids") or []:
+            mid_i = int(mid)
+            if mid_i not in all_mat_ids:
+                errs.append((qid, f"{loc}: material_item_id {mid_i} not found"))
+            elif mid_i not in seen_mat_ids:
+                errs.append((qid, f"{loc}: material_item_id {mid_i} must precede referencing item"))
+        for mk in il.get("material_keys") or []:
+            mk_s = str(mk)
+            if mk_s not in all_mat_keys:
+                errs.append((qid, f"{loc}: material_key '{mk_s}' not found"))
+            elif mk_s not in seen_mat_keys:
+                errs.append((qid, f"{loc}: material_key '{mk_s}' must precede referencing item"))
+
+    def _effective_scope(parent_tok):
+        # Unlabelled question_stem does not occupy a label scope level
+        cur = parent_tok
+        while cur is not None:
+            st = stem_by_id.get(cur[1]) if cur[0] == "id" else stem_by_key.get(cur[1])
+            if not st:
+                break
+            if str(st.get("label") or "").strip():
+                return cur
+            cur = _ref_parent(st)
+        return ("root", 0)
+
+    def _check_label(lbl_raw, parent_tok, loc):
+        if lbl_raw is None:
+            return ""
+        if not isinstance(lbl_raw, str):
+            errs.append((qid, f"{loc}: label must be string"))
+            return ""
+        lbl = lbl_raw.strip()
+        if not lbl:
+            return ""
+        if len(lbl) > 10:
+            errs.append((qid, f"{loc}: label '{lbl}' exceeds 10 chars"))
+        sc = _effective_scope(parent_tok)
+        used = scope_labels.setdefault(sc, set())
+        if lbl in used:
+            errs.append((qid, f"{loc}: duplicate label '{lbl}' in same scope"))
+        used.add(lbl)
+        return lbl
+
+    for idx, il in enumerate(il_list):
+        tc = il.get("type_code", "")
+        loc = f"item[{idx}]({tc})"
+
+        if tc == "material":
+            active_stem_stack.clear()
+            if _ref_parent(il) is not None:
+                errs.append((qid, f"{loc}: material must be top-level (no parent_id/parent_key)"))
+            if not _has_rich_content(il.get("text")):
+                errs.append((qid, f"{loc}: material content cannot be empty"))
+            for bad in ("label", "options", "blanks", "answer", "analysis", "full_score", "marking_points", "material_item_ids", "material_keys"):
+                if il.get(bad) not in (None, "", []):
+                    errs.append((qid, f"{loc}: material cannot carry '{bad}'"))
+            if il.get("id"):
+                seen_mat_ids.add(int(il["id"]))
+            if il.get("item_key"):
+                seen_mat_keys.add(str(il["item_key"]))
+            continue
+
+        parent_tok = _ref_parent(il)
+        if parent_tok is not None:
+            # Verify parent exists and is on current active stem stack (contiguity)
+            p_exists = (parent_tok[0] == "id" and parent_tok[1] in stem_by_id) or (
+                parent_tok[0] == "key" and parent_tok[1] in stem_by_key
+            )
+            if not p_exists:
+                errs.append((qid, f"{loc}: parent {parent_tok} not found before child"))
+            else:
+                while active_stem_stack and active_stem_stack[-1] != parent_tok:
+                    active_stem_stack.pop()
+                if not active_stem_stack:
+                    errs.append((qid, f"{loc}: child must immediately follow its parent question_stem {parent_tok}"))
+        else:
+            active_stem_stack.clear()
+
+        if tc == "question_stem":
+            tok = _get_stem_token(il)
+            depth = (stem_depth.get(parent_tok, 0) + 1) if parent_tok else 1
+            if depth > MAX_STEM_DEPTH:
+                errs.append((qid, f"{loc}: question_stem nesting depth {depth} exceeds max {MAX_STEM_DEPTH}"))
+            lbl = _check_label(il.get("label", ""), parent_tok, loc)
+            if not lbl and not _has_rich_content(il.get("text")):
+                errs.append((qid, f"{loc}: question_stem label and text cannot both be empty"))
+            for bad in ("options", "blanks", "answer", "analysis", "full_score", "marking_points"):
+                if il.get(bad) not in (None, "", []):
+                    errs.append((qid, f"{loc}: question_stem cannot carry '{bad}'"))
+            _check_mat_refs(il, loc)
+            if il.get("id"):
+                stem_by_id[int(il["id"])] = il
+            if il.get("item_key"):
+                stem_by_key[str(il["item_key"])] = il
+            stem_depth[tok] = depth
+            stem_children_countable[tok] = 0
+            parent_fl = stem_full_label.get(parent_tok, "") if parent_tok else ""
+            stem_full_label[tok] = parent_fl + lbl
+            active_stem_stack.append(tok)
+            continue
+
+        if tc not in STRUCTURED_SUB_TYPES:
+            errs.append((qid, f"{loc}: unsupported structured sub-item type '{tc}'"))
+            continue
+
+        countable_cnt += 1
+        # Increment countable count for all active ancestor stems
+        for anc in active_stem_stack:
+            stem_children_countable[anc] = stem_children_countable.get(anc, 0) + 1
+
+        lbl = _check_label(il.get("label", ""), parent_tok, loc)
+        full_lbl = (stem_full_label.get(parent_tok, "") if parent_tok else "") + lbl
+        if full_lbl:
+            any_full_label = True
+        _check_mat_refs(il, loc)
+
+        if il.get("full_score") is not None and not _is_positive_number(il["full_score"]):
+            errs.append((qid, f"{loc}: full_score must be a positive number, got {il['full_score']!r}"))
+
+        if il.get("marking_points") not in (None, []):
+            if tc != "short_answer":
+                errs.append((qid, f"{loc}: marking_points only allowed on short_answer"))
+            elif not isinstance(il["marking_points"], list):
+                errs.append((qid, f"{loc}: marking_points must be a list"))
+            else:
+                seen_mp_keys = set()
+                for mi, mp in enumerate(il["marking_points"]):
+                    if not isinstance(mp, dict):
+                        errs.append((qid, f"{loc}: marking_points[{mi}] must be object"))
+                        continue
+                    mk = str(mp.get("key") or "").strip()
+                    mt = str(mp.get("text") or "").strip()
+                    ms = mp.get("score")
+                    if not mk:
+                        errs.append((qid, f"{loc}: marking_points[{mi}].key empty"))
+                    elif mk in seen_mp_keys:
+                        errs.append((qid, f"{loc}: duplicate marking_point key '{mk}'"))
+                    seen_mp_keys.add(mk)
+                    if not mt:
+                        errs.append((qid, f"{loc}: marking_points[{mi}].text empty"))
+                    if not _is_positive_number(ms):
+                        errs.append((qid, f"{loc}: marking_points[{mi}].score must be > 0"))
+
+    if countable_cnt == 0:
+        errs.append((qid, "structured exercise must have at least 1 countable sub-question"))
+    for tok, cnt in stem_children_countable.items():
+        if cnt == 0:
+            errs.append((qid, f"question_stem {tok} must contain at least 1 countable sub-question"))
+
+    # source_question_range span check
+    sqr = (ex.get("attribute") or {}).get("source_question_range")
+    if isinstance(sqr, dict):
+        qs = sqr.get("question_start")
+        qe = sqr.get("question_end")
+        if not (isinstance(qs, int) and isinstance(qe, int) and qs > 0 and qe >= qs):
+            errs.append((qid, f"invalid source_question_range: {sqr}"))
+        else:
+            span = qe - qs + 1
+            if any_full_label and span != 1:
+                errs.append((qid, f"source_question_range span={span} must be 1 when any sub-question has a label"))
+            elif not any_full_label and span != countable_cnt:
+                errs.append((qid, f"source_question_range span={span} must equal countable_cnt={countable_cnt} when all labels are empty"))
+
+    return errs
 
 
 def extract_text(pt):
@@ -208,6 +457,13 @@ def audit_items(
     mcp_import_path: str = None,
 ):
     ils_total = sum(len(x["exercise"].get("item_list", [])) for x in items)
+    countable_total = sum(
+        1
+        for x in items
+        for sq in x["exercise"].get("item_list", [])
+        if sq.get("type_code") not in NON_ANSWERABLE_TYPES
+        and not (sq.get("question_count") is not None and int(sq.get("question_count")) <= 0)
+    )
 
     by_sec = {}
     for x in items:
@@ -228,10 +484,12 @@ def audit_items(
     bare_pct_latex = []
     unsplit_2col = []
     ans_collisions = []
+    structured_errors = []
     ref_urls = []
     missing_files = []
     sc_cnt = 0
     mc_cnt = 0
+    st_cnt = 0
 
     # 15-dimension deep QA buckets (battle-tested from 2B_TR / 3A_TR_CN full audit)
     deep = {
@@ -266,6 +524,10 @@ def audit_items(
             sc_cnt += 1
         elif qt == "multiple_choice":
             mc_cnt += 1
+        elif qt == "structured":
+            st_cnt += 1
+
+        structured_errors.extend(validate_structured_exercise(x))
 
         il_list = x["exercise"].get("item_list", [])
         if not il_list:
@@ -277,6 +539,8 @@ def audit_items(
         all_ana_txt = "\n".join(extract_text(il.get("analysis", [])) for il in il_list)
 
         _scan_pt_blocks(x.get("content", []), qid, "stem", deep)
+        if x.get("instruction_json"):
+            _scan_pt_blocks(x.get("instruction_json", []), qid, "instruction", deep)
 
         if re.search(r"\[(?:CC|C|DC)\d*\s*#\d+\s*[-–]\s*\d+\]", all_stem_txt):
             stubs.append((qid, all_stem_txt[:60]))
@@ -347,6 +611,7 @@ def audit_items(
 
         ltx_nodes = []
         _collect_latex_nodes(x.get("content", []), ltx_nodes)
+        _collect_latex_nodes(x.get("instruction_json", []), ltx_nodes)
         _collect_latex_nodes(il_list, ltx_nodes)
         for lx in ltx_nodes:
             if re.search(r"(?<!\\)%", lx):
@@ -354,6 +619,7 @@ def audit_items(
 
         item_imgs = []
         collect_images(x.get("content", []), item_imgs)
+        collect_images(x.get("instruction_json", []), item_imgs)
         collect_images(il_list, item_imgs)
         ref_urls.extend(item_imgs)
         for u in item_imgs:
@@ -410,12 +676,13 @@ def audit_items(
         except Exception as e:
             mcp_mismatch = f"read_error={e}"
 
-    print(f"=== {label}: {len(items)} items, {ils_total} item_list entries, figs ref={len(ref_basenames)} disk={len(disk_figs)} ===")
-    print(f"  types: single_choice={sc_cnt}, multiple_choice={mc_cnt}" + (" [WARN: HIGH MC RATIO — CHECK ANSWER COLLISION!]" if mc_warn else ""))
+    print(f"=== {label}: {len(items)} items, {countable_total} countable ({ils_total} raw item_list), figs ref={len(ref_basenames)} disk={len(disk_figs)} ===")
+    print(f"  types: single_choice={sc_cnt}, multiple_choice={mc_cnt}, structured={st_cnt}" + (" [WARN: HIGH MC RATIO — CHECK ANSWER COLLISION!]" if mc_warn else ""))
     print(f"  gaps={gaps}")
     print(f"  stubs={len(stubs)} {stubs[:5]}")
     print(f"  bad_markers={bad_markers[:10]}")
     print(f"  empty_sq={len(empty_sq)} {empty_sq[:5]}")
+    print(f"  structured_errors={len(structured_errors)} {structured_errors[:5]}")
     print(f"  waf_leaks={len(waf_leaks)} {waf_leaks[:5]}")
     print(f"  bare_pct_latex={len(bare_pct_latex)} {bare_pct_latex[:5]}")
     print(f"  unsplit_2col={len(unsplit_2col)} {unsplit_2col[:5]}")
@@ -463,7 +730,7 @@ def audit_items(
     strict_fail = strict_deep and bool(deep["opt_same_text"] or deep["pipe_table_plus_vec"])
 
     ok = not (
-        gaps or stubs or bad_markers or empty_sq or missing_files or unused_figs
+        gaps or stubs or bad_markers or empty_sq or structured_errors or missing_files or unused_figs
         or cue_no_fig or clipped or waf_leaks or bare_pct_latex or dark_figs
         or unsplit_2col or ans_collisions or hard_deep_fail or strict_fail or mcp_mismatch
     )

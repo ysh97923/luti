@@ -97,6 +97,7 @@ function main() {
   for (const it of items) {
     const qid = it.id || (it._meta && it._meta.id) || '?';
     walk(it.content, qid, 'stem');
+    if (Array.isArray(it.instruction_json)) walk(it.instruction_json, qid, 'instruction');
     const ex = it.exercise || {};
     for (const sq of (ex.item_list || [])) {
       walk(sq.text, qid, 'sq_text');

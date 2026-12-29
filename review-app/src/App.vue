@@ -66,6 +66,7 @@
       <div class="filter-bar">
         <el-select v-model="fType" style="width: 130px" placeholder="题型">
           <el-option label="全部题型" value="all" />
+          <el-option label="结构题" value="structured" />
           <el-option label="简答题" value="short_answer" />
           <el-option label="单选题" value="single_choice" />
           <el-option label="多选题" value="multiple_choice" />
@@ -208,6 +209,7 @@ import TopicCard from './components/TopicCard.vue'
 import QuestionEditor from './components/QuestionEditor.vue'
 import DocumentPane from './components/DocumentPane.vue'
 import HomePage from './components/HomePage.vue'
+import { cleanSubItemForExport } from './utils/structured'
 
 const documents = ref<any[]>([])
 const datasets = ref<any[]>([])
@@ -613,8 +615,9 @@ const filteredItems = computed(() => {
     if (fRisk.value === 'dup' && !m.dedup?.is_duplicated) return false
     if (fStatus.value !== 'all' && m.status !== fStatus.value) return false
     if (kw) {
-      const sub0 = it.exercise?.item_list?.[0] || {}
-      const hay = `${it.id} ${m.online_id || ''} ${m.online_cv_id || ''} ${m.seq} ${m.node_name} ${it.exercise?.title || ''} ${sub0.plain_text || ''} ${JSON.stringify(sub0.answer || '')}`.toLowerCase()
+      const subs = it.exercise?.item_list || []
+      const subsText = subs.map((s: any) => `${s.label || ''} ${s.plain_text || ''} ${JSON.stringify(s.answer || '')}`).join(' ')
+      const hay = `${it.id} ${m.online_id || ''} ${m.online_cv_id || ''} ${m.seq} ${m.node_name} ${it.exercise?.title || ''} ${subsText}`.toLowerCase()
       if (!hay.includes(kw)) return false
     }
     return true
@@ -835,12 +838,12 @@ function exportMcpJson() {
     list: active.map((it) => ({
       type: it.type,
       content: it.content || [],
+      ...(it.instruction_json ? { instruction_json: it.instruction_json } : {}),
+      ...(it.instruction_text ? { instruction_text: it.instruction_text } : {}),
+      ...(it.material_title ? { material_title: it.material_title } : {}),
       exercise: {
         ...it.exercise,
-        item_list: (it.exercise?.item_list || []).map((sq: any) => {
-          const { relationTags, ...rest } = sq
-          return rest
-        }),
+        item_list: (it.exercise?.item_list || []).map(cleanSubItemForExport),
       },
     })),
   }

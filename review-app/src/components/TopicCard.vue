@@ -150,6 +150,185 @@
       </div>
     </template>
 
+    <!-- StructuredTopic layout (aligned with weixue_super_system_admin StructuredTopic) -->
+    <template v-else-if="isStructured">
+      <div v-if="rangeText || hasInstruction" class="structured-common">
+        <div v-if="rangeText" class="structured-range-row">
+          <span class="meta-label">原卷题号：</span>
+          <el-tag size="small" type="success" effect="plain">{{ rangeText }}</el-tag>
+        </div>
+        <div v-if="hasInstruction" class="structured-instruction-box">
+          <div class="topic-content_label">【做题说明】</div>
+          <WeixueRenderVue v-if="(item.instruction_json || []).length" :model-value="item.instruction_json" />
+          <div v-else>{{ item.instruction_text }}</div>
+        </div>
+      </div>
+
+      <div v-if="(item.content || []).length" class="topic-content">
+        <div class="topic-content_label">【共用素材】</div>
+        <div class="topic-content_text">
+          <WeixueRenderVue :model-value="item.content || []" />
+        </div>
+      </div>
+
+      <div class="topic-info-list">
+        <div class="topic-info-total structured-total-bar">
+          <span>下属小问 (共 {{ countableCount }} 题)</span>
+          <el-tag v-if="hasAnyFullScore" size="small" type="warning" effect="plain">
+            卷面总分 {{ totalFullScore }} 分
+          </el-tag>
+        </div>
+
+        <div
+          v-for="row in structuredRows"
+          :key="`${row.kind}-${row.index}`"
+          :style="{ marginLeft: `${row.indentLevel * 20}px` }"
+        >
+          <!-- 小题素材 -->
+          <div v-if="row.kind === 'material'" class="structured-material-box">
+            <div class="structured-material-head">
+              <el-tag size="small" type="warning" effect="dark">小题素材</el-tag>
+              <span class="structured-material-no">素材 {{ row.materialNo }}</span>
+            </div>
+            <div v-if="(row.item.text || []).length" class="structured-material-text">
+              <WeixueRenderVue :model-value="row.item.text" />
+            </div>
+          </div>
+
+          <!-- 分组题干 -->
+          <div v-else-if="row.kind === 'question_stem'" class="structured-stem-box">
+            <div class="structured-stem-head">
+              <el-tag size="small" type="primary" effect="plain">
+                {{ row.ownLabel ? `分组题干 ${row.fullLabel}` : '共用材料（无标号分组）' }}
+              </el-tag>
+              <el-tag
+                v-for="ml in row.materialLabels"
+                :key="ml"
+                size="small"
+                type="warning"
+                effect="light"
+              >
+                引用 {{ ml }}
+              </el-tag>
+            </div>
+            <div v-if="(row.item.text || []).length" class="structured-stem-text">
+              <WeixueRenderVue :model-value="row.item.text" />
+            </div>
+          </div>
+
+          <!-- 计题小问（单选 / 多选 / 填空 / 简答） -->
+          <div v-else class="topic-info-block short-sub">
+            <div class="sub-head structured-sub-head">
+              <div class="structured-sub-head-left">
+                <el-tag size="small" type="info" effect="plain">
+                  {{ row.fullLabel || `第 (${row.seq}) 问` }}
+                </el-tag>
+                <el-tag size="small" effect="light">{{ getSubTypeLabel(row.item.type_code) }}</el-tag>
+                <el-tag
+                  v-for="ml in row.materialLabels"
+                  :key="ml"
+                  size="small"
+                  type="warning"
+                  effect="light"
+                >
+                  引用 {{ ml }}
+                </el-tag>
+              </div>
+              <el-tag v-if="Number(row.item.full_score) > 0" size="small" type="success" effect="plain">
+                ({{ row.item.full_score }} marks)
+              </el-tag>
+            </div>
+
+            <div v-if="(row.item.text || []).length" class="topic-info-section">
+              <div class="topic-info-content">
+                <WeixueRenderVue :model-value="row.item.text" />
+              </div>
+            </div>
+
+            <!-- Choice options inside structured -->
+            <div
+              v-if="row.item.type_code === 'single_choice' || row.item.type_code === 'multiple_choice'"
+              class="topic-info-section"
+            >
+              <div v-if="row.item.type_code === 'single_choice'" class="radio-topic">
+                <el-radio
+                  v-for="(opt, oidx) in row.item.options || []"
+                  :key="oidx"
+                  :model-value="Boolean(opt.is_right)"
+                  :value="true"
+                  class="choice-option"
+                  :class="{ 'is-right': opt.is_right }"
+                >
+                  <span class="opt-letter">{{ String.fromCharCode(65 + Number(oidx)) }}.</span>
+                  <WeixueRenderVue class="choice-option-render" :model-value="opt.text || []" />
+                </el-radio>
+              </div>
+              <div v-else class="multiple-topic">
+                <el-checkbox
+                  v-for="(opt, oidx) in row.item.options || []"
+                  :key="oidx"
+                  :model-value="Boolean(opt.is_right)"
+                  class="choice-option"
+                  :class="{ 'is-right': opt.is_right }"
+                >
+                  <span class="opt-letter">{{ String.fromCharCode(65 + Number(oidx)) }}.</span>
+                  <WeixueRenderVue class="choice-option-render" :model-value="opt.text || []" />
+                </el-checkbox>
+              </div>
+              <div class="choice-answer-strip" title="点击定位左侧答案页" @click.stop="emit('focusAnswer', item)">
+                <span class="topic-info_p-label">参考答案</span>
+                <span class="choice-ans-letters">{{ choiceRightLetters(row.item) }}</span>
+              </div>
+            </div>
+
+            <!-- Non-choice answer -->
+            <div
+              v-else-if="(row.item.answer || []).length"
+              class="topic-info-section answer-section clickable-answer"
+              title="点击定位左侧答案页"
+              @click.stop="emit('focusAnswer', item)"
+            >
+              <div class="topic-info-p">
+                <span class="topic-info_p-label">参考答案</span>
+                <div class="topic-info-p-content">
+                  <WeixueRenderVue :model-value="row.item.answer" />
+                </div>
+                <span v-if="meta.answer_page" class="ans-jump-hint">p.{{ meta.answer_page }} ↗</span>
+              </div>
+            </div>
+
+            <!-- Marking points for short_answer -->
+            <div v-if="(row.item.marking_points || []).length" class="marking-points-box">
+              <div class="marking-points-title">【评分要点】</div>
+              <div v-for="(mp, mi) in row.item.marking_points" :key="mp.key || mi" class="marking-point-row">
+                <el-tag size="small" type="info" effect="plain">{{ mp.key }}</el-tag>
+                <span class="mp-text">{{ mp.text }}</span>
+                <el-tag size="small" type="success" effect="light">+{{ mp.score }} 分</el-tag>
+              </div>
+            </div>
+
+            <!-- Analysis -->
+            <div
+              v-if="(row.item.analysis || []).length"
+              class="topic-info-extra clickable-analysis"
+              title="点击定位左侧解析文档"
+              @click.stop="emit('focusAnalysis', item)"
+            >
+              <div class="info-row">
+                <span class="info-label">【题目解析】</span>
+                <div class="info-content">
+                  <WeixueRenderVue :model-value="row.item.analysis" />
+                </div>
+                <span v-if="meta.analysis_page || meta.analysis_doc" class="ana-jump-hint">
+                  {{ meta.analysis_page ? `解析文档 p.${meta.analysis_page}` : '解析文档（题目位置待定位）' }} ↗
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
     <!-- ShortAnswerTopic layout -->
     <template v-else>
       <div v-if="(item.content || []).length" class="topic-content">
@@ -292,6 +471,14 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import {
+  NON_ANSWERABLE_TYPES,
+  buildStructuredDisplayList,
+  formatSourceRange,
+  getCountableItems,
+  getSourceQuestionRange,
+  getSubTypeLabel,
+} from '../utils/structured'
 
 const props = defineProps<{
   item: any
@@ -348,12 +535,16 @@ function saveInline() {
     if (Array.isArray(sq.options)) {
       for (const opt of sq.options) opt.text_json = opt.text
     }
-    sq.relationTags = [
-      {
-        subject: { id: 9, name: '必修数学' },
-        subject_tag: [{ node_id: 0, node_name: inlineDraft.value._meta.node_name }],
-      },
-    ]
+    if (NON_ANSWERABLE_TYPES.has(sq.type_code)) {
+      delete sq.relationTags
+    } else {
+      sq.relationTags = [
+        {
+          subject: { id: 9, name: '必修数学' },
+          subject_tag: [{ node_id: 0, node_name: inlineDraft.value._meta.node_name }],
+        },
+      ]
+    }
   }
   emit('saveInline', JSON.parse(JSON.stringify(inlineDraft.value)))
 }
@@ -361,10 +552,29 @@ const exercise = computed(() => props.item.exercise || {})
 const meta = computed(() => props.item._meta || {})
 const itemList = computed(() => exercise.value.item_list || [])
 const isChoice = computed(() => props.item.type === 'single_choice' || props.item.type === 'multiple_choice')
+const isStructured = computed(() => props.item.type === 'structured')
+
+const structuredRows = computed(() => (isStructured.value ? buildStructuredDisplayList(itemList.value) : []))
+const countableItems = computed(() => getCountableItems(itemList.value))
+const countableCount = computed(() => countableItems.value.length)
+const totalFullScore = computed(() => {
+  const sum = countableItems.value.reduce(
+    (acc, sq) => acc + (Number(sq.full_score) > 0 ? Number(sq.full_score) : 0),
+    0
+  )
+  return Math.round(sum * 100) / 100
+})
+const hasAnyFullScore = computed(() => countableItems.value.some((sq) => Number(sq.full_score) > 0))
+const rangeText = computed(() => formatSourceRange(getSourceQuestionRange(props.item)))
+const hasInstruction = computed(() => {
+  if (Array.isArray(props.item?.instruction_json) && props.item.instruction_json.length > 0) return true
+  return Boolean(String(props.item?.instruction_text || '').trim())
+})
 
 const typeLabel = computed(() => {
   if (props.item.type === 'single_choice') return '单选题'
   if (props.item.type === 'multiple_choice') return '多选题'
+  if (props.item.type === 'structured') return '结构题'
   return '简答题'
 })
 
@@ -374,7 +584,8 @@ const businessTitle = computed(() => {
 })
 
 const subjectLabel = computed(() => {
-  return itemList.value?.[0]?.relationTags?.[0]?.subject?.name || 'DSE > 必修数学'
+  const firstCountable = itemList.value.find((sq: any) => !NON_ANSWERABLE_TYPES.has(sq?.type_code))
+  return firstCountable?.relationTags?.[0]?.subject?.name || 'DSE > 必修数学'
 })
 
 function choiceRightLetters(sub: any) {
@@ -839,5 +1050,90 @@ const cleanJson = computed(() => {
   font-size: 13.5px;
   margin-bottom: 8px;
   color: #1f2937;
+}
+.structured-common {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.structured-range-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.structured-total-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.structured-material-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.structured-material-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.structured-material-no {
+  font-weight: 700;
+  font-size: 13px;
+  color: #92400e;
+}
+.structured-stem-box {
+  background: #f8fafc;
+  border-left: 3px solid #3b82f6;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.structured-stem-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.structured-sub-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.structured-sub-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.marking-points-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+}
+.marking-points-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0369a1;
+  margin-bottom: 6px;
+}
+.marking-point-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.mp-text {
+  flex: 1;
 }
 </style>

@@ -182,6 +182,7 @@ def upload_all_images(book_id: str, mcp_list: list, cache_path: str):
     img_urls = set()
     for it in mcp_list:
         walk_images(it.get("content", []), img_urls)
+        walk_images(it.get("instruction_json", []), img_urls)
         for sq in it.get("exercise", {}).get("item_list", []):
             walk_images(sq.get("text", []), img_urls)
             walk_images(sq.get("answer", []), img_urls)
@@ -271,28 +272,184 @@ def fetch_online_all(subject_id: int, cv_id: int):
     return out
 
 
+def resolve_online_type_map(subject_id: int) -> dict:
+    """Query online exercise types and return {code: id} map (never hardcode structured type_id)."""
+    candidates = [
+        ("POST", "admin/resource/exercise-type/list", {"subject_id": subject_id, "page": 1, "size": 200}),
+        ("GET", "admin/resource/exercise-type/list", None),
+        ("POST", "admin/resource/exercise/get-type-list", {"subject_id": subject_id}),
+    ]
+    for method, path, body in candidates:
+        try:
+            req = {"method": method, "path": path}
+            if body is not None:
+                req["body"] = body
+            res = call_tool("weixue-question-bank-线上", "question_bank_api_request", req)
+            data = (((res or {}).get("data") or {}).get("body") or {}).get("data")
+            rows = data.get("list", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+            out = {}
+            for r in rows:
+                if isinstance(r, dict) and r.get("code") and r.get("id"):
+                    out[str(r["code"])] = int(r["id"])
+            if out:
+                return out
+        except Exception:
+            continue
+    return {}
+
+
 def build_update_payload(oid: int, cur: dict, new_mcp: dict, subject_id: int) -> dict:
     cur_ex = cur["exercise"]
     old_items = cur_ex.get("item_list", [])
     new_ex = copy.deepcopy(new_mcp["exercise"])
     content = copy.deepcopy(new_mcp.get("content", []))
+    is_structured = new_mcp.get("type") == "structured"
+
+    # Track local item_key -> matched online id for question_stem / material
+    key_to_online_id = {}
+    old_by_id = {int(o["id"]): o for o in old_items if isinstance(o, dict) and o.get("id")}
 
     new_items = []
     for idx, sq in enumerate(new_ex["item_list"]):
+        tc = sq["type_code"]
+        matched_old = None
+        if sq.get("id") and int(sq["id"]) in old_by_id and old_by_id[int(sq["id"])].get("type_code") == tc:
+            matched_old = old_by_id[int(sq["id"])]
+        elif idx < len(old_items) and old_items[idx].get("type_code") == tc:
+            matched_old = old_items[idx]
+
+        search_txt = sq.get("search_text") or sq.get("plain_text") or blocks_to_plain(sq.get("text", []))
+        plain_txt = sq.get("plain_text") or blocks_to_plain(sq.get("text", []))
+
+        if tc == "material":
+            item_obj = {
+                "sort": idx + 1,
+                "type_code": "material",
+                "text": sq.get("text", []),
+                "text_is_rich": True,
+                "search_text": search_txt,
+            }
+            if matched_old and matched_old.get("id"):
+                item_obj["id"] = matched_old["id"]
+                if sq.get("item_key"):
+                    key_to_online_id[str(sq["item_key"])] = matched_old["id"]
+            elif sq.get("item_key"):
+                item_obj["item_key"] = str(sq["item_key"])
+            new_items.append(item_obj)
+            continue
+
+        if tc == "question_stem":
+            item_obj = {
+                "sort": idx + 1,
+                "type_code": "question_stem",
+                "label": str(sq.get("label", "")),
+                "text": sq.get("text", []),
+                "text_is_rich": True,
+                "search_text": search_txt,
+            }
+            if matched_old and matched_old.get("id"):
+                item_obj["id"] = matched_old["id"]
+                if sq.get("item_key"):
+                    key_to_online_id[str(sq["item_key"])] = matched_old["id"]
+            elif sq.get("item_key"):
+                item_obj["item_key"] = str(sq["item_key"])
+            # Nested stem parent linkage
+            if sq.get("parent_id") is not None:
+                item_obj["parent_id"] = int(sq["parent_id"])
+            elif sq.get("parent_key"):
+                pk = str(sq["parent_key"])
+                if pk in key_to_online_id:
+                    item_obj["parent_id"] = key_to_online_id[pk]
+                else:
+                    item_obj["parent_key"] = pk
+            elif matched_old and int(matched_old.get("parent_id") or 0) > 0:
+                item_obj["parent_id"] = 0
+            # Material references on stem
+            mat_ids = [int(x) for x in (sq.get("material_item_ids") or [])]
+            mat_keys = []
+            for mk in sq.get("material_keys") or []:
+                mk_s = str(mk)
+                if mk_s in key_to_online_id:
+                    if key_to_online_id[mk_s] not in mat_ids:
+                        mat_ids.append(key_to_online_id[mk_s])
+                else:
+                    mat_keys.append(mk_s)
+            if mat_ids:
+                item_obj["material_item_ids"] = mat_ids
+            if mat_keys:
+                item_obj["material_keys"] = mat_keys
+            elif not mat_ids and (
+                "material_item_ids" in sq or (matched_old and matched_old.get("material_item_ids"))
+            ):
+                item_obj["material_item_ids"] = []
+            new_items.append(item_obj)
+            continue
+
+        # Answerable sub-question
         item_obj = {
             "sort": idx + 1,
-            "type_code": sq["type_code"],
-            "text": sq["text"],
+            "type_code": tc,
+            "text": sq.get("text", []),
             "answer": sq.get("answer", []),
             "analysis": sq.get("analysis", []),
-            "search_text": sq.get("search_text") or sq.get("plain_text") or blocks_to_plain(sq["text"]),
-            "plain_text": sq.get("plain_text") or blocks_to_plain(sq["text"]),
+            "search_text": search_txt,
+            "plain_text": plain_txt,
         }
-        if idx < len(old_items) and old_items[idx].get("type_code") == sq["type_code"]:
-            item_obj["id"] = old_items[idx]["id"]
-            old_opts = old_items[idx].get("options", [])
+        if matched_old and matched_old.get("id"):
+            item_obj["id"] = matched_old["id"]
+            old_opts = matched_old.get("options", [])
         else:
             old_opts = []
+
+        if is_structured:
+            item_obj["text_is_rich"] = True
+            if "label" in sq:
+                item_obj["label"] = str(sq.get("label") or "")
+            if sq.get("parent_id") is not None:
+                item_obj["parent_id"] = int(sq["parent_id"])
+            elif sq.get("parent_key"):
+                pk = str(sq["parent_key"])
+                if pk in key_to_online_id:
+                    item_obj["parent_id"] = key_to_online_id[pk]
+                else:
+                    item_obj["parent_key"] = pk
+            elif matched_old and int(matched_old.get("parent_id") or 0) > 0:
+                item_obj["parent_id"] = 0
+
+            mat_ids = [int(x) for x in (sq.get("material_item_ids") or [])]
+            mat_keys = []
+            for mk in sq.get("material_keys") or []:
+                mk_s = str(mk)
+                if mk_s in key_to_online_id:
+                    if key_to_online_id[mk_s] not in mat_ids:
+                        mat_ids.append(key_to_online_id[mk_s])
+                else:
+                    mat_keys.append(mk_s)
+            if mat_ids:
+                item_obj["material_item_ids"] = mat_ids
+            if mat_keys:
+                item_obj["material_keys"] = mat_keys
+            elif not mat_ids and (
+                "material_item_ids" in sq or (matched_old and matched_old.get("material_item_ids"))
+            ):
+                item_obj["material_item_ids"] = []
+
+            if "full_score" in sq:
+                item_obj["full_score"] = sq["full_score"]
+            elif matched_old and matched_old.get("full_score") is not None:
+                item_obj["full_score"] = None
+
+            if tc == "short_answer":
+                if "marking_points" in sq:
+                    item_obj["marking_points"] = sq["marking_points"]
+                elif matched_old and matched_old.get("marking_points"):
+                    item_obj["marking_points"] = []
+
+            if tc == "fill_blank":
+                if "blanks" in sq:
+                    item_obj["blanks"] = sq["blanks"]
+                if "instruction" in sq:
+                    item_obj["instruction"] = sq["instruction"]
 
         if "options" in sq:
             new_opts = []
@@ -310,15 +467,26 @@ def build_update_payload(oid: int, cur: dict, new_mcp: dict, subject_id: int) ->
             item_obj["options"] = new_opts
         new_items.append(item_obj)
 
+    ex_attr = copy.deepcopy(cur_ex.get("attribute") or {}) if isinstance(cur_ex.get("attribute"), dict) else {}
+    if isinstance(new_ex.get("attribute"), dict):
+        ex_attr.update(new_ex["attribute"])
+
+    instr_json = new_mcp["instruction_json"] if "instruction_json" in new_mcp else cur.get("instruction_json", [])
+    instr_text = (
+        new_mcp["instruction_text"]
+        if "instruction_text" in new_mcp
+        else (blocks_to_plain(instr_json) if "instruction_json" in new_mcp else cur.get("instruction_text", ""))
+    )
+
     return {
-        "material_title": cur.get("material_title", ""),
+        "material_title": new_mcp.get("material_title", cur.get("material_title", "")),
         "attachment_title": cur.get("attachment_title", []),
         "type": new_mcp["type"],
         "origin_content": cur.get("origin_content", ""),
         "content": content,
         "search_text": blocks_to_plain(content),
-        "instruction_text": cur.get("instruction_text", ""),
-        "instruction_json": cur.get("instruction_json", []),
+        "instruction_text": instr_text,
+        "instruction_json": instr_json,
         "attribute": {},
         "exercise": {
             "id": oid,
@@ -330,7 +498,7 @@ def build_update_payload(oid: int, cur: dict, new_mcp: dict, subject_id: int) ->
             "business_pic_map": [],
             "subject_id": [subject_id],
             "tag": new_ex["tag"],
-            "attribute": {},
+            "attribute": ex_attr,
             "item_list": new_items,
         },
     }
@@ -347,6 +515,7 @@ def main():
     parser.add_argument("--skip-updates", action="store_true", help="Skip updating already-matched online exercises (fast resume for creates only)")
     parser.add_argument("--only-ids-file", default=None, help="JSON file containing list of local_ids to restrict online updates to")
     parser.add_argument("--only-online-ids", default=None, help="Comma-separated online exercise IDs to restrict online updates to (e.g. 216790,216792)")
+    parser.add_argument("--structured-type-id", type=int, default=None, help="Optional override for structured exercise type_id (default: query online by code='structured')")
     parser.add_argument("--backbind-only", action="store_true", help="Pure local operation: back-bind existing sync/online_id_map.json into full_book_items.json & module items.json without calling online MCP")
     parser.add_argument("--execute", action="store_true", help="Actually perform online updates & imports (default is dry-run plan only)")
     args = parser.parse_args()
@@ -384,6 +553,21 @@ def main():
     uploaded = upload_all_images(args.book, mcp_data["list"], os.path.join(sync_dir, "uploaded_images.json"))
 
     mcp_online = copy.deepcopy(mcp_data)
+    needs_structured_tid = any(
+        it.get("type") == "structured" and not (it.get("exercise") or {}).get("type_id")
+        for it in mcp_online["list"]
+    )
+    structured_tid = args.structured_type_id
+    if needs_structured_tid and not structured_tid:
+        tmap = resolve_online_type_map(args.subject_id)
+        structured_tid = tmap.get("structured")
+        if not structured_tid:
+            raise RuntimeError(
+                "Dataset contains 'structured' exercises with no type_id, and online query by code='structured' returned none. "
+                "Verify online DB has migrated structured exercise_type or pass --structured-type-id <id>."
+            )
+        print(f"[Types] Resolved online type_id for code='structured': {structured_tid}")
+
     removed_provenance = strip_local_answer_provenance(mcp_online["list"])
     if removed_provenance:
         print(f"[Payload] Kept {removed_provenance} answer_provenance records local (not accepted by online schema)")
@@ -393,10 +577,13 @@ def main():
         tag_id = online_ids["qnum_map"][f"第{int(m['qnum'])}题"]
         seq = str(m.get("seq") or f"{int(m['qnum']):02d}")
         ex = mcp["exercise"]
+        if mcp.get("type") == "structured" and not ex.get("type_id") and structured_tid:
+            ex["type_id"] = structured_tid
         ex["tag"] = [{"subject_id": args.subject_id, "chapter_id": [ch_id], "knowledge_point_id": [], "tag_node_ids": [tag_id]}]
         ex["business_title_map"] = [{"subject_id": args.subject_id, "title": seq}]
         ex["business_pic_map"] = []
         replace_images(mcp.get("content", []), uploaded)
+        replace_images(mcp.get("instruction_json", []), uploaded)
         if mcp.get("content") and not mcp.get("search_text"):
             st = blocks_to_plain(mcp["content"])
             if st:

@@ -1,7 +1,7 @@
-# 标准化教材与教师资源录题运行模式（双分支 SOP：PDF 分支 + DOCX 分支）
+# 标准化教材与教师资源录题运行模式（双分支 SOP · 严格执行 `weixue-question-0.1.15`）
 
-本工程采用 **「上游双分支（PDF / DOCX）→ 统一中间契约 → 下游 100% 共享（静态审计 / 配图增强 / review-app 三栏审核页 / 线上同步）」** 架构。
-当用户提出 **「开始录题 `docs/xxx`」** 时，先判断源文档形态：
+本工程采用 **「上游双分支（PDF / DOCX）→ 0.1.15 统一规范契约（`weixue_0115_rules.py` + `weixue_builder.py`）→ 下游 100% 共享（静态审计 + `checks.json` 状态指纹 / 配图增强 / review-app 三栏审核页 / 线上同步）」** 架构，完整规则底座见 [.agents/skills/textbook-entry/references/weixue-0.1.15-rules.md](.agents/skills/textbook-entry/references/weixue-0.1.15-rules.md)。
+当用户提出 **「开始录题 `docs/xxx`」** 时，先判断源文档形态（**批处理全程保持 `docs/` 源目录只读**）：
 - **PDF 分支**：扫描版 / 纯 PDF 教材或试卷（沿用现有 3x 页面渲染 + AI 视觉读题 + 3x 切图/超分流程）。
 - **DOCX 分支**：教师资源 `.docx` 文档包（如 Workbook、Question Bank、Test paper、ExamPack 等，含原题/简答/SolQAS 详解），走 Word COM 矢量导出合卷 + `docx_extract.py` 结构化与三引擎公式直转 LaTeX（MathType MTEF v5 / MTEF v3 / Word OMML）+ 矢量 3x 精裁 + AI 视觉复核。
 
@@ -10,9 +10,11 @@
 ## 一、目录与 Git 边界约定
 
 - **永不入库大文件**：`docs/` 原文档及附件、`workspaces/` 全部渲染页/切图/拼板/中间 JSON、`_archive/`、`node_modules/` 均由 `.gitignore` 忽略。
-- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；共享下游：`weixue_builder.py`、`enhance_figures.py`、`audit_dataset.py`、`sync_to_online.py`、`backbind_online_ids.py`），单本资料配方沉淀于 `books/<book_id>/`。
-- **关键数据字段契约（两条分支完全一致）**：
-  - 每道题的 `_meta` 必须包含：`page`（原题物理 PDF 页码）、`answer_page`（精确答案/详解物理 PDF 页码）、`chapter_answer_pages`（所在章答案/详解页列表）、`page_base`（统一指向 `/workspaces/<book_id>/pages_3x`）。
+- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；0.1.15 共享下游：`weixue_0115_rules.py`、`weixue_builder.py`、`enhance_figures.py`、`audit_dataset.py`、`sync_to_online.py`、`backbind_online_ids.py`），单本资料配方沉淀于 `books/<book_id>/`。
+- **关键数据字段契约（两条分支完全一致，严格对齐 0.1.15）**：
+  - 每道题的 `_meta` 与 `source` 必须包含：`page`（原题物理 PDF 页码）、`answer_page`（精确答案/详解物理 PDF 页码）、`chapter_answer_pages`（所在章答案/详解页列表）、`page_base`（统一指向 `/workspaces/<book_id>/pages_3x`）、无限深度章节路径 `source.path`（与 `_meta.source_path`）、以及出处定位 `source.loc` / `source.answerLoc`（含 `kind: booklet|appendix|in-slot|derived`，定位不实写 `loc: null` 不猜测）。
+  - 公式与格式硬规矩：`latexFormula.displayMode` 一律 `"inline"`（含独立行与多行 `aligned` 块）、题面编号列表逐行分块、语言保真（英文源禁中文解析/译注）、原书无印解析留空禁自编（漏印推导单列 `derived-answers.json`）、`structured` 仅 1 层 `question_stem` 且与 `short_answer` 按三条件严格分工。
+  - 交付与同步门禁：`audit_dataset.py` 自动输出 `problems.json` 与 `checks.json` 状态指纹，`sync_to_online.py` 同步前强制校验 `CHECKS_REQUIRED` 指纹新鲜度且 `hardCount == 0`。
   - 已入库同步后的题目，`_meta` 必须反绑线上标识：`online_id`（线上题库主键 ID）、`online_cv_id`（线上章节版本 ID）、`online_chapter_id`（线上叶子章节 ID），并在顶层记录 `online_sync`（同步写入 `full_book_items.json` 及各子模块/子章节 `items.json`）。
   - DOCX 教师资源如含步骤详解（如 `SolQAS`），同步写入 `item_list[*].analysis`（`ChapterBuilder.add(..., analysis=..., analysis_figure=...)`），与 `review-app` 和 `sync_to_online.py` 无缝兼容。
   - 业务标签和序号严格对齐 [08-教材录题与章节标签规范.md](./08-教材录题与章节标签规范.md)。

@@ -237,8 +237,8 @@
 
                       <div class="card-body">
                         <el-row v-if="sq.type_code !== 'material'" :gutter="10" style="margin-bottom:10px;">
-                          <el-col :span="12">
-                            <label class="field-label">所属分组题干（选填）</label>
+                          <el-col v-if="sq.type_code !== 'question_stem'" :span="12">
+                            <label class="field-label">所属分组题干（选填，0.1.15 仅 1 层容器）</label>
                             <el-select
                               :model-value="sq.parent_id || sq.parent_key || ''"
                               clearable
@@ -255,7 +255,7 @@
                               />
                             </el-select>
                           </el-col>
-                          <el-col :span="12">
+                          <el-col :span="sq.type_code === 'question_stem' ? 24 : 12">
                             <label class="field-label">引用前置小题素材（选填）</label>
                             <el-select
                               :model-value="getItemMatRefs(sq)"
@@ -278,7 +278,7 @@
 
                         <div class="sub-field">
                           <label class="field-label">
-                            {{ sq.type_code === 'material' ? '素材内容' : sq.type_code === 'question_stem' ? '分组题干（有标号时可留空）' : '小问题干' }}
+                            {{ sq.type_code === 'material' ? '素材内容（必填非空）' : sq.type_code === 'question_stem' ? '分组题干（0.1.15 规范：必填非空，仅允许 1 层容器）' : '小问题干' }}
                           </label>
                           <WeixueEditor v-model="sq.text" :enabled-tools="['latexFormula', 'paragraphNumber']" />
                         </div>

@@ -14,7 +14,47 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SCRIPT_DIR)
 sys.path.insert(0, SCRIPT_DIR)
 from mcp_client import call_tool
+from weixue_0115_rules import compact_portable_text, normalize_source_path, verify_fresh_checks
 from weixue_builder import backbind_online_ids
+
+
+def _item_chapter_key(ui: dict) -> str:
+    """Resolve unlimited-depth chapter leaf key (`A::B::C...`) with 2-level backward compatibility."""
+    m = ui.get("_meta") or {}
+    sp = m.get("source_path") or (ui.get("source") or {}).get("path")
+    if isinstance(sp, list) and len(sp) >= 2:
+        parts = [str(x).strip() for x in sp if str(x).strip()]
+        if len(parts) >= 2:
+            return "::".join(parts)
+    return f"{m['chapter_name']}::{m['section_name']}"
+
+
+def _build_tree_payload(nodes: list, prefix: str = "") -> list:
+    """Recursively build unlimited-depth chapter_import_tree payload with zero-padded marks."""
+    out = []
+    for idx, node in enumerate(nodes or [], 1):
+        mark = f"{prefix}.{idx:02d}" if prefix else f"{idx:02d}"
+        entry = {"name": node["name"], "mark": mark}
+        children = node.get("children") or []
+        if children:
+            entry["children"] = _build_tree_payload(children, mark)
+        out.append(entry)
+    return out
+
+
+def _index_chapter_tree(nodes: list, path_prefix: tuple = (), chapter_map: dict = None) -> dict:
+    """Recursively index all nodes in an arbitrary-depth chapter tree by `::`-joined path."""
+    if chapter_map is None:
+        chapter_map = {}
+    for node in nodes or []:
+        cur_path = path_prefix + (str(node["name"]),)
+        children = node.get("children") or []
+        if not children:
+            # First occurrence wins (guards against async chapter_import_tree duplicates)
+            chapter_map.setdefault("::".join(cur_path), node["id"])
+        else:
+            _index_chapter_tree(children, cur_path, chapter_map)
+    return chapter_map
 
 
 def blocks_to_plain(blocks):
@@ -106,16 +146,7 @@ def ensure_catalog(book_data: dict, subject_id: int, cv_name: str, qnum_group_id
     if not existing_tree:
         if not allow_create:
             raise RuntimeError(f"Chapter tree empty for cv_id={cv_id}. Pass --ensure-catalog to import chapter_tree.")
-        tree_payload = []
-        for idx, ch in enumerate(book_data["chapter_tree"], 1):
-            tree_payload.append({
-                "name": ch["name"],
-                "mark": f"{idx:02d}",
-                "children": [
-                    {"name": sec["name"], "mark": f"{idx:02d}.{sidx:02d}"}
-                    for sidx, sec in enumerate(ch["children"], 1)
-                ],
-            })
+        tree_payload = _build_tree_payload(book_data["chapter_tree"])
         call_tool("weixue-question-catalog-线上", "chapter_import_tree", {
             "subject_id": subject_id,
             "subject_chapter_version_id": cv_id,
@@ -129,16 +160,10 @@ def ensure_catalog(book_data: dict, subject_id: int, cv_name: str, qnum_group_id
             "chapter_version_id": str(cv_id),
         }).get("data", [])
 
-    chapter_map = {}
-    for ch in existing_tree:
-        for sec in ch.get("children", []):
-            # First occurrence wins: guards against accidental duplicate top-level
-            # nodes from async chapter_import_tree retries (3A_TR Workbook dup).
-            chapter_map.setdefault(f"{ch['name']}::{sec['name']}", sec["id"])
+    chapter_map = _index_chapter_tree(existing_tree)
 
     for ui in book_data["items"]:
-        m = ui["_meta"]
-        ck = f"{m['chapter_name']}::{m['section_name']}"
+        ck = _item_chapter_key(ui)
         if ck not in chapter_map:
             raise RuntimeError(f"Chapter leaf '{ck}' missing online under cv_id={cv_id} ({cv_name})")
 
@@ -517,6 +542,7 @@ def main():
     parser.add_argument("--only-online-ids", default=None, help="Comma-separated online exercise IDs to restrict online updates to (e.g. 216790,216792)")
     parser.add_argument("--structured-type-id", type=int, default=None, help="Optional override for structured exercise type_id (default: query online by code='structured')")
     parser.add_argument("--backbind-only", action="store_true", help="Pure local operation: back-bind existing sync/online_id_map.json into full_book_items.json & module items.json without calling online MCP")
+    parser.add_argument("--allow-stale-checks", action="store_true", help="Bypass 0.1.15 CHECKS_REQUIRED fingerprint gate (emergency override only)")
     parser.add_argument("--execute", action="store_true", help="Actually perform online updates & imports (default is dry-run plan only)")
     args = parser.parse_args()
 
@@ -529,6 +555,13 @@ def main():
         return
     sync_dir = os.path.join(ws_dir, "sync")
     os.makedirs(sync_dir, exist_ok=True)
+
+    # 0.1.15 CHECKS_REQUIRED freshness & hard-problem gate before touching online APIs
+    if not args.allow_stale_checks:
+        chk = verify_fresh_checks(ws_dir)
+        if not chk.get("ok"):
+            raise SystemExit(f"[{chk.get('code', 'CHECKS_REQUIRED')}] {chk.get('message')}")
+        print(f"[Checks] Verified fresh fingerprint={chk['fingerprint']} (hardCount=0)")
 
     with open(os.path.join(ws_dir, "full_book_items.json"), "r", encoding="utf-8") as f:
         book_data = json.load(f)
@@ -571,9 +604,11 @@ def main():
     removed_provenance = strip_local_answer_provenance(mcp_online["list"])
     if removed_provenance:
         print(f"[Payload] Kept {removed_provenance} answer_provenance records local (not accepted by online schema)")
+    compact_portable_text(mcp_online["list"], force_inline_latex=True)
     for ui, mcp in zip(book_data["items"], mcp_online["list"]):
+        mcp.pop("source", None)
         m = ui["_meta"]
-        ch_id = online_ids["chapter_map"][f"{m['chapter_name']}::{m['section_name']}"]
+        ch_id = online_ids["chapter_map"][_item_chapter_key(ui)]
         tag_id = online_ids["qnum_map"][f"第{int(m['qnum'])}题"]
         seq = str(m.get("seq") or f"{int(m['qnum']):02d}")
         ex = mcp["exercise"]
@@ -604,7 +639,7 @@ def main():
     online_items = fetch_online_all(args.subject_id, cv_id)
     cur_by_id = {o["id"]: o for o in online_items}
     rb_by_key = {
-        (f"{u['_meta']['chapter_name']}::{u['_meta']['section_name']}", str(u["_meta"]["seq"])): idx
+        (_item_chapter_key(u), str(u["_meta"]["seq"])): idx
         for idx, u in enumerate(book_data["items"])
     }
 
@@ -762,7 +797,7 @@ def main():
     id_map = [
         {
             "local_id": it["id"],
-            "online_id": id_map_by_key.get((f"{it['_meta']['chapter_name']}::{it['_meta']['section_name']}", str(it["_meta"]["seq"]))),
+            "online_id": id_map_by_key.get((_item_chapter_key(it), str(it["_meta"]["seq"]))),
             "title": it["exercise"]["title"],
             "type": it["type"],
         }

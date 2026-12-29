@@ -69,12 +69,15 @@ Via `question_bank_api_request` (requires `"idempotencyKey"` on all `write=True`
 
 ---
 
-## 4. Strict `@weixue/weixue-editor` Portable Text Format
+## 4. Strict `@weixue/weixue-editor` & `weixue-question-0.1.15` Portable Text Format
 
-`scripts/weixue_builder.py` produces valid Portable Text automatically from Markdown + `$...$` (inline LaTeX) + `$$...$$` (block LaTeX) + `*...*` (italic) + `\$` (literal `$`):
-- **Text blocks**: `_type: "block"`, `style: "normal"`, `markDefs: []`, `children`:
-  - Plain text -> `{"_type": "span", "_key": "...", "text": "...", "marks": []}`
-  - Inline math -> `{"_type": "latexFormula", "_key": "...", "latex": "...", "displayMode": "inline", "subject": "math", "title": "", "source": "markdown", "styles": {}}`
+`scripts/weixue_builder.py` + `scripts/weixue_0115_rules.py` produce valid 0.1.15-compliant Portable Text automatically from Markdown + `$...$` + `$$...$$` + `*...*` + `\$` (literal `$`) + `make_pt_table(...)`:
+- **Text blocks**: `_type: "block"`, `style: "normal"` (omit empty `markDefs`!), `children`:
+  - Plain text -> `{"_type": "span", "_key": "...", "text": "..."}` (omit empty `marks`! Only include `"marks": ["strong" | "em" | ...]` when non-empty)
+  - LaTeX formula (**0.1.15 hard contract `LATEX_DISPLAY_MODE`**: ALL formulas—including standalone `$$...$$` and multiline `aligned` blocks—MUST use `"displayMode": "inline"`, omit empty `title`/`styles`, and set `"source": "ocr"`):
+    `{"_type": "latexFormula", "_key": "...", "latex": "...", "displayMode": "inline", "subject": "math", "source": "ocr"}`
+  - Numbered list lines (`(1)(2)(3)`, `(a)(b)(c)`, `I. II. III.`, `①②③`) MUST each be their own separate `block` (never squashed into one `span`).
+- **Table blocks (0.1.15)**: Use `make_pt_table(headers, rows, seed_prefix)` (`_type: "table"` -> `tableRow` -> `tableCell(type: "header"|"cell", colspan: 1, rowspan: 1, content: [...])`) for tick-matrix tables and clean regular tables; never leave raw Markdown `| ... |` pipe text.
 - **Image blocks**:
   ```json
   {
@@ -101,12 +104,15 @@ Via `question_bank_api_request` (requires `"idempotencyKey"` on all `write=True`
         "width": "auto",
         "height": "auto"
       }
-    ],
-    "markDefs": []
+    ]
   }
   ```
-- **Multi-part `short_answer`**: Put shared background text/figure in top-level `content`, and split `(a)`, `(b)`, ... cleanly into `exercise.item_list[idx]`, pairing each subquestion `text` with its matching `answer` and non-empty `plain_text` / `search_text`.
-- **Choice questions (`single_choice` / `multiple_choice`)**: Keep top-level `content: []`, put stem + optional diagram in `item_list[0].text`, and populate each option with `text`, `text_json`, `text_is_rich: true`, `search_text`, and `is_right: true/false`.
+- **`short_answer` Form A / Form B (0.1.15 `content` never empty)**:
+  - **Form A (with shared background text/figure/table)**: put shared material in top-level `content`, split `(a)`, `(b)`, ... into `exercise.item_list[idx].text` **stripping leading `(a)`/`(b)` labels**.
+  - **Form B (no shared material, including single-part `short_answer`)**: put full stem/sub-parts (keeping `(a)`/`(b)` labels) in top-level `content`, and set `item_list[idx].text = []`.
+- **`structured` (0.1.15)**: ONLY 1 level of `question_stem` container (`parent_key` forbidden on `question_stem`; non-empty `text`), top-level `material` (`item_key` + `material_keys`), optional `label`, numeric `full_score`, `marking_points` on `short_answer` only.
+- **Choice questions (`single_choice` / `multiple_choice`)**: Keep top-level `content: []`, put stem + optional diagram in `item_list[0].text`, and populate each option with `text`, `text_json`, `text_is_rich: true`, `search_text`, and `is_right: true/false` — **never copy leading `A.`/`(B)` letters into option text** (`normalize_option_labels` strips them deterministically).
+- **Provenance & State Fingerprint (0.1.15)**: Every item carries local `source` (`path` unlimited-depth array, `bookPage`, `questionNo`, `loc`, `answerLoc` with `kind: booklet|appendix|in-slot|derived`; stripped before online MCP submission). `audit_dataset.py` writes `problems.json` and `checks.json` (`fingerprint`), which `sync_to_online.py` enforces (`CHECKS_REQUIRED`) before any online write.
 
 ---
 

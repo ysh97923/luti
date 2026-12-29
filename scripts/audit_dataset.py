@@ -6,10 +6,34 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NON_ANSWERABLE_TYPES = frozenset({"question_stem", "material"})
-STRUCTURED_SUB_TYPES = frozenset({"single_choice", "multiple_choice", "fill_blank", "short_answer"})
-STRUCTURED_ONLY_FIELDS = ("label", "full_score", "marking_points", "material_item_ids", "material_keys")
-MAX_STEM_DEPTH = 2
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
+from weixue_0115_rules import (  # noqa: E402
+    MAX_STRUCTURED_STEM_DEPTH,
+    NON_ANSWERABLE_TYPES,
+    STRUCTURED_FORBIDDEN,
+    STRUCTURED_GRADED_TYPES as STRUCTURED_SUB_TYPES,
+    STRUCTURED_OWN_FIELDS as STRUCTURED_ONLY_FIELDS,
+    content_lead,
+    count_sub_parts,
+    count_table_data_rows,
+    duplicate_material_groups,
+    find_bad_latex_display_modes,
+    find_flattened_formula_blocks,
+    find_flattened_stem_lists,
+    find_language_mismatches,
+    find_option_label_prefixes,
+    find_question_no_in_stem,
+    find_score_annotations,
+    has_source_question_range,
+    normalize_source_path,
+    validate_derived_answers,
+    write_checks_and_problems,
+)
+
+MAX_STEM_DEPTH = MAX_STRUCTURED_STEM_DEPTH  # 1 (strictly aligned with weixue-question 0.1.15)
 
 
 def _has_rich_content(val) -> bool:
@@ -138,13 +162,16 @@ def validate_structured_exercise(x: dict) -> list:
         tc = il.get("type_code", "")
         loc = f"item[{idx}]({tc})"
 
+        if il.get("sort") is not None and il.get("sort") != idx + 1:
+            errs.append((qid, f"{loc}: sort must be sequential {idx + 1}, got {il.get('sort')!r}"))
+
         if tc == "material":
             active_stem_stack.clear()
             if _ref_parent(il) is not None:
                 errs.append((qid, f"{loc}: material must be top-level (no parent_id/parent_key)"))
             if not _has_rich_content(il.get("text")):
                 errs.append((qid, f"{loc}: material content cannot be empty"))
-            for bad in ("label", "options", "blanks", "answer", "analysis", "full_score", "marking_points", "material_item_ids", "material_keys"):
+            for bad in STRUCTURED_FORBIDDEN["material"]:
                 if il.get(bad) not in (None, "", []):
                     errs.append((qid, f"{loc}: material cannot carry '{bad}'"))
             if il.get("id"):
@@ -173,11 +200,13 @@ def validate_structured_exercise(x: dict) -> list:
             tok = _get_stem_token(il)
             depth = (stem_depth.get(parent_tok, 0) + 1) if parent_tok else 1
             if depth > MAX_STEM_DEPTH:
-                errs.append((qid, f"{loc}: question_stem nesting depth {depth} exceeds max {MAX_STEM_DEPTH}"))
+                errs.append((qid, f"{loc}: question_stem nesting depth {depth} exceeds 0.1.15 max {MAX_STEM_DEPTH} (only 1 level allowed)"))
             lbl = _check_label(il.get("label", ""), parent_tok, loc)
-            if not lbl and not _has_rich_content(il.get("text")):
-                errs.append((qid, f"{loc}: question_stem label and text cannot both be empty"))
-            for bad in ("options", "blanks", "answer", "analysis", "full_score", "marking_points"):
+            if not _has_rich_content(il.get("text")):
+                errs.append((qid, f"{loc}: question_stem text cannot be empty (0.1.15 contract)"))
+            for bad in STRUCTURED_FORBIDDEN["question_stem"]:
+                if bad in ("parent_id", "parent_key", "material_item_ids") and bad == "material_item_ids" and il.get("id"):
+                    continue
                 if il.get(bad) not in (None, "", []):
                     errs.append((qid, f"{loc}: question_stem cannot carry '{bad}'"))
             _check_mat_refs(il, loc)
@@ -195,6 +224,15 @@ def validate_structured_exercise(x: dict) -> list:
         if tc not in STRUCTURED_SUB_TYPES:
             errs.append((qid, f"{loc}: unsupported structured sub-item type '{tc}'"))
             continue
+
+        # Cross-type forbidden fields on graded sub-items
+        for bad in STRUCTURED_FORBIDDEN.get(tc, ()):
+            if bad in ("parent_id", "material_item_ids") and il.get("id"):
+                continue
+            if il.get(bad) not in (None, "", []):
+                errs.append((qid, f"{loc}: {tc} sub-item cannot carry '{bad}'"))
+        if tc == "fill_blank" and not (isinstance(il.get("blanks"), list) and len(il["blanks"]) > 0):
+            errs.append((qid, f"{loc}: fill_blank sub-item missing blanks"))
 
         countable_cnt += 1
         # Increment countable count for all active ancestor stems
@@ -455,6 +493,8 @@ def audit_items(
     check_crops: bool = False,
     strict_deep: bool = False,
     mcp_import_path: str = None,
+    ws_dir: str = None,
+    problems_out: list = None,
 ):
     ils_total = sum(len(x["exercise"].get("item_list", [])) for x in items)
     countable_total = sum(
@@ -468,7 +508,8 @@ def audit_items(
     by_sec = {}
     for x in items:
         m = x["_meta"]
-        sec_key = f"{m.get('chapter_name', '')}::{m.get('node_name', '')}"
+        spath = normalize_source_path(m)
+        sec_key = " / ".join(spath) if len(spath) >= 2 else f"{m.get('chapter_name', '')}::{m.get('node_name', '')}"
         by_sec.setdefault(sec_key, []).append(m["qnum"])
 
     gaps = []
@@ -490,6 +531,24 @@ def audit_items(
     sc_cnt = 0
     mc_cnt = 0
     st_cnt = 0
+
+    # 0.1.15 rule-engine QA buckets
+    r0115 = {
+        "latex_display_mode": [],      # HARD: non-inline displayMode
+        "formula_block_flattened": [], # HARD: flattened multi-line derivation
+        "language_mismatch": [],       # HARD: English stem with Chinese analysis/answer note
+        "question_no_in_stem": [],     # HARD: printed qnum repeated in stem head
+        "derived_not_applied": [],     # HARD: derived-answers.json entry still blank
+        "derived_warn": [],            # WARN: invalid/orphan derived-answers.json entry
+        "option_label_prefix": [],     # WARN (strict_deep -> HARD): A./(B) left in option text
+        "stem_list_flattened": [],     # WARN (strict_deep -> HARD): numbered list squashed in span
+        "score_annotation_leak": [],   # WARN (strict_deep -> HARD): (2 marks)/(2 分) left in text
+        "retype_hint": [],             # WARN: short_answer w/ hierarchical subparts or flat structured
+        "table_item_mismatch": [],     # WARN: short_answer PT table data rows != item_list count
+        "group_stimulus_warn": [],     # WARN: duplicate group material / unlifted lead / missing range
+        "short_answer_empty_content": [],  # WARN (strict_deep -> HARD): short_answer content=[]
+        "figure_placeholder_dropped": [],  # WARN: unit weixue-fig placeholders unreferenced
+    }
 
     # 15-dimension deep QA buckets (battle-tested from 2B_TR / 3A_TR_CN full audit)
     deep = {
@@ -529,6 +588,22 @@ def audit_items(
 
         structured_errors.extend(validate_structured_exercise(x))
 
+        # --- 0.1.15 deterministic checks ---
+        bad_modes = find_bad_latex_display_modes(x)
+        if bad_modes:
+            r0115["latex_display_mode"].append((qid, bad_modes[:3]))
+        for loc, sample in find_flattened_formula_blocks(x):
+            r0115["formula_block_flattened"].append((qid, loc, sample))
+        for loc, sample in find_language_mismatches(x):
+            r0115["language_mismatch"].append((qid, loc, sample))
+        for sample in find_question_no_in_stem(x):
+            r0115["question_no_in_stem"].append((qid, sample))
+        opt_hits = find_option_label_prefixes(x)
+        if opt_hits:
+            r0115["option_label_prefix"].append((qid, [h["letter"] for h in opt_hits[:4]]))
+        for loc, sample in find_flattened_stem_lists(x):
+            r0115["stem_list_flattened"].append((qid, loc, sample))
+
         il_list = x["exercise"].get("item_list", [])
         if not il_list:
             empty_sq.append((qid, 0, "EMPTY_ITEM_LIST"))
@@ -537,6 +612,35 @@ def audit_items(
         all_stem_txt = (top_txt + "\n" + "\n".join(il_txts)).strip()
         all_ans_txt = "\n".join(extract_text(il.get("answer", [])) for il in il_list)
         all_ana_txt = "\n".join(extract_text(il.get("analysis", [])) for il in il_list)
+
+        # Score annotation leak check on stem/options
+        score_hits = find_score_annotations(all_stem_txt)
+        if score_hits:
+            r0115["score_annotation_leak"].append((qid, score_hits[:3]))
+
+        # short_answer 0.1.15 checks: non-empty content, RETYPE_HINT, TABLE_ITEM_MISMATCH
+        if qt == "short_answer":
+            if not _has_rich_content(x.get("content")):
+                r0115["short_answer_empty_content"].append(qid)
+            sp_info = count_sub_parts(all_stem_txt)
+            if sp_info["hierarchical"]:
+                r0115["retype_hint"].append((qid, f"short_answer has hierarchical subparts {sp_info['labels'][:6]} -> consider structured"))
+            trows = count_table_data_rows(x.get("content", []))
+            if trows >= 2 and len(il_list) != trows:
+                r0115["table_item_mismatch"].append((qid, f"table_rows={trows} vs items={len(il_list)}"))
+        elif qt == "structured":
+            has_container = any(sq.get("type_code") in NON_ANSWERABLE_TYPES for sq in il_list)
+            all_flat_sa = bool(il_list) and all(sq.get("type_code") == "short_answer" and not sq.get("parent_key") and not sq.get("parent_id") for sq in il_list)
+            if not has_container and all_flat_sa:
+                r0115["retype_hint"].append((qid, "structured has only flat short_answer items & no containers/materials -> consider short_answer"))
+        elif qt in ("group_reading", "group_listening"):
+            if content_lead(x):
+                r0115["group_stimulus_warn"].append((qid, "content[0] looks like question-number lead instruction"))
+            dups = duplicate_material_groups(x)
+            if dups:
+                r0115["group_stimulus_warn"].append((qid, f"groups{dups} duplicate top-level content"))
+            if not has_source_question_range(x):
+                r0115["group_stimulus_warn"].append((qid, "missing attribute.source_question_range"))
 
         _scan_pt_blocks(x.get("content", []), qid, "stem", deep)
         if x.get("instruction_json"):
@@ -676,6 +780,28 @@ def audit_items(
         except Exception as e:
             mcp_mismatch = f"read_error={e}"
 
+    # Derived-answers ledger & dropped unit figure-placeholder audit (when ws_dir supplied on full_book)
+    if ws_dir and os.path.isdir(ws_dir):
+        dv = validate_derived_answers(ws_dir, items)
+        r0115["derived_not_applied"].extend(dv["not_applied"])
+        r0115["derived_warn"].extend([("DERIVED_INVALID", x) for x in dv["invalid"]])
+        r0115["derived_warn"].extend([("DERIVED_ORPHAN", x) for x in dv["orphan"]])
+        units_dir = os.path.join(ws_dir, "units")
+        if os.path.isdir(units_dir):
+            ph_re = re.compile(r"weixue-fig:p\d+-f\d+")
+            unit_phs = set()
+            for fn in sorted(os.listdir(units_dir)):
+                if re.fullmatch(r"u\d+\.md", fn, re.I):
+                    with open(os.path.join(units_dir, fn), encoding="utf-8", errors="ignore") as f:
+                        unit_phs.update(ph_re.findall(f.read()))
+            if unit_phs:
+                blob = json.dumps(items, ensure_ascii=False)
+                dec_path = os.path.join(ws_dir, "decisions.jsonl")
+                dec_txt = open(dec_path, encoding="utf-8", errors="ignore").read() if os.path.isfile(dec_path) else ""
+                for ph in sorted(unit_phs):
+                    if ph not in blob and ph not in dec_txt:
+                        r0115["figure_placeholder_dropped"].append(ph)
+
     print(f"=== {label}: {len(items)} items, {countable_total} countable ({ils_total} raw item_list), figs ref={len(ref_basenames)} disk={len(disk_figs)} ===")
     print(f"  types: single_choice={sc_cnt}, multiple_choice={mc_cnt}, structured={st_cnt}" + (" [WARN: HIGH MC RATIO — CHECK ANSWER COLLISION!]" if mc_warn else ""))
     print(f"  gaps={gaps}")
@@ -692,6 +818,33 @@ def audit_items(
     if repeated_figs:
         print(f"  [WARN] repeated_figs(>=4x, inspect for icons/cross-page crops)={len(repeated_figs)} {repeated_figs[:8]}")
     print(f"  cue_no_fig={len(cue_no_fig)} {cue_no_fig[:10]}")
+    # Print 0.1.15 rule checks
+    print(
+        f"  rules_0115(hard): latex_display_mode={len(r0115['latex_display_mode'])}, "
+        f"formula_flattened={len(r0115['formula_block_flattened'])}, "
+        f"lang_mismatch={len(r0115['language_mismatch'])}, "
+        f"qnum_in_stem={len(r0115['question_no_in_stem'])}, "
+        f"derived_not_applied={len(r0115['derived_not_applied'])}"
+    )
+    print(
+        f"  rules_0115(warn): opt_label_prefix={len(r0115['option_label_prefix'])}, "
+        f"stem_list_flat={len(r0115['stem_list_flattened'])}, "
+        f"score_leak={len(r0115['score_annotation_leak'])}, "
+        f"sa_empty_content={len(r0115['short_answer_empty_content'])}, "
+        f"retype_hint={len(r0115['retype_hint'])}, "
+        f"table_mismatch={len(r0115['table_item_mismatch'])}, "
+        f"group_stim={len(r0115['group_stimulus_warn'])}, "
+        f"fig_dropped={len(r0115['figure_placeholder_dropped'])}, "
+        f"derived_warn={len(r0115['derived_warn'])}"
+    )
+    for rk in (
+        "latex_display_mode", "formula_block_flattened", "language_mismatch",
+        "question_no_in_stem", "derived_not_applied", "option_label_prefix",
+        "stem_list_flattened", "score_annotation_leak", "retype_hint",
+        "table_item_mismatch", "group_stimulus_warn", "figure_placeholder_dropped", "derived_warn",
+    ):
+        if r0115[rk]:
+            print(f"    -> {rk}: {r0115[rk][:5]}")
     # Print deep 15-dimension QA lines
     print(
         f"  deep_qa: opt_placeholder={len(deep['opt_placeholder'])}, opt_empty={len(deep['opt_empty_no_img'])}, "
@@ -727,27 +880,85 @@ def audit_items(
             "leaked_headers", "flattened_stem_leaf",
         )
     )
-    strict_fail = strict_deep and bool(deep["opt_same_text"] or deep["pipe_table_plus_vec"])
+    hard_0115_fail = any(
+        r0115[k]
+        for k in (
+            "latex_display_mode", "formula_block_flattened", "language_mismatch",
+            "question_no_in_stem", "derived_not_applied",
+        )
+    )
+    strict_fail = strict_deep and bool(
+        deep["opt_same_text"]
+        or deep["pipe_table_plus_vec"]
+        or r0115["option_label_prefix"]
+        or r0115["stem_list_flattened"]
+        or r0115["score_annotation_leak"]
+        or r0115["short_answer_empty_content"]
+    )
+
+    # Record structured problems list for problems.json / checks.json
+    if isinstance(problems_out, list):
+        def _push(code, level, entries):
+            for ent in entries:
+                problems_out.append({"dataset": label, "code": code, "level": level, "detail": ent})
+
+        _push("SECTION_GAPS", "hard", gaps)
+        _push("STUB_BLOCK", "hard", stubs)
+        _push("BAD_MARKER", "hard", bad_markers)
+        _push("EMPTY_SUBQUESTION", "hard", empty_sq)
+        _push("TYPE_STRUCTURE_MISMATCH", "hard", structured_errors)
+        _push("WAF_LEAK", "hard", waf_leaks)
+        _push("BARE_PCT_LATEX", "hard", bare_pct_latex)
+        _push("UNSPLIT_2COL", "hard", unsplit_2col)
+        _push("ANS_COLLISION", "hard", ans_collisions)
+        _push("MISSING_FIGURE_FILE", "hard", missing_files)
+        _push("UNUSED_FIGURE_FILE", "hard", unused_figs)
+        _push("DARK_FIGURE_ALPHA_LOSS", "hard", dark_figs)
+        _push("CUE_NO_FIG", "hard", cue_no_fig)
+        _push("LATEX_DISPLAY_MODE", "hard", r0115["latex_display_mode"])
+        _push("FORMULA_BLOCK_FLATTENED", "hard", r0115["formula_block_flattened"])
+        _push("LANGUAGE_MISMATCH", "hard", r0115["language_mismatch"])
+        _push("QUESTION_NO_IN_STEM", "hard", r0115["question_no_in_stem"])
+        _push("DERIVED_NOT_APPLIED", "hard", r0115["derived_not_applied"])
+        for dk in (
+            "opt_placeholder", "opt_empty_no_img", "sol_skipped", "skip_no_sol",
+            "pipe_table_text", "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
+            "leaked_headers", "flattened_stem_leaf",
+        ):
+            _push(dk.upper(), "hard", deep[dk])
+        if mcp_mismatch:
+            _push("MCP_IMPORT_MISMATCH", "hard", [mcp_mismatch])
+        _push("OPTION_LABEL_PREFIX", "hard" if strict_deep else "warn", r0115["option_label_prefix"])
+        _push("STEM_LIST_FLATTENED", "hard" if strict_deep else "warn", r0115["stem_list_flattened"])
+        _push("SCORE_ANNOTATION_LEAK", "hard" if strict_deep else "warn", r0115["score_annotation_leak"])
+        _push("SHORT_ANSWER_EMPTY_CONTENT", "hard" if strict_deep else "warn", r0115["short_answer_empty_content"])
+        _push("RETYPE_HINT", "warn", r0115["retype_hint"])
+        _push("TABLE_ITEM_MISMATCH", "warn", r0115["table_item_mismatch"])
+        _push("GROUP_STIMULUS_WARN", "warn", r0115["group_stimulus_warn"])
+        _push("FIGURE_PLACEHOLDER_DROPPED", "warn", r0115["figure_placeholder_dropped"])
+        _push("DERIVED_WARN", "warn", r0115["derived_warn"])
 
     ok = not (
         gaps or stubs or bad_markers or empty_sq or structured_errors or missing_files or unused_figs
         or cue_no_fig or clipped or waf_leaks or bare_pct_latex or dark_figs
-        or unsplit_2col or ans_collisions or hard_deep_fail or strict_fail or mcp_mismatch
+        or unsplit_2col or ans_collisions or hard_deep_fail or hard_0115_fail or strict_fail or mcp_mismatch
     )
     return ok
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Quality audit across chapter or full-book items.json datasets.")
+    parser = argparse.ArgumentParser(description="Quality audit across chapter or full-book items.json datasets (strictly aligned with weixue-question 0.1.15).")
     parser.add_argument("--workspace", required=True, help="Book workspace dir, e.g. workspaces/1A")
     parser.add_argument("--sections", nargs="*", help="Subdirs to check (default: auto-detect */items.json + full_book_items.json)")
     parser.add_argument("--check-crops", action="store_true", help="Fail if any figure PNG has ink touching its outer 2px border (edge-clip risk)")
-    parser.add_argument("--strict-deep", action="store_true", help="Also fail on WARN-level deep checks (opt_same_text, pipe_table_plus_vec)")
+    parser.add_argument("--strict-deep", action="store_true", help="Also fail on WARN-level deep & 0.1.15 checks (opt_same_text, pipe_table_plus_vec, option_label_prefix, stem_list_flattened, score_annotation_leak, short_answer_empty_content)")
     parser.add_argument("--no-katex", action="store_true", help="Skip real KaTeX compilation check via scripts/check_katex.js")
+    parser.add_argument("--no-write-checks", action="store_true", help="Do not write problems.json / checks.json state fingerprint")
     args = parser.parse_args()
 
     ws = args.workspace if os.path.isabs(args.workspace) else os.path.join(ROOT, args.workspace)
     all_ok = True
+    all_problems = []
 
     if args.sections:
         sub_dirs = args.sections
@@ -761,6 +972,7 @@ def main():
         p = os.path.join(ws, sub, "items.json")
         if not os.path.exists(p):
             print(f"{sub}: MISSING {p}")
+            all_problems.append({"dataset": sub, "code": "MISSING_ITEMS_JSON", "level": "hard", "detail": p})
             all_ok = False
             continue
         d = json.load(open(p, encoding="utf-8"))
@@ -772,12 +984,15 @@ def main():
             check_crops=args.check_crops,
             strict_deep=args.strict_deep,
             mcp_import_path=mcp_p if os.path.exists(mcp_p) else None,
+            problems_out=all_problems,
         )
         all_ok = all_ok and ok
 
     full_p = os.path.join(ws, "full_book_items.json")
+    full_count = 0
     if os.path.exists(full_p):
         d = json.load(open(full_p, encoding="utf-8"))
+        full_count = len(d.get("items", []))
         full_mcp_p = os.path.join(ws, "full_book_mcp_import.json")
         ok = audit_items(
             "full_book",
@@ -786,12 +1001,24 @@ def main():
             check_disk_figs=False,
             strict_deep=args.strict_deep,
             mcp_import_path=full_mcp_p if os.path.exists(full_mcp_p) else None,
+            ws_dir=ws,
+            problems_out=all_problems,
         )
         all_ok = all_ok and ok
         if not args.no_katex:
             k_ok, k_msg = run_real_katex_check(full_p)
             print(f"  real_katex_engine: {k_msg}")
+            if not k_ok:
+                all_problems.append({"dataset": "full_book", "code": "KATEX_COMPILE_ERROR", "level": "hard", "detail": k_msg})
             all_ok = all_ok and k_ok
+
+    if not args.no_write_checks and os.path.isdir(ws):
+        c_path, p_path = write_checks_and_problems(
+            ws,
+            all_problems,
+            summary={"workspace": os.path.basename(os.path.normpath(ws)), "full_items": full_count, "sections": len(sub_dirs), "strict_deep": args.strict_deep},
+        )
+        print(f"[Checks] Wrote fingerprint -> {os.path.relpath(c_path, ROOT)} & {os.path.relpath(p_path, ROOT)}")
 
     if not all_ok:
         sys.exit(1)

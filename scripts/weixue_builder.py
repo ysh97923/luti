@@ -2,8 +2,24 @@ import hashlib
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
+from weixue_0115_rules import (  # noqa: E402
+    MAX_STRUCTURED_STEM_DEPTH,
+    apply_all_0115_normalizers,
+    build_source_provenance,
+    compact_portable_text,
+    normalize_business_titles,
+    normalize_fill_blank_questions,
+    normalize_option_labels,
+    normalize_source_path,
+    strip_score_annotations,
+)
 # Note: italic `*...*` excludes `$` so `*Perpendicular bisector of $AB$*` never swallows inline math!
 TOKEN_RE = re.compile(r"(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\])+\$|\\\$|\[\[QSEQ:(?:range|single)\]\]|\*[^*$\n]+\*)")
 PART_RE = re.compile(r"(?:^|(?<=\s))\(([a-f])\)\s*(?=\S)")
@@ -223,15 +239,16 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
         pos, ci = 0, 0
         for m in TOKEN_RE.finditer(line_str):
             if m.start() > pos:
-                children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": line_str[pos:m.start()], "marks": []})
+                children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": line_str[pos:m.start()]})
                 ci += 1
             tok = m.group(0)
             if tok == r"\$":
-                children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": "$", "marks": []})
+                children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": "$"})
             elif tok.startswith("$$"):
-                children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[2:-2].strip()), "displayMode": "block", "subject": "math", "title": "", "source": "markdown", "styles": {}})
+                # 0.1.15 hard contract (LATEX_DISPLAY_MODE): all latexFormula nodes use displayMode="inline"
+                children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[2:-2].strip()), "displayMode": "inline", "subject": "math", "source": "ocr"})
             elif tok.startswith("$"):
-                children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[1:-1].strip()), "displayMode": "inline", "subject": "math", "title": "", "source": "markdown", "styles": {}})
+                children.append({"_type": "latexFormula", "_key": f"{bkey}-{ci}", "latex": _fix_latex_symbols(tok[1:-1].strip()), "displayMode": "inline", "subject": "math", "source": "ocr"})
             elif tok.startswith("[[QSEQ:"):
                 variant = tok[7:-2]
                 children.append({"_type": "questionSequence", "_key": f"{bkey}-{ci}", "variant": variant})
@@ -240,10 +257,10 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
             ci += 1
             pos = m.end()
         if pos < len(line_str):
-            children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": line_str[pos:], "marks": []})
+            children.append({"_type": "span", "_key": f"{bkey}-{ci}", "text": line_str[pos:]})
         if not children:
-            children.append({"_type": "span", "_key": f"{bkey}-0", "text": "", "marks": []})
-        blocks.append({"_key": bkey, "_type": "block", "style": "normal", "children": children, "markDefs": []})
+            children.append({"_type": "span", "_key": f"{bkey}-0", "text": ""})
+        blocks.append({"_key": bkey, "_type": "block", "style": "normal", "children": children})
 
     img_occ = {}
 
@@ -270,7 +287,6 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
                 "height": "auto",
                 "_local_file": fname,
             }],
-            "markDefs": [],
         })
 
     placed = set()
@@ -301,6 +317,51 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
             _append_img_block(fname, img_w)
             placed.add(fname)
     return blocks
+
+
+def make_pt_table(headers: list, rows: list, seed_prefix: str, fig_url_prefix: str = "") -> dict:
+    """
+    Build a 0.1.15 Portable Text native `table` node (e.g. for tick-matrix tables).
+    `headers`: list of header cell texts (optional, pass [] for headerless table).
+    `rows`: list of data rows, each a list of cell texts or dicts `{text, colspan?, rowspan?, type?}`.
+    """
+    table_rows = []
+    if headers:
+        hdr_cells = []
+        for ci, h in enumerate(headers):
+            if isinstance(h, dict):
+                txt = str(h.get("text", ""))
+                cs, rs = int(h.get("colspan", 1)), int(h.get("rowspan", 1))
+            else:
+                txt, cs, rs = str(h), 1, 1
+            hdr_cells.append({
+                "_type": "tableCell",
+                "type": "header",
+                "colspan": cs,
+                "rowspan": rs,
+                "content": text_to_pt(txt, f"{seed_prefix}_th_{ci}", fig_url_prefix=fig_url_prefix),
+            })
+        table_rows.append({"_type": "tableRow", "cells": hdr_cells})
+
+    for ri, row in enumerate(rows or []):
+        cells = []
+        for ci, cell in enumerate(row):
+            if isinstance(cell, dict):
+                txt = str(cell.get("text", ""))
+                ctype = str(cell.get("type", "cell"))
+                cs, rs = int(cell.get("colspan", 1)), int(cell.get("rowspan", 1))
+            else:
+                txt, ctype, cs, rs = str(cell), "cell", 1, 1
+            cells.append({
+                "_type": "tableCell",
+                "type": ctype,
+                "colspan": cs,
+                "rowspan": rs,
+                "content": text_to_pt(txt, f"{seed_prefix}_td_{ri}_{ci}", fig_url_prefix=fig_url_prefix),
+            })
+        table_rows.append({"_type": "tableRow", "cells": cells})
+
+    return {"_type": "table", "_key": make_key(f"{seed_prefix}_tbl"), "rows": table_rows}
 
 
 def to_plain(text: str) -> str:
@@ -399,11 +460,16 @@ class ChapterBuilder:
         analysis=None,
         analysis_figure=None,
         answer_figure=None,
+        source_path=None,
+        answer_kind=None,
+        strip_scores=True,
     ):
         ans_parts_in = None
         if isinstance(answer, dict):
             ans_parts_in = {str(k).strip("() "): v for k, v in answer.items() if v}
             answer = "\n".join(f"({k}) {v}" for k, v in ans_parts_in.items())
+        if strip_scores and isinstance(stem, str):
+            stem = strip_score_annotations(stem)
         seq = f"{qnum:02d}"
         qid = f"{self.ws_sub}_{section_key}_{seq}"
         t_suffix = title_num if title_num is not None else f"#{seq}"
@@ -412,7 +478,7 @@ class ChapterBuilder:
         fl = list(flags or [])
         if figure:
             fl.append("HAS_FIGURE")
-        if any(s in stem for s in ["♠", "♣", "♥", "♦", "△", "☆", "▽", "●", "◇"]):
+        if isinstance(stem, str) and any(s in stem for s in ["♠", "♣", "♥", "♦", "△", "☆", "▽", "●", "◇"]):
             fl.append("SPECIAL_SYMBOL_CHECK")
         if not answer and not answer_figure and qtype == "short_answer":
             fl.append("MISSING_ANSWER")
@@ -429,27 +495,29 @@ class ChapterBuilder:
             opts = []
             opt_figs = option_figures or [None] * len(options or [])
             for idx, ot in enumerate(options or [], start=1):
+                ot_clean = strip_score_annotations(ot) if (strip_scores and isinstance(ot, str)) else ot
                 ofig = opt_figs[idx - 1] if idx - 1 < len(opt_figs) else None
-                opt_pt = text_to_pt(ot, f"{qid}_opt{idx}", figure=ofig, fig_url_prefix=self.fig_url_prefix)
+                opt_pt = text_to_pt(ot_clean, f"{qid}_opt{idx}", figure=ofig, fig_url_prefix=self.fig_url_prefix) if not isinstance(ot_clean, list) else ot_clean
                 opts.append({
                     "id": 0,
                     "text": opt_pt,
                     "text_json": opt_pt,
                     "text_is_rich": True,
-                    "search_text": to_plain(ot),
+                    "search_text": to_plain(ot_clean) if isinstance(ot_clean, str) else "",
                     "is_right": idx in cset,
                 })
-            plain = to_plain(stem)
+            plain = to_plain(stem) if isinstance(stem, str) else ""
             ana_pt = (
                 text_to_pt(analysis, f"{qid}_ana", figure=analysis_figure, fig_url_prefix=self.fig_url_prefix)
                 if (analysis or analysis_figure)
                 else []
             )
+            stem_pt = stem if isinstance(stem, list) else text_to_pt(stem, f"{qid}_stem", figure=figure, fig_url_prefix=self.fig_url_prefix)
             item_list.append({
                 "id": 0,
                 "type_code": qtype,
                 "sort": 1,
-                "text": text_to_pt(stem, f"{qid}_stem", figure=figure, fig_url_prefix=self.fig_url_prefix),
+                "text": stem_pt,
                 "options": opts,
                 "analysis": ana_pt,
                 "plain_text": plain,
@@ -458,7 +526,7 @@ class ChapterBuilder:
                 "relationTags": [{"subject": {"id": self.subject_id, "name": self.subject_name}, "subject_tag": [{"node_id": 0, "node_name": node_name}]}],
             })
         else:
-            prefix, stem_parts = split_parts(stem)
+            prefix, stem_parts = split_parts(stem) if isinstance(stem, str) else ("", [])
             if stem_parts:
                 _, ans_parts = split_parts(answer)
                 ans_map = {lbl: seg for lbl, seg in ans_parts}
@@ -481,8 +549,14 @@ class ChapterBuilder:
                     f for f in all_stem_figs
                     if (_fig_meta(f)[0] not in part_fig_names) or (_fig_meta(f)[0] in prefix_fig_names)
                 ] or None
-                if prefix or content_figs:
+                has_shared_material = bool(prefix or content_figs)
+                if has_shared_material:
+                    # 0.1.15 形态 A: shared material in content; sub-part text strips leading (a)/(b)
                     content = text_to_pt(prefix, f"{qid}_content", figure=content_figs, fig_url_prefix=self.fig_url_prefix)
+                else:
+                    # 0.1.15 形态 B: no shared material -> all sub-parts (with labels) live in content; item text is []
+                    full_b_lines = "\n".join(seg for _, seg in stem_parts)
+                    content = text_to_pt(full_b_lines, f"{qid}_content", figure=all_stem_figs or None, fig_url_prefix=self.fig_url_prefix)
                 for idx, (lbl, seg) in enumerate(stem_parts, start=1):
                     a_text = ans_map.get(lbl, "")
                     if a_text.startswith(f"({lbl})"):
@@ -498,10 +572,16 @@ class ChapterBuilder:
                         if (ana_text or ana_fig)
                         else []
                     )
-                    plain = to_plain(seg)
-                    # Distribute a multi-image answer_figure across sub-questions when
-                    # counts match (e.g. graphical (a)-(d) answers, one image per part);
-                    # otherwise attach all answer figures to the first sub-question.
+                    if has_shared_material:
+                        # Strip leading `(a)` / `(b)` order marker per 0.1.15 形态 A
+                        body_seg = re.sub(rf"^\({re.escape(lbl)}\)\s*", "", seg).strip()
+                        plain = to_plain(body_seg)
+                        seg_fig_names = set(FIG_TAG_RE.findall(body_seg))
+                        seg_figs = [f for f in all_stem_figs if _fig_meta(f)[0] in seg_fig_names] or None
+                        sq_text_pt = text_to_pt(body_seg, f"{qid}_sq{idx}", figure=seg_figs, fig_url_prefix=self.fig_url_prefix)
+                    else:
+                        plain = ""
+                        sq_text_pt = []
                     if isinstance(answer_figure, dict):
                         _ans_fig = answer_figure.get(lbl)
                     elif isinstance(answer_figure, list) and len(answer_figure) == len(stem_parts):
@@ -510,13 +590,11 @@ class ChapterBuilder:
                         _ans_fig = answer_figure
                     else:
                         _ans_fig = None
-                    seg_fig_names = set(FIG_TAG_RE.findall(seg))
-                    seg_figs = [f for f in all_stem_figs if _fig_meta(f)[0] in seg_fig_names] or None
                     item_list.append({
                         "id": 0,
                         "type_code": "short_answer",
                         "sort": idx,
-                        "text": text_to_pt(seg, f"{qid}_sq{idx}", figure=seg_figs, fig_url_prefix=self.fig_url_prefix),
+                        "text": sq_text_pt,
                         "answer": text_to_pt(a_text, f"{qid}_ans{idx}", figure=_ans_fig, fig_url_prefix=self.fig_url_prefix),
                         "analysis": ana_pt,
                         "plain_text": plain,
@@ -525,7 +603,9 @@ class ChapterBuilder:
                         "relationTags": [{"subject": {"id": self.subject_id, "name": self.subject_name}, "subject_tag": [{"node_id": 0, "node_name": node_name}]}],
                     })
             else:
-                plain = to_plain(stem)
+                # 0.1.15 single short_answer without separate shared material:
+                # stem goes into required top-level `content`; item_list[0].text is []
+                plain = to_plain(stem) if isinstance(stem, str) else ""
                 ana_str = analysis if isinstance(analysis, str) else ""
                 if isinstance(analysis, dict):
                     ana_str = "\n".join(f"({k}) {v}" for k, v in analysis.items() if v)
@@ -535,11 +615,12 @@ class ChapterBuilder:
                     if (ana_str or ana_fig_flat)
                     else []
                 )
+                content = stem if isinstance(stem, list) else text_to_pt(stem, f"{qid}_content", figure=figure, fig_url_prefix=self.fig_url_prefix)
                 item_list.append({
                     "id": 0,
                     "type_code": "short_answer",
                     "sort": 1,
-                    "text": text_to_pt(stem, f"{qid}_stem", figure=figure, fig_url_prefix=self.fig_url_prefix),
+                    "text": [],
                     "answer": text_to_pt(answer, f"{qid}_ans", figure=_flatten_figs(answer_figure), fig_url_prefix=self.fig_url_prefix),
                     "analysis": ana_pt,
                     "plain_text": plain,
@@ -548,7 +629,28 @@ class ChapterBuilder:
                     "relationTags": [{"subject": {"id": self.subject_id, "name": self.subject_name}, "subject_tag": [{"node_id": 0, "node_name": node_name}]}],
                 })
 
-        self.items.append({
+        meta_obj = {
+            "id": qid,
+            "section_key": section_key,
+            "node_name": node_name,
+            "seq": seq,
+            "qnum": qnum,
+            "page": page,
+            "answer_page": answer_page,
+            "level": level,
+            "flags": fl,
+            "dedup": None,
+            "status": "pending",
+            "note": "",
+            "figure": figure,
+            "page_base": self.page_base,
+        }
+        if source_path:
+            meta_obj["source_path"] = list(source_path)
+        if answer_kind:
+            meta_obj["answer_kind"] = str(answer_kind)
+
+        rec = {
             "id": qid,
             "type": qtype,
             "content": content,
@@ -561,23 +663,12 @@ class ChapterBuilder:
                 "tag": [{"subject_id": self.subject_id, "tag_node_ids": []}],
                 "business_title_map": [{"subject_id": self.subject_id, "title": seq}],
             },
-            "_meta": {
-                "id": qid,
-                "section_key": section_key,
-                "node_name": node_name,
-                "seq": seq,
-                "qnum": qnum,
-                "page": page,
-                "answer_page": answer_page,
-                "level": level,
-                "flags": fl,
-                "dedup": None,
-                "status": "pending",
-                "note": "",
-                "figure": figure,
-                "page_base": self.page_base,
-            },
-        })
+            "source": build_source_provenance(meta_obj),
+            "_meta": meta_obj,
+        }
+        if qtype in ("single_choice", "multiple_choice"):
+            normalize_option_labels([rec])
+        self.items.append(rec)
 
     def add_structured(
         self,
@@ -595,18 +686,23 @@ class ChapterBuilder:
         type_id=None,
         flags=None,
         answer_page=None,
+        source_path=None,
+        answer_kind=None,
+        material_title=None,
+        strip_scores=True,
     ):
         """
-        Add a `structured` (理科结构题) exercise aligned with design.md & weixue_super_system_admin.
+        Add a `structured` (理科结构题) exercise strictly aligned with weixue-question 0.1.15.
 
-        `items` can be a flat list (with `item_key`/`parent_key`/`parent_id`) OR a nested list where
-        `question_stem` dicts carry a `children` list (up to 2 levels of stem nesting: (a)(ii)(1)).
+        `items` can be a flat list (with `item_key`/`parent_key`) OR a 1-level nested list where
+        `question_stem` dicts carry a `children` list of graded sub-questions (0.1.15 permits
+        ONLY 1 level of question_stem container; merge 3rd-level `(a)(i)(1)` into graded sub-item text).
         Each node dict supports:
           - type_code: 'material' | 'question_stem' | 'single_choice' | 'multiple_choice' | 'fill_blank' | 'short_answer'
-          - item_key, parent_key, parent_id
-          - material_keys, material_item_ids
-          - label (str, optional, omitted on material), full_score (number, optional)
-          - text (str or Portable Text list), figure (str/dict/list)
+          - item_key (stem-N / mat-N), parent_key
+          - material_keys
+          - label (str, optional, omitted on material), full_score (positive number, optional)
+          - text (str or Portable Text list, required non-empty on question_stem & material), figure (str/dict/list)
           - options (list of str or dict), correct (1-based int or list of ints), option_figures
           - answer (str or Portable Text list), answer_figure
           - analysis (str or Portable Text list), analysis_figure
@@ -622,6 +718,8 @@ class ChapterBuilder:
         def _ensure_pt(val, seed, fig=None):
             if isinstance(val, list):
                 return val
+            if isinstance(val, str) and strip_scores:
+                val = strip_score_annotations(val)
             if val or fig:
                 return text_to_pt(str(val or ""), seed, figure=fig, fig_url_prefix=self.fig_url_prefix)
             return []
@@ -631,28 +729,42 @@ class ChapterBuilder:
         instruction_text = to_plain(instruction) if isinstance(instruction, str) else ""
 
         flat_nodes = []
-        auto_key_idx = 0
+        auto_stem_idx = 0
+        auto_mat_idx = 0
 
-        def _flatten(node_list, inherited_parent_key=None, inherited_parent_id=None):
-            nonlocal auto_key_idx
+        def _flatten(node_list, inherited_parent_key=None, inherited_parent_id=None, depth=0):
+            nonlocal auto_stem_idx, auto_mat_idx
             for raw in node_list or []:
                 node = dict(raw)
                 children = node.pop("children", None)
                 tc = node.get("type_code", "short_answer")
-                if inherited_parent_id and not node.get("parent_id") and not node.get("parent_key"):
-                    node["parent_id"] = inherited_parent_id
-                elif inherited_parent_key and not node.get("parent_key") and not node.get("parent_id"):
-                    node["parent_key"] = inherited_parent_key
-                if tc == "question_stem" and children is not None:
+                if tc == "question_stem":
+                    if depth >= MAX_STRUCTURED_STEM_DEPTH or node.get("parent_key") or node.get("parent_id") or inherited_parent_key or inherited_parent_id:
+                        raise ValueError(
+                            f"[{qid}] 0.1.15 规则只允许 1 层 question_stem 容器（禁止嵌套 parent_key/parent_id）；"
+                            "三级编号 (a)(i)(1) 的末级请并入对应计题小问的 text。"
+                        )
                     if not node.get("id") and not node.get("item_key"):
-                        auto_key_idx += 1
-                        node["item_key"] = f"stem-{auto_key_idx}"
+                        auto_stem_idx += 1
+                        node["item_key"] = f"stem-{auto_stem_idx}"
+                elif tc == "material":
+                    if depth > 0 or node.get("parent_key") or node.get("parent_id") or inherited_parent_key or inherited_parent_id:
+                        raise ValueError(f"[{qid}] material 必须是顶层条目，不得嵌套在 question_stem 下。")
+                    if not node.get("id") and not node.get("item_key"):
+                        auto_mat_idx += 1
+                        node["item_key"] = f"mat-{auto_mat_idx}"
+                else:
+                    if inherited_parent_id and not node.get("parent_id") and not node.get("parent_key"):
+                        node["parent_id"] = inherited_parent_id
+                    elif inherited_parent_key and not node.get("parent_key") and not node.get("parent_id"):
+                        node["parent_key"] = inherited_parent_key
                 flat_nodes.append(node)
                 if tc == "question_stem" and children:
                     _flatten(
                         children,
                         inherited_parent_key=None if node.get("id") else node.get("item_key"),
                         inherited_parent_id=node.get("id"),
+                        depth=depth + 1,
                     )
 
         _flatten(items)
@@ -684,7 +796,7 @@ class ChapterBuilder:
                 continue
 
             if tc == "question_stem":
-                stem_key = node.get("item_key") or f"part-{idx}"
+                stem_key = node.get("item_key") or f"stem-{idx}"
                 entry = {
                     "sort": idx,
                     "type_code": "question_stem",
@@ -699,10 +811,6 @@ class ChapterBuilder:
                     entry["id"] = int(node["id"])
                 else:
                     entry["item_key"] = str(stem_key)
-                if node.get("parent_id"):
-                    entry["parent_id"] = int(node["parent_id"])
-                elif node.get("parent_key"):
-                    entry["parent_key"] = str(node["parent_key"])
                 if node.get("material_item_ids"):
                     entry["material_item_ids"] = [int(x) for x in node["material_item_ids"]]
                 if node.get("material_keys"):
@@ -807,31 +915,43 @@ class ChapterBuilder:
         if source_question_range is not None:
             exercise_obj["attribute"] = {"source_question_range": source_question_range}
 
+        meta_obj = {
+            "id": qid,
+            "section_key": section_key,
+            "node_name": node_name,
+            "seq": seq,
+            "qnum": qnum,
+            "page": page,
+            "answer_page": answer_page,
+            "level": level,
+            "flags": fl,
+            "dedup": None,
+            "status": "pending",
+            "note": "",
+            "figure": figure,
+            "page_base": self.page_base,
+        }
+        if source_path:
+            meta_obj["source_path"] = list(source_path)
+        if answer_kind:
+            meta_obj["answer_kind"] = str(answer_kind)
+
         rec = {
             "id": qid,
             "type": "structured",
+            "material_title": str(material_title if material_title is not None else (title or "")),
             "content": content,
             "exercise": exercise_obj,
-            "_meta": {
-                "id": qid,
-                "section_key": section_key,
-                "node_name": node_name,
-                "seq": seq,
-                "qnum": qnum,
-                "page": page,
-                "answer_page": answer_page,
-                "level": level,
-                "flags": fl,
-                "dedup": None,
-                "status": "pending",
-                "note": "",
-                "figure": figure,
-                "page_base": self.page_base,
-            },
+            "source": build_source_provenance(meta_obj),
+            "_meta": meta_obj,
         }
         if instruction_json or instruction_text:
             rec["instruction_json"] = instruction_json
             rec["instruction_text"] = instruction_text
+        normalize_business_titles([rec])
+        normalize_option_labels([rec])
+        normalize_fill_blank_questions([rec])
+        compact_portable_text(rec, force_inline_latex=True)
         self.items.append(rec)
 
     def save(self, label: str, update_manifest: bool = True):
@@ -994,29 +1114,33 @@ def _clean_mcp_sub_item(sq: dict) -> dict:
         forbidden = {
             "relationTags", "options", "blanks", "answer", "analysis",
             "full_score", "marking_points", "question_count", "answer_provenance",
+            "parent_key", "parent_id",
         }
         out = {k: v for k, v in sq.items() if k not in forbidden}
         if not out.get("id"):
             out.pop("id", None)
         return out
-    return {k: v for k, v in sq.items() if k not in ("relationTags", "question_count")}
+    return {k: v for k, v in sq.items() if k not in ("relationTags", "question_count", "answer_provenance")}
 
 
 def _to_mcp_record(it: dict) -> dict:
     rec = {
         "type": it["type"],
-        "content": it["content"],
+        "content": json.loads(json.dumps(it["content"])),
         "exercise": {
             **it["exercise"],
-            "item_list": [_clean_mcp_sub_item(sq) for sq in it["exercise"]["item_list"]],
+            "item_list": [_clean_mcp_sub_item(json.loads(json.dumps(sq))) for sq in it["exercise"]["item_list"]],
         },
     }
     if it.get("instruction_json"):
-        rec["instruction_json"] = it["instruction_json"]
+        rec["instruction_json"] = json.loads(json.dumps(it["instruction_json"]))
     if it.get("instruction_text"):
         rec["instruction_text"] = it["instruction_text"]
-    if it.get("material_title"):
+    if "material_title" in it:
         rec["material_title"] = it["material_title"]
+    if it.get("businessTitle"):
+        rec["businessTitle"] = it["businessTitle"]
+    compact_portable_text(rec, force_inline_latex=True)
     return rec
 
 
@@ -1065,9 +1189,12 @@ def _apply_online_meta_to_items(items: list, sync_info: dict, sub_prefix: str = 
         m["online_id"] = oid
         if cv_id is not None:
             m["online_cv_id"] = cv_id
-        ch_key = f"{m.get('chapter_name')}::{m.get('section_name')}"
+        sp = m.get("source_path") or (it.get("source") or {}).get("path")
+        ch_key = "::".join(str(x).strip() for x in sp if str(x).strip()) if isinstance(sp, list) and len(sp) >= 2 else f"{m.get('chapter_name')}::{m.get('section_name')}"
         if ch_key in chapter_map:
             m["online_chapter_id"] = chapter_map[ch_key]
+        elif f"{m.get('chapter_name')}::{m.get('section_name')}" in chapter_map:
+            m["online_chapter_id"] = chapter_map[f"{m.get('chapter_name')}::{m.get('section_name')}"]
         bound += 1
     return bound
 
@@ -1163,11 +1290,24 @@ def sync_book_outputs(ws_dir: str, raw_full: dict) -> dict:
     Atomically sync `full_book_items.json`, `full_book_mcp_import.json` (`list` key),
     and every per-module `items.json` + `mcp_import.json` so review-app and online MCP
     imports never drift out of sync after post-processing or visual repairs.
-    Automatically preserves/re-hydrates back-bound `_meta.online_id` from
-    `sync/online_id_map.json` when present so local rebuilds never lose online bindings.
+    Runs all 0.1.15 deterministic normalizers (displayMode='inline', option labels,
+    fill_blank alignment, group stimulus dedupe/lead-lift, short_answer split,
+    bilingual title split, source.path/loc provenance) and preserves back-bound `_meta.online_id`.
     """
     ws_abs = ws_dir if os.path.isabs(ws_dir) else os.path.join(ROOT, ws_dir)
     items = raw_full["items"] if isinstance(raw_full, dict) else raw_full
+
+    norm_stats = apply_all_0115_normalizers(items, text_to_pt_fn=text_to_pt)
+    for it in items:
+        m = it.get("_meta")
+        if isinstance(m, dict):
+            path = normalize_source_path(m)
+            if path and not m.get("source_path"):
+                m["source_path"] = path
+            if "source" not in it or not isinstance(it.get("source"), dict):
+                it["source"] = build_source_provenance(m)
+            elif path and not it["source"].get("path"):
+                it["source"]["path"] = path
 
     sync_info = _load_sync_maps(ws_abs)
     if sync_info:
@@ -1184,7 +1324,7 @@ def sync_book_outputs(ws_dir: str, raw_full: dict) -> dict:
     with open(full_items_path, "w", encoding="utf-8") as f:
         json.dump(raw_full, f, ensure_ascii=False, indent=2)
 
-    stats = {"full_items": len(items), "full_mcp": 0, "modules": {}}
+    stats = {"full_items": len(items), "full_mcp": 0, "modules": {}, "normalized_0115": norm_stats}
 
     full_mcp_path = os.path.join(ws_abs, "full_book_mcp_import.json")
     if os.path.exists(full_mcp_path):

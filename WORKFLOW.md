@@ -10,7 +10,7 @@
 ## 一、目录与 Git 边界约定
 
 - **永不入库大文件**：`docs/` 原文档及附件、`workspaces/` 全部渲染页/切图/拼板/中间 JSON、`_archive/`、`node_modules/` 均由 `.gitignore` 忽略。
-- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；0.1.15 共享下游：`weixue_0115_rules.py`、`weixue_builder.py`、`enhance_figures.py`、`audit_dataset.py`、`sync_to_online.py`、`backbind_online_ids.py`），单本资料配方沉淀于 `books/<book_id>/`。
+- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；0.1.15 共享下游：`weixue_0115_rules.py`、`weixue_builder.py`、`enhance_figures.py`、`vision_qa_book.py`、`snap_diagram_crops_exact.py`、`submodel_client.py`、`audit_dataset.py`、`sync_to_online.py`、`backbind_online_ids.py`），单本资料配方沉淀于 `books/<book_id>/`。
 - **关键数据字段契约（两条分支完全一致，严格对齐 0.1.15）**：
   - 每道题的 `_meta` 与 `source` 必须包含：`page`（原题物理 PDF 页码）、`answer_page`（精确答案/详解物理 PDF 页码）、`chapter_answer_pages`（所在章答案/详解页列表）、`page_base`（统一指向 `/workspaces/<book_id>/pages_3x`）、无限深度章节路径 `source.path`（与 `_meta.source_path`）、以及出处定位 `source.loc` / `source.answerLoc`（含 `kind: booklet|appendix|in-slot|derived`，定位不实写 `loc: null` 不猜测）。
   - 公式与格式硬规矩：`latexFormula.displayMode` 一律 `"inline"`（含独立行与多行 `aligned` 块）、题面编号列表逐行分块、语言保真（英文源禁中文解析/译注）、原书无印解析留空禁自编（漏印推导单列 `derived-answers.json`）、`structured` 仅 1 层 `question_stem` 且与 `short_answer` 按三条件严格分工。
@@ -58,11 +58,24 @@ python scripts/docx_extract.py --manifest books/<book_id>/sources.json
   - **严禁保留 Markdown `| ... |` 管线表格文本**：题干、小问、选项、答案、解析任意字段均不得保留 `| ... |` / `| --- |` 表格文本，凡无法用原生表格表达的表格一律转为高清纯图片（优先原卷 3x 截图 `tbl_*.png`，兜底高清表格图），由 `audit_dataset.py` `pipe_table_text=0` 硬门禁强制校验；
   - 同步产出 `full_book_items.json` 与 `full_book_mcp_import.json`。
 
-### Step D5：无膨胀高清配图修复
+### Step D5：无膨胀高清配图修复 + 强制 100% 多模态视觉全量巡检（双模式自动降级，严禁抽样）
+1. **高清增强**：
 ```powershell
 python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-min-edge 360 --max-scale 2.0 --force
 ```
 对全部配图执行去白底杂色 + 细墨迹加深 + 柔和锐化修复，仅对真正 `< 360px` 的小图做轻度补足（不将原生印刷图无脑拉大到 `1100px`），体积紧凑且锐利。
+2. **【强制必跑】100% 多模态视觉全量巡检（`scripts/vision_qa_book.py`）**：
+```powershell
+# 自动探测 .agents/submodel.local.jsonc：有 Key 走多 Key 并发 submodel 模式，无 Key 自动降级主模型 100% 全量联系表模式（绝不抽样）
+python scripts/vision_qa_book.py run --book <book_id>
+```
+- **有子模型 Key 时（`submodel` 模式）**：自动按 `N_keys * 6` 并发完成茎叶图/短除法 3x 矢量精确贴边截图（`snap_diagram_crops_exact.py`）→ 全书 100% 6 宫格视觉巡检 → 0–1000 标尺重裁 → 全宽横条放大精修（`wx=0..1000`）→ 白沟修边/新旧双图防退化门禁 → 签发 `workspaces/<book_id>/vision_qa/vision_qa_passed.json`。
+- **无子模型 Key 时（自动降级 `main` 主模型模式）**：自动打包全书 100% 配图为 3×2 联系表至 `vision_qa/sheets/`，由主模型逐张 `read_file` 100% 目视，依次完成 `import-main-audit` → `render-rulers` → `apply-main` → 目视复验 `verify_sheets/` → `stamp --mode main` 签章。
+- **硬门禁验收**：
+```powershell
+python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --require-vision-qa
+```
+强制校验 `DIAGRAM_IN_PT_TABLE=0`、`MARKING_SCHEME_IN_TABLE=0`、`SWALLOWED_PROSE_LATEX=0`、`RAW_LATEX_IN_SPAN=0`、`WRONG_CHOICE_RIGHT_COUNT=0`、`STALE_LOCAL_TYPE_ID=0`、`SHORT_ANSWER_EMPTY_CONTENT=0`、`VISION_QA_100PCT=PASS` 与真实 KaTeX 零报错。
 
 ### Step D6：核对台抽检与人工上线闸门（严禁擅自入库）
 - 核对前置不变量（`dups=0`、`bad_book_code=[]`、`empty_ans=0`、`missing_imgs=0`），在 `review-app` 抽检单页翻页对照、三向联动、粘性头部与逻辑图宽；
@@ -132,12 +145,12 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
    ```powershell
    python scripts/sync_to_online.py --book <book_id> --subject-id 9 --execute
    ```
-   脚本自动完成四阶段闭环：
-   1. 按文件 MD5 去重上传全部本地切图到 OSS；
-   2. 拉取线上已有同版本题目，按同章节+序号**同题型 1-to-1 更新**（调用 `admin/resource/exercise/update-exercise`；若遇重构跨题型变化，自动同题型重映射到新增槽位避免 `100025` 错误）；
-   3. 其余未入库新题按每批 50 题调用 `question_import_submit` 异步批量导入并轮询结果；
-   4. 全量回查线上该版本下题数、叶子章节数量、查重与图片 `https://` 状态，输出映射至 `workspaces/<book_id>/sync/online_id_map.json`；
-   5. **自动反绑本地缓存**：调用 `weixue_builder.backbind_online_ids()` 将每个 `online_id`、`online_cv_id`、`online_chapter_id` 写回 `full_book_items.json` 以及全部子模块/子章节 `items.json`，同时更新 `workspaces/manifest.json`（`onlineCount`、`onlineChapterVersionId`、`onlineBoundCount`），保证 `review-app` 与命令行立即可按线上 ID 反向定位。
+   脚本自动完成五阶段闭环（统一高速并发引擎，支持 `--book` / `--books` 多册、`--workers 12`、差异跳过与断点续传）：
+   1. 动态查询 `question_type_list` 解析线上全题型 `type_id`（绝不写死 `structured`），校验 `CHECKS_REQUIRED` 指纹新鲜度与目录/标签完整性（`online_ids.json` 缺映射时自动实时拉取 `chapter_list`/`tag_tree` 兜底）；
+   2. 6 线程并发按文件 MD5 去重上传新/改动本地切图到 OSS，并记录 `item_has_new_img` 防止就地改图被跳过；
+   3. 8 线程并发拉取线上已有题目并严格核验 `pagination.total` 完整性，经规范化签名比对自动跳过未变更题目；12 线程并发执行 `update-exercise`（原生支持同题型与 `short_answer -> structured` 原 ID 就地升级，自动 4 线程重试瞬态失败并实时落盘 `sync/sync_checkpoint.json`）；遇到后端 `100025` 跨题型限制时自动转为新导并记录旧 ID 至 `sync/replaced_old_ids.json`；
+   4. 其余未入库新题按每批 50 题调用 `question_import_submit` 异步批量导入并轮询结果；
+   5. 全量回查线上该版本下题数与映射完整性，输出 `workspaces/<book_id>/sync/online_id_map.json` 并**自动反绑本地缓存**（`weixue_builder.backbind_online_ids()` 写回 `full_book_items.json`、全部子模块/子章节 `items.json` 及 `workspaces/manifest.json`）。
 
 ---
 

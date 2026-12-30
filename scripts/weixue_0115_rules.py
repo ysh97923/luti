@@ -1491,3 +1491,359 @@ def apply_all_0115_normalizers(questions: list, q_type: str = "common", text_to_
     res["short_answer_lifted"] = lifted
     compact_portable_text(questions, force_inline_latex=True)
     return res
+
+
+# ---------------------------------------------------------------------------
+# Wave 1-10 Battle-Tested Hard Rules (Single Source of Truth)
+# ---------------------------------------------------------------------------
+
+STANDARD_TYPE_ID_MAP = {
+    "fill_blank": 6,
+    "single_choice": 7,
+    "multiple_choice": 8,
+    "short_answer": 12,
+}
+
+_STEM_LEAF_RE = re.compile(
+    r"\bstem\b|\bleaf\b|\bleaves\b|幹\s*[\(（]|葉\s*[\(（]|幹葉|莖葉|stem-and-leaf",
+    re.I,
+)
+_MARKING_SCHEME_TBL_RE = re.compile(
+    r"^\s*\d+[MA](?:\s*\+\s*\d+[MA])?\s*(?:$|[（(])|全對才給分|給分|for\s+(?:each\s+)?correct|mark\s+for\s+correct",
+    re.I,
+)
+_SWALLOW_CMD_ARG_RE = re.compile(
+    r"\\(?:text|mathrm|textbf|textit|mbox|operatorname|displaystyle|color|underline|overline)\s*\{[^{}]*\}"
+)
+_SWALLOW_CMD_RE = re.compile(r"\\[A-Za-z]+")
+_RAW_LATEX_IN_SPAN_RE = re.compile(
+    r"(?:\\(?:frac|sqrt|times|div|pm|le|ge|ne|angle|triangle|circ|pi|theta|alpha|beta|sin|cos|tan|"
+    r"underline|overline|sum|cdot|approx|equiv|sim|cong|perp|parallel|therefore|because)\b|"
+    r"\^\{\d+|\^\{[a-zA-Z0-9+\-]+\})"
+)
+_SWALLOW_STOP_PROSE = frozenset({
+    "the", "be", "is", "are", "was", "were", "of", "for", "and", "to", "in", "on", "at", "by", "from", "with",
+    "cost", "price", "making", "selling", "bought", "paid", "total", "each", "profit", "loss", "discount",
+    "interest", "amount", "value", "salary", "income", "spent", "saved", "given", "where", "when", "that",
+    "which", "find", "express", "terms", "per", "dollar", "dollars", "month", "year", "years", "rate",
+    "while", "also", "needs", "her", "his", "she", "he", "they", "buys", "spends", "loses", "gets", "has",
+    "have", "will", "can", "then", "using", "method", "subsequent", "originally", "gives", "pays", "represent",
+    "answer", "clerks", "books", "apples", "pears", "orange", "petrol", "stock", "yesterday", "today",
+    "garden", "banner", "ball", "box", "souvenir", "diamond", "necklace", "gains", "gaining", "drawing",
+    "hourly", "wages", "mode", "median", "mean", "distribution", "shows", "diagram", "increases", "increased",
+})
+
+
+def extract_pt_table_rows(tbl: dict) -> list[list[str]]:
+    """Extract plain cell matrix `list[list[str]]` from a Portable Text `table` block."""
+    if not isinstance(tbl, dict) or tbl.get("_type") != "table":
+        return []
+    rows = []
+    for r in tbl.get("rows") or []:
+        if not isinstance(r, dict):
+            continue
+        rc = []
+        for c in r.get("cells") or []:
+            if not isinstance(c, dict):
+                continue
+            parts = []
+            for blk in c.get("content") or []:
+                if not isinstance(blk, dict):
+                    continue
+                for ch in blk.get("children") or []:
+                    if isinstance(ch, dict):
+                        parts.append(str(ch.get("text") or ch.get("latex") or ""))
+            rc.append("".join(parts).strip())
+        rows.append(rc)
+    return rows
+
+
+def is_stem_and_leaf_rows(rows: list[list[str]]) -> bool:
+    """Return True if a cell matrix represents a stem-and-leaf (or back-to-back stem-and-leaf) diagram."""
+    if not rows or len(rows) < 2:
+        return False
+    hdr_flat = " ".join(c for r in rows[:3] for c in r)
+    if "Conditions" in hdr_flat and "Correct data" in " | ".join(" ; ".join(r) for r in rows[:6]):
+        return False
+    if not _STEM_LEAF_RE.search(hdr_flat):
+        return False
+    # Verify data rows look like stem/leaf values (at least one row with digits in leaf/stem columns)
+    data_rows = rows[1:]
+    digit_rows = sum(1 for r in data_rows if any(re.search(r"\d", c) for c in r))
+    return digit_rows >= 1
+
+
+def is_short_division_rows(rows: list[list[str]]) -> bool:
+    """Return True if a cell matrix represents an L-bracket short-division calculation layout."""
+    if not rows or len(rows) < 2:
+        return False
+    work = [r[1:] for r in rows] if (len(rows) >= 3 and all(len(r) >= 3 and r[0] == "" for r in rows)) else rows
+    if work and any(re.search(r"1[MA]|給分|marks?", c, re.I) for c in [r[-1] for r in work if r]):
+        work = [r[:-1] for r in work if len(r) >= 3]
+    if len(work) < 2:
+        return False
+    ncols = max(len(r) for r in work)
+    if ncols < 2 or ncols > 6:
+        return False
+    if not work[-1] or (work[-1][0] != "" and work[-1][-1] != ""):
+        return False
+    ne = [c for r in work for c in r if c != ""]
+    if len(ne) < 4:
+        return False
+    if not all(re.fullmatch(r"[\d,\.\s\+\-\(\)a-zA-Z×]+", c) and len(c) <= 10 for c in ne):
+        return False
+    if not all(r and re.fullmatch(r"\d{1,3}", r[0]) for r in work[:-1]):
+        return False
+    try:
+        vals_col1 = [int(r[1].replace(" ", "")) for r in work[:-1] if len(r) > 1 and re.fullmatch(r"\d+", r[1].replace(" ", ""))]
+        last_nums = [int(c.replace(" ", "")) for c in work[-1] if re.fullmatch(r"\d+", c.replace(" ", ""))]
+        if len(vals_col1) >= 2 and vals_col1[0] > vals_col1[-1]:
+            return True
+        if len(vals_col1) == 1 and last_nums and vals_col1[0] > last_nums[0]:
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def classify_diagram_table_rows(rows: list[list[str]]) -> str | None:
+    """Classify non-tabular math diagram layouts mistakenly represented as tables.
+    Returns `'stem_and_leaf'`, `'short_division'`, or `None` (ordinary tabular data).
+    """
+    if is_stem_and_leaf_rows(rows):
+        return "stem_and_leaf"
+    if is_short_division_rows(rows):
+        return "short_division"
+    return None
+
+
+def _iter_question_pt_containers(question: dict):
+    """Yield `(loc, blocks)` across content, instruction_json, item_list text/answer/analysis & options."""
+    yield "content", question.get("content")
+    if question.get("instruction_json"):
+        yield "instruction", question.get("instruction_json")
+    for si, sq in enumerate((question.get("exercise") or {}).get("item_list") or []):
+        yield f"sq[{si}].text", sq.get("text")
+        yield f"sq[{si}].answer", sq.get("answer")
+        yield f"sq[{si}].analysis", sq.get("analysis")
+        for oi, opt in enumerate(sq.get("options") or []):
+            yield f"sq[{si}].opt[{oi}]", opt.get("text")
+
+
+def find_diagram_pt_tables(question: dict) -> list[tuple[str, str, str]]:
+    """Detect stem-and-leaf or short-division diagrams stored as PT `table` (must be 3x screenshots)."""
+    hits = []
+    for loc, blks in _iter_question_pt_containers(question):
+        if not isinstance(blks, list):
+            continue
+        for bi, blk in enumerate(blks):
+            if isinstance(blk, dict) and blk.get("_type") == "table":
+                rows = extract_pt_table_rows(blk)
+                kind = classify_diagram_table_rows(rows)
+                if kind:
+                    preview = " | ".join(" ; ".join(r) for r in rows[:3])[:80]
+                    hits.append((f"{loc}[{bi}]", kind, preview))
+    return hits
+
+
+def find_marking_scheme_in_tables(question: dict, include_analysis: bool = False) -> list[tuple[str, str]]:
+    """Detect HKDSE/HKCEE marking-scheme leakage (`1A`, `1M`, `全對才給分`, `for correct`) inside PT tables.
+    By default scans stem/options/answers (excludes official marking-scheme tables inside `analysis`).
+    """
+    hits = []
+    for loc, blks in _iter_question_pt_containers(question):
+        if not include_analysis and loc.endswith(".analysis"):
+            continue
+        if not isinstance(blks, list):
+            continue
+        for bi, blk in enumerate(blks):
+            if isinstance(blk, dict) and blk.get("_type") == "table":
+                rows = extract_pt_table_rows(blk)
+                for ri, row in enumerate(rows):
+                    for ci, cell in enumerate(row):
+                        if cell and _MARKING_SCHEME_TBL_RE.search(cell):
+                            hits.append((f"{loc}[{bi}].r{ri}c{ci}", cell[:60]))
+                            break
+    return hits
+
+
+def is_swallowed_latex(lx: str) -> str | None:
+    """Return short diagnostic tag if `latexFormula.latex` swallowed ordinary EN/CJK prose (e.g. via HKD `$`)."""
+    if not lx or len(lx) < 6:
+        return None
+    s = lx.strip()
+    if s.startswith(r"\begin{") and s.endswith("}") and ". " not in s and "。" not in s:
+        return None
+    if re.fullmatch(r"\\frac\{[^{}]+\}\{[^{}]+\}(?:\s*=.*)?", s):
+        return None
+    s2 = s
+    for _ in range(3):
+        ns = _SWALLOW_CMD_ARG_RE.sub(" ", s2)
+        if ns == s2:
+            break
+        s2 = ns
+    s_nc = re.sub(r"\\(?:begin|end)\{[a-zA-Z*]+\}", " ", s2)
+    s_nc = _SWALLOW_CMD_RE.sub(" ", s_nc)
+    s_nc_notrig = re.sub(
+        r"\b(?:sin|cos|tan|cot|sec|csc|log|ln|lim|max|min|mod|gcd|lcm|det|deg|exp|arg|adj|opp|hyp|alt|"
+        r"corr|int|ext|vert|supp|comp|prop|base|isos|equil|cong|sim|mid|pt|pts|area|vol|perim|cm|mm|km|"
+        r"kg|ml|hr|hrs|min|sec|sig|fig|cor|dp|sf|lhs|rhs|or|and|rejected)\b",
+        " ",
+        s_nc,
+        flags=re.I,
+    )
+    s_nc_notrig = re.sub(r"\b[A-Z]{2,5}\b", " ", s_nc_notrig)
+    cjk = re.findall(r"[\u4e00-\u9fff]", s_nc_notrig)
+    if len(cjk) >= 4 or (len(cjk) >= 2 and any(p in s_nc_notrig for p in ("。", "，", "？", "：", "；", "$"))):
+        return f"CJK({len(cjk)})"
+    m = re.search(r"\b[A-Za-z]{2,}\s+[A-Za-z]{2,}\s+[A-Za-z]{2,}\b", s_nc_notrig)
+    if m:
+        return f"EN_RUN:{m.group(0)}"
+    words = [w.lower() for w in re.findall(r"\b[A-Za-z]{2,}\b", s_nc_notrig)]
+    hits = [w for w in words if w in _SWALLOW_STOP_PROSE]
+    if len(hits) >= 2:
+        return f"EN_W:{hits[:3]}"
+    return None
+
+
+def find_swallowed_prose_and_raw_latex(question: dict) -> tuple[list[tuple[str, str, str]], list[tuple[str, str]]]:
+    """Scan all Portable Text blocks (including inside PT table cells) for:
+    1) `swallowed_prose`: ordinary prose swallowed inside `latexFormula` (e.g. HKD `$` delimiter clash)
+    2) `raw_latex`: raw TeX commands (`\\frac`, `^{2}`, `\\times`, etc.) leaked into plain `span.text`
+    """
+    swallowed: list[tuple[str, str, str]] = []
+    raw_ltx: list[tuple[str, str]] = []
+
+    def _scan(blks, loc: str):
+        if not isinstance(blks, list):
+            return
+        for blk in blks:
+            if not isinstance(blk, dict):
+                continue
+            bt = blk.get("_type")
+            if bt == "table":
+                for ri, r in enumerate(blk.get("rows") or []):
+                    for ci, c in enumerate((r.get("cells") or []) if isinstance(r, dict) else []):
+                        if isinstance(c, dict):
+                            _scan(c.get("content"), f"{loc}.tbl_r{ri}c{ci}")
+                continue
+            for ch in blk.get("children") or []:
+                if not isinstance(ch, dict):
+                    continue
+                ct = ch.get("_type")
+                if ct == "latexFormula":
+                    lx = str(ch.get("latex") or "")
+                    tag = is_swallowed_latex(lx)
+                    if tag:
+                        swallowed.append((loc, tag, lx[:70]))
+                elif ct == "span":
+                    txt = str(ch.get("text") or "")
+                    if txt and ("\\" in txt or "^{" in txt) and _RAW_LATEX_IN_SPAN_RE.search(txt):
+                        raw_ltx.append((loc, txt[:70]))
+
+    for loc, blks in _iter_question_pt_containers(question):
+        _scan(blks, loc)
+    return swallowed, raw_ltx
+
+
+def find_wrong_choice_right_count(question: dict) -> list[tuple[int, str, int]]:
+    """Detect choice sub-questions with invalid `is_right` counts:
+    - `single_choice`: must have exactly 1 `is_right=True` option
+    - `multiple_choice`: must have >= 2 `is_right=True` options (1-right MC should be `single_choice`!)
+    """
+    hits = []
+    for si, sq in enumerate((question.get("exercise") or {}).get("item_list") or []):
+        tc = sq.get("type_code") or question.get("type")
+        opts = sq.get("options") or []
+        if tc not in ("single_choice", "multiple_choice") or not opts:
+            continue
+        right_cnt = sum(1 for o in opts if isinstance(o, dict) and o.get("is_right"))
+        if tc == "single_choice" and right_cnt != 1:
+            hits.append((si, tc, right_cnt))
+        elif tc == "multiple_choice" and right_cnt < 2:
+            hits.append((si, tc, right_cnt))
+    return hits
+
+
+def find_stale_local_type_id(question: dict, type_id_map: dict | None = None) -> list[str]:
+    """Detect local `exercise.type` or `exercise.type_id` out of sync with top-level `question['type']`."""
+    tmap = type_id_map or STANDARD_TYPE_ID_MAP
+    qt = str(question.get("type") or "")
+    ex = question.get("exercise") or {}
+    errs = []
+    ex_type = str(ex.get("type") or "")
+    if ex_type and ex_type != qt:
+        errs.append(f"exercise.type={ex_type!r} != type={qt!r}")
+    if qt in tmap:
+        exp_tid = tmap[qt]
+        got_tid = ex.get("type_id")
+        if got_tid is not None and int(got_tid) != exp_tid:
+            errs.append(f"exercise.type_id={got_tid} != expected {exp_tid} for {qt}")
+    return errs
+
+
+def verify_vision_qa_stamp(ws_dir: str, items: list) -> dict:
+    """Verify mandatory 100% multimodal vision QA coverage stamp (`workspaces/<book>/vision_qa/vision_qa_passed.json`)."""
+    ws_abs = ws_dir if os.path.isabs(ws_dir) else os.path.join(ROOT, ws_dir)
+    # Collect all local figure paths currently referenced by items
+    ref_figs: set[str] = set()
+
+    def _walk(obj):
+        if isinstance(obj, list):
+            for v in obj:
+                _walk(v)
+        elif isinstance(obj, dict):
+            if obj.get("_type") == "image":
+                u = obj.get("src") or obj.get("url") or ""
+                if isinstance(u, str) and u.startswith("/"):
+                    ref_figs.add(u)
+            for v in obj.values():
+                if isinstance(v, (dict, list)):
+                    _walk(v)
+
+    for it in items or []:
+        _walk(it.get("content"))
+        _walk(it.get("instruction_json"))
+        _walk((it.get("exercise") or {}).get("item_list"))
+
+    if not ref_figs:
+        return {"ok": True, "mode": "none_needed", "total_figs": 0, "audited_figs": 0, "missing_figs": 0, "unresolved_manual": 0}
+
+    stamp_path = os.path.join(ws_abs, "vision_qa", "vision_qa_passed.json")
+    if not os.path.isfile(stamp_path):
+        return {
+            "ok": False,
+            "code": "VISION_QA_REQUIRED",
+            "total_figs": len(ref_figs),
+            "audited_figs": 0,
+            "missing_figs": len(ref_figs),
+            "unresolved_manual": 0,
+            "message": f"缺少多模态视觉全量巡检签章 ({os.path.relpath(stamp_path, ROOT)}); 须执行 scripts/vision_qa_book.py 完成 100% 全量巡检",
+        }
+    try:
+        with open(stamp_path, "r", encoding="utf-8") as f:
+            stamp = json.load(f)
+    except Exception as exc:
+        return {"ok": False, "code": "VISION_QA_INVALID", "total_figs": len(ref_figs), "message": f"签章读取失败: {exc}"}
+
+    audited_set = set(stamp.get("audited_urls") or [])
+    missing = sorted(ref_figs - audited_set)
+    unresolved = int(stamp.get("unresolved_manual") or 0)
+    passed_flag = bool(stamp.get("passed"))
+    ok = passed_flag and len(missing) == 0 and unresolved == 0
+    return {
+        "ok": ok,
+        "code": "OK" if ok else "VISION_QA_INCOMPLETE",
+        "mode": stamp.get("mode", "unknown"),
+        "generatedAt": stamp.get("generatedAt"),
+        "total_figs": len(ref_figs),
+        "audited_figs": len(ref_figs) - len(missing),
+        "missing_figs": len(missing),
+        "missing_samples": missing[:8],
+        "unresolved_manual": unresolved,
+        "message": (
+            f"Vision QA 100% PASS (mode={stamp.get('mode')}, {len(ref_figs)}/{len(ref_figs)} figs)"
+            if ok
+            else f"Vision QA 未达标: missing={len(missing)}/{len(ref_figs)}, unresolved_manual={unresolved}, passed={passed_flag}"
+        ),
+    }

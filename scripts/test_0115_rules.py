@@ -313,6 +313,100 @@ class TestWeixue0115Rules(unittest.TestCase):
             self.assertFalse(chk["ok"])
             self.assertEqual(chk["code"], "CHECKS_REQUIRED")
 
+    def test_wave1_to_10_source_interception_and_hard_rules(self):
+        # 1) DIAGRAM_IN_PT_TABLE: stem-and-leaf & short-division blocked right inside make_pt_table()
+        with self.assertRaises(ValueError):
+            wb.make_pt_table(["Stem (tens)", "Leaf (units)"], [["7", "5"], ["8", "1 2 2"]], "sl_bad")
+        with self.assertRaises(ValueError):
+            wb.make_pt_table([], [["2", "24", "36"], ["2", "12", "18"], ["3", "6", "9"], ["", "2", "3"]], "sd_bad")
+        # Legacy opt-in still creates table, and detector catches both
+        sl_tbl = wb.make_pt_table(["Stem (tens)", "Leaf (units)"], [["7", "5"], ["8", "1 2 2"]], "sl_leg", allow_diagram_table=True)
+        sd_tbl = wb.make_pt_table([], [["2", "24", "36"], ["2", "12", "18"], ["3", "6", "9"], ["", "2", "3"]], "sd_leg", allow_diagram_table=True)
+        q_diag = {"id": "d1", "type": "short_answer", "content": [sl_tbl], "exercise": {"item_list": [{"type_code": "short_answer", "text": [], "answer": [], "analysis": [sd_tbl]}]}}
+        diag_hits = r0115.find_diagram_pt_tables(q_diag)
+        self.assertEqual(len(diag_hits), 2)
+        self.assertEqual({h[1] for h in diag_hits}, {"stem_and_leaf", "short_division"})
+        # Ordinary data table is allowed cleanly
+        ok_tbl = wb.make_pt_table(["Class", "Frequency"], [["10-19", "4"], ["20-29", "9"]], "ok_t")
+        self.assertEqual(r0115.find_diagram_pt_tables({"id": "d2", "content": [ok_tbl], "exercise": {"item_list": []}}), [])
+
+        # 2) MARKING_SCHEME_IN_TABLE
+        ms_tbl = wb.make_pt_table(["Item", "Mark"], [["x = 3", "1A"], ["method", "1M"]], "ms_t")
+        ms_hits = r0115.find_marking_scheme_in_tables({"id": "m1", "content": [ms_tbl], "exercise": {"item_list": []}})
+        self.assertEqual(len(ms_hits), 2)
+
+        # 3) SWALLOWED_PROSE_LATEX & RAW_LATEX_IN_SPAN
+        q_sw = {
+            "id": "sw1",
+            "type": "short_answer",
+            "content": [{"_type": "block", "children": [
+                {"_type": "latexFormula", "latex": "C be the cost of making a box"},
+                {"_type": "span", "text": r" and value is \frac{1}{2} + x^{2}"},
+            ]}],
+            "exercise": {"item_list": []},
+        }
+        sw_hits, raw_hits = r0115.find_swallowed_prose_and_raw_latex(q_sw)
+        self.assertEqual(len(sw_hits), 1)
+        self.assertEqual(len(raw_hits), 1)
+
+        # 4) WRONG_CHOICE_RIGHT_COUNT (multiple_choice with only 1 right answer)
+        q_mc = {
+            "id": "mc1",
+            "type": "multiple_choice",
+            "content": [],
+            "exercise": {"item_list": [{"type_code": "multiple_choice", "options": [{"is_right": True}, {"is_right": False}]}]},
+        }
+        self.assertEqual(len(r0115.find_wrong_choice_right_count(q_mc)), 1)
+
+        # 5) STALE_LOCAL_TYPE_ID & sync_book_outputs auto-sync
+        q_stale = {
+            "id": "st1",
+            "type": "single_choice",
+            "content": [],
+            "exercise": {"type": "multiple_choice", "type_id": 8, "item_list": []},
+        }
+        self.assertEqual(len(r0115.find_stale_local_type_id(q_stale)), 2)
+
+        # 6) VISION_QA_100PCT stamp verification
+        with tempfile.TemporaryDirectory() as td:
+            items_v = [{
+                "id": "v1",
+                "type": "short_answer",
+                "content": [{"_type": "block", "children": [{"_type": "image", "src": "/workspaces/DEMO/wb/figures/fig1.png"}]}],
+                "exercise": {"item_list": []},
+            }]
+            res_missing = r0115.verify_vision_qa_stamp(td, items_v)
+            self.assertFalse(res_missing["ok"])
+            self.assertEqual(res_missing["code"], "VISION_QA_REQUIRED")
+            vdir = os.path.join(td, "vision_qa")
+            os.makedirs(vdir, exist_ok=True)
+            with open(os.path.join(vdir, "vision_qa_passed.json"), "w", encoding="utf-8") as f:
+                json.dump({
+                    "version": 1,
+                    "mode": "main",
+                    "passed": True,
+                    "unresolved_manual": 0,
+                    "audited_urls": ["/workspaces/DEMO/wb/figures/fig1.png"],
+                }, f)
+            res_ok = r0115.verify_vision_qa_stamp(td, items_v)
+            self.assertTrue(res_ok["ok"])
+            self.assertEqual(res_ok["mode"], "main")
+
+    def test_submodel_probe_fallback(self):
+        import submodel_client as sc
+        with tempfile.TemporaryDirectory() as td:
+            missing = os.path.join(td, "nonexistent.jsonc")
+            p = sc.probe_available_keys(missing)
+            self.assertFalse(p["available"])
+            self.assertEqual(p["mode"], "main")
+            self.assertEqual(p["key_count"], 0)
+            placeholder = os.path.join(td, "placeholder.jsonc")
+            with open(placeholder, "w", encoding="utf-8") as f:
+                json.dump({"base_url": "https://example.com/v1", "model": "demo", "api_keys": ["YOUR_KEY_1"]}, f)
+            p2 = sc.probe_available_keys(placeholder)
+            self.assertFalse(p2["available"])
+            self.assertEqual(p2["mode"], "main")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

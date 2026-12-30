@@ -1,7 +1,21 @@
 <template>
+  <!-- 0.1.15 Teacher Resource Audit Dashboard (?view=audit-0115) -->
+  <AuditDashboard
+    v-if="currentView === 'audit-0115'"
+    @back="goHome"
+    @open-changes="openChangesDashboard"
+  />
+
+  <!-- 0.1.15 Teacher Resource Adjusted Questions Browser (?view=changes-0115) -->
+  <ChangesDashboard
+    v-else-if="currentView === 'changes-0115'"
+    @back="goHome"
+    @open-audit="openAuditDashboard"
+  />
+
   <!-- Edit view: /question-manage/data-source/source-manage style -->
   <QuestionEditor
-    v-if="editingItem"
+    v-else-if="editingItem"
     :item="editingItem"
     @back="editingItem = null"
     @save="handleSaveEdit"
@@ -13,6 +27,8 @@
     :documents="documents"
     :datasets="datasets"
     @open="openDocument"
+    @open-audit="openAuditDashboard"
+    @open-changes="openChangesDashboard"
     @reload="loadManifest"
   />
 
@@ -209,10 +225,13 @@ import TopicCard from './components/TopicCard.vue'
 import QuestionEditor from './components/QuestionEditor.vue'
 import DocumentPane from './components/DocumentPane.vue'
 import HomePage from './components/HomePage.vue'
+import AuditDashboard from './components/AuditDashboard.vue'
+import ChangesDashboard from './components/ChangesDashboard.vue'
 import { cleanSubItemForExport } from './utils/structured'
 
 const documents = ref<any[]>([])
 const datasets = ref<any[]>([])
+const currentView = ref('')
 const currentDatasetId = ref('')
 const currentDataset = computed(() => datasets.value.find((d) => d.id === currentDatasetId.value))
 const storageKey = computed(() => currentDataset.value?.storageKey || 'weixue_review_default')
@@ -250,10 +269,11 @@ watch([fChapter, fSectionKey, fType, fRisk, fStatus, fSearch], () => {
   page.value = 1
 })
 
-function readRouteFromUrl(): { doc: string; chapter: string; section: string; q: string } {
-  if (typeof window === 'undefined') return { doc: '', chapter: '', section: '', q: '' }
+function readRouteFromUrl(): { view: string; doc: string; chapter: string; section: string; q: string } {
+  if (typeof window === 'undefined') return { view: '', doc: '', chapter: '', section: '', q: '' }
   const params = new URLSearchParams(window.location.search)
   return {
+    view: params.get('view') || '',
     doc: params.get('doc') || '',
     chapter: params.get('chapter') || '',
     section: params.get('section') || '',
@@ -262,35 +282,45 @@ function readRouteFromUrl(): { doc: string; chapter: string; section: string; q:
 }
 
 function writeRouteToUrl(
-  next: { doc: string; chapter?: string; section?: string; q?: string },
+  next: { view?: string; doc: string; chapter?: string; section?: string; q?: string },
   push = true
 ) {
   if (typeof window === 'undefined') return
   const url = new URL(window.location.href)
-  if (next.doc) url.searchParams.set('doc', next.doc)
-  else url.searchParams.delete('doc')
-
-  if (next.doc && next.chapter && next.chapter !== 'all') {
-    url.searchParams.set('chapter', next.chapter)
-  } else {
+  if (next.view) {
+    url.searchParams.set('view', next.view)
+    url.searchParams.delete('doc')
     url.searchParams.delete('chapter')
-  }
-
-  if (next.doc && next.section && next.section !== 'all') {
-    url.searchParams.set('section', next.section)
-  } else {
     url.searchParams.delete('section')
-  }
-
-  if (next.doc && next.q && next.q.trim()) {
-    url.searchParams.set('q', next.q.trim())
-  } else {
     url.searchParams.delete('q')
+  } else {
+    url.searchParams.delete('view')
+    if (next.doc) url.searchParams.set('doc', next.doc)
+    else url.searchParams.delete('doc')
+
+    if (next.doc && next.chapter && next.chapter !== 'all') {
+      url.searchParams.set('chapter', next.chapter)
+    } else {
+      url.searchParams.delete('chapter')
+    }
+
+    if (next.doc && next.section && next.section !== 'all') {
+      url.searchParams.set('section', next.section)
+    } else {
+      url.searchParams.delete('section')
+    }
+
+    if (next.doc && next.q && next.q.trim()) {
+      url.searchParams.set('q', next.q.trim())
+    } else {
+      url.searchParams.delete('q')
+    }
   }
 
   const targetHref = url.toString()
   if (targetHref === window.location.href) return
   const state = {
+    view: next.view || '',
     doc: next.doc || '',
     chapter: next.chapter && next.chapter !== 'all' ? next.chapter : '',
     section: next.section && next.section !== 'all' ? next.section : '',
@@ -369,6 +399,13 @@ async function loadManifest() {
 async function syncRouteFromUrl() {
   const route = readRouteFromUrl()
   editingItem.value = null
+  if (route.view === 'audit-0115' || route.view === 'changes-0115') {
+    currentView.value = route.view
+    currentDatasetId.value = ''
+    loading.value = false
+    return
+  }
+  currentView.value = ''
   if (route.doc && datasets.value.some((d) => d.id === route.doc)) {
     const sameDataset = currentDatasetId.value === route.doc && items.value.length > 0 && !loading.value
     currentDatasetId.value = route.doc
@@ -387,13 +424,29 @@ async function syncRouteFromUrl() {
 
 async function openDocument(datasetId: string, query = '') {
   if (!datasets.value.some((d) => d.id === datasetId)) return
+  currentView.value = ''
   currentDatasetId.value = datasetId
   writeRouteToUrl({ doc: datasetId, q: query || undefined }, true)
   await switchDataset(false, false, query)
 }
 
+function openAuditDashboard() {
+  editingItem.value = null
+  currentDatasetId.value = ''
+  currentView.value = 'audit-0115'
+  writeRouteToUrl({ view: 'audit-0115', doc: '' }, true)
+}
+
+function openChangesDashboard() {
+  editingItem.value = null
+  currentDatasetId.value = ''
+  currentView.value = 'changes-0115'
+  writeRouteToUrl({ view: 'changes-0115', doc: '' }, true)
+}
+
 function goHome() {
   editingItem.value = null
+  currentView.value = ''
   currentDatasetId.value = ''
   writeRouteToUrl({ doc: '' }, true)
 }

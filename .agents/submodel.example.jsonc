@@ -3,8 +3,10 @@
   "base_url": "https://opencode.ai/inference/go/openai/v1",
   "model": "muse-ember-1.1",
 
-  // 当前启用的 API Key（切换账号时只需注释当前行，取消目标行的注释即可）
-  "api_key": "YOUR_API_KEY_HERE" // 账号1（当前启用）
-  // "api_key": "YOUR_BACKUP_KEY_1" // 账号2
-  // "api_key": "YOUR_BACKUP_KEY_2" // 账号3
+  // 支持单 Key ("api_key") 或多 Key 轮询池 ("api_keys"，自动负载均衡与 429 切换)
+  "api_keys": [
+    "YOUR_API_KEY_1", // 账号1
+    "YOUR_API_KEY_2", // 账号2
+    "YOUR_API_KEY_3"  // 账号3
+  ]
 }

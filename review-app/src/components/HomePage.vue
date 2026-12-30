@@ -51,6 +51,12 @@
             </div>
           </div>
           <div class="ht-right">
+            <el-button type="success" @click="emit('openChanges')">
+              0.1.15 已调整题目总览
+            </el-button>
+            <el-button type="warning" plain @click="emit('openAudit')">
+              0.1.15 排错看板
+            </el-button>
             <div class="online-jump-box">
               <el-input
                 v-model="onlineIdInput"
@@ -252,6 +258,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'open', datasetId: string, query?: string): void
+  (e: 'openAudit'): void
+  (e: 'openChanges'): void
   (e: 'reload'): void
 }>()
 

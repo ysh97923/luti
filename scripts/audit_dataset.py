@@ -21,15 +21,21 @@ from weixue_0115_rules import (  # noqa: E402
     count_table_data_rows,
     duplicate_material_groups,
     find_bad_latex_display_modes,
+    find_diagram_pt_tables,
     find_flattened_formula_blocks,
     find_flattened_stem_lists,
     find_language_mismatches,
+    find_marking_scheme_in_tables,
     find_option_label_prefixes,
     find_question_no_in_stem,
     find_score_annotations,
+    find_stale_local_type_id,
+    find_swallowed_prose_and_raw_latex,
+    find_wrong_choice_right_count,
     has_source_question_range,
     normalize_source_path,
     validate_derived_answers,
+    verify_vision_qa_stamp,
     write_checks_and_problems,
 )
 
@@ -495,6 +501,7 @@ def audit_items(
     mcp_import_path: str = None,
     ws_dir: str = None,
     problems_out: list = None,
+    require_vision_qa: bool = False,
 ):
     ils_total = sum(len(x["exercise"].get("item_list", [])) for x in items)
     countable_total = sum(
@@ -534,19 +541,25 @@ def audit_items(
 
     # 0.1.15 rule-engine QA buckets
     r0115 = {
-        "latex_display_mode": [],      # HARD: non-inline displayMode
-        "formula_block_flattened": [], # HARD: flattened multi-line derivation
-        "language_mismatch": [],       # HARD: English stem with Chinese analysis/answer note
-        "question_no_in_stem": [],     # HARD: printed qnum repeated in stem head
-        "derived_not_applied": [],     # HARD: derived-answers.json entry still blank
-        "derived_warn": [],            # WARN: invalid/orphan derived-answers.json entry
-        "option_label_prefix": [],     # WARN (strict_deep -> HARD): A./(B) left in option text
-        "stem_list_flattened": [],     # WARN (strict_deep -> HARD): numbered list squashed in span
-        "score_annotation_leak": [],   # WARN (strict_deep -> HARD): (2 marks)/(2 分) left in text
-        "retype_hint": [],             # WARN: short_answer w/ hierarchical subparts or flat structured
-        "table_item_mismatch": [],     # WARN: short_answer PT table data rows != item_list count
-        "group_stimulus_warn": [],     # WARN: duplicate group material / unlifted lead / missing range
-        "short_answer_empty_content": [],  # WARN (strict_deep -> HARD): short_answer content=[]
+        "latex_display_mode": [],          # HARD: non-inline displayMode
+        "formula_block_flattened": [],     # HARD: flattened multi-line derivation
+        "language_mismatch": [],           # HARD: English stem with Chinese analysis/answer note
+        "question_no_in_stem": [],         # HARD: printed qnum repeated in stem head
+        "derived_not_applied": [],         # HARD: derived-answers.json entry still blank
+        "short_answer_empty_content": [],  # HARD: short_answer content=[] (0.1.15 contract)
+        "diagram_in_pt_table": [],         # HARD: stem-and-leaf / short-division stored as PT table
+        "marking_scheme_in_table": [],     # HARD: HKDSE 1A/1M marking scheme leaked in PT table
+        "swallowed_prose_latex": [],       # HARD: EN/CJK prose swallowed into latexFormula
+        "raw_latex_in_span": [],           # HARD: raw TeX (\frac, ^{2}, \times) leaked into plain span
+        "wrong_choice_right_count": [],    # HARD: single_choice != 1 right OR multiple_choice < 2 right
+        "stale_local_type_id": [],         # HARD: local exercise.type / type_id out of sync
+        "derived_warn": [],                # WARN: invalid/orphan derived-answers.json entry
+        "option_label_prefix": [],         # WARN (strict_deep -> HARD): A./(B) left in option text
+        "stem_list_flattened": [],         # WARN (strict_deep -> HARD): numbered list squashed in span
+        "score_annotation_leak": [],       # WARN (strict_deep -> HARD): (2 marks)/(2 分) left in text
+        "retype_hint": [],                 # WARN: short_answer w/ hierarchical subparts or flat structured
+        "table_item_mismatch": [],         # WARN: short_answer PT table data rows != item_list count
+        "group_stimulus_warn": [],         # WARN: duplicate group material / unlifted lead / missing range
         "figure_placeholder_dropped": [],  # WARN: unit weixue-fig placeholders unreferenced
     }
 
@@ -603,6 +616,19 @@ def audit_items(
             r0115["option_label_prefix"].append((qid, [h["letter"] for h in opt_hits[:4]]))
         for loc, sample in find_flattened_stem_lists(x):
             r0115["stem_list_flattened"].append((qid, loc, sample))
+        for loc, kind, preview in find_diagram_pt_tables(x):
+            r0115["diagram_in_pt_table"].append((qid, loc, kind, preview))
+        for loc, cell in find_marking_scheme_in_tables(x):
+            r0115["marking_scheme_in_table"].append((qid, loc, cell))
+        sw_hits, raw_hits = find_swallowed_prose_and_raw_latex(x)
+        for loc, tag, sample in sw_hits:
+            r0115["swallowed_prose_latex"].append((qid, loc, tag, sample))
+        for loc, sample in raw_hits:
+            r0115["raw_latex_in_span"].append((qid, loc, sample))
+        for si, tc, rcnt in find_wrong_choice_right_count(x):
+            r0115["wrong_choice_right_count"].append((qid, si, tc, f"right={rcnt}"))
+        for err_s in find_stale_local_type_id(x):
+            r0115["stale_local_type_id"].append((qid, err_s))
 
         il_list = x["exercise"].get("item_list", [])
         if not il_list:
@@ -824,13 +850,19 @@ def audit_items(
         f"formula_flattened={len(r0115['formula_block_flattened'])}, "
         f"lang_mismatch={len(r0115['language_mismatch'])}, "
         f"qnum_in_stem={len(r0115['question_no_in_stem'])}, "
-        f"derived_not_applied={len(r0115['derived_not_applied'])}"
+        f"derived_not_applied={len(r0115['derived_not_applied'])}, "
+        f"sa_empty_content={len(r0115['short_answer_empty_content'])}, "
+        f"diag_pt_table={len(r0115['diagram_in_pt_table'])}, "
+        f"ms_in_table={len(r0115['marking_scheme_in_table'])}, "
+        f"swallowed_latex={len(r0115['swallowed_prose_latex'])}, "
+        f"raw_latex_span={len(r0115['raw_latex_in_span'])}, "
+        f"wrong_choice_cnt={len(r0115['wrong_choice_right_count'])}, "
+        f"stale_type_id={len(r0115['stale_local_type_id'])}"
     )
     print(
         f"  rules_0115(warn): opt_label_prefix={len(r0115['option_label_prefix'])}, "
         f"stem_list_flat={len(r0115['stem_list_flattened'])}, "
         f"score_leak={len(r0115['score_annotation_leak'])}, "
-        f"sa_empty_content={len(r0115['short_answer_empty_content'])}, "
         f"retype_hint={len(r0115['retype_hint'])}, "
         f"table_mismatch={len(r0115['table_item_mismatch'])}, "
         f"group_stim={len(r0115['group_stimulus_warn'])}, "
@@ -839,12 +871,21 @@ def audit_items(
     )
     for rk in (
         "latex_display_mode", "formula_block_flattened", "language_mismatch",
-        "question_no_in_stem", "derived_not_applied", "option_label_prefix",
-        "stem_list_flattened", "score_annotation_leak", "retype_hint",
-        "table_item_mismatch", "group_stimulus_warn", "figure_placeholder_dropped", "derived_warn",
+        "question_no_in_stem", "derived_not_applied", "short_answer_empty_content",
+        "diagram_in_pt_table", "marking_scheme_in_table", "swallowed_prose_latex",
+        "raw_latex_in_span", "wrong_choice_right_count", "stale_local_type_id",
+        "option_label_prefix", "stem_list_flattened", "score_annotation_leak",
+        "retype_hint", "table_item_mismatch", "group_stimulus_warn",
+        "figure_placeholder_dropped", "derived_warn",
     ):
         if r0115[rk]:
             print(f"    -> {rk}: {r0115[rk][:5]}")
+
+    vqa_res = None
+    if ws_dir and os.path.isdir(ws_dir):
+        vqa_res = verify_vision_qa_stamp(ws_dir, items)
+        vqa_tag = "PASS" if vqa_res["ok"] else ("FAIL" if require_vision_qa else "PENDING")
+        print(f"  vision_qa_100pct: [{vqa_tag}] {vqa_res.get('message', '')}")
     # Print deep 15-dimension QA lines
     print(
         f"  deep_qa: opt_placeholder={len(deep['opt_placeholder'])}, opt_empty={len(deep['opt_empty_no_img'])}, "
@@ -884,16 +925,18 @@ def audit_items(
         r0115[k]
         for k in (
             "latex_display_mode", "formula_block_flattened", "language_mismatch",
-            "question_no_in_stem", "derived_not_applied",
+            "question_no_in_stem", "derived_not_applied", "short_answer_empty_content",
+            "diagram_in_pt_table", "marking_scheme_in_table", "swallowed_prose_latex",
+            "raw_latex_in_span", "wrong_choice_right_count", "stale_local_type_id",
         )
     )
+    vision_qa_fail = bool(require_vision_qa and vqa_res is not None and not vqa_res["ok"])
     strict_fail = strict_deep and bool(
         deep["opt_same_text"]
         or deep["pipe_table_plus_vec"]
         or r0115["option_label_prefix"]
         or r0115["stem_list_flattened"]
         or r0115["score_annotation_leak"]
-        or r0115["short_answer_empty_content"]
     )
 
     # Record structured problems list for problems.json / checks.json
@@ -920,6 +963,15 @@ def audit_items(
         _push("LANGUAGE_MISMATCH", "hard", r0115["language_mismatch"])
         _push("QUESTION_NO_IN_STEM", "hard", r0115["question_no_in_stem"])
         _push("DERIVED_NOT_APPLIED", "hard", r0115["derived_not_applied"])
+        _push("SHORT_ANSWER_EMPTY_CONTENT", "hard", r0115["short_answer_empty_content"])
+        _push("DIAGRAM_IN_PT_TABLE", "hard", r0115["diagram_in_pt_table"])
+        _push("MARKING_SCHEME_IN_TABLE", "hard", r0115["marking_scheme_in_table"])
+        _push("SWALLOWED_PROSE_LATEX", "hard", r0115["swallowed_prose_latex"])
+        _push("RAW_LATEX_IN_SPAN", "hard", r0115["raw_latex_in_span"])
+        _push("WRONG_CHOICE_RIGHT_COUNT", "hard", r0115["wrong_choice_right_count"])
+        _push("STALE_LOCAL_TYPE_ID", "hard", r0115["stale_local_type_id"])
+        if vqa_res is not None and not vqa_res["ok"]:
+            _push("VISION_QA_100PCT", "hard" if require_vision_qa else "warn", [vqa_res.get("message", "")])
         for dk in (
             "opt_placeholder", "opt_empty_no_img", "sol_skipped", "skip_no_sol",
             "pipe_table_text", "pua_chars", "broken_dollar_math", "em_dollar", "pipe_in_latex",
@@ -931,7 +983,6 @@ def audit_items(
         _push("OPTION_LABEL_PREFIX", "hard" if strict_deep else "warn", r0115["option_label_prefix"])
         _push("STEM_LIST_FLATTENED", "hard" if strict_deep else "warn", r0115["stem_list_flattened"])
         _push("SCORE_ANNOTATION_LEAK", "hard" if strict_deep else "warn", r0115["score_annotation_leak"])
-        _push("SHORT_ANSWER_EMPTY_CONTENT", "hard" if strict_deep else "warn", r0115["short_answer_empty_content"])
         _push("RETYPE_HINT", "warn", r0115["retype_hint"])
         _push("TABLE_ITEM_MISMATCH", "warn", r0115["table_item_mismatch"])
         _push("GROUP_STIMULUS_WARN", "warn", r0115["group_stimulus_warn"])
@@ -942,6 +993,7 @@ def audit_items(
         gaps or stubs or bad_markers or empty_sq or structured_errors or missing_files or unused_figs
         or cue_no_fig or clipped or waf_leaks or bare_pct_latex or dark_figs
         or unsplit_2col or ans_collisions or hard_deep_fail or hard_0115_fail or strict_fail or mcp_mismatch
+        or vision_qa_fail
     )
     return ok
 
@@ -953,6 +1005,7 @@ def main():
     parser.add_argument("--check-crops", action="store_true", help="Fail if any figure PNG has ink touching its outer 2px border (edge-clip risk)")
     parser.add_argument("--strict-deep", action="store_true", help="Also fail on WARN-level deep & 0.1.15 checks (opt_same_text, pipe_table_plus_vec, option_label_prefix, stem_list_flattened, score_annotation_leak, short_answer_empty_content)")
     parser.add_argument("--no-katex", action="store_true", help="Skip real KaTeX compilation check via scripts/check_katex.js")
+    parser.add_argument("--require-vision-qa", action="store_true", help="Fail if mandatory 100%% multimodal vision QA stamp (`vision_qa/vision_qa_passed.json`) is missing or incomplete")
     parser.add_argument("--no-write-checks", action="store_true", help="Do not write problems.json / checks.json state fingerprint")
     args = parser.parse_args()
 
@@ -1003,6 +1056,7 @@ def main():
             mcp_import_path=full_mcp_p if os.path.exists(full_mcp_p) else None,
             ws_dir=ws,
             problems_out=all_problems,
+            require_vision_qa=args.require_vision_qa,
         )
         all_ok = all_ok and ok
         if not args.no_katex:

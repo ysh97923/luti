@@ -11,8 +11,10 @@ if _SCRIPT_DIR not in sys.path:
 
 from weixue_0115_rules import (  # noqa: E402
     MAX_STRUCTURED_STEM_DEPTH,
+    STANDARD_TYPE_ID_MAP,
     apply_all_0115_normalizers,
     build_source_provenance,
+    classify_diagram_table_rows,
     compact_portable_text,
     normalize_business_titles,
     normalize_fill_blank_questions,
@@ -319,12 +321,28 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
     return blocks
 
 
-def make_pt_table(headers: list, rows: list, seed_prefix: str, fig_url_prefix: str = "") -> dict:
+def make_pt_table(headers: list, rows: list, seed_prefix: str, fig_url_prefix: str = "", allow_diagram_table: bool = False) -> dict:
     """
     Build a 0.1.15 Portable Text native `table` node (e.g. for tick-matrix tables).
     `headers`: list of header cell texts (optional, pass [] for headerless table).
     `rows`: list of data rows, each a list of cell texts or dicts `{text, colspan?, rowspan?, type?}`.
+
+    Source-stage guard: rejects stem-and-leaf and short-division diagram layouts unless
+    `allow_diagram_table=True` is explicitly passed (those MUST be rendered as 3x PDF-snapped screenshots).
     """
+    if not allow_diagram_table:
+        plain_matrix = []
+        if headers:
+            plain_matrix.append([str(h.get("text", "") if isinstance(h, dict) else h).strip() for h in headers])
+        for row in rows or []:
+            plain_matrix.append([str(c.get("text", "") if isinstance(c, dict) else c).strip() for c in row])
+        diag_kind = classify_diagram_table_rows(plain_matrix)
+        if diag_kind:
+            raise ValueError(
+                f"DIAGRAM_IN_PT_TABLE ({diag_kind}): Stem-and-leaf and short-division layouts must be "
+                f"3x PDF-snapped screenshots (`snap_diagram_crops_exact.py`), NOT Portable Text tables!"
+            )
+
     table_rows = []
     if headers:
         hdr_cells = []
@@ -1298,7 +1316,20 @@ def sync_book_outputs(ws_dir: str, raw_full: dict) -> dict:
     items = raw_full["items"] if isinstance(raw_full, dict) else raw_full
 
     norm_stats = apply_all_0115_normalizers(items, text_to_pt_fn=text_to_pt)
+    type_id_synced = 0
     for it in items:
+        # Auto-sync local exercise.type & exercise.type_id so type transitions never leave stale IDs
+        qt = str(it.get("type") or "")
+        ex = it.get("exercise")
+        if isinstance(ex, dict) and qt:
+            if ex.get("type") != qt:
+                ex["type"] = qt
+                type_id_synced += 1
+            if qt in STANDARD_TYPE_ID_MAP and ex.get("type_id") != STANDARD_TYPE_ID_MAP[qt]:
+                ex["type_id"] = STANDARD_TYPE_ID_MAP[qt]
+                type_id_synced += 1
+            if isinstance(ex.get("content"), list):
+                ex["content"] = it.get("content", [])
         m = it.get("_meta")
         if isinstance(m, dict):
             path = normalize_source_path(m)
@@ -1308,6 +1339,7 @@ def sync_book_outputs(ws_dir: str, raw_full: dict) -> dict:
                 it["source"] = build_source_provenance(m)
             elif path and not it["source"].get("path"):
                 it["source"]["path"] = path
+    norm_stats["type_id_synced"] = type_id_synced
 
     sync_info = _load_sync_maps(ws_abs)
     if sync_info:

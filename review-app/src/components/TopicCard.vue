@@ -281,6 +281,25 @@
               </div>
             </div>
 
+            <!-- Fill-blank answers -->
+            <div
+              v-else-if="row.item.type_code === 'fill_blank' && (row.item.blanks || []).length"
+              class="topic-info-section answer-section clickable-answer"
+              title="点击定位左侧答案页"
+              @click.stop="emit('focusAnswer', item)"
+            >
+              <div class="topic-info-p">
+                <span class="topic-info_p-label">参考答案</span>
+                <div class="topic-info-p-content" style="display:flex;flex-wrap:wrap;gap:6px 12px;">
+                  <span v-for="(bl, bi) in row.item.blanks" :key="bl.key || bi">
+                    <el-tag size="small" type="success" effect="plain">{{ bl.name || ('填空 ' + (bi + 1)) }}</el-tag>
+                    <strong style="margin-left:4px;">{{ bl.answer }}</strong>
+                  </span>
+                </div>
+                <span v-if="meta.answer_page" class="ans-jump-hint">p.{{ meta.answer_page }} ↗</span>
+              </div>
+            </div>
+
             <!-- Non-choice answer -->
             <div
               v-else-if="(row.item.answer || []).length"

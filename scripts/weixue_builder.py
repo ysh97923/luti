@@ -281,7 +281,7 @@ def text_to_pt(text: str, seed_prefix: str, figure=None, fig_url_prefix: str = "
                 "src": f"{fig_url_prefix}/{fname}" if fig_url_prefix else fname,
                 "asset": None,
                 "status": "success",
-                "caption": fname,
+                "caption": "",
                 "styles": {"display": "block", "alignment": "center", "verticalAlign": "baseline", "width": img_w, "height": "auto"},
                 "display": "block",
                 "alignment": "center",

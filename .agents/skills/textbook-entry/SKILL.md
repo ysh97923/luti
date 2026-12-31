@@ -12,10 +12,10 @@ description: >-
 
 Follow this playbook sequentially whenever the user asks to record or rebuild any document in `docs/`. Do **not** skip visual verification gates or improvise ad-hoc JSON schemas.
 
-> **HARD STOP — NEVER AUTO-SYNC TO ONLINE (`严禁擅自上线`)**
-> - **NEVER** run `scripts/sync_to_online.py` (`--execute` or `--ensure-catalog`) or call any online MCP write tool (`weixue-*-线上`) automatically on your own!
-> - A user request like `"开始录题 docs/xxx"`, `"重建"`, or `"修图"` authorizes **local pipeline + audit + `review-app` preview ONLY**. Always **STOP** after local verification, report the summary + chapter catalog + any issues, and wait.
-> - You may run online sync **ONLY AFTER the user explicitly declares it is cleared to go live** (e.g., 「可以上线」「确认上线」「开始入库」「同步线上」). Even if all local gates pass 100%, NEVER launch online sync without explicit per-book user go-live authorization!
+> **HARD STOP — NEVER AUTO-SYNC OR AUTO-DELETE ONLINE (`严禁擅自上线/删题`)**
+> - **NEVER** run `scripts/sync_to_online.py` (`--execute` or `--ensure-catalog`), `scripts/delete_online_exercises.py --execute`, or call any online MCP write / dashboard delete API automatically on your own!
+> - A user request like `"开始录题 docs/xxx"`, `"重建"`, or `"修图"` authorizes **local pipeline + audit + `review-app` preview ONLY**. Always **STOP** after local verification, report the summary + chapter catalog + any issues/pending delete list, and wait.
+> - You may run online sync / deletion **ONLY AFTER the user explicitly declares it is cleared to go live / delete** (e.g., 「可以上线」「确认上线」「开始入库」「同步线上」 / explicit delete approval). Even if all local gates pass 100%, NEVER launch online writes or deletes without explicit per-batch user authorization!
 
 ## Before You Start
 
@@ -67,7 +67,7 @@ Automatically handles:
   - Verify per-document 1-to-1 count parity (`extracted_items == source_answer_blocks`) and `(a)/(b)/(c)` multi-subquestion alignment across all modules; explicitly flag any genuinely source-missing answers (`NO_SOURCE_ANSWER`) for user confirmation (and if user approves AI authoring, inspect figures visually and persist to `books/<book_id>/ai_authored_answers.json`).
   - Auto-map exact `page`, `answer_page`, and `analysis_page` by probing each module's `merged_source.pdf` text layer within the doc's `[start_page, end_page]`.
   - **In-Place Figure Placement (No Trailing-Image Drift / No Blank Gaps)**: NEVER strip `[[IMG:...]]` into empty strings before `ChapterBuilder.add()` (which leaves blank paragraphs in the middle and appends all figures to the end). Pass `keep_img_tags=True` to `clean_text_1b()` / `clean_text()`, map accepted non-decorative figures via `replace_img_placeholders(text, raw_to_local)` (`[[IMG:raw]] -> [[FIG:local_file]]`, automatically dropping lines that only held filtered-out decorative tags or `[[DRAWING]]`), and let `weixue_builder.text_to_pt()` render `[[FIG:...]]` at its exact original paragraph position (including inside individual `(a)/(b)` sub-questions). Unanchored figures (e.g. PDF crops or vector fallback) still append to the end cleanly.
-  - Write logical CSS display width (`width` and `styles.width`, scaled ~1.35× from `<wp:extent>`, clamped to width `84px–440px` and height `≤ 250px`; for 3x vector crops, `natural_width / 2.25..2.6`) via `weixue_builder.py` so Retina-crisp assets render at natural reading size both in `review-app` and online!
+  - Write logical CSS display width (`width` and `styles.width`, scaled ~1.35× from `<wp:extent>`, clamped to width `84px–440px` and height `≤ 250px`; for 3x vector crops, `natural_width / 2.25..2.6`) via `weixue_builder.py` so Retina-crisp assets render at natural reading size both in `review-app` and online! **ALWAYS keep image `caption` empty (`""`)** — NEVER put raw filenames like `*.png` into `caption` (`IMAGE_CAPTION_NONEMPTY = 0`).
   - Always sync any post-parse edit via `sync_book_outputs(ws_dir, raw_full)` from `scripts/weixue_builder.py` so `full_book_items.json`, `full_book_mcp_import.json` (`list` key), and ALL per-module `items.json` + `mcp_import.json` never drift out of sync!
 
 ### Step D5: Mandatory 100% Multimodal Vision Full-Coverage QA (Dual-Mode Auto-Fallback), Diagram-Table Interception & Alpha-Safe HD Repair
@@ -111,11 +111,11 @@ Automatically handles:
   2. **Deduplicate shared Answers by `(module, md5, role)`** (e.g., identical `WB_1B_Answers_E.docx` across 7 chapter folders), while keeping `answer_doc` linked for all chapters.
   3. **Preprocessor order before parsing** (`scripts/parse_1b_tr.py` / `scripts/parse_2b_tr.py`): strip anchor-only `[[DRAWING]]`, move floating `[[IMG:...]]`/`[[DRAWING ...]]` before `1.\t` to the line after it (prevents 0-question docs!), split two-column `1. ...\t\t2. ...` questions, fix `A\t` missing-dot typo, and split multi-column option rows `A.\t\tB.` using **non-consuming lookahead** so `\t+` isn't eaten.
   4. **Section-reset & subcode pairing**: handle `Workbook` `SolQAS` section-header resets (`7.1 -> 7.2 -> 1.`), and pair `All-in-one Exam Pack` (`1A`/`1B`/`14A`) strictly by `(sub_code, orig_qnum)` with `\s+` (not `\t+|\s{2,}`) so answers never collide and inflate `multiple_choice` counts.
-  5. **Strip non-question blocks**: filter `Useful Tools` / `Key Concepts` / `Calculator Programs` front matter in `Exam Pack`, strip `Refer to HKDSE/HKCEE` reference banners, and truncate `Wrong Answer Feedback:` inside BOTH `_Sol` and inline `SolQAS`/QB parsers.
+  5. **Strip non-question blocks**: filter `Useful Tools` / `Key Concepts` / `Calculator Programs` front matter and trailing leaked `Inputting and Executing Program / 3D Figures for Exam Questions` calculator/video link appendices (along with blank video/QR player frame icons) in `Exam Pack`, strip `Refer to HKDSE/HKCEE` reference banners, and truncate `Wrong Answer Feedback:` inside BOTH `_Sol` and inline `SolQAS`/QB parsers.
   6. **KaTeX-safe currency, PUA & math cleanup**: NEVER run a naive `\b` currency regex over `$9.3\times 10^{7}$`, `$5(2^{k})+...$`, or `$133\frac{1}{3}\%$`; use `escape_hkd_currency_safe()` and `clean_pua_chars()` from `scripts/weixue_builder.py` (which also prevents `*...*` italics from swallowing `$...$`, inserts space after `\circ` before letters, replaces `_______` inside math with `\underline{\qquad}`, escapes bare `% -> \%`, and upgrades multiline `\\` to `\begin{aligned}...\end{aligned}`).
-  7. **Decorative/QR icon gallery audit**: generate a contact sheet of repeated/small images (by content MD5) and visually inspect via `read_file` to blacklist cartoon avatars, exclamation badges, pushpins, and QR player frames before final build.
+  7. **Decorative/QR icon gallery audit & replaced-figure archiving**: generate a contact sheet of repeated/small images (by content MD5) and visually inspect via `read_file` to blacklist cartoon avatars, exclamation badges, pushpins, and QR player frames before final build. Whenever Vision QA replaces old defective PNGs with `vfix_*.png`, archive superseded PNGs into `workspaces/<book_id>/_archived_vqa_old_figs/` so `unused_figs == 0` without losing originals.
 - Run `python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --require-vision-qa` (add `--strict-deep` for zero-tolerance on WARN-level checks; automatically writes `problems.json` and `checks.json` state fingerprint required by `sync_to_online.py`) and confirm ALL invariants pass:
-  - **0.1.15 hard gates**: `latex_display_mode=0` (all formulas `"inline"`), `formula_flattened=0`, `lang_mismatch=0` (English source MUST NOT carry Chinese analysis/glosses), `qnum_in_stem=0`, `derived_not_applied=0`, `sa_empty_content=0` (`short_answer` `content` never empty), `diag_pt_table=0` (`DIAGRAM_IN_PT_TABLE`), `ms_in_table=0` (`MARKING_SCHEME_IN_TABLE`), `swallowed_latex=0` (`SWALLOWED_PROSE_LATEX`), `raw_latex_span=0` (`RAW_LATEX_IN_SPAN`), `wrong_choice_cnt=0` (`WRONG_CHOICE_RIGHT_COUNT`), `stale_type_id=0` (`STALE_LOCAL_TYPE_ID`), `vision_qa_100pct=PASS`, `structured_errors=0`.
+  - **0.1.15 hard gates**: `latex_display_mode=0` (all formulas `"inline"`), `formula_flattened=0`, `lang_mismatch=0` (English source MUST NOT carry Chinese analysis/glosses), `qnum_in_stem=0`, `derived_not_applied=0`, `sa_empty_content=0` (`short_answer` `content` never empty), `diag_pt_table=0` (`DIAGRAM_IN_PT_TABLE`), `ms_in_table=0` (`MARKING_SCHEME_IN_TABLE`), `swallowed_latex=0` (`SWALLOWED_PROSE_LATEX`), `raw_latex_span=0` (`RAW_LATEX_IN_SPAN`), `wrong_choice_cnt=0` (`WRONG_CHOICE_RIGHT_COUNT`), `choice_stem=0` (`CHOICE_STEM_PLACEMENT`), `dup_img=0` (`DUP_IMAGE_IN_FIELD`, whitelist genuine counting multi-image items via `_meta.allow_dup_images=True`), `img_cap=0` (`IMAGE_CAPTION_NONEMPTY`, every image node MUST have `caption=""`), `stale_type_id=0` (`STALE_LOCAL_TYPE_ID`), `vision_qa_100pct=PASS`, `structured_errors=0`.
   - **0.1.15 warn gates (zero under `--strict-deep`, or documented in `decisions.jsonl`)**: `opt_label_prefix`, `stem_list_flat` (`(1)(2)(3)` numbered lists MUST be separate blocks), `score_leak` (`(2 marks)`/`(2 分)` stripped except saved to `structured.full_score`), `retype_hint` (strict 3-condition split between `short_answer` & `structured`), `table_mismatch`, `group_stim` (group stimulus dedupe + lead lift + `source_question_range`), `fig_dropped` (`FIGURE_PLACEHOLDER_DROPPED`).
   - Standard gates: `gaps=[]`, `stubs=0`, `bad_markers=[]`, `empty_sq=0`, `structured_errors=0`, `waf_leaks=0`, `bare_pct_latex=0`, `unsplit_2col=0`, `ans_collisions=0`, `missing_files=0`, `unused_figs=0`, `dark_figs=0`, `mcp_import_sync` exact parity.
   - Structured exercises (`type="structured"`): strictly follow 0.1.15 via `ChapterBuilder.add_structured()` (**ONLY 1 level of `question_stem` container**, non-empty `text`, top-level `material` + `material_keys`, optional `label`, numeric `full_score`, `marking_points` on `short_answer` only, `source_question_range`, `instruction_json` with `[[QSEQ:range]]`/`[[QSEQ:single]]`). Never hardcode `structured` `type_id` — `sync_to_online.py` resolves it dynamically via `code="structured"`. Never attach `relationTags`/`answer`/`analysis`/`full_score` to `question_stem` or `material`.
@@ -146,23 +146,29 @@ Choose a short `<book_id>` (e.g., `1B`, `2A`, `2B`, `exam_2025`) matching the ta
 
 ---
 
-## Step 2: Answer-First Audit & Coordinate Grid Overlay
+## Step 2: Answer-First Cutoff → Reverse Question/Material/Figure Extraction (`先答案定题 → 再反推素材与配图`)
 
-1. **Answer-First Inventory**:
-   - Visually read every answer page PNG first and enumerate EVERY section (`Quick Drill`, `Test Yourself`, `Classwork`, `Concept Check`, `Discussion Corner`, `Consolidation`, `Exercise X.Y`, `Chapter Quiz`, `Revision Exercise X`, `Investigation Task`) and EVERY question number (`1..N`) and subquestion (`(a)`, `(b)`, ...).
-   - Then inspect the textbook question pages visually (using `read_file` on `pages_3x/pXXX.png`, reading small batches of pages in parallel) to extract exact stems, choices, LaTeX (`$...$`), units, and page numbers (`page`).
-   - **Strictly forbidden**:
-     - Do NOT collapse numbered Concept Check / Consolidation blocks into group stubs like `[CC9 #1-3]`; create 1 item per question.
-     - Do NOT leave any `? (check p.XX)` or `TODO` markers.
-     - Do NOT merge unrelated parts; when a stem has `(a)/(b)/...`, make sure each part aligns 1-to-1 with `(a)/(b)/...` answers in `ChapterBuilder.add(...)`.
-     - Check choice questions carefully for multiple right answers (`(You may select more than 1 answer)` -> `"multiple_choice"`, `correct=[1, 3]`) vs single answer (`"single_choice"`, `correct=1`).
-2. **Generate 0–1000 Coordinate Grids for All Figure/Table Pages**:
-   - List every physical page that contains geometry diagrams, number lines, tables, bar/column arithmetic graphics, or figure options.
+**Battle-Tested Core Textbook Rule (from 6-book 1A–3B overhaul)**: NEVER blindly transcribe pages forward and try to guess which exercises belong in the bank! Always run **Answer-First → Question → Material/Figure**:
+
+1. **Phase A — 100% Official `Answers` Page Index (`answer_pages_index.json`)**:
+   - Extract EVERY section (`Quick Drill`, `Test Yourself`, `Classwork`, `Concept Check`, `Discussion Corner`, `Consolidation`, `Exercise X.Y`, `Chapter Quiz`, `Revision Exercise X`, `Investigation Task`, `Stage Test`), EVERY printed question number (`1..N`), sub-question hierarchy (`(a)`, `(b)`, `(i)`, `(ii)`), and printed answer from 100% of official `Answers` pages (use multi-thread `muse-ember-1.1` via `scripts/submodel_client.py` per `.agents/rules/submodel.md`, falling back to Main AI `read_file` when no submodel key is configured).
+   - **Strict Answer-Page Cutoff**:
+     - Whole questions absent from official `Answers` pages (pure proofs, open discussions, freehand sketching/coloring with no printed answer) are **EXCLUDED** (on rebuilds, pruned and continuously renumbered `1..M` within each section).
+     - Multi-part / `structured` exercises keep **ONLY** sub-questions that have official printed answers. Any earlier context, worked methods (e.g. `Basics Method 1/2`), or proven prerequisite steps referenced by answered sub-questions are **demoted into `material` nodes** (NEVER kept as fake answerable sub-questions, and NEVER dropped if referenced!).
+2. **Phase B — Reverse Question, Prerequisite Material & Structure Extraction (Dual-Image Visual Audit)**:
+   - Compare each question page 3x PNG side-by-side with its official `Answers` page 3x PNG (multi-thread `muse-ember-1.1` with self-healing KaTeX + 0.1.15 schema compilation):
+     - Pull in ALL referenced prerequisite materials (`Referring to Example X.Y`, tax/allowance tables, formula boxes, shared diagrams) into `structured` `material` nodes (linked via `material_keys`) or `short_answer` top-level `content`.
+     - Group cohesive multi-step pedagogy blocks (`Discussion Corner`, `Investigation Task`, linked `Concept Check` chains) into single `type="structured"` exercises via `ChapterBuilder.add_structured()` (strictly following the 0.1.15 3-condition split between `structured` and `short_answer`).
+     - **Copyright-Redacted Blank Boxes**: NEVER hallucinate stems for publisher-redacted blank boxes (e.g. blank green HKDSE boxes) — keep untouched and explicitly disclose in the delivery summary.
+     - **Standalone Choice Stem Placement (`CHOICE_STEM_PLACEMENT = 0`)**: For `single_choice` and `multiple_choice`, stem text AND inline figures MUST go in `item_list[0].text` with top-level `content = []` (`TopicCard.vue` and online `ChoiceTopic` ignore top-level `content`!).
+     - **Strictly forbidden**: Do NOT create group stubs (`[CC9 #1-3]`), `? (check p.XX)`/`TODO` markers, or unverified answer shifts (watch out for off-by-one shifts across long exercises!).
+3. **Generate 0–1000 Coordinate Grids for All Figure/Table Pages**:
+   - List every physical page that contains geometry diagrams, number lines, stem-and-leaf diagrams (NEVER PT tables!), charts, or figure options.
    - Run:
      ```powershell
      python scripts/make_grid_pages.py --pages-dir "workspaces/<book_id>/pages_3x" --out "workspaces/<book_id>/grid_pages" --pages "12,15-20,..."
      ```
-   - Visually open each `grid_pXXX.png` to read exact normalized `[x1, y1, x2, y2]` (`0..1000`) coordinates (plus optional `erase_rects` to wipe adjacent question labels like `(a)`/`(b)` or `TSA` badges inside the crop box).
+   - Visually open each `grid_pXXX.png` to read exact normalized `[x1, y1, x2, y2]` (`0..1000`) coordinates (plus optional `erase_rects` to wipe adjacent question labels like `(a)`/`(b)` or `TSA` badges inside the crop box), and write logical CSS `width` (`84px–440px`, height `≤ 250px`) on image nodes so 3x crops display at clean reading size.
 
 ---
 
@@ -248,11 +254,12 @@ Write modular builders `books/<book_id>/build_ch1.py`, ..., and `books/<book_id>
    python scripts/enhance_figures.py --workspace "workspaces/<book_id>"
    ```
    Skips images already tagged `weixue_sr=realesr-animevideov3` (preserving pure vector-like ONNX Real-ESRGAN output), otherwise classifies `diagram` vs `photo`, gently Lanczos-upscales sub-1100px crops (up to `2x`, max edge `2400px`), removes neutral white halos while preserving colored grids/fills, and tags PNG metadata (`weixue_enhanced=v4`) so subsequent runs skip already-enhanced files.
-3. Run the mandatory static audit:
+3. Run the mandatory 100% Vision QA (`scripts/vision_qa_book.py run --book <book_id>`) and static/0.1.15/KaTeX audit:
    ```powershell
-   python scripts/audit_dataset.py --workspace "workspaces/<book_id>"
+   python scripts/vision_qa_book.py run --book <book_id>
+   python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --require-vision-qa
    ```
-   **Gate**: Every chapter and `full_book` MUST pass with `gaps=[]`, `stubs=0`, `bad_markers=[]`, `empty_sq=0`, `missing_files=0`, `unused_figs=[]`, `cue_no_fig=[]`.
+   **Gate**: Every chapter and `full_book` MUST pass with `gaps=[]`, `stubs=0`, `bad_markers=[]`, `empty_sq=0`, `structured_errors=0`, `choice_stem_placement=0`, `dup_image_in_field=0`, `image_caption_nonempty=0`, `missing_files=0`, `unused_figs=0`, `dark_figs=0`, `VISION_QA_100PCT=PASS`, `katex_errors=0`.
 
 ---
 
@@ -280,11 +287,18 @@ Before touching online MCP:
    ```powershell
    python scripts/sync_to_online.py --book <book_id> --subject-id 9 [--ensure-catalog]
    ```
-2. **Execute live sync** once the plan (`updates` + `creates`, `reassigned` count, zero type conflicts) is confirmed:
+2. **Execute live sync** once the plan (`updates` + `creates`, `sa->struct` count) is confirmed:
    ```powershell
-   python scripts/sync_to_online.py --book <book_id> --subject-id 9 [--ensure-catalog] --execute
+   python scripts/sync_to_online.py --book <book_id> --subject-id 9 [--ensure-catalog] [--allow-extra-online] --execute
    ```
-3. Confirm the final `[Verified]` line reports `online == local`, `missing_map == 0`, and `[Backbind]` wrote `_meta.online_id` / `_meta.online_cv_id` / `_meta.online_chapter_id` into `full_book_items.json` and all per-module/per-chapter `items.json` (verify with `python scripts/backbind_online_ids.py --check --book <book_id>`), then share the summary with the user.
+   - Automatically reuses live permanent `/production/` OSS URLs for unchanged-image updates (e.g., caption/text/metadata edits, zero wasted uploads), performs surgical expired `/temp/` OSS URL refresh ONLY on truly modified-image write targets (prevents `code=100014`), strips any remaining image `caption` to `""`, carries back existing `options[].id` / `blanks[].id` / `marking_points[].id` so existing `structured` items update 100% in-place (`fb100025 = 0`), rotates `run_tag` on transient retries, uses calm 3-worker reads + 1-page total verify on zero-create runs, sanitizes `structured` payloads for `question_import_submit`'s strict JSON Schema (`additionalProperties: false`), updates `short_answer -> structured` in-place, records any `100025` create-replace old IDs to `sync/replaced_old_ids.json`, and back-binds all IDs.
+3. Confirm the final `[Verified]` line reports `missing_map == 0` and `[Backbind]` wrote `_meta.online_id` / `_meta.online_cv_id` / `_meta.online_chapter_id` into `full_book_items.json` and all per-module/per-chapter `items.json` (verify with `python scripts/backbind_online_ids.py --check --book <book_id>`).
+4. **Safe Online Deletion of Replaced / Merged / Pruned Old IDs (ONLY with explicit user authorization!)**:
+   - Dry-run first (enforces **0 overlap** against ALL active bound IDs across `workspaces/*`), then `--execute --verify-books` to delete via `POST http://dashboard.weixue100.cn/tiku/admin/resource/exercise/delete-exercise` (`Authorization: Bearer <X-Question-Bank-Tiku-Token>`) and prove `live == local, missing=0, extra=0`:
+   ```powershell
+   python scripts/delete_online_exercises.py --ids-file <delete_ids.json> --verify-books <book_id>
+   python scripts/delete_online_exercises.py --ids-file <delete_ids.json> --verify-books <book_id> --execute
+   ```
 
 ---
 

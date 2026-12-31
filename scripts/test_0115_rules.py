@@ -407,6 +407,56 @@ class TestWeixue0115Rules(unittest.TestCase):
             self.assertFalse(p2["available"])
             self.assertEqual(p2["mode"], "main")
 
+    def test_image_caption_stripped_and_sync_helpers(self):
+        import sync_to_online as so
+        # 1) compact_portable_text always clears image.caption to ""
+        blk = [{"_type": "block", "children": [{"_type": "image", "src": "/workspaces/DEMO/f.png", "caption": "f.png"}]}]
+        r0115.compact_portable_text(blk)
+        self.assertEqual(blk[0]["children"][0]["caption"], "")
+
+        # 2) _norm_blocks distinguishes caption unless ignore_caption=True
+        cur_b = [{"_type": "block", "children": [{"_type": "image", "src": "https://weixue-public.oss-cn-shenzhen.aliyuncs.com/production/a.png", "caption": "f.png"}]}]
+        new_b = [{"_type": "block", "children": [{"_type": "image", "src": "https://weixue-public.oss-cn-shenzhen.aliyuncs.com/production/a.png", "caption": ""}]}]
+        self.assertNotEqual(so._norm_blocks(cur_b, ignore_oss_url=True), so._norm_blocks(new_b, ignore_oss_url=True))
+        self.assertEqual(
+            so._norm_blocks(cur_b, ignore_oss_url=True, ignore_caption=True),
+            so._norm_blocks(new_b, ignore_oss_url=True, ignore_caption=True),
+        )
+
+        # 3) build_update_payload carries back blanks[].id on existing structured fill_blank
+        cur_ex = {
+            "type": "structured",
+            "content": [],
+            "exercise": {
+                "id": 999,
+                "item_list": [{
+                    "id": 1001,
+                    "type_code": "fill_blank",
+                    "text": [],
+                    "blanks": [{"id": 5501, "key": "b1", "name": "填空 1", "answer": "3", "accepted_answers": ["3"]}],
+                }],
+            },
+        }
+        new_mcp = {
+            "type": "structured",
+            "content": [],
+            "exercise": {
+                "type_id": 16,
+                "type": "structured",
+                "title": "Demo",
+                "business_title_map": [{"subject_id": 9, "title": "01"}],
+                "tag": [],
+                "item_list": [{
+                    "sort": 1,
+                    "type_code": "fill_blank",
+                    "text": [],
+                    "blanks": [{"key": "b1", "name": "填空 1", "answer": "3", "accepted_answers": ["3"]}],
+                }],
+            },
+        }
+        pay = so.build_update_payload(999, cur_ex, new_mcp, 9)
+        self.assertEqual(pay["exercise"]["item_list"][0]["blanks"][0]["id"], 5501)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

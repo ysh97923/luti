@@ -569,7 +569,6 @@ def crop_vector_diagram_from_band(pg: fitz.Page, lines, band, out_path: str, is_
 def inject_figure_block(it: dict, src_url: str, width_css: str):
     """Attach recovered vector figure block to item's content (multi-part) or item_list[0].text."""
     ikey = hashlib.md5(f"{it['id']}_{src_url}".encode("utf-8")).hexdigest()[:10]
-    caption = os.path.basename(src_url)
     blk = {
         "_key": f"{ikey}-blk",
         "_type": "block",
@@ -581,7 +580,7 @@ def inject_figure_block(it: dict, src_url: str, width_css: str):
                 "src": src_url,
                 "asset": None,
                 "status": "success",
-                "caption": caption,
+                "caption": "",
                 "styles": {
                     "display": "block",
                     "alignment": "center",
@@ -898,7 +897,7 @@ def _image_block(ikey: str, src_url: str, width_css: str) -> dict:
                 "src": src_url,
                 "asset": None,
                 "status": "success",
-                "caption": os.path.basename(src_url),
+                "caption": "",
                 "styles": {
                     "display": "block",
                     "alignment": "center",

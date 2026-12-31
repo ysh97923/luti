@@ -10,7 +10,7 @@
 ## 一、目录与 Git 边界约定
 
 - **永不入库大文件**：`docs/` 原文档及附件、`workspaces/` 全部渲染页/切图/拼板/中间 JSON、`_archive/`、`node_modules/` 均由 `.gitignore` 忽略。
-- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；0.1.15 共享下游：`weixue_0115_rules.py`、`weixue_builder.py`、`enhance_figures.py`、`vision_qa_book.py`、`snap_diagram_crops_exact.py`、`submodel_client.py`、`audit_dataset.py`、`sync_to_online.py`、`backbind_online_ids.py`），单本资料配方沉淀于 `books/<book_id>/`。
+- **代码与配方可复现**：通用工具沉淀于 `scripts/`（PDF 支线：`render_pdf_3x.py`、`make_grid_pages.py`、`crop_3x_tool.py`；DOCX 支线：`docx_to_pdf.py`、`docx_extract.py`；0.1.15 共享下游：`weixue_0115_rules.py`、`weixue_builder.py`、`enhance_figures.py`、`vision_qa_book.py`、`snap_diagram_crops_exact.py`、`submodel_client.py`、`audit_dataset.py`、`sync_to_online.py`、`delete_online_exercises.py`、`backbind_online_ids.py`），单本资料配方沉淀于 `books/<book_id>/`。
 - **关键数据字段契约（两条分支完全一致，严格对齐 0.1.15）**：
   - 每道题的 `_meta` 与 `source` 必须包含：`page`（原题物理 PDF 页码）、`answer_page`（精确答案/详解物理 PDF 页码）、`chapter_answer_pages`（所在章答案/详解页列表）、`page_base`（统一指向 `/workspaces/<book_id>/pages_3x`）、无限深度章节路径 `source.path`（与 `_meta.source_path`）、以及出处定位 `source.loc` / `source.answerLoc`（含 `kind: booklet|appendix|in-slot|derived`，定位不实写 `loc: null` 不猜测）。
   - 公式与格式硬规矩：`latexFormula.displayMode` 一律 `"inline"`（含独立行与多行 `aligned` 块）、题面编号列表逐行分块、语言保真（英文源禁中文解析/译注）、原书无印解析留空禁自编（漏印推导单列 `derived-answers.json`）、`structured` 仅 1 层 `question_stem` 且与 `short_answer` 按三条件严格分工。
@@ -51,9 +51,9 @@ python scripts/docx_extract.py --manifest books/<book_id>/sources.json
   - 顶层 `chapter_version` 已包含册次与语言（如 `教图 创新数学【教师资源 英文版】 1A`）时，一级与二级章节名**严禁再重复出现 `1A`/`1A01`、`_E`/`_S_E`/`_Main_E` 或压缩包套娃目录**；
   - 采用清晰的二级教学目录结构（如 `01 Workbook` → `12 All-in-one Exam Pack`）与正式英文章节/单元标题，保证每个叶子章节下 `qnum`（`1..N`）与 `seq` 连续唯一。
 - **解析与格式规范**（参考 [scripts/parse_1a_tr.py](./scripts/parse_1a_tr.py) 与 `books/1A_WB/`）：
-  - `_Sol` 文档经 `parse_sol_file_maps()` 分离重复题干、`Answer:` 与 `Solution:`，去除 `Public Exam Reference:` 串行与评分标记；港币 `$` 统一转义为 `\$`；
+  - `_Sol` 文档经 `parse_sol_file_maps()` 分离重复题干、`Answer:` 与 `Solution:`，去除 `Public Exam Reference:` 串行、题尾泄露的 `Inputting and Executing Program / 3D Figures for Exam Questions` 计算器/视频目录附录与评分标记；港币 `$` 统一转义为 `\$`；
   - 读取各模块 `merged_source.pdf` 文本层，自动回填每题精确 `page`、`answer_page`、`analysis_page`；
-  - 根据 `<wp:extent>`（按 ~1.35× 换算，宽 `84px–440px`、高 `≤ 250px`；3x 矢量精裁图按 `自然宽 / 2.6`）写入图片节点的 `width` 与 `styles.width`，兼顾 Retina 锐利度与正常阅读尺寸；
+  - 根据 `<wp:extent>`（按 ~1.35× 换算，宽 `84px–440px`、高 `≤ 250px`；3x 矢量精裁图按 `自然宽 / 2.6`）写入图片节点的 `width` 与 `styles.width`，并将图片 `caption` 一律置空 `""`（严禁填入文件名，`IMAGE_CAPTION_NONEMPTY=0`），兼顾 Retina 锐利度与正常阅读尺寸；
   - 含大量 Word 矢量组合图形的模块（如 `Workbook Ch6`）结合 0–1000 网格 + `crop_3x_tool.py` + AI 目视复核精裁；
   - **严禁保留 Markdown `| ... |` 管线表格文本**：题干、小问、选项、答案、解析任意字段均不得保留 `| ... |` / `| --- |` 表格文本，凡无法用原生表格表达的表格一律转为高清纯图片（优先原卷 3x 截图 `tbl_*.png`，兜底高清表格图），由 `audit_dataset.py` `pipe_table_text=0` 硬门禁强制校验；
   - 同步产出 `full_book_items.json` 与 `full_book_mcp_import.json`。
@@ -69,13 +69,13 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
 # 自动探测 .agents/submodel.local.jsonc：有 Key 走多 Key 并发 submodel 模式，无 Key 自动降级主模型 100% 全量联系表模式（绝不抽样）
 python scripts/vision_qa_book.py run --book <book_id>
 ```
-- **有子模型 Key 时（`submodel` 模式）**：自动按 `N_keys * 6` 并发完成茎叶图/短除法 3x 矢量精确贴边截图（`snap_diagram_crops_exact.py`）→ 全书 100% 6 宫格视觉巡检 → 0–1000 标尺重裁 → 全宽横条放大精修（`wx=0..1000`）→ 白沟修边/新旧双图防退化门禁 → 签发 `workspaces/<book_id>/vision_qa/vision_qa_passed.json`。
+- **有子模型 Key 时（`submodel` 模式）**：自动按 `N_keys * 6` 并发完成茎叶图/短除法 3x 矢量精确贴边截图（`snap_diagram_crops_exact.py`）→ 全书 100% 6 宫格视觉巡检 → 0–1000 标尺重裁 → 全宽横条放大精修（`wx=0..1000`）→ 白沟修边/新旧双图防退化门禁 → 替换旧 PNG 归档至 `workspaces/<book_id>/_archived_vqa_old_figs/`（保证 `unused_figs=0`）→ 签发 `workspaces/<book_id>/vision_qa/vision_qa_passed.json`。
 - **无子模型 Key 时（自动降级 `main` 主模型模式）**：自动打包全书 100% 配图为 3×2 联系表至 `vision_qa/sheets/`，由主模型逐张 `read_file` 100% 目视，依次完成 `import-main-audit` → `render-rulers` → `apply-main` → 目视复验 `verify_sheets/` → `stamp --mode main` 签章。
 - **硬门禁验收**：
 ```powershell
 python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --require-vision-qa
 ```
-强制校验 `DIAGRAM_IN_PT_TABLE=0`、`MARKING_SCHEME_IN_TABLE=0`、`SWALLOWED_PROSE_LATEX=0`、`RAW_LATEX_IN_SPAN=0`、`WRONG_CHOICE_RIGHT_COUNT=0`、`STALE_LOCAL_TYPE_ID=0`、`SHORT_ANSWER_EMPTY_CONTENT=0`、`VISION_QA_100PCT=PASS` 与真实 KaTeX 零报错。
+强制校验 `DIAGRAM_IN_PT_TABLE=0`、`MARKING_SCHEME_IN_TABLE=0`、`SWALLOWED_PROSE_LATEX=0`、`RAW_LATEX_IN_SPAN=0`、`WRONG_CHOICE_RIGHT_COUNT=0`、`CHOICE_STEM_PLACEMENT=0`、`DUP_IMAGE_IN_FIELD=0`、`IMAGE_CAPTION_NONEMPTY=0`、`STALE_LOCAL_TYPE_ID=0`、`SHORT_ANSWER_EMPTY_CONTENT=0`、`VISION_QA_100PCT=PASS` 与真实 KaTeX 零报错。
 
 ### Step D6：核对台抽检与人工上线闸门（严禁擅自入库）
 - 核对前置不变量（`dups=0`、`bad_book_code=[]`、`empty_ans=0`、`missing_imgs=0`），在 `review-app` 抽检单页翻页对照、三向联动、粘性头部与逻辑图宽；
@@ -84,73 +84,86 @@ python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --require-vis
 
 ---
 
-## 三、PDF 分支端到端六步执行流水线（Step 4–6 与 DOCX 分支完全共享）
+## 三、PDF 分支（教材录题）端到端六步执行流水线（Answer-First 反向定题 + `muse` 视觉质检 + `structured` 重构）
 
-### Step 1：3 倍高清整页渲染与目录 / 答案页测绘
+> **教材录题核心方法论（6 册 1A–3B 实战沉淀）**：严禁按教材正文从头正向盲录！必须坚持 **「① 先由官方 `Answers` 页全量定题（一刀切剔除无答案整题与无答案小问）→ ② 再由已定题目反推做题必需的前置素材/例题/表格/配图并按 0.1.15 选型（`structured` vs `short_answer` vs `single_choice`）→ ③ 多线程子模型 `muse-ember-1.1` 双图视觉全量巡检与自愈精修」**。
+
+### Step 1：3 倍高清整页渲染与目录 / 答案页全量索引（Answer-First）
 1. 将原 PDF 全部物理页以 3 倍清晰度渲染至 `workspaces/<book_id>/pages_3x/`：
    ```powershell
    python scripts/render_pdf_3x.py --pdf "docs/xxx.pdf" --out "workspaces/<book_id>/pages_3x"
    ```
-2. 定位目录页（Table of Contents）与各章 `Answers` 答案页（对扫描件必须用图像直接查看原页，不依赖空白 PDF 文本层）。
-3. 将每章/每节/题号区间的精确物理页码记录到 `books/<book_id>/answer_page_index.json`。
+2. 定位目录页（Table of Contents）与全书全部章节 `Answers` 答案页（扫描件直接看 3x PNG，绝不依赖空白文本层），将每章/每节/题号区间精确物理页码写入 `books/<book_id>/answer_page_index.json`。
+3. **100% 答案页视觉建库（`answer_pages_index.json`）**：通过多线程 `muse-ember-1.1`（`.agents/rules/submodel.md`，无 Key 时主模型 `read_file` 兜底）逐页提取 100% 官方 `Answers` 页的全部栏目、题号、小问层级 `(a)/(b)/(i)/(ii)` 与官方标准答案，作为全书定题的唯一真源。
 
-### Step 2：基于答案反查全量盘点 + 坐标网格叠加
-1. **答案反查原则**：先逐页核对答案页列出的所有栏目与题号（`Quick Drill` / `Test Yourself` / `Classwork` / `Concept Check` / `Discussion Corner` / `Consolidation` / `Exercise X.Y` / `Chapter Quiz` / `Revision Exercise` / `Investigation Task`），再反查教材正文逐题对齐题干、选项、图表与公式。
-2. **严禁合并占位符**：如 `[CC9 #1-3]`、`[C2 #1-4]`、`solid 25` 等必须按答案页与正文一一拆分成独立题目，小问 `(a)/(b)/(c)...` 按独立 `item_list` 拆分并保证每个 `short_answer` 小问都有对应答案。
-3. **带坐标网格生成**：对所有包含几何图、函数图、数轴、表格、列竖式的页面生成 `0..1000` 归一化标尺网格图：
+### Step 2：严格按答案页定题 → 反推前置素材、结构题选型与坐标网格
+1. **严格按答案页截断（Answer-Page Cutoff）**：
+   - 官方 `Answers` 页完全未列出的整题（纯证明题、开放讨论题、无答案涂色/作图题）**直接不录入**（重构存量教材时登记删除并在栏目内连续重排 `qnum`/`seq`）；
+   - 多问大题 / 探究栏目（`Discussion Corner`、`Investigation Task`、`Concept Check` 等）**只保留答案页有答案的小问**；被后续有答案小问引用的前置背景、方法示例（如 `Basics Method 1/2`）或前问已证结论，**下沉为 `material` 素材节点**，既不丢失解题条件，也不保留无答案假小问。
+2. **由已定题目反推必需素材与配图（Question → Material/Figure）**：
+   - 凡题干出现 `Referring to Example X.Y`、`the table above`、`the figure on the right` 或税率/规则表等外部依赖，必须回溯同页/前页补全为 `structured` 的 `material` 节点（挂载 `material_keys`）或 `short_answer` 的顶层 `content`；
+   - **版权遮挡留白框红线**：原书 PDF 中出版社因版权遮挡留出的空白框（如 HKDSE 空白绿框）严禁臆造题干，原样保留并在报告中显式披露；
+   - **严禁合并占位与单选落位错误**：禁止 `[CC9 #1-3]` 占位符；独立 `single_choice`/`multiple_choice` 的题干与内联图必须写入 `item_list[0].text` 且顶层 `content=[]`（受 `CHOICE_STEM_PLACEMENT=0` 硬门禁保护）；满足 0.1.15 三条件之外的多层级/混排/含中间素材题一律使用 `type="structured"`（`ChapterBuilder.add_structured()`）。
+3. **带坐标网格生成**：对所有包含几何图、函数图、数轴、茎叶图、表格、选项图的页面生成 `0..1000` 归一化标尺网格图：
    ```powershell
    python scripts/make_grid_pages.py --pages-dir "workspaces/<book_id>/pages_3x" --out "workspaces/<book_id>/grid_pages" --pages "12,15-20"
    ```
-   根据网格图人工读取精确 `bbox_norm = [x1, y1, x2, y2]`（必要时配 `erase_rects` 擦除邻近题号、括号或角标）。
+   由 AI 目视读取精确 `bbox_norm = [x1, y1, x2, y2]`（必要时配 `erase_rects` 擦除邻近题号/角标；茎叶图与短除法严禁走表格，一律 3x 精裁纯图）。
 
-### Step 3：3 倍精修切图 + 严格 Portable Text 生成 + 拼板复核
-1. 在 `books/<book_id>/build_chX.py` 中调用 `scripts/crop_3x_tool.py`（`set_source(pdf_path, pages_3x)` + `smart_crop_3x`）与 `scripts/weixue_builder.py`（`ChapterBuilder`）。
-2. 每章生成后自动输出前后对照拼板 `workspaces/<book_id>/verify_sheets/verify_chX_*.png`，逐张核对：
-   - 控制台 `EDGE_CLIP_RISK` 必须微调边距至清零（或确认无任何字符/图元裁切）；
-   - 图文映射 1-to-1 正确，不串行、不漏切、不误切题干文字。
+### Step 3：3 倍精修切图 + 逻辑图宽限制 + 双图 `muse` 全量视觉巡检与自愈
+1. 在 `books/<book_id>/build_chX.py` 中调用 `scripts/crop_3x_tool.py`（`set_source(pdf_path, pages_3x)` + `smart_crop_3x`）与 `scripts/weixue_builder.py`（`ChapterBuilder`），按 3x 比例写入逻辑显示宽度（宽 `84px–440px`、高 `≤ 250px`），并将所有图片节点的 `caption` 一律置空 `""`（严禁填本地文件名导致线上图片下方显示 `*.png` 文件名，`IMAGE_CAPTION_NONEMPTY=0`）。
+2. **双图反向视觉全量巡检（原题页 + 答案页）**：对全书已生成的全部题目，使用多线程 `muse-ember-1.1` 将「原题页 3x 图 + 对应答案页 3x 图 + 当前 JSON 摘要」并排比对，100% 扫描 6 类缺陷（无答案整题残留、多余无答案小问、缺失前置素材/例题/表格、缺失几何/统计配图、答案错位/OCR 错键、漏录已印答案题），并经带 KaTeX 静态预校验与 0.1.15 规则校验的自愈循环一次性修清；新补裁配图 100% 生成拼板由主模型 `read_file` 目视验收。
 
-### Step 4：全书汇总 + 配图固定高清化 + 静态质检门禁
-1. 运行 `python books/<book_id>/build_book.py`，输出：
-   - `workspaces/<book_id>/full_book_items.json`（含 `build_id`、树形 `chapter_tree`、每题 `answer_page`）
-   - `workspaces/<book_id>/full_book_mcp_import.json`
-   - 调用 `scripts/weixue_builder.py` 的 `register_book_manifest(...)` 自动向 `workspaces/manifest.json` 注册文档卡片（`documents[]`，使 `http://127.0.0.1:5501/` 首页自动多出一个文档入口）与数据集列表。
-2. **解析完毕后固定执行配图高清化**（幂等脚本，重复运行自动跳过已带 `weixue_enhanced=v1` 元数据的图片，可内嵌于 `build_book.py` 末尾）：
+### Step 4：全书汇总 + 配图高清增强 + 100% Vision QA + 静态与 KaTeX 硬门禁
+1. 运行 `python books/<book_id>/build_book.py`（内部经 `weixue_builder.sync_book_outputs()` 落盘并 `register_book_manifest(...)` 注册 `workspaces/manifest.json`），确保 `full_book_items.json`、`full_book_mcp_import.json` 与全部每章 `items.json` / `mcp_import.json` 100% 同步且保留既有线上 ID 绑定。
+2. **配图高清增强**（透明底先白底 `alpha_composite` 防黑图）：
    ```powershell
    python scripts/enhance_figures.py --workspace "workspaces/<book_id>"
    ```
-   脚本自动区分 `diagram`（几何/图表/表格）与 `photo`（连续色调照片），对小图做柔和 Lanczos 超分、对中性白底去光晕（保留彩色网格线/浅色填充）、加深细墨迹并保护 OSS 体积上限。
-3. 运行静态质检脚本：
+3. **100% 多模态视觉巡检签章（严禁抽样）**：
    ```powershell
-   python scripts/audit_dataset.py --workspace "workspaces/<book_id>"
+   python scripts/vision_qa_book.py run --book <book_id>
    ```
-   必须确认所有章节与 `full_book` 全部满足：`gaps=[]`、`stubs=0`、`bad_markers=[]`、`empty_sq=0`、`missing_files=0`、`unused_figs=[]`、`cue_no_fig=[]`。
+4. **全量硬门禁与真实 KaTeX 编译校验**：
+   ```powershell
+   python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --require-vision-qa
+   ```
+   确认 `gaps=[]`、`stubs=0`、`bad_markers=[]`、`empty_sq=0`、`structured_errors=0`、`choice_stem_placement=0`、`dup_image_in_field=0`、`image_caption_nonempty=0`、`missing_files=0`、`unused_figs=0`、`dark_figs=0`、`VISION_QA_100PCT=PASS`、`katex_errors=0`。
 
-### Step 5：三栏联动核对台预览抽检
+### Step 5：三栏联动核对台预览抽检（浏览器实测 `.katex-error === 0`）
 1. 启动前端核对台（`Set-Location review-app; npm run dev`），访问 `http://127.0.0.1:5501/`。
 2. 抽检要点：
-   - 首页（`/`）已新增该文档入口卡片（封面缩略图、题量、配图数、线上状态）；`docs/` 待录队列默认按目录聚合收起，已录目录自动排除；
-   - 左栏支持**单页精准对照与上/下翻页**，并支持 **题目文档 / 答案文档 / 解析文档** 三向联动（点击题干切原题、点击绿色参考答案切答案、点击紫色题目解析切解析）；
-   - 中栏题卡头部支持**粘性吸顶**（`0px` 缝隙），图片按逻辑 `width` 正常比例高清渲染，LaTeX 公式、选择题选项及「正式录题效果」「全屏编辑」均显示正常且控制台零报错。
+   - 首页（`/`）卡片题量、配图数与线上状态一致；
+   - 左栏支持单页对照翻页与 **题目文档 / 答案文档 / 解析文档** 三向联动；
+   - 中栏重点实测：`structured` 素材块与分组层级、`fill_blank` 绿色参考答案条、独立 `single_choice`/`multiple_choice` 题干与内联图可见性、新裁配图 `HTTP 200` 与逻辑图宽、`KaTeX` 零报错。
+3. **在此强制停止**：向用户汇报全书质检汇总、显式披露的未决/保留项（如原书版权遮挡空白框）、待删旧 ID 清单（若为存量重建）与 `review-app` 直达抽检链接，**等待用户明确回复「可以上线」**。
 
-### Step 6：线上 MCP 幂等同步与全量回查（必须用户明确声明「可以上线」后才可执行）
-> **硬性红线**：本步骤严禁由 Agent 自动触发！仅当用户在对话中**明确声明可以上线**（如「可以上线」「确认上线」「开始入库」）时，方可运行 `scripts/sync_to_online.py`。
+### Step 6：线上 MCP 幂等同步、安全清理旧 ID 与 100% 线上守恒回查（必须用户明确授权后执行）
+> **硬性红线**：本步骤严禁由 Agent 自动触发！仅当用户在对话中**明确声明可以上线**（如「可以上线」「确认上线」「开始入库」）时，方可运行 `scripts/sync_to_online.py`；如需调用接口删除淘汰旧 ID，须同样获得用户明确授权后再执行 `scripts/delete_online_exercises.py`。
 
-1. 先执行干跑（Dry-run），检查线上章节树/标签状态与更新/新增数量：
-   - 若为全新教材版本（需在线建章节版本、导入章节树、补齐题号标签），加 `--ensure-catalog`；
-   - 若学科、章节版本、章节树与业务标签**已入库**（无需改动目录），不传 `--ensure-catalog`：
+1. **先干跑（Dry-run）核对计划**：
+   - 全新教材版本加 `--ensure-catalog`；已有目录不传 `--ensure-catalog`：
    ```powershell
    python scripts/sync_to_online.py --book <book_id> --subject-id 9
    ```
-2. 确认无误后追加 `--execute` 正式写入线上：
+2. **正式执行同步（`--execute`）**：
    ```powershell
-   python scripts/sync_to_online.py --book <book_id> --subject-id 9 --execute
+   # 存量教材剪枝重建时追加 --allow-extra-online（在删旧 ID 前仍强制 missing_map == 0）
+   python scripts/sync_to_online.py --book <book_id> --subject-id 9 --execute [--allow-extra-online]
    ```
-   脚本自动完成五阶段闭环（统一高速并发引擎，支持 `--book` / `--books` 多册、`--workers 12`、差异跳过与断点续传）：
-   1. 动态查询 `question_type_list` 解析线上全题型 `type_id`（绝不写死 `structured`），校验 `CHECKS_REQUIRED` 指纹新鲜度与目录/标签完整性（`online_ids.json` 缺映射时自动实时拉取 `chapter_list`/`tag_tree` 兜底）；
-   2. 6 线程并发按文件 MD5 去重上传新/改动本地切图到 OSS，并记录 `item_has_new_img` 防止就地改图被跳过；
-   3. 8 线程并发拉取线上已有题目并严格核验 `pagination.total` 完整性，经规范化签名比对自动跳过未变更题目；12 线程并发执行 `update-exercise`（原生支持同题型与 `short_answer -> structured` 原 ID 就地升级，自动 4 线程重试瞬态失败并实时落盘 `sync/sync_checkpoint.json`）；遇到后端 `100025` 跨题型限制时自动转为新导并记录旧 ID 至 `sync/replaced_old_ids.json`；
-   4. 其余未入库新题按每批 50 题调用 `question_import_submit` 异步批量导入并轮询结果；
-   5. 全量回查线上该版本下题数与映射完整性，输出 `workspaces/<book_id>/sync/online_id_map.json` 并**自动反绑本地缓存**（`weixue_builder.backbind_online_ids()` 写回 `full_book_items.json`、全部子模块/子章节 `items.json` 及 `workspaces/manifest.json`）。
+   引擎自动完成：
+   1. 动态查询 `question_type_list`（`structured` 等全题型绝不写死），校验 `CHECKS_REQUIRED` 新鲜度与目录/标签；
+   2. 6 线程并发按 MD5 去重上传新图（7 次退避重试并轮换后缀防 `outcome_unknown`），并在写入前对未改图更新自动复用线上永久 `/production/` OSS 链接（免冗余传图），仅针对真正涉及改图的目标题刷新过期 `/resource_center/temp/` 链接（彻底杜绝 `code=100014`）；所有图片 `caption` 在上传替换阶段强制置空 `""`；
+   3. 3 线程温和并发拉取线上全量题目（10 次退避防 `UPSTREAM_TIMEOUT`），按规范化签名（含 `type`/`bt` 业务标题序号/`caption`/`content`/`items`/`blanks`/`mats`）精准跳过未变更题；并发 `update-exercise` 原地编辑自动回传既有 `options[].id`、`blanks[].id` 与 `marking_points[].id`（存量 `structured` 100% 原地更新零 `100025`，原生支持 `short_answer -> structured` 原 ID 就地升级；瞬态失败重试自动轮换 `run_tag`；真正不支持原地切换的题型变化才转新导并登记至 `sync/replaced_old_ids.json`）；
+   4. `question_import_submit` 自动经 `_sanitize_import_item()` 清洗满足 `structured` 严格 `additionalProperties: false` 契约（剥离 `plain_text`/`id`/`relationTags`，为单/多选子问补齐 `answer` 选项对象数组与 `blanks[].accepted_answers`）后按批 50 题异步入库；
+   5. 零新建时自动走单页 `pagination.total` 极速复核，落盘 `sync/online_id_map.json` 并自动调用 `weixue_builder.backbind_online_ids()` 反绑 `full_book_items.json`、全部子章节 `items.json` 与 `workspaces/manifest.json`（`python scripts/backbind_online_ids.py --check --book <book_id>` 验 `100%`）。
+3. **（存量教材剪枝/替换后可选）安全批量删除淘汰旧线上 ID 并核验线上 1-to-1 守恒**：
+   - 使用官方后台删除接口 `POST http://dashboard.weixue100.cn/tiku/admin/resource/exercise/delete-exercise`（`Authorization: Bearer <X-Question-Bank-Tiku-Token>`，由 `scripts/delete_online_exercises.py` 自动从 MCP 配置读取，绝不打印 Token）；
+   - 先干跑确认与全部有效绑定 ID **零交集**，经用户授权后 `--execute --verify-books` 执行并立即实时回查确认每册 `live == local, missing=0, extra=0`：
+   ```powershell
+   python scripts/delete_online_exercises.py --ids-file <delete_ids.json> --verify-books 1A,1B,...
+   python scripts/delete_online_exercises.py --ids-file <delete_ids.json> --verify-books 1A,1B,... --execute
+   ```
 
 ---
 

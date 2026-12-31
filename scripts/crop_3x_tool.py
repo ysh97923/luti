@@ -1,15 +1,18 @@
 import io
 import os
+import threading
 import fitz
 import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps, PngImagePlugin
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF_PATH = os.path.join(ROOT, "docs", "教图 创新数学【教材 英文版】", "教图 创新数学【教材 英文版】 1A.pdf")
 PAGES_3X = os.path.join(ROOT, "workspaces", "1A", "pages_3x")
 
-_DOC_CACHE = {}
+_DOC_LOCAL = threading.local()
 _RAW_IMG_CACHE = {}
+_RAW_IMG_LOCK = threading.Lock()
+_SR_LOCK = threading.Lock()
 _SR_SESSION = None
 _SR_CHECKED = False
 _SR_MODEL_CANDIDATES = [
@@ -19,20 +22,26 @@ _SR_MODEL_CANDIDATES = [
 
 
 def _get_sr_session():
-    """Lazily load realesr-animevideov3 ONNX session if available."""
+    """Lazily load realesr-animevideov3 ONNX session if available (thread-safe)."""
     global _SR_SESSION, _SR_CHECKED
     if _SR_CHECKED:
         return _SR_SESSION
-    _SR_CHECKED = True
-    try:
-        model_path = next((p for p in _SR_MODEL_CANDIDATES if os.path.exists(p)), None)
-        if not model_path:
+    with _SR_LOCK:
+        if _SR_CHECKED:
+            return _SR_SESSION
+        _SR_CHECKED = True
+        try:
+            model_path = next((p for p in _SR_MODEL_CANDIDATES if os.path.exists(p)), None)
+            if not model_path:
+                return None
+            import onnxruntime as ort
+            sess_opts = ort.SessionOptions()
+            sess_opts.intra_op_num_threads = 2
+            sess_opts.inter_op_num_threads = 1
+            _SR_SESSION = ort.InferenceSession(model_path, sess_options=sess_opts, providers=["CPUExecutionProvider"])
+            return _SR_SESSION
+        except Exception:
             return None
-        import onnxruntime as ort
-        _SR_SESSION = ort.InferenceSession(model_path, providers=["CPUExecutionProvider"])
-        return _SR_SESSION
-    except Exception:
-        return None
 
 
 def _run_onnx_sr_4x(im: Image.Image, tile: int = 512, overlap: int = 16) -> Image.Image:
@@ -86,10 +95,15 @@ def set_source(pdf_path: str, pages_3x_dir: str = None):
         PAGES_3X = pages_3x_dir
 
 
-def _get_doc():
-    if PDF_PATH not in _DOC_CACHE:
-        _DOC_CACHE[PDF_PATH] = fitz.open(PDF_PATH)
-    return _DOC_CACHE[PDF_PATH]
+def _get_doc(pdf_path: str = None):
+    target = pdf_path or PDF_PATH
+    cache = getattr(_DOC_LOCAL, "cache", None)
+    if cache is None:
+        cache = {}
+        _DOC_LOCAL.cache = cache
+    if target not in cache:
+        cache[target] = fitz.open(target)
+    return cache[target]
 
 
 def _get_effective_scale(page_width_pt: float, target_width: float = 2800.0) -> float:
@@ -97,7 +111,7 @@ def _get_effective_scale(page_width_pt: float, target_width: float = 2800.0) -> 
     return max(3.0, float(target_width) / max(1.0, page_width_pt))
 
 
-def _extract_native_page_patch(doc, pg, rect_pt: tuple, scale: float):
+def _extract_native_page_patch(doc, pg, rect_pt: tuple, scale: float, pdf_key: str = None):
     """
     For pure raster-scan PDFs (no text layer, single full-page embedded image),
     bypass `fitz.get_pixmap(matrix=high_scale)` because PyMuPDF uses nearest-neighbor
@@ -105,9 +119,8 @@ def _extract_native_page_patch(doc, pg, rect_pt: tuple, scale: float):
     stair-stepping on diagonal lines and small math labels.
 
     Instead, extract the exact lossless native image pixels (`doc.extract_image(xref)`),
-    crop in native pixel space, and resample with true `Image.Resampling.LANCZOS`.
-    Returns `(Image, True)` if handled via native extraction, or `(None, False)` for
-    vector PDFs / mixed pages.
+    crop in native pixel space, and upscale via ONNX Real-ESRGAN 4x (`realesr-animevideov3`)
+    with Lanczos fallback.
     """
     try:
         if pg.get_text("text").strip():
@@ -124,14 +137,16 @@ def _extract_native_page_patch(doc, pg, rect_pt: tuple, scale: float):
         if bw <= 1.0 or bh <= 1.0:
             return None, False
 
-        cache_key = (PDF_PATH, xref)
-        if cache_key not in _RAW_IMG_CACHE:
+        cache_key = (pdf_key or PDF_PATH, xref)
+        with _RAW_IMG_LOCK:
+            raw_im = _RAW_IMG_CACHE.get(cache_key)
+        if raw_im is None:
             raw_bytes = doc.extract_image(xref)["image"]
-            _RAW_IMG_CACHE[cache_key] = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
-            # Keep memory bounded
-            if len(_RAW_IMG_CACHE) > 24:
-                _RAW_IMG_CACHE.pop(next(iter(_RAW_IMG_CACHE)))
-        raw_im = _RAW_IMG_CACHE[cache_key]
+            raw_im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+            with _RAW_IMG_LOCK:
+                _RAW_IMG_CACHE[cache_key] = raw_im
+                if len(_RAW_IMG_CACHE) > 24:
+                    _RAW_IMG_CACHE.pop(next(iter(_RAW_IMG_CACHE)))
         rw, rh = raw_im.size
         sx = rw / bw
         sy = rh / bh
@@ -185,7 +200,7 @@ def _extract_native_page_patch(doc, pg, rect_pt: tuple, scale: float):
         return None, False
 
 
-def render_3x_lanczos_refined(page_num: int, rect_pt: tuple = None, target_width: float = 2800.0) -> Image.Image:
+def render_3x_lanczos_refined(page_num: int, rect_pt: tuple = None, target_width: float = 2800.0, pdf_path: str = None) -> Image.Image:
     """
     True high-res 3x refinement directly from source PDF:
     1) For raster-scan PDFs (no text layer, single embedded image), extract the native
@@ -196,11 +211,11 @@ def render_3x_lanczos_refined(page_num: int, rect_pt: tuple = None, target_width
     3) Gentle near-white neutral paper cleanup (preserves colored grids/pastel fills);
     4) Controlled anti-halo unsharp enhancement (skipped when ONNX SR already produced crisp strokes).
     """
-    doc = _get_doc()
+    doc = _get_doc(pdf_path)
     pg = doc[page_num - 1]
     scale = _get_effective_scale(pg.rect.width, target_width=target_width)
 
-    im3, scan_mode = _extract_native_page_patch(doc, pg, rect_pt, scale)
+    im3, scan_mode = _extract_native_page_patch(doc, pg, rect_pt, scale, pdf_key=pdf_path or PDF_PATH)
     if not scan_mode:
         clip = fitz.Rect(*rect_pt) if rect_pt else None
         pix = pg.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, alpha=False)
@@ -512,3 +527,159 @@ def make_verification_sheets(specs_with_info: list, out_prefix: str, per_sheet: 
         sheet.save(out_sheet)
         sheets.append(out_sheet)
     return sheets
+
+
+def compute_logical_css_width(img_w: int, img_h: int, page_px_w: float = 2800.0) -> str:
+    """Compute crisp Retina logical CSS display width (`NNNpx`) proportional to rendered page width.
+    Follows AGENTS.md rule 3: width in [96px..440px] (440px for wide aspect>2.5 tables/number lines,
+    <=380px for normal diagrams) and rendered height strictly capped at <=250px.
+    """
+    w = max(1, int(img_w))
+    h = max(1, int(img_h))
+    denom = max(2.6, float(page_px_w) / 1020.0)
+    w_css = int(round(w / denom))
+    max_w = 440 if (w / h) >= 2.4 else 380
+    w_css = max(96, min(max_w, w_css))
+    if w_css * h / w > 250.0:
+        w_css = max(96, int(round(250.0 * w / h)))
+    w_css = min(w_css, max(96, w))
+    return f"{w_css}px"
+
+
+def clean_teacher_magenta(im: Image.Image) -> tuple:
+    """Precision removal of HK textbook Teacher's Edition process-magenta overprint (#E5006E/#EC008C).
+    Protects strictly neutral black ink, green lines, yellow/orange headers, and pure blue gridlines;
+    removes 100% of magenta cores + anti-alias fringes; seamlessly reconstructs underlying light-blue
+    graph paper gridlines via exact inside-grid row/column medians.
+    Returns `(cleaned_rgb_image, cleaned_pixel_count)`.
+    """
+    arr = np.asarray(im.convert("RGB"), dtype=np.float32)
+    H, W, _ = arr.shape
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    luma = 0.299 * r + 0.587 * g + 0.114 * b
+
+    # Strong process-magenta core (hot pink/magenta: R >> G, B > G, excludes pure reds & oranges)
+    core = (r > 130) & (g < 145) & ((r - g) > 58) & ((b - g) > 8) & ((r - b) < 148)
+    if int(core.sum()) < 12:
+        return im, 0
+
+    chroma = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
+    is_neutral_black = (chroma < 22) & (luma < 155)
+    # Only protect genuine green ink (exclude near-white SR cyan-green overshoot halos around magenta!)
+    is_green = (g > r + 5) & (g > b - 15) & (luma < 228)
+    is_yellow_orange = (r > 145) & (g > 125) & ((g - b) > 22)
+    is_blue_grid_pure = (b > r + 5) & (g >= r) & (luma > 160)
+    protected = is_neutral_black | is_green | is_yellow_orange
+
+    near_core = np.asarray(Image.fromarray((core.astype(np.uint8) * 255), "L").filter(ImageFilter.MaxFilter(11))) > 0
+    is_non_white = luma < 252
+    pink_body = near_core & is_non_white & (~protected) & (~is_blue_grid_pure) & (r > g + 2) & ((r - b) < 165)
+    mask = core | pink_body
+
+    m_dil = np.asarray(Image.fromarray((mask.astype(np.uint8) * 255), "L").filter(ImageFilter.MaxFilter(7))) > 0
+    aa_ring = m_dil & (~mask) & is_non_white & (~protected) & (~is_blue_grid_pure) & (
+        ((r >= g - 3) & (r >= b - 20)) | (luma > 212)
+    )
+    mask = mask | aa_ring
+
+    blue_grid_px = (b > r + 5) & (b > 185) & (r > 135) & (g > 170) & (~mask)
+    blue_frac = float(blue_grid_px.mean())
+    # Real graph paper has blue gridlines covering ~3%-55% of pixels mixed with white squares;
+    # a solid pale-mint/cyan Concept Check box has >58% uniform tint and is NOT a graph grid!
+    has_blue_grid = (0.03 < blue_frac < 0.58)
+
+    out = arr.copy()
+    if not has_blue_grid:
+        # Also sweep any faint SR complementary halo (luma > 215) within 5px of removed magenta on flat paper
+        m_halo = np.asarray(Image.fromarray((mask.astype(np.uint8) * 255), "L").filter(ImageFilter.MaxFilter(11))) > 0
+        mask = mask | (m_halo & (~protected) & (luma > 215))
+        # Estimate true local paper/box background color around the magenta pixels
+        # (returns pure (255,255,255) on white paper, or exact pastel tint e.g. (238,248,248) on Concept Check boxes!)
+        ring = (np.asarray(Image.fromarray((mask.astype(np.uint8) * 255), "L").filter(ImageFilter.MaxFilter(21))) > 0) & (~mask)
+        ring_bg = ring & (luma > 210)
+        if int(ring_bg.sum()) >= 30:
+            fill_rgb = np.median(arr[ring_bg], axis=0)
+        else:
+            all_bg = (~mask) & (luma > 225)
+            fill_rgb = np.median(arr[all_bg], axis=0) if int(all_bg.sum()) >= 30 else np.array([255.0, 255.0, 255.0], dtype=np.float32)
+        # If nearly pure white, snap cleanly to 255
+        if float(fill_rgb.min()) >= 247.0:
+            fill_rgb = np.array([255.0, 255.0, 255.0], dtype=np.float32)
+        out[mask] = fill_rgb
+        cleaned = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+        cleaned.info.update(getattr(im, "info", {}) or {})
+        return cleaned, int(mask.sum())
+
+    bys, bxs = np.where(blue_grid_px)
+    gy1, gy2 = int(np.percentile(bys, 1)), int(np.percentile(bys, 99))
+    gx1, gx2 = int(np.percentile(bxs, 1)), int(np.percentile(bxs, 99))
+
+    bg_valid = (~mask) & (~protected) & (luma > 165) & (b >= r - 3) & (g >= r - 3)
+    row_bg = np.full((H, 3), 255.0, dtype=np.float32)
+    col_bg = np.full((W, 3), 255.0, dtype=np.float32)
+
+    ys_m, xs_m = np.where(mask)
+    in_grid = (ys_m >= gy1) & (ys_m <= gy2) & (xs_m >= gx1) & (xs_m <= gx2)
+    out[ys_m[~in_grid], xs_m[~in_grid]] = 255.0
+
+    g_ys, g_xs = ys_m[in_grid], xs_m[in_grid]
+    for y in np.unique(g_ys):
+        v = bg_valid[y, gx1:gx2 + 1]
+        if v.sum() >= 12:
+            row_bg[y] = np.median(arr[y, gx1:gx2 + 1][v], axis=0)
+    for x in np.unique(g_xs):
+        v = bg_valid[gy1:gy2 + 1, x]
+        if v.sum() >= 12:
+            col_bg[x] = np.median(arr[gy1:gy2 + 1, x][v], axis=0)
+
+    out[g_ys, g_xs] = np.minimum(row_bg[g_ys], col_bg[g_xs])
+    cleaned = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+    cleaned.info.update(getattr(im, "info", {}) or {})
+    return cleaned, int(mask.sum())
+
+
+def crop_box_native_sr(
+    pdf_path: str,
+    page_num: int,
+    box_1000: list,
+    out_path: str,
+    pad: int = 12,
+    clean_magenta: bool = False,
+    trim_white: bool = True,
+) -> tuple:
+    """Thread-safe exact [x1, y1, x2, y2] (0-1000) crop directly from native PDF pixels via ONNX Real-ESRGAN 4x.
+    Returns `(img_w, img_h, page_px_w, sr_tag)`.
+    """
+    doc = _get_doc(pdf_path)
+    pg = doc[page_num - 1]
+    pw, ph = float(pg.rect.width), float(pg.rect.height)
+    scale = _get_effective_scale(pw)
+    page_px_w = pw * scale
+
+    x1, y1, x2, y2 = [max(0.0, min(1000.0, float(v))) for v in box_1000]
+    if x2 <= x1 + 3 or y2 <= y1 + 3:
+        raise ValueError(f"Degenerate crop box: {box_1000}")
+
+    rect_pt = (x1 / 1000.0 * pw, y1 / 1000.0 * ph, x2 / 1000.0 * pw, y2 / 1000.0 * ph)
+    im = render_3x_lanczos_refined(page_num, rect_pt=rect_pt, pdf_path=pdf_path)
+    sr_tag = im.info.get("weixue_sr")
+
+    if clean_magenta:
+        im, _ = clean_teacher_magenta(im)
+
+    if trim_white:
+        arr = np.asarray(im)
+        dark = (arr[:, :, 0] < 242) | (arr[:, :, 1] < 242) | (arr[:, :, 2] < 242)
+        ys, xs = np.where(dark)
+        if len(ys) > 10:
+            im = im.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+        im = ImageOps.expand(im, border=pad, fill=(255, 255, 255))
+
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    if sr_tag:
+        pnginfo = PngImagePlugin.PngInfo()
+        pnginfo.add_text("weixue_sr", sr_tag)
+        im.save(out_path, "PNG", optimize=True, pnginfo=pnginfo)
+    else:
+        im.save(out_path, "PNG", optimize=True)
+    return im.width, im.height, page_px_w, sr_tag

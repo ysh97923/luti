@@ -48,6 +48,7 @@ from PIL import Image, ImageDraw, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import crop_3x_tool as c3
 import enhance_figures as ef
 import snap_diagram_crops_exact as snapper
 import submodel_client as sc
@@ -69,16 +70,16 @@ SYSTEM_AUDIT_6TILE = """You are an ultra-strict multimodal QA inspector auditing
 Each input image is a 3x2 grid of up to 6 tiles labeled T0, T1, T2, T3, T4, T5.
 You are also given concise metadata for each tile: `role` (stem / option / answer / analysis), `has_native_table` (whether the question stem ALREADY contains a native structured table), and `stem_preview` (the question text).
 
-Evaluate EACH tile independently and classify its `status` as:
-- "CLEAN": The figure is complete, sharp, cleanly cropped, matches the question's topic/role, and has NO defects.
+Evaluate EACH tile independently with ZERO leniency and classify its `status` as:
+- "CLEAN": ONLY if the figure is 100% pure, complete, sharp, tightly cropped around ONLY the diagram/table/chart, and has ZERO leaks, ZERO outer callout borders, ZERO question numbers/sentences, ZERO teacher answers/ghosts, and ZERO clipped labels.
 - "BAD": The figure has ANY of the following defects (choose the MOST SEVERE primary `defect` code):
   1. "MERGED_WRONG": Two unrelated diagrams/tables merged together, or a diagram/table with leaked prose lines between/above/below two elements.
-  2. "USEFUL_TIPS": Contains a leaked "Useful Tips" / "Key Concepts" / "Quick Drill" / "Example" / "Goal" / "Reflection" / publisher footer / page number / standalone empty answer box square.
-  3. "LEAKED_TEXT": Contains leaked question text, truncated sentence fragments, leaked option fragments (`A.`, `B.`), or neighboring question numbers/text that do NOT belong inside the diagram itself. (Normal diagram captions like "Figure (a)", axis titles, or short diagram labels ARE clean!)
-  4. "TRUNCATED": Any part of the geometry figure, coordinate graph, chart, table, axis label, scale numbers, or vertex letter is visibly clipped/cut off or incomplete.
+  2. "USEFUL_TIPS": Contains ANY leaked decorative callout box border/frame (rounded cyan/blue/grey `Concept Check` / `Classwork` / `Review Quiz` / `Consolidation` outer border lines or vertical column dividers), OR leaked "Useful Tips" / "Key Concepts" / "Quick Drill" / "Example" / "Goal" / "Reflection" / publisher footer / page number / standalone empty answer box square / exam badge (`DSE`, `TSA`, `EYA`, `HKDSE`, `Exam-type`, `Challenging`, pink `A` button, QR code, circled difficulty numbers `①②③`).
+  3. "LEAKED_TEXT": Contains ANY question number (`1.`, `2.`, `14.`), ANY sub-question marker (`a)`, `(a)`, `(b)` outside figure captions like "Figure (a)"), ANY full or partial question prose sentence (even clean unclipped sentences like `2. Complete the following table.`, `In the figure...`, `Find the unknown.`, `(4 marks)`!), leaked option fragments (`A.`, `B.`), neighboring question text, OR **bright magenta/pink Teacher-Edition answers OR faint pale-cyan/mint/gray ghost outlines left after magenta removal**, OR white rectangular cutouts chopping into a diagram. (Normal black diagram captions like "Figure (a)", axis titles, table headers, and short diagram labels ARE clean!)
+  4. "TRUNCATED": Any part of the geometry figure, coordinate graph, chart, table, table header row, axis label, scale numbers, negative sign, or vertex letter is visibly clipped/cut off or incomplete.
   5. "WRONG_QUESTION": The figure clearly belongs to a completely different question than `stem_preview`. Be conservative: only flag when clearly contradictory.
   6. "DUP_TABLE": `has_native_table` is true AND this `role=="stem"` image is purely a cropped regular data table showing the exact same data already rendered natively (NOT a geometry/chart/graph/stem-and-leaf/short-division figure).
-  7. "DARK_OR_GARBAGE": Black/corrupted transparent background, blank/nearly empty white sliver, blurry/unreadable garbage, or pure decorative cartoon icon.
+  7. "DARK_OR_GARBAGE": Black/corrupted transparent background, blank/nearly empty white sliver, severely pixelated/jagged/blurry unreadable scan, or pure decorative cartoon icon.
 
 Return ONLY valid JSON:
 {
@@ -98,7 +99,7 @@ Decide the EXACT right action:
    - If NOT on Image 2, set `page_matches_question: false`, `action: "WRONG_PAGE"`, `boxes: []`.
 2. If the target question IS on Image 2 (`page_matches_question: true`), choose ONE action:
    - `"DELETE_FIG"`: Remove completely without replacement if the question has NO diagram of its own (leaked Self Check / PPT QR / Useful Tips / empty answer box / wrong-question diagram) OR `has_native_table` is true and the image merely duplicates that exact regular data table.
-   - `"RECROP"`: Read TIGHT, CLEAN 0-1000 coordinates `[[x1, y1, x2, y2]]` on Image 2 containing ONLY the pure figure/diagram (including ALL vertex letters, angle labels, axis titles, scale numbers, and figure captions, with ~8-12 units of clean white margin, EXCLUDING all question prose, question numbers, Self Check, Useful Tips, PPT QR, option letters, and answer boxes).
+   - `"RECROP"`: Read TIGHT, CLEAN 0-1000 coordinates `[[x1, y1, x2, y2]]` on Image 2 containing ONLY the pure figure/diagram/table (including ALL vertex letters, angle labels, axis titles, scale numbers, table headers/borders, and figure captions like "Figure (a)", with ~8-12 units of clean white margin, STRICTLY EXCLUDING all question prose sentences like "2. Complete the following table.", question numbers (`1.`, `2.`), sub-part labels like `a)`/`(a)`, outer rounded blue/cyan `Concept Check`/`Classwork`/`Review Quiz` box borders, vertical gray/blue column divider lines, Self Check, Useful Tips, DSE/TSA/EYA/Example/Quick Drill badges, PPT QR, bright magenta/pink teacher-edition answers, option letters, and answer boxes).
    - `"KEEP_AS_IS"`: ONLY if Image 1 is actually clean, complete, and accurate (false-positive QA flag).
 
 Keep reasoning brief. Return ONLY valid JSON:
@@ -110,16 +111,23 @@ You receive ONE zoomed FULL-WIDTH horizontal band from the original high-res tex
 The BRIGHT GREEN rectangle shows the PREVIOUS crop that failed QA.
 
 Keep reasoning very brief and immediately read the EXACT tight LOCAL 0-1000 coordinates `[lx1, ly1, lx2, ly2]` that:
-- COMPLETELY EXCLUDE all leaked prose/sentences/question numbers/options/Self Check/Useful Tips/page text (even 2px slivers!), AND
-- COMPLETELY INCLUDE every line, vertex letter, angle label, axis title, scale number, and diagram caption with ~10-15 units of clean white margin!
+- COMPLETELY EXCLUDE all leaked prose/sentences (e.g. `2. Complete the following table.`), question numbers (`1.`, `2.`), sub-part labels (`(a)`, `(b)`), outer rounded cyan/blue `Concept Check`/`Classwork`/`Review Quiz` box borders, vertical column divider lines, badges (`TSA`/`DSE`/`EYA`/`Example`/`Quick Drill`), options, Self Check, Useful Tips, and page text (even 2px slivers!), AND
+- COMPLETELY INCLUDE every line, vertex letter, angle label, axis title, scale number, table border, and diagram caption with ~10-15 units of clean white margin!
 
 Or return `"action": "DELETE_FIG"` ONLY if the zoomed band proves this question has no standalone figure, or `"action": "KEEP_AS_IS"` if the green box is ALREADY clean.
 
 Return ONLY valid JSON:
 {"action": "RECROP"|"DELETE_FIG"|"KEEP_AS_IS", "local_box": [lx1, ly1, lx2, ly2], "reason": "short adjustment"}"""
 
-SYSTEM_VERIFY_SINGLE = """You are a strict QA visual inspector verifying a RE-CROPPED math textbook figure.
-Check if this cropped image is completely CLEAN (no truncated lines/labels/scale numbers, no leaked prose/sentences, no Self Check / Useful Tips / PPT QR / answer boxes, no merged unrelated diagrams).
+SYSTEM_VERIFY_SINGLE = """You are an ULTRA-STRICT QA visual inspector verifying a cropped math textbook figure.
+Mark status="BAD" if ANY of the following appear (ZERO tolerance):
+- ANY clipped/truncated lines, vertex letters, numbers, axis labels, scale numbers, or table borders;
+- ANY leaked question number (`1.`, `2.`, `14.`), sub-part marker (`(a)`, `a)`, `(b)` outside "Figure (a)"), OR full/partial question sentence (e.g. `2. Complete the following table.`, `Find x.`, `(4 marks)`);
+- ANY textbook decorative callout box border/frame (rounded cyan/blue/grey Concept Check/Classwork/Review Quiz border lines or vertical column divider lines);
+- ANY badge/icon (`TSA`, `DSE`, `EYA`, `Example`, `Quick Drill`, `Useful Tips`, `Self Check`, pink `A` button, QR, circled `①②③`);
+- ANY bright magenta/pink Teacher-Edition printed answer OR faint pale-cyan/mint/gray ghost outline left after magenta removal, OR white rectangular cutout chopping into a shape;
+- Merged unrelated diagrams.
+Only return status="CLEAN" when the isolated figure/table/chart is 100% spotless.
 Return ONLY valid JSON: {"status": "CLEAN" | "BAD", "reason": "..."}"""
 
 SYSTEM_PAIRWISE = """You are a senior math textbook QA reviewer comparing TWO versions of a cropped figure:
@@ -386,7 +394,13 @@ def find_top_pages_in_doc(book_id: str, item: dict[str, Any], role: str, top_k: 
 
     pages_txt = _get_module_pdf_pages_text(book_id, mod_name, label)
     if not pages_txt:
-        return [fallback_p] if (fallback_p and find_page_png(page_base, fallback_p)) else []
+        # Scanned PDF textbook fallback (no text layer): try exact page first, then nearby +/- 1 pages
+        cands = []
+        if fallback_p:
+            for cand_p in (fallback_p, fallback_p - 1, fallback_p + 1):
+                if cand_p >= 1 and cand_p not in cands and find_page_png(page_base, cand_p):
+                    cands.append(cand_p)
+        return cands[:top_k]
 
     ex = item.get("exercise") or {}
     il = ex.get("item_list") or []
@@ -560,14 +574,92 @@ def make_before_after_sheet(pairs: list[dict[str, Any]], out_png: Path) -> None:
     canvas.save(out_png, optimize=True)
 
 
-def crop_box_3x(page_png: Path, box_1000: list[int], out_png: Path, enhance: bool = True) -> int:
-    """Crop `[x1, y1, x2, y2]` in 0-1000 coords from 3x page PNG, trim excess white, pad cleanly, return display width."""
+TEACHER_EDITION_BOOKS = {"2A", "2B"}
+
+
+def _resolve_book_source_pdf(book_id: str, book_data: dict[str, Any] | None = None) -> Path | None:
+    if isinstance(book_data, dict):
+        sp = book_data.get("source_pdf")
+        if sp:
+            p = Path(sp)
+            if not p.is_absolute():
+                p = ROOT / p
+            if p.is_file():
+                return p
+    fp = ROOT / "workspaces" / book_id / "full_book_items.json"
+    if fp.is_file():
+        try:
+            sp = json.loads(fp.read_text("utf-8")).get("source_pdf")
+            if sp:
+                p = Path(sp)
+                if not p.is_absolute():
+                    p = ROOT / p
+                if p.is_file():
+                    return p
+        except Exception:
+            pass
+    return None
+
+
+def _resolve_fig_dir(book_id: str, old_url: str | None, page_base: str, local_id: str = "") -> Path:
+    """Preserve chapter/module figure directory (works for both DOCX TR modules & PDF chapters)."""
+    if old_url and old_url.startswith("/workspaces/"):
+        parent = (ROOT / old_url.lstrip("/")).parent
+        if parent.name == "figures":
+            parent.mkdir(parents=True, exist_ok=True)
+            return parent
+    parts = [p for p in (page_base or "").strip("/").split("/") if p]
+    # DOCX module: /workspaces/<book>/<mod>/pages_3x -> workspaces/<book>/<mod>/figures
+    if len(parts) >= 4 and parts[0] == "workspaces":
+        d = ROOT / parts[0] / parts[1] / parts[2] / "figures"
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+    # PDF book: derive chapter subdir from local_id prefix (ch1_, bonus_, ...)
+    if local_id and "_" in local_id:
+        ch_sub = local_id.split("_", 1)[0]
+        cand = ROOT / "workspaces" / book_id / ch_sub / "figures"
+        if cand.parent.is_dir():
+            cand.mkdir(parents=True, exist_ok=True)
+            return cand
+    d = ROOT / "workspaces" / book_id / "figures"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def crop_box_3x(
+    page_png: Path,
+    box_1000: list[int],
+    out_png: Path,
+    enhance: bool = True,
+    source_pdf: Path | None = None,
+    page_num: int | None = None,
+    clean_magenta: bool = False,
+) -> str:
+    """Crop `[x1, y1, x2, y2]` in 0-1000 coords.
+    Uses lossless native PDF extraction + ONNX Real-ESRGAN 4x (`realesr-animevideov3`) when
+    `source_pdf` & `page_num` are provided; otherwise crops from 3x `page_png`.
+    Returns crisp CSS logical display width string (`NNNpx`).
+    """
+    if source_pdf and source_pdf.is_file() and page_num and page_num >= 1:
+        w, h, page_px_w, _sr = c3.crop_box_native_sr(
+            str(source_pdf),
+            int(page_num),
+            box_1000,
+            str(out_png),
+            pad=12,
+            clean_magenta=clean_magenta,
+            trim_white=True,
+        )
+        return c3.compute_logical_css_width(w, h, page_px_w=page_px_w)
+
     im = Image.open(page_png).convert("RGB")
     W, H = im.size
     x1, y1, x2, y2 = [max(0, min(1000, int(round(v)))) for v in box_1000]
     if x2 <= x1 + 5 or y2 <= y1 + 5:
         raise ValueError(f"Degenerate crop box: {box_1000}")
     crop = im.crop((int(W * x1 / 1000), int(H * y1 / 1000), int(W * x2 / 1000), int(H * y2 / 1000)))
+    if clean_magenta:
+        crop, _ = c3.clean_teacher_magenta(crop)
     arr = np.asarray(crop)
     dark = (arr[:, :, 0] < 242) | (arr[:, :, 1] < 242) | (arr[:, :, 2] < 242)
     ys, xs = np.where(dark)
@@ -578,12 +670,11 @@ def crop_box_3x(page_png: Path, box_1000: list[int], out_png: Path, enhance: boo
     crop.save(out_png, optimize=True)
     if enhance:
         try:
-            ef.enhance_one(str(out_png), target_min_edge=360, max_scale=2.0, force=False)
+            ef._process_one((str(out_png), 360, 2400, 2.0, False, False))
         except Exception:
             pass
     final_im = Image.open(out_png)
-    disp_w = max(84, min(440, int(round(final_im.width / 2.25))))
-    return disp_w
+    return c3.compute_logical_css_width(final_im.width, final_im.height, page_px_w=float(W))
 
 
 def try_gutter_trim(img_path: Path, side: str, tmp_out: Path) -> bool:
@@ -707,10 +798,15 @@ def verify_single_crop_submodel(img_path: Path) -> tuple[bool, str]:
 # ---------------------------------------------------------------------------
 
 def _replace_or_delete_url_in_blocks(blocks: Any, old_url: str, new_entries: list[tuple[str, int]] | None) -> bool:
-    """Replace image block matching `old_url` with `new_entries` (`[(url, width), ...]`), or delete if `new_entries` is None."""
+    """Replace image block matching `old_url` with `new_entries` (`[(url, width), ...]`), or delete if `new_entries` is None.
+
+    Deduplicates accidental repeated occurrences of `old_url` within the same block list so
+    a 3x duplicated defective crop is replaced ONCE cleanly instead of multiplying copies.
+    """
     if not isinstance(blocks, list):
         return False
     changed = False
+    emitted_once = False
     new_blocks = []
     for blk in blocks:
         if not isinstance(blk, dict):
@@ -718,7 +814,8 @@ def _replace_or_delete_url_in_blocks(blocks: Any, old_url: str, new_entries: lis
             continue
         if blk.get("_type") == "image" and (blk.get("src") or blk.get("url")) == old_url:
             changed = True
-            if new_entries:
+            if new_entries and not emitted_once:
+                emitted_once = True
                 for idx, (nu, nw) in enumerate(new_entries):
                     nb = copy.deepcopy(blk)
                     nb["src"] = nu
@@ -738,7 +835,8 @@ def _replace_or_delete_url_in_blocks(blocks: Any, old_url: str, new_entries: lis
                 if isinstance(ch, dict) and ch.get("_type") == "image" and (ch.get("src") or ch.get("url")) == old_url:
                     blk_hit = True
                     changed = True
-                    if new_entries:
+                    if new_entries and not emitted_once:
+                        emitted_once = True
                         for idx, (nu, nw) in enumerate(new_entries):
                             nc = copy.deepcopy(ch)
                             nc["src"] = nu
@@ -798,20 +896,21 @@ def _get_field_blocks(item: dict[str, Any], field_path: str) -> list | None:
     return None
 
 
-def make_image_block(url: str, width: int, seed: str) -> dict[str, Any]:
+def make_image_block(url: str, width: Any, seed: str) -> dict[str, Any]:
     ikey = hashlib.md5(seed.encode("utf-8")).hexdigest()[:10]
     fn = Path(url).name
+    w_str = f"{width}px" if isinstance(width, (int, float)) else str(width or "auto")
     return {
         "_type": "image",
         "_key": ikey,
         "src": url,
         "asset": None,
         "status": "success",
-        "caption": fn,
-        "styles": {"display": "block", "alignment": "center", "verticalAlign": "baseline", "width": width, "height": "auto"},
+        "caption": "",
+        "styles": {"display": "block", "alignment": "center", "verticalAlign": "baseline", "width": w_str, "height": "auto"},
         "display": "block",
         "alignment": "center",
-        "width": width,
+        "width": w_str,
         "height": "auto",
         "_local_file": fn,
     }
@@ -1100,6 +1199,8 @@ def cmd_apply_main(book_id: str, repairs_path: Path | None = None) -> dict[str, 
         repairs = repairs.get("repairs") or list(repairs.values())
 
     book_data = json.loads((ws_dir / "full_book_items.json").read_text("utf-8"))
+    source_pdf = _resolve_book_source_pdf(book_id, book_data)
+    clean_mag = book_id in TEACHER_EDITION_BOOKS
     by_id = {x["id"]: x for x in book_data["items"]}
     state: dict[str, Any] = _load_json(vdir / "audit_state.json", {})
     plan: dict[str, Any] = _load_json(vdir / "repair_plan.json", {})
@@ -1123,8 +1224,8 @@ def cmd_apply_main(book_id: str, repairs_path: Path | None = None) -> dict[str, 
         meta = item.get("_meta") or {}
         pb = meta.get("page_base") or ""
         mod_dir = Path(pb.lstrip("/")).parent if pb else Path(f"workspaces/{book_id}")
-        fig_dir = ROOT / mod_dir / "figures"
-        fig_dir.mkdir(parents=True, exist_ok=True)
+        old_url_hint = spec.get("url") or st_ent.get("url")
+        fig_dir = _resolve_fig_dir(book_id, old_url_hint, pb, lid)
 
         if act == "KEEP_AS_IS":
             plan[key] = {"action": "KEEP_AS_IS", "verified": True, "reason": spec.get("reason", "main confirmed clean"), "mode": "main"}
@@ -1161,7 +1262,7 @@ def cmd_apply_main(book_id: str, repairs_path: Path | None = None) -> dict[str, 
                 suffix = f"_b{bi}" if len(boxes) > 1 else ""
                 fname = f"vfix_{lid}_{st_ent.get('role','stem')}{suffix}_{hashlib.md5(f'{key}_{pno}_{bx}'.encode()).hexdigest()[:6]}.png"
                 out_p = fig_dir / fname
-                dw = crop_box_3x(page_png, bx, out_p, enhance=True)
+                dw = crop_box_3x(page_png, bx, out_p, enhance=True, source_pdf=source_pdf, page_num=pno, clean_magenta=spec.get("clean_magenta", clean_mag))
                 nurl = "/" + str(out_p.relative_to(ROOT)).replace("\\", "/")
                 new_entries.append((nurl, dw))
                 new_files_meta.append({"url": nurl, "box": bx, "width": dw, "clean": True})
@@ -1387,22 +1488,31 @@ def run_submodel_full_pipeline(book_id: str, workers: int, cropped_only: bool = 
         return out
 
     if pending:
-        batches = [pending[i : i + 6] for i in range(0, len(pending), 6)]
-        with ThreadPoolExecutor(max_workers=workers) as ex:
-            futs = [ex.submit(audit_batch, i, b) for i, b in enumerate(batches)]
-            for fut in as_completed(futs):
-                pairs = fut.result()
-                with lock:
-                    for t, r in pairs:
-                        state[t["key"]] = {**t, **r, "mode": "submodel"}
-                    done_b += 1
-                    if done_b % 15 == 0 or done_b == len(batches):
-                        _save_json(vdir / "audit_state.json", state)
-                        print(f"  [{book_id} Audit] grids {done_b}/{len(batches)} | recorded={len(state)}/{len(targets)}", flush=True)
-        _save_json(vdir / "audit_state.json", state)
+        for _pass in range(2):
+            cur_pending = [t for t in targets if t["key"] not in state]
+            if not cur_pending:
+                break
+            if _pass > 0:
+                print(f"  [{book_id} Audit] Retry pass for {len(cur_pending)} unrecorded tile(s)...", flush=True)
+            batches = [cur_pending[i : i + 6] for i in range(0, len(cur_pending), 6)]
+            done_b = 0
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                futs = [ex.submit(audit_batch, i, b) for i, b in enumerate(batches)]
+                for fut in as_completed(futs):
+                    pairs = fut.result()
+                    with lock:
+                        for t, r in pairs:
+                            state[t["key"]] = {**t, **r, "mode": "submodel"}
+                        done_b += 1
+                        if done_b % 15 == 0 or done_b == len(batches):
+                            _save_json(vdir / "audit_state.json", state)
+                            print(f"  [{book_id} Audit] grids {done_b}/{len(batches)} | recorded={len(state)}/{len(targets)}", flush=True)
+            _save_json(vdir / "audit_state.json", state)
 
     # Stage 2: Repair every BAD figure (ruler -> zoom polish -> gutter trim / pairwise safety gate)
     book_data = json.loads((ws_dir / "full_book_items.json").read_text("utf-8"))
+    source_pdf = _resolve_book_source_pdf(book_id, book_data)
+    clean_mag = book_id in TEACHER_EDITION_BOOKS
     by_id = {x["id"]: x for x in book_data["items"]}
     plan: dict[str, Any] = _load_json(vdir / "repair_plan.json", {})
     backup_dir = vdir / "replaced_backups"
@@ -1435,8 +1545,7 @@ def run_submodel_full_pipeline(book_id: str, workers: int, cropped_only: bool = 
 
         meta = it.get("_meta") or {}
         pb = meta.get("page_base") or ""
-        mod_dir = Path(pb.lstrip("/")).parent if pb else Path(f"workspaces/{book_id}")
-        fig_dir = ROOT / mod_dir / "figures"
+        fig_dir = _resolve_fig_dir(book_id, t.get("url"), pb, t["local_id"])
         cur_p = ROOT / t["url"].lstrip("/")
         pages = find_top_pages_in_doc(book_id, it, t["role"], top_k=3)
 
@@ -1484,7 +1593,7 @@ def run_submodel_full_pipeline(book_id: str, workers: int, cropped_only: bool = 
             h6 = hashlib.md5(f"{tk}_{matched_page}_{bx}".encode()).hexdigest()[:6]
             fname = f"vfix_{t['local_id']}_{t['role']}_b{bi}_{h6}.png"
             out_p = fig_dir / fname
-            dw = crop_box_3x(page_png, bx, out_p, enhance=True)
+            dw = crop_box_3x(page_png, bx, out_p, enhance=True, source_pdf=source_pdf, page_num=matched_page, clean_magenta=clean_mag)
             ok, vr_msg = verify_single_crop_submodel(out_p)
             cur_box = bx
 
@@ -1517,7 +1626,7 @@ def run_submodel_full_pipeline(book_id: str, workers: int, cropped_only: bool = 
                             int(round(wx1 + (wx2 - wx1) * lx2 / 1000)),
                             int(round(wy1 + (wy2 - wy1) * ly2 / 1000)),
                         ]
-                        dw = crop_box_3x(page_png, cur_box, out_p, enhance=True)
+                        dw = crop_box_3x(page_png, cur_box, out_p, enhance=True, source_pdf=source_pdf, page_num=matched_page, clean_magenta=clean_mag)
                         ok, vr_msg = verify_single_crop_submodel(out_p)
 
             # Pass 3: Gutter sliver trim OR pairwise anti-regression gate
@@ -1543,8 +1652,11 @@ def run_submodel_full_pipeline(book_id: str, workers: int, cropped_only: bool = 
                     if pv == "NEW_CLEAN":
                         ok, vr_msg = True, f"pairwise NEW_CLEAN: {pdec.get('reason','')}"
                     elif pv == "ORIG_BETTER":
+                        # Anti-regression: do NOT replace the original with a worse recrop,
+                        # BUT NEVER silently mark a known-BAD original as KEEP_AS_IS!
+                        # Escalate to NEEDS_MANUAL so it MUST be properly repaired before stamping.
                         out_p.unlink(missing_ok=True)
-                        return t["key"], {"action": "KEEP_AS_IS", "true_page": matched_page, "verified": True, "reason": f"pairwise anti-regression rollback: {pdec.get('reason','')}"}
+                        return t["key"], {"action": "NEEDS_MANUAL", "true_page": matched_page, "verified": False, "reason": f"auto-recrop regressed vs defective original ({pdec.get('reason','')}); needs manual clean recrop"}
                     elif pv == "DELETE_FIG" and not t["role"].startswith("option_"):
                         out_p.unlink(missing_ok=True)
                         return t["key"], {"action": "DELETE_FIG", "true_page": matched_page, "verified": True, "reason": f"pairwise delete: {pdec.get('reason','')}"}

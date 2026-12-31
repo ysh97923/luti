@@ -125,6 +125,85 @@ def _item_local_images(mcp: dict) -> set[str]:
     return s
 
 
+def _collect_image_nodes(blocks: Any, out: list[dict]) -> None:
+    if isinstance(blocks, list):
+        for b in blocks:
+            _collect_image_nodes(b, out)
+    elif isinstance(blocks, dict):
+        if blocks.get("_type") == "image":
+            out.append(blocks)
+        for v in blocks.values():
+            if isinstance(v, (list, dict)):
+                _collect_image_nodes(v, out)
+
+
+def _try_reuse_live_production_urls(cur: dict, raw_mcp: dict, online_mcp: dict, *, caption_only_match: bool = False) -> int:
+    """When an existing exercise has unchanged images (MD5 matched, same slot counts, and either
+    caption-only diff or exact filename match against live caption), copy live permanent `/production/`
+    OSS URLs directly to avoid re-uploading thousands of expired `/temp/` cache entries.
+    Returns count of reused image URLs (>0 if entire item safely reused, else 0 without mutating online_mcp).
+    """
+    if not isinstance(cur, dict) or cur.get("type") != online_mcp.get("type"):
+        return 0
+    cur_il = (cur.get("exercise") or {}).get("item_list") or []
+    raw_il = (raw_mcp.get("exercise") or {}).get("item_list") or []
+    onl_il = (online_mcp.get("exercise") or {}).get("item_list") or []
+    if not (len(cur_il) == len(raw_il) == len(onl_il)):
+        return 0
+
+    slot_triples = [
+        (cur.get("content", []), raw_mcp.get("content", []), online_mcp.get("content", [])),
+        (cur.get("instruction_json", []), raw_mcp.get("instruction_json", []), online_mcp.get("instruction_json", [])),
+    ]
+    for c_sq, r_sq, o_sq in zip(cur_il, raw_il, onl_il):
+        if (c_sq.get("type_code") or cur.get("type")) != (o_sq.get("type_code") or online_mcp.get("type")):
+            return 0
+        for fk in ("text", "answer", "analysis"):
+            slot_triples.append((c_sq.get(fk, []), r_sq.get(fk, []), o_sq.get(fk, [])))
+        c_opts = c_sq.get("options") or []
+        r_opts = r_sq.get("options") or []
+        o_opts = o_sq.get("options") or []
+        if not (len(c_opts) == len(r_opts) == len(o_opts)):
+            return 0
+        for co, ro, oo in zip(c_opts, r_opts, o_opts):
+            slot_triples.append((co.get("text", []), ro.get("text", []), oo.get("text", [])))
+
+    planned_copies: list[tuple[dict, str]] = []
+    for c_blk, r_blk, o_blk in slot_triples:
+        c_imgs: list[dict] = []
+        r_imgs: list[dict] = []
+        o_imgs: list[dict] = []
+        _collect_image_nodes(c_blk, c_imgs)
+        _collect_image_nodes(r_blk, r_imgs)
+        _collect_image_nodes(o_blk, o_imgs)
+        if not (len(c_imgs) == len(r_imgs) == len(o_imgs)):
+            return 0
+        for ci, ri, oi in zip(c_imgs, r_imgs, o_imgs):
+            c_url = str(ci.get("src") or ci.get("url") or "")
+            if "aliyuncs.com/" not in c_url or "/temp/" in c_url:
+                return 0
+            if not caption_only_match:
+                r_src = str(ri.get("src") or ri.get("url") or "")
+                r_bn = os.path.basename(r_src)
+                c_cap = str(ci.get("caption") or "").strip()
+                if c_cap:
+                    if c_cap != r_bn:
+                        return 0
+                elif "vfix_" in r_bn:
+                    return 0
+            planned_copies.append((oi, c_url))
+
+    if not planned_copies:
+        return 0
+    for oi, c_url in planned_copies:
+        oi["src"] = c_url
+        oi["asset"] = None
+        if oi.get("caption"):
+            oi["caption"] = ""
+        oi.pop("_local_file", None)
+    return len(planned_copies)
+
+
 def replace_images(nodes, uploaded, *, strict: bool = True) -> int:
     if not isinstance(nodes, list):
         return 0
@@ -139,6 +218,8 @@ def replace_images(nodes, uploaded, *, strict: bool = True) -> int:
                     cnt += 1
                 elif strict and isinstance(src, str) and src.startswith("/"):
                     raise RuntimeError(f"Unmapped local image: {src}")
+                if n.get("caption"):
+                    n["caption"] = ""
                 if strict:
                     n.pop("_local_file", None)
             for v in n.values():
@@ -158,7 +239,7 @@ def strip_local_answer_provenance(mcp_list) -> int:
     return removed
 
 
-def _norm_blocks(blocks: Any, ignore_oss_url: bool = False) -> list[Any]:
+def _norm_blocks(blocks: Any, ignore_oss_url: bool = False, ignore_caption: bool = False) -> list[Any]:
     """Canonical representation of Portable Text blocks for live equality comparison."""
     if not isinstance(blocks, list):
         return []
@@ -182,14 +263,16 @@ def _norm_blocks(blocks: Any, ignore_oss_url: bool = False) -> list[Any]:
                     ch_out.append(("l", (c.get("latex") or "").strip(), c.get("displayMode") or "inline"))
                 elif ct == "image":
                     u = c.get("src") or c.get("url") or ""
-                    ch_out.append(("i", "OSS" if (ignore_oss_url and "aliyuncs.com/" in u) else u))
+                    cap = "" if ignore_caption else (c.get("caption") or "").strip()
+                    ch_out.append(("i", "OSS" if (ignore_oss_url and "aliyuncs.com/" in u) else u, cap))
                 else:
                     ch_out.append((ct, str(c)[:80]))
             if ch_out:
                 out.append(("b", ch_out))
         elif bt == "image":
             u = b.get("src") or b.get("url") or ""
-            out.append(("i", "OSS" if (ignore_oss_url and "aliyuncs.com/" in u) else u))
+            cap = "" if ignore_caption else (b.get("caption") or "").strip()
+            out.append(("i", "OSS" if (ignore_oss_url and "aliyuncs.com/" in u) else u, cap))
         elif bt == "table":
             rows = []
             for r in b.get("rows") or []:
@@ -200,7 +283,7 @@ def _norm_blocks(blocks: Any, ignore_oss_url: bool = False) -> list[Any]:
                             cell.get("type") or "td",
                             int(cell.get("colspan") or 1),
                             int(cell.get("rowspan") or 1),
-                            _norm_blocks(cell.get("content") or [], ignore_oss_url=ignore_oss_url),
+                            _norm_blocks(cell.get("content") or [], ignore_oss_url=ignore_oss_url, ignore_caption=ignore_caption),
                         ))
                 rows.append(cells)
             out.append(("t", rows))
@@ -209,7 +292,7 @@ def _norm_blocks(blocks: Any, ignore_oss_url: bool = False) -> list[Any]:
     return out
 
 
-def _norm_exercise_signature(rec: dict[str, Any], is_online: bool = False, ignore_oss_url: bool = False) -> dict[str, Any]:
+def _norm_exercise_signature(rec: dict[str, Any], is_online: bool = False, ignore_oss_url: bool = False, ignore_caption: bool = False) -> dict[str, Any]:
     """Compare live online exercise `cur` against prepared `new_mcp`."""
     ex = rec.get("exercise") or {}
     il = ex.get("item_list") or []
@@ -232,26 +315,50 @@ def _norm_exercise_signature(rec: dict[str, Any], is_online: bool = False, ignor
             parent_idx = id_or_key_to_idx.get(int(sq["parent_id"]))
 
         opts_sig = [
-            (bool(o.get("is_right")), _norm_blocks(o.get("text"), ignore_oss_url=ignore_oss_url))
+            (bool(o.get("is_right")), _norm_blocks(o.get("text"), ignore_oss_url=ignore_oss_url, ignore_caption=ignore_caption))
             for o in (sq.get("options") or [])
         ]
         entry: dict[str, Any] = {
             "tc": tc,
-            "t": _norm_blocks(sq.get("text"), ignore_oss_url=ignore_oss_url),
-            "an": _norm_blocks(sq.get("answer"), ignore_oss_url=ignore_oss_url),
-            "al": _norm_blocks(sq.get("analysis"), ignore_oss_url=ignore_oss_url),
+            "t": _norm_blocks(sq.get("text"), ignore_oss_url=ignore_oss_url, ignore_caption=ignore_caption),
+            "an": _norm_blocks(sq.get("answer"), ignore_oss_url=ignore_oss_url, ignore_caption=ignore_caption),
+            "al": _norm_blocks(sq.get("analysis"), ignore_oss_url=ignore_oss_url, ignore_caption=ignore_caption),
         }
         if opts_sig:
             entry["opts"] = opts_sig
+        if tc == "fill_blank":
+            entry["blanks"] = [
+                (str(b.get("name") or ""), str(b.get("answer") or ""))
+                for b in (sq.get("blanks") or [])
+                if isinstance(b, dict)
+            ]
         if rec.get("type") == "structured":
             entry["lbl"] = str(sq.get("label") or "")
             entry["p"] = parent_idx
             entry["fs"] = sq.get("full_score")
+            if is_online:
+                m_idxs = sorted(
+                    id_or_key_to_idx[int(mid)]
+                    for mid in (sq.get("material_item_ids") or [])
+                    if str(mid).isdigit() and int(mid) in id_or_key_to_idx
+                )
+            else:
+                m_idxs = sorted(
+                    id_or_key_to_idx[str(mk)]
+                    for mk in (sq.get("material_keys") or [])
+                    if str(mk) in id_or_key_to_idx
+                )
+            if m_idxs:
+                entry["mats"] = m_idxs
         items_sig.append(entry)
+
+    bt_list = ex.get("business_title_map") or []
+    bt_val = str(bt_list[0].get("title") or "") if bt_list and isinstance(bt_list[0], dict) else ""
 
     return {
         "type": rec.get("type"),
-        "content": _norm_blocks(rec.get("content"), ignore_oss_url=ignore_oss_url),
+        "bt": bt_val,
+        "content": _norm_blocks(rec.get("content"), ignore_oss_url=ignore_oss_url, ignore_caption=ignore_caption),
         "items": items_sig,
     }
 
@@ -366,7 +473,12 @@ def ensure_catalog(
     return {"chapter_version_id": int(cv_id), "chapter_map": chapter_map, "qnum_map": qnum_map}
 
 
-def count_uncached_images(mcp_list: list, cache_path: str) -> tuple[int, set[str], dict]:
+def count_uncached_images(
+    mcp_list: list,
+    cache_path: str,
+    fresh_temp_ttl: int | None = None,
+    force_fresh: bool = False,
+) -> tuple[int, set[str], dict]:
     uploaded = json.load(open(cache_path, "r", encoding="utf-8")) if os.path.exists(cache_path) else {}
     img_urls: set[str] = set()
     for it in mcp_list:
@@ -378,6 +490,7 @@ def count_uncached_images(mcp_list: list, cache_path: str) -> tuple[int, set[str
             walk_images(sq.get("analysis", []), img_urls)
             for opt in sq.get("options", []):
                 walk_images(opt.get("text", []), img_urls)
+    now = time.time()
     need_set: set[str] = set()
     for u in img_urls:
         if not u.startswith("/"):
@@ -388,14 +501,32 @@ def count_uncached_images(mcp_list: list, cache_path: str) -> tuple[int, set[str
         with open(lp, "rb") as f:
             md5 = hashlib.md5(f.read()).hexdigest()
         prev = uploaded.get(u)
+        if force_fresh:
+            need_set.add(u)
+            continue
         if not (isinstance(prev, dict) and prev.get("md5") == md5 and prev.get("url")):
             need_set.add(u)
+            continue
+        if fresh_temp_ttl is not None and "/temp/" in str(prev.get("url") or ""):
+            ts = float(prev.get("uploaded_at") or 0)
+            if (now - ts) > fresh_temp_ttl:
+                need_set.add(u)
     return len(img_urls), need_set, uploaded
 
 
-def upload_all_images(book_id: str, mcp_list: list, cache_path: str, workers: int = 6) -> tuple[dict, set[str]]:
+def upload_all_images(
+    book_id: str,
+    mcp_list: list,
+    cache_path: str,
+    workers: int = 6,
+    fresh_temp_ttl: int | None = None,
+    force_fresh: bool = False,
+) -> tuple[dict, set[str]]:
     """Parallel MD5-deduped OSS image upload; returns `(uploaded_map, newly_uploaded_url_set)`."""
-    tot_imgs, need_set, uploaded = count_uncached_images(mcp_list, cache_path)
+    tot_imgs, need_set, uploaded = count_uncached_images(
+        mcp_list, cache_path, fresh_temp_ttl=fresh_temp_ttl, force_fresh=force_fresh
+    )
+    upload_nonce = f"f{int(time.time()) % 1000000:06d}" if (force_fresh or fresh_temp_ttl is not None) else "ok"
     to_upload = []
     for u in sorted(need_set):
         lp = os.path.join(ROOT, u.lstrip("/").replace("/", os.sep))
@@ -414,21 +545,21 @@ def upload_all_images(book_id: str, mcp_list: list, cache_path: str, workers: in
 
     def one(item):
         u, md5, mime, b64 = item
-        for attempt in range(4):
+        for attempt in range(7):
             try:
-                suffix = "" if attempt == 0 else f"_r{attempt}"
+                suffix = "" if attempt == 0 else f"_r{attempt}_{int(time.time()) % 10000}"
                 res = call_tool("weixue-question-authoring-线上", "question_asset_upload_image", {
                     "mimeType": mime,
                     "data": b64,
-                    "idempotencyKey": f"{book_id}_img_{md5[:16]}_ok{suffix}",
+                    "idempotencyKey": f"{book_id}_img_{md5[:16]}_{upload_nonce}{suffix}",
                 })
                 if not res or not isinstance(res.get("data"), dict) or not res["data"].get("url"):
                     raise RuntimeError(f"Invalid upload response: {res}")
-                return u, {"url": res["data"]["url"], "md5": md5, "data": res["data"]}
+                return u, {"url": res["data"]["url"], "md5": md5, "uploaded_at": int(time.time()), "data": res["data"]}
             except Exception as e:
-                if attempt == 3:
+                if attempt == 6:
                     return u, RuntimeError(str(e))
-                time.sleep(1.5 * (attempt + 1))
+                time.sleep(2.0 * (attempt + 1))
 
     if to_upload:
         with ThreadPoolExecutor(max_workers=workers) as ex:
@@ -452,10 +583,10 @@ def upload_all_images(book_id: str, mcp_list: list, cache_path: str, workers: in
     return uploaded, need_set
 
 
-def fetch_online_all(subject_id: int, cv_id: int, workers: int = 8) -> list:
-    """Parallel 8-worker fetch of all pages of get-exercise-list with strict `pagination.total` verification."""
+def fetch_online_all(subject_id: int, cv_id: int, workers: int = 3) -> list:
+    """Parallel fetch of all pages of get-exercise-list with strict `pagination.total` verification."""
     def fetch_page(page: int, min_expected: int = 1) -> dict:
-        for attempt in range(6):
+        for attempt in range(10):
             try:
                 res = call_tool("weixue-question-bank-线上", "question_bank_api_request", {
                     "method": "POST",
@@ -467,9 +598,9 @@ def fetch_online_all(subject_id: int, cv_id: int, workers: int = 8) -> list:
                 if isinstance(d, dict) and isinstance(d.get("list"), list) and len(d["list"]) >= min_expected:
                     return d
             except Exception:
-                if attempt == 5:
+                if attempt == 9:
                     raise
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(2.5 * (attempt + 1))
         raise RuntimeError(f"Failed to fetch complete page {page} for cv_id={cv_id}")
 
     p1 = fetch_page(1, min_expected=0)
@@ -677,13 +808,35 @@ def build_update_payload(oid: int, cur: dict, new_mcp: dict, subject_id: int) ->
 
             if tc == "short_answer":
                 if "marking_points" in sq:
-                    item_obj["marking_points"] = sq["marking_points"]
+                    old_mps = (matched_old.get("marking_points") or []) if matched_old else []
+                    old_mp_by_key = {str(om.get("key") or ""): om for om in old_mps if isinstance(om, dict) and om.get("id")}
+                    new_mps = []
+                    for midx, mp in enumerate(sq["marking_points"]):
+                        mp_c = copy.deepcopy(mp)
+                        om = old_mp_by_key.get(str(mp_c.get("key") or ""))
+                        if om is None and midx < len(old_mps) and isinstance(old_mps[midx], dict) and old_mps[midx].get("id"):
+                            om = old_mps[midx]
+                        if om and om.get("id"):
+                            mp_c["id"] = om["id"]
+                        new_mps.append(mp_c)
+                    item_obj["marking_points"] = new_mps
                 elif matched_old and matched_old.get("marking_points"):
                     item_obj["marking_points"] = []
 
             if tc == "fill_blank":
                 if "blanks" in sq:
-                    item_obj["blanks"] = sq["blanks"]
+                    old_blanks = (matched_old.get("blanks") or []) if matched_old else []
+                    old_blank_by_key = {str(ob.get("key") or ""): ob for ob in old_blanks if isinstance(ob, dict) and ob.get("id")}
+                    new_blanks = []
+                    for bidx, nb in enumerate(sq["blanks"]):
+                        nb_c = copy.deepcopy(nb)
+                        ob = old_blank_by_key.get(str(nb_c.get("key") or ""))
+                        if ob is None and bidx < len(old_blanks) and isinstance(old_blanks[bidx], dict) and old_blanks[bidx].get("id"):
+                            ob = old_blanks[bidx]
+                        if ob and ob.get("id"):
+                            nb_c["id"] = ob["id"]
+                        new_blanks.append(nb_c)
+                    item_obj["blanks"] = new_blanks
                 if "instruction" in sq:
                     item_obj["instruction"] = sq["instruction"]
 
@@ -740,6 +893,122 @@ def build_update_payload(oid: int, cur: dict, new_mcp: dict, subject_id: int) ->
     }
 
 
+def _sanitize_import_item(item_p: dict) -> dict:
+    """Strictly conform payload to MCP `question_import_submit` JSON Schema (especially `structured` additionalProperties=false)."""
+    item_p = copy.deepcopy(item_p)
+    ex = item_p.get("exercise") or {}
+    ex.pop("content", None)
+    if item_p.get("type") != "structured":
+        for sq_p in ex.get("item_list") or []:
+            sq_p.pop("id", None)
+        return item_p
+
+    top_allow = {
+        "attachment_title", "attribute", "content", "exercise",
+        "instruction_json", "instruction_text", "material_attachment",
+        "material_title", "origin_content", "search_text", "type",
+    }
+    item_p = {k: v for k, v in item_p.items() if k in top_allow}
+    ex_allow = {
+        "business_pic_map", "business_title_map", "item_list",
+        "subject_id", "summary_title", "tag", "title", "type", "type_id",
+    }
+    ex = {k: v for k, v in ex.items() if k in ex_allow}
+
+    def _clean_opt(o: dict, oidx: int) -> dict:
+        out_o = {
+            "text": o.get("text", []),
+            "text_is_rich": bool(o.get("text_is_rich", True)),
+            "search_text": str(o.get("search_text") or blocks_to_plain(o.get("text", []))),
+            "is_right": bool(o.get("is_right", False)),
+            "sort": int(o.get("sort") if o.get("sort") is not None else oidx),
+        }
+        return out_o
+
+    clean_il = []
+    for idx, sq in enumerate(ex.get("item_list") or [], 1):
+        tc = str(sq.get("type_code") or "")
+        stxt = str(sq.get("search_text") or sq.get("plain_text") or blocks_to_plain(sq.get("text", [])))
+        base = {
+            "sort": int(sq.get("sort") or idx),
+            "type_code": tc,
+            "text": sq.get("text", []),
+            "text_is_rich": True,
+            "search_text": stxt,
+        }
+        if tc == "material":
+            base["item_key"] = str(sq["item_key"])
+        elif tc == "question_stem":
+            base["item_key"] = str(sq["item_key"])
+            if sq.get("label"):
+                base["label"] = str(sq["label"])
+            if sq.get("material_keys"):
+                base["material_keys"] = [str(x) for x in sq["material_keys"]]
+        elif tc in ("single_choice", "multiple_choice"):
+            if sq.get("label"):
+                base["label"] = str(sq["label"])
+            if sq.get("parent_key"):
+                base["parent_key"] = str(sq["parent_key"])
+            if sq.get("material_keys"):
+                base["material_keys"] = [str(x) for x in sq["material_keys"]]
+            if sq.get("full_score") is not None:
+                base["full_score"] = sq["full_score"]
+            if sq.get("analysis"):
+                base["analysis"] = sq["analysis"]
+            clean_opts = [_clean_opt(o, oi) for oi, o in enumerate(sq.get("options") or [], 1)]
+            base["options"] = clean_opts
+            base["answer"] = [copy.deepcopy(o) for o in clean_opts if o["is_right"]]
+        elif tc == "fill_blank":
+            if sq.get("label"):
+                base["label"] = str(sq["label"])
+            if sq.get("parent_key"):
+                base["parent_key"] = str(sq["parent_key"])
+            if sq.get("material_keys"):
+                base["material_keys"] = [str(x) for x in sq["material_keys"]]
+            if sq.get("full_score") is not None:
+                base["full_score"] = sq["full_score"]
+            if sq.get("instruction"):
+                base["instruction"] = str(sq["instruction"])
+            if sq.get("analysis"):
+                base["analysis"] = sq["analysis"]
+            clean_blanks = []
+            for bi, b in enumerate(sq.get("blanks") or [], 1):
+                ans_s = str(b.get("answer") or "").strip()
+                acc = [str(x).strip() for x in (b.get("accepted_answers") or []) if str(x).strip()]
+                if not acc and ans_s:
+                    acc = [ans_s]
+                acc = list(dict.fromkeys(acc))
+                clean_blanks.append({
+                    "key": str(b.get("key") or f"b{bi}"),
+                    "name": str(b.get("name") or f"填空 {bi}"),
+                    "answer": ans_s,
+                    "accepted_answers": acc,
+                })
+            base["blanks"] = clean_blanks
+        elif tc == "short_answer":
+            if sq.get("label"):
+                base["label"] = str(sq["label"])
+            if sq.get("parent_key"):
+                base["parent_key"] = str(sq["parent_key"])
+            if sq.get("material_keys"):
+                base["material_keys"] = [str(x) for x in sq["material_keys"]]
+            if sq.get("full_score") is not None:
+                base["full_score"] = sq["full_score"]
+            if sq.get("answer") is not None:
+                base["answer"] = sq["answer"]
+            if sq.get("analysis"):
+                base["analysis"] = sq["analysis"]
+            if sq.get("marking_points"):
+                base["marking_points"] = [
+                    {"key": str(mp["key"]), "text": str(mp["text"]), "score": mp["score"]}
+                    for mp in sq["marking_points"]
+                ]
+        clean_il.append(base)
+    ex["item_list"] = clean_il
+    item_p["exercise"] = ex
+    return item_p
+
+
 def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> dict:
     t0 = time.time()
     ws_dir = os.path.join(ROOT, "workspaces", book_id)
@@ -781,10 +1050,31 @@ def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> 
     print(f"[{book_id} Catalog] cv_id={cv_id} ({cv_name}), leaves={len(online_ids['chapter_map'])}, qnum_tags={len(online_ids['qnum_map'])}", flush=True)
 
     # Check / upload images (dry-run never uploads; --execute uploads in parallel and marks item_has_new_img)
+    # When targeted filters are given, restrict image uploads to targeted items only.
+    img_mcp_subset = mcp_data["list"]
+    pre_only_lids = set(json.load(open(args.only_ids_file, encoding="utf-8"))) if args.only_ids_file else None
+    pre_only_oids: set[int] | None = None
+    if args.only_online_ids:
+        pre_only_oids = {int(x.strip()) for x in args.only_online_ids.split(",") if x.strip()}
+    if args.only_online_ids_file:
+        pre_only_oids = (pre_only_oids or set()) | {int(x) for x in json.load(open(args.only_online_ids_file, encoding="utf-8"))}
+    if pre_only_lids is not None or pre_only_oids is not None:
+        img_mcp_subset = [
+            mcp for ui, mcp in zip(book_data["items"], mcp_data["list"])
+            if (pre_only_lids is None or ui["id"] in pre_only_lids)
+            and (pre_only_oids is None or (ui.get("_meta", {}).get("online_id") and int(ui["_meta"]["online_id"]) in pre_only_oids))
+        ] or mcp_data["list"]
+
     img_cache_p = os.path.join(sync_dir, "uploaded_images.json")
-    tot_imgs, need_img_set, cached_uploaded = count_uncached_images(mcp_data["list"], img_cache_p)
+    fresh_ttl = 1800 if getattr(args, "fresh_images", False) else None
+    tot_imgs, need_img_set, cached_uploaded = count_uncached_images(
+        img_mcp_subset, img_cache_p, fresh_temp_ttl=fresh_ttl, force_fresh=bool(getattr(args, "fresh_images", False))
+    )
     if args.execute and need_img_set:
-        uploaded, newly_uploaded = upload_all_images(book_id, mcp_data["list"], img_cache_p, workers=6)
+        uploaded, newly_uploaded = upload_all_images(
+            book_id, img_mcp_subset, img_cache_p, workers=6,
+            fresh_temp_ttl=fresh_ttl, force_fresh=bool(getattr(args, "fresh_images", False)),
+        )
     else:
         uploaded, newly_uploaded = cached_uploaded, set(need_img_set)
         if need_img_set:
@@ -847,8 +1137,8 @@ def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> 
         with open(os.path.join(ws_dir, "full_book_mcp_import_online.json"), "w", encoding="utf-8") as f:
             json.dump(mcp_online, f, ensure_ascii=False, indent=2)
 
-    # Parallel 8-worker live fetch with completeness check
-    online_items = fetch_online_all(args.subject_id, cv_id, workers=8)
+    # Parallel live fetch with completeness check
+    online_items = fetch_online_all(args.subject_id, cv_id, workers=3)
     cur_by_id = {int(o["id"]): o for o in online_items}
 
     # Load existing online_id_map & checkpoint
@@ -892,7 +1182,7 @@ def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> 
 
     for ridx, (ui, mcp) in enumerate(zip(book_data["items"], mcp_online["list"])):
         lid = ui["id"]
-        sig_hash = _norm_exercise_signature(mcp, is_online=False, ignore_oss_url=False)
+        sig_hash = _norm_exercise_signature(mcp, is_online=False, ignore_oss_url=True)
         ph = hashlib.sha256(json.dumps(sig_hash, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:20]
 
         oid = None
@@ -980,6 +1270,62 @@ def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> 
         print(f"[{book_id}] Dry run complete. Pass --execute to write to online MCP.", flush=True)
         return {"book": book_id, "dry_run": True, "updates": len(inplace_jobs), "creates": len(create_jobs)}
 
+    # Fast-path permanent URL reuse: for unchanged-image updates (e.g. caption/text/metadata edits),
+    # copy live permanent `/production/` OSS URLs directly from `cur` so we don't needlessly re-upload
+    # thousands of expired `/temp/` cache entries.
+    reused_ridxs: set[int] = set()
+    reused_imgs_total = 0
+    for ridx, oid, lid, ph in inplace_jobs:
+        if not item_has_new_img[ridx] and oid in cur_by_id:
+            cur_obj = cur_by_id[oid]
+            onl_obj = mcp_online["list"][ridx]
+            cap_only = (
+                _norm_exercise_signature(cur_obj, is_online=True, ignore_oss_url=True, ignore_caption=True)
+                == _norm_exercise_signature(onl_obj, is_online=False, ignore_oss_url=True, ignore_caption=True)
+            )
+            rc = _try_reuse_live_production_urls(cur_obj, mcp_data["list"][ridx], onl_obj, caption_only_match=cap_only)
+            if rc > 0:
+                reused_ridxs.add(ridx)
+                reused_imgs_total += rc
+    if reused_ridxs:
+        print(f"[{book_id} Images] Reused {reused_imgs_total} permanent /production/ OSS URL(s) across {len(reused_ridxs)} unchanged-image item(s)", flush=True)
+
+    # Surgical refresh: re-upload ONLY expired `/temp/` OSS images referenced by actual write targets
+    # whose images were NOT safely reused from live `/production/` URLs.
+    target_ridxs = sorted(({j[0] for j in inplace_jobs} - reused_ridxs) | {j[0] for j in create_jobs})
+    if target_ridxs:
+        target_raw_mcps = [mcp_data["list"][ri] for ri in target_ridxs]
+        _, expired_need, _ = count_uncached_images(
+            target_raw_mcps, img_cache_p, fresh_temp_ttl=1800, force_fresh=False
+        )
+        if expired_need:
+            old_url_by_local = {u: (uploaded.get(u) or {}).get("url") for u in expired_need}
+            print(f"[{book_id} Images] Refreshing {len(expired_need)} expired /temp/ image(s) for {len(target_ridxs)} target item(s)...", flush=True)
+            uploaded, refreshed_set = upload_all_images(
+                book_id, target_raw_mcps, img_cache_p, workers=6,
+                fresh_temp_ttl=1800, force_fresh=False,
+            )
+            url_remap = {
+                old_url_by_local[u]: {"url": uploaded[u]["url"]}
+                for u in refreshed_set
+                if old_url_by_local.get(u) and u in uploaded and uploaded[u].get("url")
+            }
+            if url_remap:
+                for ri in target_ridxs:
+                    tm = mcp_online["list"][ri]
+                    replace_images(tm.get("content", []), url_remap, strict=False)
+                    replace_images(tm.get("instruction_json", []), url_remap, strict=False)
+                    for sq in (tm.get("exercise") or {}).get("item_list") or []:
+                        replace_images(sq.get("text", []), url_remap, strict=False)
+                        replace_images(sq.get("answer", []), url_remap, strict=False)
+                        replace_images(sq.get("analysis", []), url_remap, strict=False)
+                        for opt in sq.get("options") or []:
+                            replace_images(opt.get("text", []), url_remap, strict=False)
+                            if "text_json" in opt:
+                                replace_images(opt["text_json"], url_remap, strict=False)
+                with open(os.path.join(ws_dir, "full_book_mcp_import_online.json"), "w", encoding="utf-8") as f:
+                    json.dump(mcp_online, f, ensure_ascii=False, indent=2)
+
     run_tag = time.strftime("%Y%m%d_%H%M%S")
     upd_ok = 0
     upd_fail = []
@@ -1039,6 +1385,7 @@ def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> 
                             json.dump(ckpt, f, ensure_ascii=False)
         if upd_fail:
             print(f"[{book_id}] Retrying {len(upd_fail)} transient failure(s) at workers=4...", flush=True)
+            run_tag = f"{run_tag}_rt"
             retry_oids = {x[0] for x in upd_fail}
             retry_jobs = [j for j in inplace_jobs if j[1] in retry_oids]
             upd_fail = []
@@ -1068,13 +1415,7 @@ def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> 
             pending = list(batch)
             last_fail = []
             for retry in range(5):
-                payload_list = []
-                for j in pending:
-                    item_p = copy.deepcopy(mcp_online["list"][j[0]])
-                    item_p.get("exercise", {}).pop("content", None)
-                    for sq_p in item_p.get("exercise", {}).get("item_list", []):
-                        sq_p.pop("id", None)
-                    payload_list.append(item_p)
+                payload_list = [_sanitize_import_item(mcp_online["list"][j[0]]) for j in pending]
                 task_id = None
                 last_sub = None
                 for sub_try in range(4):
@@ -1141,7 +1482,30 @@ def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> 
         print(f"[{book_id} Hotfix Verified] elapsed={time.time()-t0:.1f}s | updated={upd_ok}", flush=True)
         return {"book": book_id, "upd_ok": upd_ok, "created_ok": 0}
 
-    final_online = fetch_online_all(args.subject_id, cv_id, workers=8)
+    if not all_creates and len(online_items) == len(book_data["items"]) and all(
+        (it["id"] in omap_by_lid and omap_by_lid[it["id"]] in cur_by_id) for it in book_data["items"]
+    ):
+        # Fast-path verification for pure in-place updates (creates == 0): verify live total via 1-page query
+        live_total = len(online_items)
+        for _att in range(5):
+            try:
+                _p1 = call_tool("weixue-question-bank-线上", "question_bank_api_request", {
+                    "method": "POST",
+                    "path": "admin/resource/exercise/get-exercise-list",
+                    "body": {"subject_id": args.subject_id, "chapter_version_id": cv_id, "page": 1, "size": 10},
+                })
+                _tot = (((_p1.get("data") or {}).get("body") or {}).get("data") or {}).get("pagination", {}).get("total")
+                if _tot is not None:
+                    live_total = int(_tot)
+                    break
+            except Exception:
+                time.sleep(2.0 * (_att + 1))
+        if live_total == len(book_data["items"]):
+            final_online = online_items
+        else:
+            final_online = fetch_online_all(args.subject_id, cv_id, workers=3)
+    else:
+        final_online = fetch_online_all(args.subject_id, cv_id, workers=3)
     final_by_id = {int(o["id"]): o for o in final_online}
     old_replaced_oids = {int(v["old_online_id"]) for v in replaced_map.values() if v.get("old_online_id")}
 
@@ -1185,7 +1549,7 @@ def sync_single_book(book_id: str, args: argparse.Namespace, type_map: dict) -> 
         f"| upd_ok={upd_ok} created_ok={create_ok} | missing_map={len(missing)} | backbound={bb.get('bound')}/{bb.get('total')}",
         flush=True,
     )
-    if missing or (not replaced_map and len(final_online) != len(book_data["items"])):
+    if missing or (not replaced_map and not args.allow_extra_online and len(final_online) != len(book_data["items"])) or (args.allow_extra_online and len(final_online) < len(book_data["items"])):
         sys.exit(1)
     return {"book": book_id, "online": len(final_online), "local": len(book_data["items"]), "upd_ok": upd_ok, "created_ok": create_ok, "replaced_old": len(replaced_map)}
 
@@ -1211,6 +1575,8 @@ def main():
     parser.add_argument("--backbind-only", action="store_true", help="Pure local operation: back-bind existing sync/online_id_map.json without calling online MCP")
     parser.add_argument("--skip-manifest", action="store_true", help="Skip updating shared workspaces/manifest.json (safe for parallel shards)")
     parser.add_argument("--allow-stale-checks", action="store_true", help="Bypass 0.1.15 CHECKS_REQUIRED fingerprint gate (emergency override only)")
+    parser.add_argument("--fresh-images", action="store_true", help="Re-upload targeted images with a fresh idempotency nonce (prevents expired /resource_center/temp/ code=100014)")
+    parser.add_argument("--allow-extra-online", action="store_true", help="Allow len(final_online) > len(local) when old deleted/merged IDs are still pending manual deletion (still requires missing_map == 0)")
     parser.add_argument("--execute", action="store_true", help="Actually perform online updates & imports (default is dry-run plan only)")
     args = parser.parse_args()
 

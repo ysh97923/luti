@@ -26,11 +26,16 @@ Confirmed from live `weixue-question-catalog-线上`:
   - `group_id = 60` (`必修数学`)
   - `tag_parent_id = 2138` (`题目序号`), containing `第1题`..`第62题` (`mark = "01".."62"`). If a future book has a section with >62 questions, `--ensure-catalog` in `sync_to_online.py` automatically creates `第63题..第N题`.
 - **Chapter Versions (`chapter_version_list(subject_id=9)`)**:
-  - `id = 261`: `教图 创新数学【教材 英文版】 1A` (76 leaf section nodes, `1529` online exercises)
-- **Question Types**:
+  - Live synced series (`18` books, `86,586` exercises, 100% `EXACT_MATCH` & backbound):
+    - **6 English Textbooks** (`1A` `cv=261`, `1B` `cv=267`, `2A` `cv=268`, `2B` `cv=270`, `3A` `cv=271`, `3B` `cv=294`): `8,336` exercises
+    - **6 English Teacher Resources** (`1A_TR` `cv=326`, `1B_TR` `cv=377`, `2A_TR` `cv=405`, `2B_TR` `cv=384`, `3A_TR` `cv=369`, `3B_TR` `cv=368`): `37,234` exercises
+    - **6 Chinese Teacher Resources** (`1A_TR_CN` `cv=375`, `1B_TR_CN` `cv=386`, `2A_TR_CN` `cv=383`, `2B_TR_CN` `cv=382`, `3A_TR_CN` `cv=385`, `3B_TR_CN` `cv=410`): `41,016` exercises
+- **Question Types** (resolved dynamically via `question_type_list` — never hardcode):
   - `"short_answer"` -> `type_id = 12`
   - `"single_choice"` -> `type_id = 7`
   - `"multiple_choice"` -> `type_id = 8`
+  - `"fill_blank"` -> `type_id = 11`
+  - `"structured"` -> `type_id = 16`
 
 ---
 
@@ -39,22 +44,25 @@ Confirmed from live `weixue-question-catalog-线上`:
 ### A. Image Uploads (`question_asset_upload_image`)
 - Max base64 length in schema: `5,592,408` chars (`mimeType`: `image/png`, `image/jpeg`, `image/webp`, `image/gif`).
 - Returns `{"operationId": "...", "state": "succeeded", "data": {"url": "https://weixue-public.oss-cn-shenzhen.aliyuncs.com/resource_center/temp/....png", "objectKey": "..."}}`.
-- **CRITICAL**: If a concurrent burst or transient error leaves `res["data"] == None` for an `idempotencyKey`, retrying with the **same** `idempotencyKey` can return the cached `None` response! Always validate `res["data"]["url"]` and vary the attempt suffix (`_r1`, `_r2`) on retry (already implemented in `scripts/sync_to_online.py`).
-- Once submitted via `update-exercise` or `question_import_submit`, the backend automatically ingests `temp/...png` into `production/resource/exercise/...png` with `status: "success"`. Clear `"asset": None` and remove `_local_file` before submission.
+- **CRITICAL**: If a concurrent burst or transient error leaves `res["data"] == None` (`state="running"` or `"outcome_unknown"`) for an `idempotencyKey`, retrying with the **same** `idempotencyKey` can return the cached `None` response! Always validate `res["data"]["url"]` and vary the attempt suffix with a timestamped nonce (`_r{attempt}_{ts}`) across 7 retries (already implemented in `scripts/sync_to_online.py`).
+- Once submitted via `update-exercise` or `question_import_submit`, the backend automatically ingests `temp/...png` into `production/resource/exercise/...png` with `status: "success"`. Clear `"asset": None`, set `"caption": ""`, and remove `_local_file` before submission.
+- **Permanent `/production/` OSS URL Reuse (`_try_reuse_live_production_urls`)**: For unchanged-image updates (e.g. `caption` removal or text/metadata edits where local MD5 matches `uploaded_images.json` and live `cur` already holds permanent `/production/` URLs), `sync_to_online.py` copies `cur`'s permanent URLs directly without re-uploading thousands of expired `/temp/` cache entries!
+- **Expired `/resource_center/temp/` Protection (`code = 100014`)**: Cached temp URLs in `sync/uploaded_images.json` expire after ~30–60 min. For target write items NOT eligible for permanent URL reuse, `scripts/sync_to_online.py` automatically runs a **surgical temp-URL refresh** ONLY for images whose cached `/temp/` URL is older than `1800s` (zero wasted uploads on untouched items, zero `code=100014` failures!).
 
 ### B. Updating Existing Exercises (`POST admin/resource/exercise/update-exercise`)
 Via `question_bank_api_request` (requires `"idempotencyKey"` on all `write=True` POSTs!):
 - **Supported**:
   - Updating `content`, `title`, `item_list` stems/answers/analysis, image `src` URLs
+  - **In-place `short_answer -> structured` upgrade** (empirically verified 100% across 593 exercises in `1A–3B`!)
   - Growing OR shrinking `item_list` subquestion count (`1 -> 2`, `2 -> 1`, `6 -> 8`, etc.)
   - Growing OR shrinking `options` count on `single_choice`/`multiple_choice` (keep existing `option.id` positionally; omit `id` for newly added options)
-  - Moving `tag[0].chapter_id`, `tag[0].tag_node_ids`, and `business_title_map` (including moving between chapters!)
+  - Updating existing `structured` exercises with `fill_blank` / `marking_points` in-place (**MUST carry back existing `blanks[].id` and `marking_points[].id` matched by `key` or index**, otherwise backend returns `code=100025: "blanks[0]：答题点 ... 已存在，编辑时必须带回它的 ID，不能删掉重建"`; handled automatically by `build_update_payload()` in `scripts/sync_to_online.py`!)
+  - Moving `tag[0].chapter_id`, `tag[0].tag_node_ids`, and `business_title_map` (including renumbering after pruning unanswered items!)
 - **NOT Supported (`code = 100025: "更新题目不允许切换组织结构"`)**:
-  - You **cannot** change `exercise.type` / `type_id` on an existing `exercise.id` (e.g., `single_choice` <-> `multiple_choice` <-> `short_answer`).
-  - Handle rebuild type shifts by **same-type slot matching**: keep existing online IDs strictly matched to local items of the **same `type`** (repurposing spare same-type old IDs cleanly to uncreated same-type slots, and batch-importing the new type items). `scripts/sync_to_online.py` handles this automatically.
-- Notice `delete-exercise` is **not** exposed via `question_bank_api_list`; therefore never leave orphaned duplicates in a section—repurpose same-type excess IDs cleanly or keep counts matched.
+  - `single_choice` / `multiple_choice` <-> `structured` (or `single_choice` <-> `short_answer`) cannot update in-place; `sync_to_online.py` automatically falls back to creating a replacement exercise via `question_import_submit` and records `{old_online_id, new_online_id}` in `sync/replaced_old_ids.json`.
+  - **Concurrency & Idempotency Hygiene**: Keep `fetch_online_all` at `workers=3` (10 retries) with 1-page `pagination.total` verification when `creates == 0` (prevents `UPSTREAM_TIMEOUT` under multi-shard load), rotate `run_tag` before transient retry passes (prevents reusing a timed-out `idempotencyKey` that returns cached `code=None`), and include image `caption` in `_norm_blocks()` so caption-clearing updates are never skipped.
 
-### C. Batch Creation (`question_import_submit`)
+### C. Batch Creation (`question_import_submit`) & Strict `structured` JSON Schema
 - `exercise.tag[0]` must carry:
   ```json
   {
@@ -65,7 +73,18 @@ Via `question_bank_api_request` (requires `"idempotencyKey"` on all `write=True`
   }
   ```
 - `exercise.business_title_map[0]` must carry `{"subject_id": 9, "title": "01"}` (two-digit zero-padded string matching `seq`).
+- **CRITICAL (`structured` `additionalProperties: false`)**: For `type == "structured"`, `question_import_submit` enforces strict JSON Schema validation (handled automatically by `_sanitize_import_item()` in `scripts/sync_to_online.py`):
+  - Forbids `plain_text`, `id`, `question_count`, and `relationTags` on all `item_list` entries.
+  - `single_choice` / `multiple_choice` sub-items MUST include `options` (keys ONLY `text`, `text_is_rich`, `search_text`, `is_right`, `sort` — NO `id`/`text_json`) AND a required `answer` array containing the right option object(s).
+  - `fill_blank` sub-items MUST have `blanks[]` with ONLY `key`, `name`, `answer`, `accepted_answers` (non-empty unique list).
 - Submit at most `50` items per batch and poll `question_import_status` until `status not in (None, "pending", "processing")`.
+
+### D. Deleting Replaced / Merged / Unanswered Online Exercises (`scripts/delete_online_exercises.py`)
+`delete-exercise` is NOT in `question_bank_api_list`'s MCP whitelist; instead, use the sanctioned dashboard HTTP API via `scripts/delete_online_exercises.py` (**REQUIRES EXPLICIT USER AUTHORIZATION** per IRON RULE 0!):
+- **Endpoint**: `POST http://dashboard.weixue100.cn/tiku/admin/resource/exercise/delete-exercise`
+- **Auth Header**: `Authorization: Bearer <X-Question-Bank-Tiku-Token>` (read from `MCP_SERVERS["weixue-question-bank-线上"]["headers"]["X-Question-Bank-Tiku-Token"]` — **NEVER** use `X-Weixue-Editor-Token`, and NEVER print raw tokens!)
+- **JSON Body**: `{"id": <online_exercise_id>}` -> returns `{"code": 0, "msg": "OK", "data": []}`.
+- **Mandatory Safety Guard**: Always run dry-run first (`scripts/delete_online_exercises.py --ids-file ... --verify-books 1A,1B,...`) which enforces **0 overlap** against ALL active bound IDs across `workspaces/*`, then pass `--execute` ONLY after user approval and verify `live == local, missing=0, extra=0`!
 
 ---
 
@@ -78,7 +97,7 @@ Via `question_bank_api_request` (requires `"idempotencyKey"` on all `write=True`
     `{"_type": "latexFormula", "_key": "...", "latex": "...", "displayMode": "inline", "subject": "math", "source": "ocr"}`
   - Numbered list lines (`(1)(2)(3)`, `(a)(b)(c)`, `I. II. III.`, `①②③`) MUST each be their own separate `block` (never squashed into one `span`).
 - **Table blocks (0.1.15)**: Use `make_pt_table(headers, rows, seed_prefix)` (`_type: "table"` -> `tableRow` -> `tableCell(type: "header"|"cell", colspan: 1, rowspan: 1, content: [...])`) for tick-matrix tables and clean regular tables; never leave raw Markdown `| ... |` pipe text.
-- **Image blocks**:
+- **Image blocks** (**ALWAYS `"caption": ""`** — NEVER put raw filenames like `<file>.png` in `caption`, enforced by `compact_portable_text()`, `sync_to_online.py`, and `IMAGE_CAPTION_NONEMPTY = 0` hard gate!):
   ```json
   {
     "_key": "<ikey>-blk",
@@ -91,7 +110,7 @@ Via `question_bank_api_request` (requires `"idempotencyKey"` on all `write=True`
         "src": "/workspaces/<book>/<ch>/figures/<file>.png",
         "asset": null,
         "status": "success",
-        "caption": "<file>.png",
+        "caption": "",
         "styles": {
           "display": "block",
           "alignment": "center",

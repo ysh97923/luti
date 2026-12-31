@@ -552,6 +552,9 @@ def audit_items(
         "swallowed_prose_latex": [],       # HARD: EN/CJK prose swallowed into latexFormula
         "raw_latex_in_span": [],           # HARD: raw TeX (\frac, ^{2}, \times) leaked into plain span
         "wrong_choice_right_count": [],    # HARD: single_choice != 1 right OR multiple_choice < 2 right
+        "choice_stem_placement": [],       # HARD: standalone choice has empty item_list[0].text OR non-empty content
+        "dup_image_in_field": [],          # HARD: accidental duplicated cropped/diagram image URL in same field
+        "image_caption_nonempty": [],      # HARD: image node carries visible filename/caption under image
         "stale_local_type_id": [],         # HARD: local exercise.type / type_id out of sync
         "derived_warn": [],                # WARN: invalid/orphan derived-answers.json entry
         "option_label_prefix": [],         # WARN (strict_deep -> HARD): A./(B) left in option text
@@ -645,7 +648,12 @@ def audit_items(
             r0115["score_annotation_leak"].append((qid, score_hits[:3]))
 
         # short_answer 0.1.15 checks: non-empty content, RETYPE_HINT, TABLE_ITEM_MISMATCH
-        if qt == "short_answer":
+        if qt in ("single_choice", "multiple_choice"):
+            if _has_rich_content(x.get("content")):
+                r0115["choice_stem_placement"].append((qid, "NONEMPTY_TOP_CONTENT"))
+            if il_list and not _has_rich_content(il_list[0].get("text")):
+                r0115["choice_stem_placement"].append((qid, "EMPTY_ITEM0_TEXT"))
+        elif qt == "short_answer":
             if not _has_rich_content(x.get("content")):
                 r0115["short_answer_empty_content"].append(qid)
             sp_info = count_sub_parts(all_stem_txt)
@@ -751,6 +759,40 @@ def audit_items(
         collect_images(x.get("content", []), item_imgs)
         collect_images(x.get("instruction_json", []), item_imgs)
         collect_images(il_list, item_imgs)
+        # Check non-empty image captions (never show filenames below images online)
+        def _check_img_captions(node):
+            if isinstance(node, list):
+                for _c in node:
+                    _check_img_captions(_c)
+            elif isinstance(node, dict):
+                if node.get("_type") == "image":
+                    _cap = str(node.get("caption") or "").strip()
+                    if _cap:
+                        r0115["image_caption_nonempty"].append((qid, _cap[:60]))
+                for _v in node.values():
+                    if isinstance(_v, (list, dict)):
+                        _check_img_captions(_v)
+        _check_img_captions(x.get("content", []))
+        _check_img_captions(x.get("instruction_json", []))
+        _check_img_captions(il_list)
+        # Check accidental duplicated cropped/diagram image URLs within the same field
+        if not meta.get("allow_dup_images"):
+            for _floc, _fblks in [("content", x.get("content", []))] + [
+                (f"sq[{_si}].{_fk}", _sq.get(_fk, []))
+                for _si, _sq in enumerate(il_list)
+                for _fk in ("text", "answer", "analysis")
+            ]:
+                _furls = []
+                collect_images(_fblks, _furls)
+                if len(_furls) > len(set(_furls)):
+                    _seen_fu = set()
+                    for _u in _furls:
+                        if _u in _seen_fu:
+                            _bn = os.path.basename(_u)
+                            if _bn.startswith(("vec_", "vfix_", "tbl_", "sol_", "opt_", "diag_", "rec_", "af_")):
+                                r0115["dup_image_in_field"].append((qid, _floc, _bn))
+                                break
+                        _seen_fu.add(_u)
         ref_urls.extend(item_imgs)
         for u in item_imgs:
             if u.startswith("/"):
@@ -857,6 +899,9 @@ def audit_items(
         f"swallowed_latex={len(r0115['swallowed_prose_latex'])}, "
         f"raw_latex_span={len(r0115['raw_latex_in_span'])}, "
         f"wrong_choice_cnt={len(r0115['wrong_choice_right_count'])}, "
+        f"choice_stem={len(r0115['choice_stem_placement'])}, "
+        f"dup_img={len(r0115['dup_image_in_field'])}, "
+        f"img_cap={len(r0115['image_caption_nonempty'])}, "
         f"stale_type_id={len(r0115['stale_local_type_id'])}"
     )
     print(
@@ -873,7 +918,7 @@ def audit_items(
         "latex_display_mode", "formula_block_flattened", "language_mismatch",
         "question_no_in_stem", "derived_not_applied", "short_answer_empty_content",
         "diagram_in_pt_table", "marking_scheme_in_table", "swallowed_prose_latex",
-        "raw_latex_in_span", "wrong_choice_right_count", "stale_local_type_id",
+        "raw_latex_in_span", "wrong_choice_right_count", "choice_stem_placement", "dup_image_in_field", "image_caption_nonempty", "stale_local_type_id",
         "option_label_prefix", "stem_list_flattened", "score_annotation_leak",
         "retype_hint", "table_item_mismatch", "group_stimulus_warn",
         "figure_placeholder_dropped", "derived_warn",
@@ -927,7 +972,7 @@ def audit_items(
             "latex_display_mode", "formula_block_flattened", "language_mismatch",
             "question_no_in_stem", "derived_not_applied", "short_answer_empty_content",
             "diagram_in_pt_table", "marking_scheme_in_table", "swallowed_prose_latex",
-            "raw_latex_in_span", "wrong_choice_right_count", "stale_local_type_id",
+            "raw_latex_in_span", "wrong_choice_right_count", "choice_stem_placement", "dup_image_in_field", "image_caption_nonempty", "stale_local_type_id",
         )
     )
     vision_qa_fail = bool(require_vision_qa and vqa_res is not None and not vqa_res["ok"])
@@ -969,6 +1014,9 @@ def audit_items(
         _push("SWALLOWED_PROSE_LATEX", "hard", r0115["swallowed_prose_latex"])
         _push("RAW_LATEX_IN_SPAN", "hard", r0115["raw_latex_in_span"])
         _push("WRONG_CHOICE_RIGHT_COUNT", "hard", r0115["wrong_choice_right_count"])
+        _push("CHOICE_STEM_PLACEMENT", "hard", r0115["choice_stem_placement"])
+        _push("DUP_IMAGE_IN_FIELD", "hard", r0115["dup_image_in_field"])
+        _push("IMAGE_CAPTION_NONEMPTY", "hard", r0115["image_caption_nonempty"])
         _push("STALE_LOCAL_TYPE_ID", "hard", r0115["stale_local_type_id"])
         if vqa_res is not None and not vqa_res["ok"]:
             _push("VISION_QA_100PCT", "hard" if require_vision_qa else "warn", [vqa_res.get("message", "")])

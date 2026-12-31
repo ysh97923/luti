@@ -87,6 +87,10 @@ def compact_portable_text(value, force_inline_latex: bool = True):
         if not isinstance(src, str) or not src.strip() or src == "markdown":
             value["source"] = "ocr"
 
+    if ntype == "image":
+        if value.get("caption"):
+            value["caption"] = ""
+
     if ntype == "block":
         style = value.get("style")
         if not isinstance(style, str) or not style.strip():
